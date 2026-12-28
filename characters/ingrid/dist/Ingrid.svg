@@ -1,0 +1,50 @@
+<svg id="ingrid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" role="img" aria-label="Ingrid i trekvart">
+    <defs>
+      <filter id="ingrid-grain" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+       <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" seed="14" result="n"/>
+       <feColorMatrix in="n" type="saturate" values="0"/>
+       <feComponentTransfer><feFuncR type="linear" slope="3.1" intercept="-1.05"/><feFuncG type="linear" slope="3.1" intercept="-1.05"/><feFuncB type="linear" slope="3.1" intercept="-1.05"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+       <feComposite in2="SourceGraphic" operator="in" result="speckle"/>
+       <feComposite in="SourceGraphic" in2="speckle" operator="arithmetic" k2=".903" k3=".097"/>
+      </filter>
+    </defs>
+    <g filter="url(#ingrid-grain)">
+    <g transform="translate(-815 14) scale(.85)">
+      <g data-part="body">
+        <path fill="#526f91" d="M1009 572 Q1027 451 1097 397 L1197 321 L1323 374 Q1468 374 1500 572Z"/>
+        <path fill="#1e1b25" d="M1169 413 L1292 396 L1286 572 H1158Z"/>
+        <path fill="#395370" d="M1267 572 L1295 397 L1372 380 L1394 538 L1332 525 L1352 572Z"/>
+        <path fill="#597697" d="M1278 572 L1302 396 L1365 369 L1382 506 L1320 496 L1345 572Z"/>
+        <path fill="#496581" d="M1015 572 Q1022 451 1111 391 L1168 355 L1106 530 L1084 572Z"/>
+        <path fill="#58799d" d="M1092 572 L1158 377 L1216 336 L1194 572Z"/>
+        <path fill="#426082" d="M1100 572 L1197 328 L1212 357 L1169 572 L1138 572 L1147 541Z"/>
+        <g fill="none" stroke="#99a4ac" stroke-width="5.8" stroke-linejoin="round">
+          <path d="M1058 572 L1114 414 L1134 422 M1113 391 Q1010 483 1009 572"/>
+          <path d="M1197 325 L1105 532 L1170 503 L1193 338 M1149 513 L1172 572"/>
+          <path d="M1285 572 L1318 381 M1365 369 L1385 505 L1324 496 L1346 572"/>
+          <path d="M1398 572 L1397 459 Q1410 406 1436 420 M1096 572 L1145 554 L1151 572"/>
+        </g>
+        <circle cx="1133" cy="568" r="6" fill="#d5c6b0"/>
+      </g>
+      <path data-part="neck" d="M1217 390 Q1215 447 1211 522 L1220 529 Q1294 441 1341 380 L1273 345Z" fill="#ff887d"/>
+      <g data-part="head" transform="rotate(0 1280 370)">
+        <g data-part="hair" fill="#c99554">
+          <path d="M1193 365 Q1163 307 1181 231 Q1194 157 1280 136 Q1346 116 1389 176 Q1430 218 1387 309 L1369 354 L1324 332 L1225 285 L1202 271 Q1184 333 1193 443 Q1172 380 1174 319Z"/>
+          <circle cx="1349" cy="93" r="66.7"/>
+          <path d="M1296 144 Q1242 125 1236 50 Q1231 90 1253 115 Q1215 87 1182 112 Q1245 93 1296 162Z"/>
+          <path d="M1351 149 Q1440 152 1432 249 Q1424 155 1341 152 M1371 142 Q1449 147 1452 221 Q1431 153 1367 153Z"/>
+          <path d="M1202 213 Q1141 248 1144 339 Q1158 245 1215 211Z"/>
+        </g>
+        <path data-part="face" fill="#ff887d" d="M1203 249 L1293 161 L1369 292 C1418 262 1438 346 1375 360 L1355 360 L1325 399 L1281 432 L1216 401 L1218 378 L1158 387 L1202 327Z"/>
+        <path d="M1203 249 L1256 260 L1202 327Z" fill="#f3a27c"/>
+        <path d="M1202 327 L1256 260" stroke="#ffd0ad" stroke-width="1.7"/>
+        <g transform="translate(1229 259)" data-part="left"><g transform="translate(0 0) rotate(4)"><clipPath id="ingrid-left"><path d="M-27 0 H27 C26 26.64 -26 20.7 -27 0Z"/></clipPath><path d="M-27 0 H27 C26 26.64 -26 20.7 -27 0Z" fill="#ffdbbd"/><ellipse clip-path="url(#ingrid-left)" cx="-15" cy="6" rx="5.6" ry="7.7" fill="#201520"/><path d="M-27 0 H27" stroke="#201520" stroke-width="5.5"/></g></g>
+        <g transform="translate(1305 265)" data-part="right"><g transform="translate(0 0) rotate(4)"><clipPath id="ingrid-right"><path d="M-30 0 H30 C29 26.64 -29 20.7 -30 0Z"/></clipPath><path d="M-30 0 H30 C29 26.64 -29 20.7 -30 0Z" fill="#ffdbbd"/><ellipse clip-path="url(#ingrid-right)" cx="-17.25" cy="6" rx="5.6" ry="7.7" fill="#201520"/><path d="M-30 0 H30" stroke="#201520" stroke-width="5.5"/></g></g>
+        <g transform="translate(1257 407) rotate(4)" data-part="lips"><path d="M-10 0 Q0 0 10 0" stroke="#201520" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-10 0 Q0 0 10 0 Q0 1.6 -10 0Z" fill="#201520"/></g>
+        <g transform="rotate(0 1380 350)" data-part="hoops" fill="none" stroke="#ffe8cd" stroke-width="4.3" stroke-linecap="round">
+          <path d="M1370 352 C1385 358 1376 394 1367 371 Q1365 364 1366 361"/>
+          <path d="M1388 347 C1400 348 1397 381 1386 370 Q1382 365 1383 359"/>
+        </g>
+        <path data-part="fringe" transform="rotate(0 1290 148)" fill="#ca9757" d="M1290 147 Q1328 239 1328 342 Q1328 442 1334 508 Q1338 343 1327 259 Q1314 174 1290 147Z"/>
+      </g>
+    </g></g></svg>

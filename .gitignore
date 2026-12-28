@@ -1,0 +1,10 @@
+.DS_Store
+._*
+node_modules/
+*.mp4
+*.mov
+renders/
+tests/
+*.zip
+*.bundle
+.env*

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingrid · Ansiktsrigg | Hipstermania</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#24221f;--muted:#6b6b63;--line:#deded5;--paper:#f8f7f2;--sage:#c5d5c5;--red:#a53730;--white:#fffefa;--gap:clamp(16px,2.1vw,36px);font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body,h1,h2{margin:0}button,input{font:inherit;color:inherit;cursor:pointer;margin:0}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;transition:background .16s,box-shadow .16s;white-space:nowrap;touch-action:manipulation}
+button:hover{color:var(--red)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #aa502d;outline-offset:3px}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}i svg{height:18px;width:18px}
+.wrap{width:min(1360px,93%);margin:auto}header{border-bottom:1px solid var(--line);background:var(--white)}
+.bar,.logo,.line,h2,.sub,footer,footer span{display:flex;align-items:center}
+.bar{height:76px;gap:24px}.bar button,.demo{font-size:14px}
+.logo{font:1000 21px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-1.25px;gap:10px}
+.logo svg{color:var(--red);transform:rotate(-6deg)}
+.sub{padding:1px 0 1px 22px;margin-left:-2px;border-left:1px solid #ccc9c0;letter-spacing:-.3px;font-size:15px;color:var(--muted)}
+#reset{margin-left:auto}.dark{background:var(--ink);border-radius:8px;color:white;height:41px;padding:0 18px;font-weight:550}
+.dark:hover{background:#433e38;color:white}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31%,410px);gap:var(--gap);margin-top:var(--gap);align-items:stretch}
+.preview{display:flex;flex-direction:column;min-width:0;gap:20px}
+#canvas{flex:1;min-height:clamp(425px,calc(100svh - 334px),770px);position:relative;background:var(--sage);border-radius:16px;isolation:isolate;overflow:hidden}
+#canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.135;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='135'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h135v135H0z'/%3E%3C/svg%3E")}
+#portrait{position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-5px;user-select:none;-webkit-user-select:none}
+#portrait>svg{display:block;width:100%;height:100%;pointer-events:none}
+.corner{position:absolute;top:24px;left:25px;pointer-events:none;color:#27372e}
+h1{font-size:clamp(26px,2.65vw,40px);font-weight:600;letter-spacing:-1.8px;line-height:1.04}
+.corner span{display:block;font-size:13px;margin-top:5px;letter-spacing:-.2px}
+.demo,.square{background:rgba(255,254,248,.91);position:absolute;border-radius:8px;height:38px;box-shadow:0 1px 3px #0000000c}
+.demo{left:20px;bottom:20px;padding:0 13px}.demo i svg{width:15px}.square{top:20px;right:20px;width:38px}
+.demo:hover,.square:hover{background:var(--white)}
+#canvas.full{position:fixed;inset:0;z-index:10;border-radius:0;min-height:0}
+.line,footer{justify-content:space-between;gap:8px}
+h2{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.55px;gap:10px}
+h2 svg{width:21px!important;height:21px!important}
+.hint,.light,footer{font-size:13px;color:var(--muted)}
+#faces{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(7px,1vw,16px);margin-top:11px}
+#faces button{flex-direction:column;gap:7px;min-width:0;white-space:normal;font-size:13px}
+#faces .thumb{width:100%;display:flex;justify-content:center;align-items:flex-end;background:#eeece4;border-radius:10px;overflow:hidden;height:clamp(72px,6.6vw,104px)}
+.thumb svg{display:block;width:100%;height:96%;pointer-events:none}
+#faces button[aria-pressed=true] .thumb{background:var(--sage);box-shadow:0 0 0 2px var(--ink) inset}
+#faces button[aria-pressed=true]{font-weight:650}
+#faces button:hover .thumb{background:#dbe3d7}
+aside{background:var(--white);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;padding:0 clamp(18px,2vw,29px);font-size:14px}
+aside section{display:flex;flex-direction:column;justify-content:center;flex:auto;gap:14px;padding:20px 0}
+aside section+section{border-top:1px solid var(--line)}
+#pad{height:clamp(85px,11.3svh,148px);position:relative;border-radius:9px;overflow:hidden;cursor:crosshair;touch-action:none;border:1px solid #dcdad2;background-color:#f6f5ef;background-image:radial-gradient(#d5d3c8 .85px,transparent 1px);background-size:13px 13px;background-position:center}
+#pad b{position:absolute;top:50%;width:100%;border-top:1px dashed #b3b3a9}
+#pad b+b{position:absolute;left:50%;top:0;height:100%;width:0;border-left:1px dashed #b3b3a9}
+#dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;background:#a9342f;border:3px solid white;box-shadow:0 0 0 1px #96342d,0 1px 5px #39181838}
+label{cursor:pointer;letter-spacing:-.15px}
+input[type=checkbox]{appearance:none;width:36px;height:21px;border-radius:30px;background:#d3d2c9;padding:3px;transition:background .15s}
+input[type=checkbox]:before{display:block;content:"";border-radius:50%;width:15px;height:15px;background:white;box-shadow:0 1px 3px #0002;transition:transform .15s}
+input:checked[type=checkbox]{background:#364d41}input:checked[type=checkbox]:before{transform:translateX(15px)}
+#blink{border:1px solid var(--line);height:32px;padding:0 9px 0 12px;border-radius:7px;font-size:13px}
+kbd{font:11px monospace;background:#efeee8;padding:2px 5px;border-radius:4px;color:#686458}
+output{font:13px ui-monospace,Menlo,monospace;color:#494943}
+input[type=range]{display:block;appearance:none;width:100%;height:20px;background:linear-gradient(to right,#851f2b var(--v),#deded6 var(--v)) no-repeat center / 100% 4px;cursor:ew-resize}
+input[type=range]::-webkit-slider-thumb{appearance:none;display:block;width:16px;height:16px;border-radius:50%;background:var(--white);border:2px solid #302d29;box-shadow:0 1px 2px #12110f20}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--white);border:2px solid #302d29}
+.range input{margin-top:5px}
+#mouths{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#mouths button{height:40px;border-radius:7px;background:#f6f5ef;border:1px solid var(--line)}
+#mouths button:hover,#blink:hover{background:#eeece4}
+#mouths button[aria-pressed=true]{background:#f7d8cb;border-color:#783728;box-shadow:0 0 0 .4px #783728}
+#mouths svg{width:30px;height:28px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
+.scale button{position:absolute;left:50%;transform:translateX(-50%);padding:0 7px}.scale{position:relative}
+footer.wrap{padding:20px 0 24px}footer span{gap:7px}
+@media(min-width:901px) and (max-height:840px){aside section{padding:15px 0;gap:11px}.bar{height:65px}main.wrap{margin-top:18px}.preview{gap:15px}#faces .thumb{height:76px}#pad{height:83px}footer.wrap{padding:14px 0}}
+@media(max-width:1050px){.sub{display:none}.corner{left:16px;top:16px}.corner span{font-size:11px}#faces button{font-size:12px}}
+@media(max-width:900px){.bar{height:62px;gap:16px}main.wrap{grid-template-columns:1fr;margin-top:14px}.preview{gap:14px}#canvas{min-height:0;height:46svh;flex:none;max-height:540px}.preview .thumb{height:80px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}aside section:nth-child(2){border-top:0}aside section{justify-content:flex-start}.corner span{display:none}.logo{font-size:18px}.logo svg{width:38px}#pad{height:80px}}
+@media(max-width:620px){.bar{gap:12px}.wrap{width:93%}.logo{font-size:16px;gap:5px;letter-spacing:-1px}.logo svg{width:32px}.bar button{font-size:12px;gap:5px}.bar .dark{height:34px;padding:0 10px}#reset span,.hint:not(#shape),kbd,footer span{display:none}#reset{min-height:35px}#canvas{height:clamp(262px,37svh,370px);border-radius:12px}.corner{left:13px;top:13px}h1{font-size:22px;letter-spacing:-1px}.square{top:11px;right:11px;height:32px;width:32px}.demo{left:10px;bottom:10px;font-size:12px;height:32px;padding:0 9px;gap:4px}aside{display:flex;padding:0 16px}aside section{gap:10px;padding:14px 0}aside section:nth-child(2){border-top:1px solid var(--line)}.expressions h2{font-size:16px}#faces{gap:5px;margin-top:7px}#faces button{font-size:0;gap:0}#faces .thumb{height:clamp(42px,12vw,70px);border-radius:6px}#pad{height:72px}h2{font-size:16px}footer.wrap{justify-content:center}.preview{gap:9px}main.wrap{gap:14px}
+ body:not(.expanded) .preview{position:sticky;top:0;z-index:3;pointer-events:none}body:not(.expanded) .preview>*{pointer-events:auto}
+ body:not(.expanded) .preview{position:static}body:not(.expanded) main.wrap{display:block}.preview{display:contents}body:not(.expanded) #canvas{position:sticky;top:0;z-index:4;box-shadow:0 -16px 0 4px var(--paper)}.expressions{margin:10px 0 14px}
+}
+@media(max-width:375px){.logo svg{display:none}.bar{gap:9px}}
+@media(max-height:520px){body:not(.expanded) #canvas{position:relative}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><svg viewBox="0 0 56 26" width="48" height="25" fill="none" stroke="currentColor"><g stroke-width="3.5"><circle cx="14" cy="13" r="11"/><circle cx="42" cy="13" r="11"/><path d="M25 12q3-3 6 0"/></g><path d="M6 12h16m12 0h16" stroke-width="2"/><path d="M18 13v2m28-2v2" stroke-width="3.7" stroke-linecap="round"/></svg>HIPSTERMANIA</div>
+  <span class="sub">Ansiktsrigg</span>
+  <button id="reset" title="Återställ alla reglage (R)" aria-label="Återställ alla reglage"><i data-icon="reset"></i><span>Återställ</span></button>
+  <button id="export" class="dark"><i data-icon="download"></i><span>Exportera SVG</span></button>
+</div></header>
+<main class="wrap">
+ <div class="preview">
+  <div id="canvas">
+    <div id="portrait" tabindex="0" role="group" aria-label="Dra över Ingrid eller använd piltangenterna för att styra blicken. B för att blinka."></div>
+    <div class="corner"><h1>Ingrid</h1><span>Graphic Cutout</span></div>
+    <button class="demo" id="demo"><i data-icon="play"></i>Spela test</button>
+    <button class="square" id="expand" title="Förstora vyn" aria-label="Förstora vyn"><i data-icon="expand"></i></button>
+  </div>
+  <section class="expressions"><div class="line"><h2>Uttryck</h2><span class="hint">Välj ett startläge</span></div>
+   <div id="faces"></div>
+  </section>
+ </div>
+ <aside>
+  <section>
+   <div class="line"><h2><i data-icon="eye"></i>Blick</h2><button class="light" id="center"><i data-icon="target"></i>Centrera</button></div>
+   <div id="pad" tabindex="0" role="group" aria-label="Blickriktning. Dra punkten eller använd piltangenterna."><b></b><b></b><div id="dot"></div></div>
+   <div class="line"><label for="follow">Följ pekaren</label><input type="checkbox" id="follow" role="switch"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="blink"></i>Ögonlock</h2><button id="blink">Blinka <kbd>B</kbd></button></div>
+   <div class="range"><div class="line"><label for="lids">Slutning</label><output for="lids" id="lidsVal"></output></div><input type="range" min="0" max="100" step="1" id="lids"></div>
+   <div class="line"><label for="auto">Automatisk blinkning</label><input type="checkbox" id="auto" role="switch" checked></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="mouth"></i>Mun</h2><span class="hint" id="shape"></span></div>
+   <div id="mouths"></div>
+   <div class="range"><div class="line"><label for="open">Öppning</label><output for="open" id="openVal"></output></div><input type="range" min="0" max="100" step="1" id="open"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="tilt"></i>Huvudlutning</h2><output for="tilt" id="tiltVal"></output></div>
+   <input type="range" min="-23" max="23" step="1" id="tilt" aria-label="Huvudlutning">
+   <div class="scale"><span>Vänster</span><button id="zero" aria-label="Räta upp huvudet">0°</button><span>Höger</span></div>
+  </section>
+ </aside>
+</main>
+<footer class="wrap"><span><i data-icon="hand"></i>Dra i bilden för att styra blicken</span><button id="save"><i data-icon="code"></i>Spara pose som JSON</button></footer>
+<script>/* Ingrid • Graphic Cutout. Standalone SVG renderer. No clock or DOM dependency.
+   x, y = gaze [-1,1], positive right/down. tilt = degrees clockwise.
+   lids = closure [0,1], slant = lid angle [-1,1], asym = offset [-1,1].
+   open = mouth aperture [0,1]. Each instance needs its own id prefix. */
+const Ingrid = (() => {
+
+  const base={x:-.75,y:0,tilt:0,lids:0,slant:0,asym:0,mouth:'flat',open:0,sway:0};
+  const presets={
+    Neutral:{...base},
+    Skeptisk:{...base,x:-.92,tilt:5,asym:-1,slant:.18},
+    Road:{...base,x:-.62,y:.22,tilt:-6,lids:.19,mouth:'smile'},
+    Irriterad:{...base,x:-.44,slant:.88,tilt:-3,mouth:'teeth',open:.36},
+    Uttråkad:{...base,x:.58,y:.36,lids:.35,tilt:8,mouth:'sad'},
+    Förvånad:{...base,x:-.20,y:-.88,asym:.18,tilt:2,mouth:'o',open:.5}
+  };
+  const names = {flat:'Neutral',smile:'Leende',sad:'Ledsen',talk:'Tal',o:'Rund',teeth:'Tänder'};
+  const clamp=(n,a=-1,b=1)=>Math.min(b,Math.max(a,n));
+  const num=n=>Number(n.toFixed(3));
+  const ink='#201520';
+  function normalize(input){
+    const p={...base,...input};
+    for (const k of Object.keys(base)) {
+      if(k==='mouth'){ if(!Object.hasOwn(names,p[k]))p[k]='flat';continue; }
+      const n=Number(p[k]);
+      p[k]=Number.isFinite(n)?clamp(n,...(k==='tilt'?[-23,23]:['open','lids'].includes(k)?[0,1]:[-1,1])):base[k];
+    }
+    return p;
+  }
+  function mouth(shape,a){
+    const h=num(1+24*a);
+    const line=d=>'<path d="'+d+'" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    const fill=d=>'<path d="'+d+'" fill="'+ink+'"/>';
+    if(shape==='o')return '<ellipse rx="'+(4+6*a)+'" ry="'+(2+14*a)+'" fill="'+ink+'"/>';
+    if(shape==='teeth'){
+      const depth=num(2+16*a);
+      return '<path d="M-18 4 Q-16 '+(-depth)+' 0 '+(-depth)+' Q16 '+(-depth)+' 18 4Z" stroke="'+ink+'" fill="#ffebce" stroke-width="3.3" stroke-linejoin="round"/><path d="M-6 4 V'+(-depth+1)+' M6 4 V'+(-depth+1)+'" stroke="'+ink+'" stroke-width="2.6"/>';
+    }
+    if(shape==='talk'){
+      if(a<.03)return line('M-13 0 H13');
+      return '<g transform="scale(1 '+num(.2+.95*a)+')">'+fill('M-17 -6 Q-2 -8 17 -6 Q17 17 1 17 Q-13 17 -17 -6Z')+'<path d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/></g>';
+    }
+    const w=shape==='flat'?10:15;
+    const c=shape==='smile'?12:shape==='sad'?-15:0;
+    const y=shape==='smile'?-5:shape==='sad'?5:0;
+    const d='M-'+w+' '+y+' Q0 '+(y+c)+' '+w+' '+(shape==='smile'?-9:y);
+    return line(d)+fill(d+' Q0 '+num(c+y+1.6*h)+' -'+w+' '+y+'Z');
+  }
+  // The cut paper eye whites retract behind a straight upper lid.
+  function eye(p,s,id){
+    const w=s<0?27:30,k=1-p.lids;
+    const h=(18-6*p.y)*k,top=10*(1-k)+k*(p.y*7+6*p.asym*s);
+    const angle=num(4-s*14*p.slant*k),x=num((w-7)*p.x);
+    const dy=num((6+4*p.y)*k);
+    const clipId=id+(s<0?'-left':'-right');
+    const sclera='M-'+w+' 0 H'+w+' C'+(w-1)+' '+num(h*1.48)+' '+(-w+1)+' '+num(h*1.15)+' -'+w+' 0Z';
+    return '<g transform="translate(0 '+num(top)+') rotate('+angle+')"><clipPath id="'+clipId+'"><path d="'+sclera+'"/></clipPath><path d="'+sclera+'" fill="#ffdbbd"/><ellipse clip-path="url(#'+clipId+')" cx="'+x+'" cy="'+dy+'" rx="5.6" ry="'+num(7.7*k)+'" fill="'+ink+'"/><path d="M-'+w+' 0 H'+w+'" stroke="'+ink+'" stroke-width="5.5"/></g>';
+  }
+  // Shared pivot below the ear. The neckline stays stitched to the jacket.
+  function update(input,id){
+    const p=normalize(input), rad=Math.PI*p.tilt/180;
+    const point=(x,y)=>[num(1280+(x-1280)*Math.cos(rad)-(y-370)*Math.sin(rad)),num(370+(y-370)*Math.cos(rad)+(x-1280)*Math.sin(rad))].join(' ');
+    const neck='M'+point(1217,390)+' Q'+num(1215+Math.min(0,p.tilt)*.32)+' 447 1211 522 L1220 529 Q'+num(1294-Math.min(0,p.tilt)*.68)+' 441 '+point(1341,380)+' L'+point(1273,345)+'Z';
+    return {rotation:'rotate('+num(p.tilt)+' 1280 370)',neck,
+      left:eye(p,-1,id),right:eye(p,1,id),lips:mouth(p.mouth,p.open),
+      fringe:'rotate('+num(-p.tilt*.19+p.sway*2.7)+' 1290 148)',
+      hoops:'rotate('+num(-p.tilt*.82+p.sway*6)+' 1380 350)'};
+  }
+  function paint(svg,p){
+    const u=update(p,svg.id);
+    const part=k=>svg.querySelector('[data-part="'+k+'"]');
+    part('neck').setAttribute('d',u.neck);
+    for(const k of ['head','fringe','hoops'])part(k).setAttribute('transform',k==='head'?u.rotation:u[k]);
+    for(const k of ['left','right','lips']){
+      const el=part(k);
+      if(el.__shape!==u[k]){el.innerHTML=u[k];el.__shape=u[k]}
+    }
+  }
+  function svg(input={},id='ingrid',texture=true){
+    if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))throw Error('Invalid SVG id');
+    const u=update(input,id);
+    return `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" role="img" aria-label="Ingrid i trekvart">
+    <defs>
+      ${texture?`<filter id="${id}-grain" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+       <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" seed="14" result="n"/>
+       <feColorMatrix in="n" type="saturate" values="0"/>
+       <feComponentTransfer><feFuncR type="linear" slope="3.1" intercept="-1.05"/><feFuncG type="linear" slope="3.1" intercept="-1.05"/><feFuncB type="linear" slope="3.1" intercept="-1.05"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+       <feComposite in2="SourceGraphic" operator="in" result="speckle"/>
+       <feComposite in="SourceGraphic" in2="speckle" operator="arithmetic" k2=".903" k3=".097"/>
+      </filter>`:''}
+    </defs>
+    <g ${texture?'filter="url(#'+id+'-grain)"':''}>
+    <g transform="translate(-815 14) scale(.85)">
+      <g data-part="body">
+        <path fill="#526f91" d="M1009 572 Q1027 451 1097 397 L1197 321 L1323 374 Q1468 374 1500 572Z"/>
+        <path fill="#1e1b25" d="M1169 413 L1292 396 L1286 572 H1158Z"/>
+        <path fill="#395370" d="M1267 572 L1295 397 L1372 380 L1394 538 L1332 525 L1352 572Z"/>
+        <path fill="#597697" d="M1278 572 L1302 396 L1365 369 L1382 506 L1320 496 L1345 572Z"/>
+        <path fill="#496581" d="M1015 572 Q1022 451 1111 391 L1168 355 L1106 530 L1084 572Z"/>
+        <path fill="#58799d" d="M1092 572 L1158 377 L1216 336 L1194 572Z"/>
+        <path fill="#426082" d="M1100 572 L1197 328 L1212 357 L1169 572 L1138 572 L1147 541Z"/>
+        <g fill="none" stroke="#99a4ac" stroke-width="5.8" stroke-linejoin="round">
+          <path d="M1058 572 L1114 414 L1134 422 M1113 391 Q1010 483 1009 572"/>
+          <path d="M1197 325 L1105 532 L1170 503 L1193 338 M1149 513 L1172 572"/>
+          <path d="M1285 572 L1318 381 M1365 369 L1385 505 L1324 496 L1346 572"/>
+          <path d="M1398 572 L1397 459 Q1410 406 1436 420 M1096 572 L1145 554 L1151 572"/>
+        </g>
+        <circle cx="1133" cy="568" r="6" fill="#d5c6b0"/>
+      </g>
+      <path data-part="neck" d="${u.neck}" fill="#ff887d"/>
+      <g data-part="head" transform="${u.rotation}">
+        <g data-part="hair" fill="#c99554">
+          <path d="M1193 365 Q1163 307 1181 231 Q1194 157 1280 136 Q1346 116 1389 176 Q1430 218 1387 309 L1369 354 L1324 332 L1225 285 L1202 271 Q1184 333 1193 443 Q1172 380 1174 319Z"/>
+          <circle cx="1349" cy="93" r="66.7"/>
+          <path d="M1296 144 Q1242 125 1236 50 Q1231 90 1253 115 Q1215 87 1182 112 Q1245 93 1296 162Z"/>
+          <path d="M1351 149 Q1440 152 1432 249 Q1424 155 1341 152 M1371 142 Q1449 147 1452 221 Q1431 153 1367 153Z"/>
+          <path d="M1202 213 Q1141 248 1144 339 Q1158 245 1215 211Z"/>
+        </g>
+        <path data-part="face" fill="#ff887d" d="M1203 249 L1293 161 L1369 292 C1418 262 1438 346 1375 360 L1355 360 L1325 399 L1281 432 L1216 401 L1218 378 L1158 387 L1202 327Z"/>
+        <path d="M1203 249 L1256 260 L1202 327Z" fill="#f3a27c"/>
+        <path d="M1202 327 L1256 260" stroke="#ffd0ad" stroke-width="1.7"/>
+        <g transform="translate(1229 259)" data-part="left">${u.left}</g>
+        <g transform="translate(1305 265)" data-part="right">${u.right}</g>
+        <g transform="translate(1257 407) rotate(4)" data-part="lips">${u.lips}</g>
+        <g transform="${u.hoops}" data-part="hoops" fill="none" stroke="#ffe8cd" stroke-width="4.3" stroke-linecap="round">
+          <path d="M1370 352 C1385 358 1376 394 1367 371 Q1365 364 1366 361"/>
+          <path d="M1388 347 C1400 348 1397 381 1386 370 Q1382 365 1383 359"/>
+        </g>
+        <path data-part="fringe" transform="${u.fringe}" fill="#ca9757" d="M1290 147 Q1328 239 1328 342 Q1328 442 1334 508 Q1338 343 1327 259 Q1314 174 1290 147Z"/>
+      </g>
+    </g></g></svg>`;
+  }
+  return {svg,paint,normalize,presets,names,base,mouth};
+})();
+if(typeof module!=='undefined')module.exports=Ingrid;
+
+/* Ingrid hears Emma, glances up, pauses, and answers. All times in seconds. */
+const IngridTake=(()=>{
+  const duration=5.1;
+  function track(t,keys){
+    for(let i=1;i<keys.length;i++){
+      const [a,v]=keys[i-1],[b,w]=keys[i];
+      if(t<=b){const u=Math.max(0,(t-a)/(b-a));return v+(w-v)*u*u*(3-2*u)}
+    }
+    return keys[keys.length-1][1];
+  }
+  function at(t){
+    const read=keys=>track(t,keys);
+    const x=read([[0,-.75],[.56,-.75],[.69,.55],[1.14,.55],[1.24,.86],[1.83,.86],[1.98,-.86],[3.58,-.86],[3.73,-.51],[4.58,-.51],[4.73,-.75]]);
+    const y=read([[0,0],[.5,0],[.69,-.86],[1.01,-.86],[1.35,-.3],[1.85,-.3],[2.12,.18],[3.92,.18],[4.22,0]]);
+    const tilt=read([[0,0],[.8,0],[1.4,4],[1.82,3.8],[2.15,3.8],[2.8,-5.7],[3.05,-5],[3.9,-5],[4.3,-1.7],[4.83,0]]);
+    const lids=read([[0,0],[1.64,0],[1.79,1],[1.98,1],[2.22,.06],[3.8,.06],[4.15,.21],[4.68,0]]);
+    const slant=read([[0,0],[.7,0],[1.3,-.17],[2.15,-.17],[2.55,.18],[3.4,.18],[4.3,0]]);
+    const asym=read([[0,0],[.5,0],[.8,-.4],[2.07,-.4],[2.41,-.95],[3.67,-.95],[4.2,0]]);
+    const sway=read([[0,0],[.8,0],[1.27,-.55],[1.6,.21],[1.94,0],[2.25,0],[2.66,.86],[3.1,-.28],[3.45,0],[4,0],[4.25,-.36],[4.52,.13],[4.86,0]]);
+    const mouth=t<2.82?'flat':t<3.12?'talk':t<3.25?'o':t<3.64?'talk':t<3.92?'flat':t<4.64?'smile':'flat';
+    const open=read([[0,0],[2.82,0],[2.94,.55],[3.12,.16],[3.19,.25],[3.25,.04],[3.44,.68],[3.61,0]]);
+    return {x,y,lids,tilt,slant,asym,mouth,open,sway};
+  }
+  return {at,duration};
+})();
+if(typeof module!=='undefined')module.exports=IngridTake;
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const icons={reset:'M3 11a9 9 0 1 1 2.4 7M3 4v7h7',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',play:'M6 4v16l13-8Z',stop:'M5 5h14v14H5Z',eye:'M1.5 12q10.5-16 21 0-10.5 16-21 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',target:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 2v5m0 10v5M2 12h5m10 0h5',blink:'M2 9Q12 21 22 9M6 13l-2 3m8-1v4m6-6 2 3',mouth:'M2 10q8-5 10-2 2-3 10 2-10 16-20 0Zm1 1h18',tilt:'M2 20h20M6 16l-3-9 12-4 3 9Z M18 4q4 2 4 7m-2-2 2 2 1-3',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',collapse:'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5',hand:'M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7q0 7-6 7H9q-3 0-7-10 1.5-3 5 1Z',code:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16'};
+const icon=k=>'<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','stop'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('i[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const initialOpen={flat:0,smile:0,sad:0,talk:.77,o:.6,teeth:.48};
+let pose={...Ingrid.base}, active='Neutral', demoStart=null, blinkStart=null, raf=0, timer;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('auto').checked=!reduced;
+$('portrait').innerHTML=Ingrid.svg(pose);
+const face=$('ingrid');face.setAttribute('preserveAspectRatio','xMidYMax meet');
+function button(container,key,label,html,act){
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);
+ b.dataset.key=key;b.innerHTML=html;b.onclick=act;$(container).appendChild(b);
+}
+Object.entries(Ingrid.presets).forEach(([name,p],i)=>{
+ const miniature=Ingrid.svg(p,'mini'+i,false).replace('0 0 540 500','90 12 390 443').replace('role="img"','aria-hidden="true" preserveAspectRatio="xMidYMax meet"');
+ button('faces',name,name,'<div class="thumb">'+miniature+'</div><span>'+name+'</span>',()=>{
+   stop();active=name;pose={...p};sync(pose);auto();
+ });
+});
+Object.entries(Ingrid.names).forEach(([key,name])=>{
+ button('mouths',key,name,'<svg aria-hidden="true" viewBox="-25 -20 50 42">'+Ingrid.mouth(key,initialOpen[key])+'</svg>',()=>change({mouth:key,open:initialOpen[key]}));
+});
+function sync(p){
+ Ingrid.paint(face,p);
+ const pad=$('pad');
+ $('dot').style.left='calc('+((p.x+1)*50)+'% - '+p.x*12+'px)';
+ $('dot').style.top='calc('+((p.y+1)*50)+'% - '+p.y*12+'px)';
+ pad.setAttribute('aria-description','X '+Math.round(p.x*100)+', Y '+Math.round(p.y*100));
+ for(const k of ['lids','open','tilt']){
+   const slider=$(k), v=Math.round(p[k]*(k==='tilt'?1:100));
+   slider.value=String(v);
+   slider.style.setProperty('--v',(v-slider.min)/(slider.max-slider.min)*100+'%');
+   $(k+'Val').textContent=(k==='tilt'&&v>0?'+':'')+v+(k==='tilt'?'°':' %');
+ }
+ $('shape').textContent=Ingrid.names[p.mouth];
+ for(const group of ['faces','mouths'])for(const b of $(group).children)b.setAttribute('aria-pressed',String(b.dataset.key===(group==='faces'?active:p.mouth)));
+}
+function change(values){
+ stop();active=null;pose=Ingrid.normalize({...pose,...values});sync(pose);auto();
+}
+function auto(){
+ clearTimeout(timer);
+ if($('auto').checked&&demoStart===null&&pose.lids<1)timer=setTimeout(blink,4800);
+}
+function stop(){
+ if(demoStart!==null){demoStart=null;$('demo').innerHTML='<i>'+icon('play')+'</i>Spela test';}
+ blinkStart=null;cancelAnimationFrame(raf);
+}
+function blink(){
+ stop();clearTimeout(timer);blinkStart=performance.now();sync(pose);raf=requestAnimationFrame(tick);
+}
+function tick(t){
+ if(demoStart!==null){
+   const elapsed=Math.max(0,(t-demoStart)/1000);
+   if(elapsed>=IngridTake.duration){stop();sync(pose);auto();return}
+   sync(IngridTake.at(elapsed));
+ }else if(blinkStart!==null){
+   const u=Math.max(0,t-blinkStart);
+   if(u>=420){blinkStart=null;Ingrid.paint(face,pose);auto();return}
+   const closed=Math.min(1,u/123,(420-u)/180);
+   Ingrid.paint(face,{...pose,lids:pose.lids+(1-pose.lids)*closed});
+ }else return;
+ raf=requestAnimationFrame(tick);
+}
+$('blink').onclick=blink;
+$('auto').onchange=()=>{stop();sync(pose);auto()};
+$('demo').onclick=()=>{
+ if(demoStart!==null){stop();sync(pose);auto();return}
+ stop();clearTimeout(timer);$('follow').checked=false;demoStart=performance.now();
+ $('demo').innerHTML='<i>'+icon('stop')+'</i>Stoppa';raf=requestAnimationFrame(tick);
+};
+$('zero').onclick=()=>change({tilt:0});
+$('center').onclick=()=>{ $('follow').checked=false;change({x:0,y:0}) };
+$('reset').onclick=()=>{
+ stop();active='Neutral';pose={...Ingrid.base};$('auto').checked=!reduced;$('follow').checked=false;sync(pose);auto();
+};
+for(const k of ['lids','open','tilt'])$(k).oninput=e=>change({[k]:Number(e.target.value)/(k==='tilt'?1:100)});
+function gaze(e,el){
+ const b=el.getBoundingClientRect(),pad=el===$('pad');
+ const point=face.getScreenCTM();
+ const cx=pad?b.x+b.width/2:point.e+262*point.a,cy=pad?b.y+b.height/2:point.f+237*point.d;
+ const w=pad?b.width/2-12:b.width*.42, h=pad?b.height/2-12:b.height*.44;
+ const x=Math.min(1,Math.max(-1,(e.clientX-cx)/w)),y=Math.min(1,Math.max(-1,(e.clientY-cy)/h));
+ if(pad)$('follow').checked=false;
+ if(demoStart!==null){stop();auto()}
+ active=null;pose={...pose,x,y};
+ sync(pose);
+}
+for (const el of [$('portrait'),$('pad')]){
+ el.onpointerdown=e=>{if(e.button!==0)return;el.setPointerCapture(e.pointerId);gaze(e,el)};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))gaze(e,el)};
+}
+document.addEventListener('pointermove',e=>{
+ if($('follow').checked&&e.target===$('portrait')&&e.pointerType!=='touch'&&!e.buttons&&demoStart===null)gaze(e,$('portrait'));
+});
+$('follow').onchange=()=>{stop();sync(pose);auto()};
+$('expand').onclick=()=>{
+ const full=$('canvas').classList.toggle('full');
+ document.body.classList.toggle('expanded',full);
+ $('expand').innerHTML='<i>'+icon(full?'collapse':'expand')+'</i>';
+ $('expand').title=full?'Återgå till reglagen':'Förstora vyn';
+ $('expand').setAttribute('aria-label',$('expand').title);
+ document.querySelectorAll('header,.expressions,aside,footer').forEach(el=>el.inert=full);
+};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ const key=e.key.toLowerCase();
+ if(key==='escape'&&$('canvas').classList.contains('full'))$('expand').click();
+ if(key==='b'&&!e.repeat)blink();
+ if(key==='r')$('reset').click();
+ if(e.target.type==='range'||!key.startsWith('arrow'))return;
+ const [x,y]=({arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]})[key];
+ e.preventDefault();$('follow').checked=false;change({x:pose.x+.1*x,y:pose.y+.1*y});
+});
+function download(text,type,filename){
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+function selected(){return demoStart===null?pose:IngridTake.at((performance.now()-demoStart)/1000)}
+$('export').onclick=()=>download(Ingrid.svg(selected()),'image/svg+xml','Ingrid.svg');
+$('save').onclick=()=>download(JSON.stringify(selected(),null,2),'application/json','Ingrid-pose.json');
+sync(pose);auto();
+</script>
+</body></html>
