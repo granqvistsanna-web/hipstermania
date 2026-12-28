@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma · Ansiktsrigg | Hipstermania</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><svg viewBox="0 0 56 26" width="48" height="25" fill="none" stroke="currentColor"><g stroke-width="3.5"><circle cx="14" cy="13" r="11"/><circle cx="42" cy="13" r="11"/><path d="M25 12q3-3 6 0"/></g><path d="M6 12h16m12 0h16" stroke-width="2"/><path d="M18 13v2m28-2v2" stroke-width="3.7" stroke-linecap="round"/></svg>HIPSTERMANIA</div>
+  <span class="sub">Ansiktsrigg</span>
+  <button id="reset" title="Återställ alla reglage (R)" aria-label="Återställ alla reglage"><i data-icon="reset"></i><span>Återställ</span></button>
+  <button id="export" class="dark"><i data-icon="download"></i><span>Exportera SVG</span></button>
+</div></header>
+<main class="wrap">
+ <div class="preview">
+  <div id="canvas">
+    <div id="portrait" tabindex="0" role="group" aria-label="Dra över Emma eller använd piltangenterna för att styra blicken. B för att blinka."></div>
+    <div class="corner"><h1>Emma</h1><span>Graphic Cutout</span></div>
+    <button class="demo" id="demo"><i data-icon="play"></i>Spela test</button>
+    <button class="square" id="expand" title="Förstora vyn" aria-label="Förstora vyn"><i data-icon="expand"></i></button>
+  </div>
+  <section class="expressions"><div class="line"><h2>Uttryck</h2><span class="hint">Välj ett startläge</span></div>
+   <div id="faces"></div>
+  </section>
+ </div>
+ <aside>
+  <section>
+   <div class="line"><h2><i data-icon="eye"></i>Blick</h2><button class="light" id="center"><i data-icon="target"></i>Centrera</button></div>
+   <div id="pad" tabindex="0" role="group" aria-label="Blickriktning. Dra punkten eller använd piltangenterna."><b></b><b></b><div id="dot"></div></div>
+   <div class="line"><label for="follow">Följ pekaren</label><input type="checkbox" id="follow" role="switch"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="blink"></i>Ögonlock</h2><button id="blink">Blinka <kbd>B</kbd></button></div>
+   <div class="range"><div class="line"><label for="lids">Slutning</label><output for="lids" id="lidsVal"></output></div><input type="range" min="0" max="100" step="1" id="lids"></div>
+   <div class="line"><label for="auto">Automatisk blinkning</label><input type="checkbox" id="auto" role="switch" checked></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="mouth"></i>Mun</h2><span class="hint" id="shape"></span></div>
+   <div id="mouths"></div>
+   <div class="range"><div class="line"><label for="open">Öppning</label><output for="open" id="openVal"></output></div><input type="range" min="0" max="100" step="1" id="open"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="tilt"></i>Huvudlutning</h2><output for="tilt" id="tiltVal"></output></div>
+   <input type="range" min="-23" max="23" step="1" id="tilt" aria-label="Huvudlutning">
+   <div class="scale"><span>Vänster</span><button id="zero" aria-label="Räta upp huvudet">0°</button><span>Höger</span></div>
+  </section>
+ </aside>
+</main>
+<footer class="wrap"><span><i data-icon="hand"></i>Dra i bilden för att styra blicken</span><button id="save"><i data-icon="code"></i>Spara pose som JSON</button></footer>
+<script>/*RIG*/</script>
+<script>/*APP*/</script>
+</body></html>

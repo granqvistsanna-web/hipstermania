@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma · Ansiktsrigg | Hipstermania</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#24221f;--muted:#6b6b63;--line:#deded5;--paper:#f8f7f2;--sage:#c5d5c5;--red:#a53730;--white:#fffefa;--gap:clamp(16px,2.1vw,36px);font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body,h1,h2{margin:0}button,input{font:inherit;color:inherit;cursor:pointer;margin:0}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;transition:background .16s,box-shadow .16s;white-space:nowrap;touch-action:manipulation}
+button:hover{color:var(--red)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #aa502d;outline-offset:3px}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}i svg{height:18px;width:18px}
+.wrap{width:min(1360px,93%);margin:auto}header{border-bottom:1px solid var(--line);background:var(--white)}
+.bar,.logo,.line,h2,.sub,footer,footer span{display:flex;align-items:center}
+.bar{height:76px;gap:24px}.bar button,.demo{font-size:14px}
+.logo{font:1000 21px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-1.25px;gap:10px}
+.logo svg{color:var(--red);transform:rotate(-6deg)}
+.sub{padding:1px 0 1px 22px;margin-left:-2px;border-left:1px solid #ccc9c0;letter-spacing:-.3px;font-size:15px;color:var(--muted)}
+#reset{margin-left:auto}.dark{background:var(--ink);border-radius:8px;color:white;height:41px;padding:0 18px;font-weight:550}
+.dark:hover{background:#433e38;color:white}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31%,410px);gap:var(--gap);margin-top:var(--gap);align-items:stretch}
+.preview{display:flex;flex-direction:column;min-width:0;gap:20px}
+#canvas{flex:1;min-height:clamp(425px,calc(100svh - 334px),770px);position:relative;background:var(--sage);border-radius:16px;isolation:isolate;overflow:hidden}
+#canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.135;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='135'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h135v135H0z'/%3E%3C/svg%3E")}
+#portrait{position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-5px;user-select:none;-webkit-user-select:none}
+#portrait>svg{display:block;width:100%;height:100%;pointer-events:none}
+.corner{position:absolute;top:24px;left:25px;pointer-events:none;color:#27372e}
+h1{font-size:clamp(26px,2.65vw,40px);font-weight:600;letter-spacing:-1.8px;line-height:1.04}
+.corner span{display:block;font-size:13px;margin-top:5px;letter-spacing:-.2px}
+.demo,.square{background:rgba(255,254,248,.91);position:absolute;border-radius:8px;height:38px;box-shadow:0 1px 3px #0000000c}
+.demo{left:20px;bottom:20px;padding:0 13px}.demo i svg{width:15px}.square{top:20px;right:20px;width:38px}
+.demo:hover,.square:hover{background:var(--white)}
+#canvas.full{position:fixed;inset:0;z-index:10;border-radius:0;min-height:0}
+.line,footer{justify-content:space-between;gap:8px}
+h2{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.55px;gap:10px}
+h2 svg{width:21px!important;height:21px!important}
+.hint,.light,footer{font-size:13px;color:var(--muted)}
+#faces{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(7px,1vw,16px);margin-top:11px}
+#faces button{flex-direction:column;gap:7px;min-width:0;white-space:normal;font-size:13px}
+#faces .thumb{width:100%;display:flex;justify-content:center;align-items:flex-end;background:#eeece4;border-radius:10px;overflow:hidden;height:clamp(72px,6.6vw,104px)}
+.thumb svg{display:block;width:100%;height:96%;pointer-events:none}
+#faces button[aria-pressed=true] .thumb{background:var(--sage);box-shadow:0 0 0 2px var(--ink) inset}
+#faces button[aria-pressed=true]{font-weight:650}
+#faces button:hover .thumb{background:#dbe3d7}
+aside{background:var(--white);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;padding:0 clamp(18px,2vw,29px);font-size:14px}
+aside section{display:flex;flex-direction:column;justify-content:center;flex:auto;gap:14px;padding:20px 0}
+aside section+section{border-top:1px solid var(--line)}
+#pad{height:clamp(85px,11.3svh,148px);position:relative;border-radius:9px;overflow:hidden;cursor:crosshair;touch-action:none;border:1px solid #dcdad2;background-color:#f6f5ef;background-image:radial-gradient(#d5d3c8 .85px,transparent 1px);background-size:13px 13px;background-position:center}
+#pad b{position:absolute;top:50%;width:100%;border-top:1px dashed #b3b3a9}
+#pad b+b{position:absolute;left:50%;top:0;height:100%;width:0;border-left:1px dashed #b3b3a9}
+#dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;background:#a9342f;border:3px solid white;box-shadow:0 0 0 1px #96342d,0 1px 5px #39181838}
+label{cursor:pointer;letter-spacing:-.15px}
+input[type=checkbox]{appearance:none;width:36px;height:21px;border-radius:30px;background:#d3d2c9;padding:3px;transition:background .15s}
+input[type=checkbox]:before{display:block;content:"";border-radius:50%;width:15px;height:15px;background:white;box-shadow:0 1px 3px #0002;transition:transform .15s}
+input:checked[type=checkbox]{background:#364d41}input:checked[type=checkbox]:before{transform:translateX(15px)}
+#blink{border:1px solid var(--line);height:32px;padding:0 9px 0 12px;border-radius:7px;font-size:13px}
+kbd{font:11px monospace;background:#efeee8;padding:2px 5px;border-radius:4px;color:#686458}
+output{font:13px ui-monospace,Menlo,monospace;color:#494943}
+input[type=range]{display:block;appearance:none;width:100%;height:20px;background:linear-gradient(to right,#851f2b var(--v),#deded6 var(--v)) no-repeat center / 100% 4px;cursor:ew-resize}
+input[type=range]::-webkit-slider-thumb{appearance:none;display:block;width:16px;height:16px;border-radius:50%;background:var(--white);border:2px solid #302d29;box-shadow:0 1px 2px #12110f20}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--white);border:2px solid #302d29}
+.range input{margin-top:5px}
+#mouths{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#mouths button{height:40px;border-radius:7px;background:#f6f5ef;border:1px solid var(--line)}
+#mouths button:hover,#blink:hover{background:#eeece4}
+#mouths button[aria-pressed=true]{background:#f7d8cb;border-color:#783728;box-shadow:0 0 0 .4px #783728}
+#mouths svg{width:30px;height:28px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
+.scale button{position:absolute;left:50%;transform:translateX(-50%);padding:0 7px}.scale{position:relative}
+footer.wrap{padding:20px 0 24px}footer span{gap:7px}
+@media(min-width:901px) and (max-height:840px){aside section{padding:15px 0;gap:11px}.bar{height:65px}main.wrap{margin-top:18px}.preview{gap:15px}#faces .thumb{height:76px}#pad{height:83px}footer.wrap{padding:14px 0}}
+@media(max-width:1050px){.sub{display:none}.corner{left:16px;top:16px}.corner span{font-size:11px}#faces button{font-size:12px}}
+@media(max-width:900px){.bar{height:62px;gap:16px}main.wrap{grid-template-columns:1fr;margin-top:14px}.preview{gap:14px}#canvas{min-height:0;height:46svh;flex:none;max-height:540px}.preview .thumb{height:80px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}aside section:nth-child(2){border-top:0}aside section{justify-content:flex-start}.corner span{display:none}.logo{font-size:18px}.logo svg{width:38px}#pad{height:80px}}
+@media(max-width:620px){.bar{gap:12px}.wrap{width:93%}.logo{font-size:16px;gap:5px;letter-spacing:-1px}.logo svg{width:32px}.bar button{font-size:12px;gap:5px}.bar .dark{height:34px;padding:0 10px}#reset span,.hint:not(#shape),kbd,footer span{display:none}#reset{min-height:35px}#canvas{height:clamp(262px,37svh,370px);border-radius:12px}.corner{left:13px;top:13px}h1{font-size:22px;letter-spacing:-1px}.square{top:11px;right:11px;height:32px;width:32px}.demo{left:10px;bottom:10px;font-size:12px;height:32px;padding:0 9px;gap:4px}aside{display:flex;padding:0 16px}aside section{gap:10px;padding:14px 0}aside section:nth-child(2){border-top:1px solid var(--line)}.expressions h2{font-size:16px}#faces{gap:5px;margin-top:7px}#faces button{font-size:0;gap:0}#faces .thumb{height:clamp(42px,12vw,70px);border-radius:6px}#pad{height:72px}h2{font-size:16px}footer.wrap{justify-content:center}.preview{gap:9px}main.wrap{gap:14px}
+ body:not(.expanded) .preview{position:sticky;top:0;z-index:3;pointer-events:none}body:not(.expanded) .preview>*{pointer-events:auto}
+ body:not(.expanded) .preview{position:static}body:not(.expanded) main.wrap{display:block}.preview{display:contents}body:not(.expanded) #canvas{position:sticky;top:0;z-index:4;box-shadow:0 -16px 0 4px var(--paper)}.expressions{margin:10px 0 14px}
+}
+@media(max-width:375px){.logo svg{display:none}.bar{gap:9px}}
+@media(max-height:520px){body:not(.expanded) #canvas{position:relative}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><svg viewBox="0 0 56 26" width="48" height="25" fill="none" stroke="currentColor"><g stroke-width="3.5"><circle cx="14" cy="13" r="11"/><circle cx="42" cy="13" r="11"/><path d="M25 12q3-3 6 0"/></g><path d="M6 12h16m12 0h16" stroke-width="2"/><path d="M18 13v2m28-2v2" stroke-width="3.7" stroke-linecap="round"/></svg>HIPSTERMANIA</div>
+  <span class="sub">Ansiktsrigg</span>
+  <button id="reset" title="Återställ alla reglage (R)" aria-label="Återställ alla reglage"><i data-icon="reset"></i><span>Återställ</span></button>
+  <button id="export" class="dark"><i data-icon="download"></i><span>Exportera SVG</span></button>
+</div></header>
+<main class="wrap">
+ <div class="preview">
+  <div id="canvas">
+    <div id="portrait" tabindex="0" role="group" aria-label="Dra över Emma eller använd piltangenterna för att styra blicken. B för att blinka."></div>
+    <div class="corner"><h1>Emma</h1><span>Graphic Cutout</span></div>
+    <button class="demo" id="demo"><i data-icon="play"></i>Spela test</button>
+    <button class="square" id="expand" title="Förstora vyn" aria-label="Förstora vyn"><i data-icon="expand"></i></button>
+  </div>
+  <section class="expressions"><div class="line"><h2>Uttryck</h2><span class="hint">Välj ett startläge</span></div>
+   <div id="faces"></div>
+  </section>
+ </div>
+ <aside>
+  <section>
+   <div class="line"><h2><i data-icon="eye"></i>Blick</h2><button class="light" id="center"><i data-icon="target"></i>Centrera</button></div>
+   <div id="pad" tabindex="0" role="group" aria-label="Blickriktning. Dra punkten eller använd piltangenterna."><b></b><b></b><div id="dot"></div></div>
+   <div class="line"><label for="follow">Följ pekaren</label><input type="checkbox" id="follow" role="switch"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="blink"></i>Ögonlock</h2><button id="blink">Blinka <kbd>B</kbd></button></div>
+   <div class="range"><div class="line"><label for="lids">Slutning</label><output for="lids" id="lidsVal"></output></div><input type="range" min="0" max="100" step="1" id="lids"></div>
+   <div class="line"><label for="auto">Automatisk blinkning</label><input type="checkbox" id="auto" role="switch" checked></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="mouth"></i>Mun</h2><span class="hint" id="shape"></span></div>
+   <div id="mouths"></div>
+   <div class="range"><div class="line"><label for="open">Öppning</label><output for="open" id="openVal"></output></div><input type="range" min="0" max="100" step="1" id="open"></div>
+  </section>
+  <section>
+   <div class="line"><h2><i data-icon="tilt"></i>Huvudlutning</h2><output for="tilt" id="tiltVal"></output></div>
+   <input type="range" min="-23" max="23" step="1" id="tilt" aria-label="Huvudlutning">
+   <div class="scale"><span>Vänster</span><button id="zero" aria-label="Räta upp huvudet">0°</button><span>Höger</span></div>
+  </section>
+ </aside>
+</main>
+<footer class="wrap"><span><i data-icon="hand"></i>Dra i bilden för att styra blicken</span><button id="save"><i data-icon="code"></i>Spara pose som JSON</button></footer>
+<script>/* Emma • Graphic Cutout. Standalone SVG renderer. No clock or DOM dependency.
+   x, y = gaze [-1,1], positive right/down. tilt = degrees clockwise.
+   lids = closure [0,1], slant = lid angle [-1,1], asym = offset [-1,1].
+   open = mouth aperture [0,1]. Each instance needs its own id prefix. */
+const Emma = (() => {
+  const base = { x:.78, y:0, tilt:0, lids:0, slant:0, asym:0, mouth:'flat', open:0 };
+  const presets = {
+    Neutral: {...base},
+    Skeptisk: {...base,x:-.86,y:.04,asym:-.95,tilt:6,slant:.10},
+    'Självgod': {...base,x:-.76,y:.14,slant:.13,tilt:-6,mouth:'smile'},
+    Irriterad: {...base,x:.4,slant:.95,tilt:3,mouth:'teeth',open:.52},
+    Orolig: {...base,x:.15,y:.8,tilt:-8,slant:-.8,mouth:'sad'},
+    'Påkommen': {...base,x:0,y:-.74,tilt:2,mouth:'o',open:.56}
+  };
+  const names = {flat:'Neutral',smile:'Leende',sad:'Ledsen',talk:'Tal',o:'Rund',teeth:'Tänder'};
+  const clamp=(n,a=-1,b=1)=>Math.min(b,Math.max(a,n));
+  const num=n=>Number(n.toFixed(3));
+  const ink='#201520';
+  function normalize(input){
+    const p={...base,...input};
+    for (const k of Object.keys(base)) {
+      if(k==='mouth'){ if(!Object.hasOwn(names,p[k]))p[k]='flat';continue; }
+      const n=Number(p[k]);
+      p[k]=Number.isFinite(n)?clamp(n,...(k==='tilt'?[-23,23]:['open','lids'].includes(k)?[0,1]:[-1,1])):base[k];
+    }
+    return p;
+  }
+  function mouth(shape,a){
+    const h=num(1+24*a);
+    const line=d=>'<path d="'+d+'" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    const fill=d=>'<path d="'+d+'" fill="'+ink+'"/>';
+    if(shape==='o')return '<ellipse rx="'+(4+6*a)+'" ry="'+(2+14*a)+'" fill="'+ink+'"/>';
+    if(shape==='teeth'){
+      const depth=num(2+16*a);
+      return '<path d="M-18 4 Q-16 '+(-depth)+' 0 '+(-depth)+' Q16 '+(-depth)+' 18 4Z" stroke="'+ink+'" fill="#ffebce" stroke-width="3.3" stroke-linejoin="round"/><path d="M-6 4 V'+(-depth+1)+' M6 4 V'+(-depth+1)+'" stroke="'+ink+'" stroke-width="2.6"/>';
+    }
+    if(shape==='talk'){
+      if(a<.03)return line('M-13 0 H13');
+      return '<g transform="scale(1 '+num(.2+.95*a)+')">'+fill('M-17 -6 Q-2 -8 17 -6 Q17 17 1 17 Q-13 17 -17 -6Z')+'<path d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/></g>';
+    }
+    const w=shape==='flat'?10:15;
+    const c=shape==='smile'?12:shape==='sad'?-15:0;
+    const y=shape==='smile'?-5:shape==='sad'?5:0;
+    const d='M-'+w+' '+y+' Q0 '+(y+c)+' '+w+' '+(shape==='smile'?-9:y);
+    return line(d)+fill(d+' Q0 '+num(c+y+1.6*h)+' -'+w+' '+y+'Z');
+  }
+  // Lens coordinates keep the pupils clipped even at extreme diagonal gaze.
+  function eye(p,s,id){
+    const y= num(-8+13*p.y+9*p.asym*s);
+    const angle=num(-s*15*p.slant);
+    const x=num(p.x*(30-4*Math.abs(p.y)));
+    const blink=p.lids;
+    const start=num(y+(6-y)*blink);
+    const dotY=num(start+6+(1-blink)*Math.max(0,-p.y*17));
+    return '<g clip-path="url(#'+id+'-lens)" fill="'+ink+'"><g transform="rotate('+angle+')"><ellipse cx="'+x+'" cy="'+dotY+'" rx="5.05" ry="'+num((1-blink)*8.55)+'"/><rect x="-42" width="84" height="5.4" y="'+num(start-2.7)+'" rx=".7"/></g></g>';
+  }
+  function update(p,id){
+    p=normalize(p);
+    return {rotation:'rotate('+num(p.tilt)+' 187 253)',left:eye(p,-1,id),right:eye(p,1,id),lips:mouth(p.mouth,p.open)};
+  }
+  function paint(svg,p){
+    const data=update(p,svg.id);
+    svg.querySelector('[data-part="head"]').setAttribute('transform',data.rotation);
+    svg.querySelector('[data-part="rear"]').setAttribute("transform",data.rotation);
+    for(const key of ['left','right','lips']){
+      const el=svg.querySelector('[data-part="'+key+'"]');
+      if(el.__shape!==data[key]){el.innerHTML=data[key];el.__shape=data[key]}
+    }
+  }
+  function frame(cx,phase){
+    let flecks='';
+    for(let i=0;i<27;i++){
+      const n=phase+23*i, a=num(i*360/27+Math.sin(n)*2);
+      flecks+='<path transform="rotate('+a+')" fill="'+['#542007','#7c370f','#642609','#aa541b','#5b2009'][i%5]+'" d="M-6 -54L'+num(5+3*Math.sin(n))+' -54l3 7 -5 6 -9 -1 2 -7Z"/>';
+    }
+    return '<g transform="translate('+cx+' 0)"><circle r="47.4" fill="none" stroke="#984516" stroke-width="12.6"/><g clip-path="url(#ringID)">'+flecks+'</g></g>';
+  }
+  function svg(input={},id='emma',texture=true){
+    if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))throw Error('Invalid SVG id');
+    const p=normalize(input),u=update(p,id);
+    const refs=(frame(0,1)+frame(103,2)).replaceAll('ringID',id+'-ring');
+    let ribs='';
+    for(let i=0;i<17;i++) {
+      const t=Math.PI*(.03+.94*i/16);
+      const x=num(169+86*Math.cos(t)), y=num(339+60*Math.sin(t));
+      ribs+='<path d="M'+x+' '+y+'l'+num(-21*Math.cos(t))+' '+num(-22*Math.sin(t))+'"/>';
+    }
+    return `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" role="img" aria-label="Emma i trekvart">
+    <defs>
+      <clipPath id="${id}-lens"><circle r="41.7"/></clipPath>
+      <clipPath id="${id}-ring"><path clip-rule="evenodd" d="M53.6 0 A53.6 53.6 0 1 0 -53.6 0 A53.6 53.6 0 1 0 53.6 0 M41.3 0 A41.3 41.3 0 1 0 -41.3 0 A41.3 41.3 0 1 0 41.3 0"/></clipPath>
+      ${texture?`<filter id="${id}-grain" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+       <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" seed="14" result="n"/>
+       <feColorMatrix in="n" type="saturate" values="0"/>
+       <feComponentTransfer><feFuncR type="linear" slope="3.1" intercept="-1.05"/><feFuncG type="linear" slope="3.1" intercept="-1.05"/><feFuncB type="linear" slope="3.1" intercept="-1.05"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+       <feComposite in2="SourceGraphic" operator="in" result="speckle"/>
+       <feComposite in="SourceGraphic" in2="speckle" operator="arithmetic" k2=".903" k3=".097"/>
+      </filter>`:''}
+    </defs>
+    <g ${texture?'filter="url(#'+id+'-grain)"':''}>
+    <g transform="translate(60 30)">
+      <g data-part="body">
+        <path fill="#8e1e33" d="M-17 470Q-12 379 31 341Q63 311 111 328L217 322Q273 319 315 350Q356 381 380 470Z"/>
+        <path d="M99 326Q119 312 216 320L239 325Q230 378 171 378Q110 376 99 326Z" fill="#521622"/>
+        <g fill="none" stroke="#551522" stroke-width="3.35">${ribs}</g>
+        <path d="M19 470L36 417L33 470M326 470L315 404L342 470" fill="#66192a"/>
+        <path d="M20 382l-7 27m18 -23l-7 28m19 -24l-7 27m19 -23l-7 26m19 -22l-7 26" stroke="#641629" stroke-width="3.4"/>
+      </g>
+      <g data-part="rear" transform="${u.rotation}"><path data-part="bob" fill="#311522" d="M53 264 Q4 208 51 142 L112 63 C154 4 267 1 315 70 L379 158Q416 220 361 288L347 288L344 260L325 288L99 288L87 268L86 286Z"/></g>
+      <path data-part="neck" d="M156 231L214 231L190 375 Q155 380 135 366Z" fill="#ff887d"/>
+      <g data-part="head" transform="${u.rotation}">
+
+        <path data-part="face" fill="#ff887d" d="M142 129L171 120L180 92L184 119L216 113L230 134L239 109L259 107L259 71L284 101L312 98L335 145L324 213Q301 300 230 295Q157 294 146 242Z"/>
+        <g transform="translate(207 174) rotate(-4.6)">
+          <circle r="45" fill="#ff887d"/><circle cx="103" r="45" fill="#ff887d"/><g data-part="left">${u.left}</g><g transform="translate(103 0)" data-part="right">${u.right}</g>
+          <g data-part="glasses">
+            <path d="M-61 -14H-49V2H-61Z M151 -14H164V2H151Z M44 -14Q51 -19 61 -14V1Q51 -4 44 1Z" fill="#80350e"/>
+            ${refs}
+          </g>
+        </g>
+        <g data-part="lips" transform="translate(254 264) rotate(-4)">${u.lips}</g>
+      </g>
+    </g></g></svg>`;
+  }
+  return {svg,paint,normalize,presets,names,base,mouth};
+})();
+if(typeof module!=='undefined') module.exports=Emma;
+
+/* A silent reaction, in seconds. Use EmmaTake.at(frame / fps) for offline rendering. */
+const EmmaTake=(()=>{
+  const duration=5.1;
+  function track(t,keys){
+    for(let i=1;i<keys.length;i++){
+      const [a,v]=keys[i-1],[b,w]=keys[i];
+      if(t<=b){const u=Math.max(0,(t-a)/(b-a));return v+(w-v)*u*u*(3-2*u)}
+    }
+    return keys[keys.length-1][1];
+  }
+  function at(t){
+    const read=keys=>track(t,keys);
+    const x=read([[0,.78],[.52,.78],[.61,-.95],[1.7,-.95],[1.83,-.1],[2.5,-.1],[2.64,-.83],[4.3,-.83],[4.43,.78]]);
+    const tilt=read([[0,0],[.64,0],[.93,-6],[1.2,-4],[1.88,-4],[2.26,9],[2.65,7],[3.1,7],[3.44,2],[4.43,2],[4.94,0]]);
+    const y=read([[0,0],[.58,0],[.68,-.5],[1.72,-.5],[1.86,.94],[2.45,.94],[2.65,-.48],[3.8,-.48],[4,0]]);
+    const lids=read([[0,0],[1.27,0],[1.345,1],[1.39,1],[1.51,0],[3.9,0],[3.98,1],[4.02,1],[4.12,0]]);
+    const slant=read([[0,0],[.8,0],[1.2,-.18],[1.8,-.18],[2.22,-.75],[3.6,-.75],[4.5,0]]);
+    const asym=read([[0,0],[.6,0],[.9,.85],[1.75,.85],[2,.05],[4,.05],[4.7,0]]);
+    const mouth=t<2.1?'flat':t<2.93?'o':t<3.19?'flat':t<3.75?'talk':'flat';
+    const open=read([[0,0],[2.1,0],[2.25,.4],[2.8,.4],[2.93,0],[3.19,0],[3.3,.74],[3.39,.18],[3.5,.51],[3.75,0]]);
+    return {x,y,lids,tilt,slant,asym,mouth,open};
+  }
+  return {at,duration};
+})();
+if(typeof module!=='undefined')module.exports=EmmaTake;
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const icons={reset:'M3 11a9 9 0 1 1 2.4 7M3 4v7h7',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',play:'M6 4v16l13-8Z',stop:'M5 5h14v14H5Z',eye:'M1.5 12q10.5-16 21 0-10.5 16-21 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',target:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 2v5m0 10v5M2 12h5m10 0h5',blink:'M2 9Q12 21 22 9M6 13l-2 3m8-1v4m6-6 2 3',mouth:'M2 10q8-5 10-2 2-3 10 2-10 16-20 0Zm1 1h18',tilt:'M2 20h20M6 16l-3-9 12-4 3 9Z M18 4q4 2 4 7m-2-2 2 2 1-3',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',collapse:'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5',hand:'M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7q0 7-6 7H9q-3 0-7-10 1.5-3 5 1Z',code:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16'};
+const icon=k=>'<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','stop'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('i[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const initialOpen={flat:0,smile:0,sad:0,talk:.77,o:.6,teeth:.48};
+let pose={...Emma.base}, active='Neutral', demoStart=null, blinkStart=null, raf=0, timer;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('auto').checked=!reduced;
+$('portrait').innerHTML=Emma.svg(pose);
+const face=$('emma');face.setAttribute('preserveAspectRatio','xMidYMax meet');
+function button(container,key,label,html,act){
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);
+ b.dataset.key=key;b.innerHTML=html;b.onclick=act;$(container).appendChild(b);
+}
+Object.entries(Emma.presets).forEach(([name,p],i)=>{
+ const miniature=Emma.svg(p,'mini'+i,false).replace('0 0 540 500','52 32 435 379').replace('role="img"','aria-hidden="true" preserveAspectRatio="xMidYMax meet"');
+ button('faces',name,name,'<div class="thumb">'+miniature+'</div><span>'+name+'</span>',()=>{
+   stop();active=name;pose={...p};sync(pose);auto();
+ });
+});
+Object.entries(Emma.names).forEach(([key,name])=>{
+ button('mouths',key,name,'<svg aria-hidden="true" viewBox="-25 -20 50 42">'+Emma.mouth(key,initialOpen[key])+'</svg>',()=>change({mouth:key,open:initialOpen[key]}));
+});
+function sync(p){
+ Emma.paint(face,p);
+ const pad=$('pad');
+ $('dot').style.left='calc('+((p.x+1)*50)+'% - '+p.x*12+'px)';
+ $('dot').style.top='calc('+((p.y+1)*50)+'% - '+p.y*12+'px)';
+ pad.setAttribute('aria-description','X '+Math.round(p.x*100)+', Y '+Math.round(p.y*100));
+ for(const k of ['lids','open','tilt']){
+   const slider=$(k), v=Math.round(p[k]*(k==='tilt'?1:100));
+   slider.value=String(v);
+   slider.style.setProperty('--v',(v-slider.min)/(slider.max-slider.min)*100+'%');
+   $(k+'Val').textContent=(k==='tilt'&&v>0?'+':'')+v+(k==='tilt'?'°':' %');
+ }
+ $('shape').textContent=Emma.names[p.mouth];
+ for(const group of ['faces','mouths'])for(const b of $(group).children)b.setAttribute('aria-pressed',String(b.dataset.key===(group==='faces'?active:p.mouth)));
+}
+function change(values){
+ stop();active=null;pose=Emma.normalize({...pose,...values});sync(pose);auto();
+}
+function auto(){
+ clearTimeout(timer);
+ if($('auto').checked&&demoStart===null&&pose.lids<1)timer=setTimeout(blink,3700);
+}
+function stop(){
+ if(demoStart!==null){demoStart=null;$('demo').innerHTML='<i>'+icon('play')+'</i>Spela test';}
+ blinkStart=null;cancelAnimationFrame(raf);
+}
+function blink(){
+ stop();clearTimeout(timer);blinkStart=performance.now();sync(pose);raf=requestAnimationFrame(tick);
+}
+function tick(t){
+ if(demoStart!==null){
+   const elapsed=Math.max(0,(t-demoStart)/1000);
+   if(elapsed>=EmmaTake.duration){stop();sync(pose);auto();return}
+   sync(EmmaTake.at(elapsed));
+ }else if(blinkStart!==null){
+   const u=Math.max(0,t-blinkStart);
+   if(u>=250){blinkStart=null;Emma.paint(face,pose);auto();return}
+   const closed=Math.min(1,u/82,(250-u)/120);
+   Emma.paint(face,{...pose,lids:pose.lids+(1-pose.lids)*closed});
+ }else return;
+ raf=requestAnimationFrame(tick);
+}
+$('blink').onclick=blink;
+$('auto').onchange=()=>{stop();sync(pose);auto()};
+$('demo').onclick=()=>{
+ if(demoStart!==null){stop();sync(pose);auto();return}
+ stop();clearTimeout(timer);$('follow').checked=false;demoStart=performance.now();
+ $('demo').innerHTML='<i>'+icon('stop')+'</i>Stoppa';raf=requestAnimationFrame(tick);
+};
+$('zero').onclick=()=>change({tilt:0});
+$('center').onclick=()=>{ $('follow').checked=false;change({x:0,y:0}) };
+$('reset').onclick=()=>{
+ stop();active='Neutral';pose={...Emma.base};$('auto').checked=!reduced;$('follow').checked=false;sync(pose);auto();
+};
+for(const k of ['lids','open','tilt'])$(k).oninput=e=>change({[k]:Number(e.target.value)/(k==='tilt'?1:100)});
+function gaze(e,el){
+ const b=el.getBoundingClientRect(),pad=el===$('pad');
+ const point=face.getScreenCTM();
+ const cx=pad?b.x+b.width/2:point.e+310*point.a,cy=pad?b.y+b.height/2:point.f+200*point.d;
+ const w=pad?b.width/2-12:b.width*.42, h=pad?b.height/2-12:b.height*.44;
+ const x=Math.min(1,Math.max(-1,(e.clientX-cx)/w)),y=Math.min(1,Math.max(-1,(e.clientY-cy)/h));
+ if(pad)$('follow').checked=false;
+ if(demoStart!==null){stop();auto()}
+ active=null;pose={...pose,x,y};
+ if(blinkStart===null)sync(pose);
+}
+for (const el of [$('portrait'),$('pad')]){
+ el.onpointerdown=e=>{if(e.button!==0)return;el.setPointerCapture(e.pointerId);gaze(e,el)};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))gaze(e,el)};
+}
+document.addEventListener('pointermove',e=>{
+ if($('follow').checked&&e.pointerType!=='touch'&&!e.buttons&&demoStart===null)gaze(e,$('portrait'));
+});
+$('follow').onchange=()=>{stop();sync(pose);auto()};
+$('expand').onclick=()=>{
+ const full=$('canvas').classList.toggle('full');
+ document.body.classList.toggle('expanded',full);
+ $('expand').innerHTML='<i>'+icon(full?'collapse':'expand')+'</i>';
+ $('expand').title=full?'Återgå till reglagen':'Förstora vyn';
+ $('expand').setAttribute('aria-label',$('expand').title);
+ document.querySelectorAll('header,.expressions,aside,footer').forEach(el=>el.inert=full);
+};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ const key=e.key.toLowerCase();
+ if(key==='escape'&&$('canvas').classList.contains('full'))$('expand').click();
+ if(key==='b'&&!e.repeat)blink();
+ if(key==='r')$('reset').click();
+ if(e.target.type==='range'||!key.startsWith('arrow'))return;
+ const [x,y]=({arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]})[key];
+ e.preventDefault();$('follow').checked=false;change({x:pose.x+.1*x,y:pose.y+.1*y});
+});
+function download(text,type,filename){
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+function selected(){return demoStart===null?pose:EmmaTake.at((performance.now()-demoStart)/1000)}
+$('export').onclick=()=>download(Emma.svg(selected()),'image/svg+xml','Emma.svg');
+$('save').onclick=()=>download(JSON.stringify(selected(),null,2),'application/json','Emma-pose.json');
+sync(pose);auto();
+</script>
+</body></html>
