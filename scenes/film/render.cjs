@@ -1,0 +1,49 @@
+// Local, deterministic 24 fps render. Only the film clock advances during export.
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const {spawn}=require('node:child_process')
+const {once}=require('node:events')
+const path=require('node:path')
+const fs=require('node:fs')
+const target=path.resolve(__dirname,'../../produktion/04')
+;(async()=>{
+ const b=await chromium.launch({args:['--allow-file-access-from-files']})
+ try{
+  const p=await b.newPage()
+  p.on('pageerror',console.error)
+  await p.goto(pathToFileURL(__dirname+'/index.html').href)
+  const plate=process.argv.includes("--loop")
+  const total=plate?192:await p.evaluate(async()=>{await window.ready;return movie.total})
+  if(plate)await p.evaluate(async()=>{
+    await window.ready
+    function picture(f){corridor.cleanPlate(out,f);return stage.toDataURL()}
+    if(picture(0)!==picture(192)||picture(0)===picture(48))throw Error('Fel på bakgrundsslingan')
+   })
+  const dest=plate?path.join(target,'Konsert-loop.mp4'):process.argv[2]||path.join(target,'Hipstermania-Toalettkon.mp4')
+  const tmp=dest+'.tmp.mp4'
+  const child=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','pipe:0',
+   ...(plate?['-an']:['-i','storyboard/mix.wav','-i','storyboard/Toalettkon.srt','-map','0:v','-map','1:a','-map','2:s']),'-c:v','libx264','-preset','fast',
+   '-crf','15','-pix_fmt','yuv420p',...(plate?[]:['-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata','title=Hipstermania – Toalettkön',
+   '-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe','-disposition:s:0','0']),'-movflags','+faststart',tmp],
+   {cwd:target,stdio:['pipe','ignore','inherit']})
+  const done=once(child,'exit')
+  try{
+   for(let f=0;f<total;f+=8){
+    const batch=await p.evaluate(([start,loop])=>{
+     const frames=[]
+     for(let i=start;i<Math.min(start+8,loop?192:movie.total);i++){
+      if(loop)corridor.cleanPlate(out,i);else display(i,false)
+      frames.push(stage.toDataURL('image/jpeg',.962).split(',')[1])
+     }
+     return frames
+    },[f,plate])
+    for(const encoded of batch){
+     if(!child.stdin.write(Buffer.from(encoded,'base64')))await once(child.stdin,'drain')
+    }
+    if(f%240===0)console.log(f,'/',total)
+   }
+  }finally{child.stdin.end()}
+  if((await done)[0]!==0)throw Error('FFmpeg')
+  fs.renameSync(tmp,dest);console.log(dest)
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

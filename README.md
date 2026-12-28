@@ -1,5 +1,9 @@
 # Hipstermania
 
+[Toalettkön · Film](produktion/04/Hipstermania-Toalettkon.mp4) · [Bildmanus](produktion/04/Toalettkon-storyboard.pdf) · [Konsertbakgrund](produktion/04/Konsert-loop.mp4) · [Regi och export](produktion/04/Plan.md)
+
+## Tidiga rörelseprov
+
 Öppna **index.html** lokalt för att välja Emma eller Ingrid. Deras ansiktsriggar i Graphic Cutout-stil fungerar utan installation. Varje testvy kan också öppnas separat och delas som en enda HTML-fil.
 
 | Mapp | Innehåll |

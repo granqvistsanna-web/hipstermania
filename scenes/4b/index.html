@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipstermania · 4B · Folkpartiet</title>
+<style>
+*{box-sizing:border-box}body{max-width:1380px;margin:auto;padding:3vw;background:#faf4e9;color:#301821;font:16px/1.45 'Helvetica Neue',Arial,sans-serif}
+header,section,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1;margin:0}b,summary{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 240px;gap:26px}article{min-width:0}canvas{width:100%;display:block;background:repeating-conic-gradient(#dbd8cb 0% 25%,#efebdf 0% 50%) 0/24px 24px}
+button,input,select{cursor:pointer;accent-color:#9c2533;font:inherit;color:inherit}button,select{padding:7px 12px;border:1px solid #c5b7a5;background:transparent;border-radius:6px}
+button:hover,a:hover{color:#a22032}#play{background:#942333;color:white;min-width:92px;border:0}section{margin:14px 0;gap:8px}#time{font:14px monospace}#seek{flex:1;min-width:90px}
+aside label{display:flex;align-items:center;gap:8px;margin:9px 0}aside input{width:17px;height:17px}hr{border:none;border-top:1px solid #c9bcab;margin:15px 0}select{width:100%;margin-top:8px}a{color:inherit;text-underline-offset:4px}p,footer{color:#664f4b;font-size:15px}footer{margin-top:20px}nav{gap:7px;font-size:14px}small{font-size:13px}#err{color:#922}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:6px}aside label{display:inline-flex;margin-right:12px}aside b{display:block}button{padding:6px 8px}header{margin:16px 0}section{gap:5px}}
+details{margin-top:14px}summary{cursor:pointer}details label{display:grid;grid-template-columns:58px 1fr;font-size:14px}details input[type=range]{width:100%;margin:0}details select{margin:0}details button{font-size:14px}
+</style>
+<header><h1>4B · Folkpartiet</h1><b>Hipstermania &nbsp; / &nbsp; Animationsprov</b></header>
+<main><article>
+<canvas width="1672" height="941" aria-label="Emma och Ingrid pratar i toalettkön"></canvas>
+<div id="err"></div>
+<audio preload="auto" src="ljud/dialog.wav"></audio><section><button id="play">Spela</button><button id="mute">Ljud på</button><button id="prev" aria-label="Förra bilden">‹</button><button id="next" aria-label="Nästa bild">›</button>
+<input aria-label="Bildruta" type="range" min="0" max="167" value="0" id="seek"><span id="time">00:00</span></section>
+<nav><button data-frame="15">Frågan</button><button data-frame="51">Blicken</button><button data-frame="81">Försvaret</button><button data-frame="144">Jo tack.</button></nav>
+<p id="guide"></p></article>
+<aside><b>Lager</b>
+<label><input type="checkbox" id="bg" checked>Bakgrund</label>
+<label><input type="checkbox" id="emma" checked>Emma</label>
+<label><input type="checkbox" id="ingrid" checked>Ingrid</label>
+<label><input type="checkbox" id="text" checked>Repliker</label>
+<label><input type="checkbox" id="camera" checked>Kameraklipp</label>
+<hr><b>Bakgrund</b><select id="plate" aria-label="Välj bakgrund"><option>Kön · 4A–B</option><option>Dörren · 4C</option></select>
+<hr><b>Jämför</b>
+<label><input type="checkbox" id="raw">Visa originalposer</label>
+<button id="only">Bara bakgrunden</button> <button id="reset" style="margin-top:10px">Återställ</button>
+<hr><details id="pose"><summary>Prova en pose</summary>
+<p>Öppna reglagen för att pausa. Stäng dem för att återgå till scenen.</p>
+<select aria-label="Välj figur" id="actor"><option value="ingrid">Ingrid</option><option value="emma">Emma</option></select>
+<label>Blick<input type="range" min="-100" max="100" id="gaze"></label>
+<label>Ögon<input type="range" min="0" max="100" id="blink"></label>
+<label>Huvud<input type="range" min="-6" max="6" step=".1" id="angle"></label>
+<label>Arm<input type="range" min="0" max="36" id="lift"></label>
+<label>Handled<input type="range" min="-9" max="9" id="tilt"></label>
+<label>Mun<select id="mouth"><option value="-">Stängd</option><option value="a">A</option><option value="e">E</option><option value="o">O</option></select></label>
+<button id="resume">Tillbaka till scenen</button></details>
+<p>7 sekunder med Emma 1 och Ingrid 1. Tiden visas i sekunder och bildrutor, 24 per sekund.</p></aside></main>
+<footer><b>Bildfiler</b><a href="../../backgrounds/04-ko.png">Kön</a><a href="../../backgrounds/04-dorr.png">Dörren</a><a href="../../characters/emma/cels/04b.png">Emma</a><a href="../../characters/ingrid/cels/04b.png">Ingrid</a></footer>
+<script src="arm.js"></script><script src="rig.js"></script><script src="take.js"></script>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d')
+const voice=$('audio')
+$('#mute').onclick=()=>{voice.muted=!voice.muted;$('#mute').textContent=voice.muted?'Ljud av':'Ljud på'}
+let assets,f=0,playing=false,request=0
+const keys=['emma','ingrid','bg','text','camera','raw']
+function draw(frame){
+ f=Math.max(0,Math.min(take.total-1,frame))
+ if(!assets)return
+ const opt=Object.fromEntries(keys.map(k=>[k,$('#'+k).checked]))
+ opt.door=$('#plate').selectedIndex===1
+ if($('#pose').open){
+  opt.camera=false;opt.text=false;opt.raw=false
+  const name=$('#actor').value
+  opt[name]=true
+  opt[name+'Pose']={lift:+$('#lift').value,tilt:+$('#tilt').value,angle:+$('#angle').value,gaze:$('#gaze').value/100,blink:$('#blink').value/100,mouth:$('#mouth').value}
+ }
+ take.draw(c,assets,f,opt)
+ $('#seek').value=f
+ $('#time').textContent=[Math.floor(f/24),f%24].map(v=>String(v).padStart(2,'0')).join(':')
+ $('#guide').textContent=opt.raw?'Här ligger de två orörda teckningarna på bakgrunden. Slå av originalposer för att se ansiktsspelet.':!opt.emma&&!opt.ingrid?'En enda stillbild räcker för hela replikskiftet. Slå på figurerna var för sig för att se hur lagren passar ihop.':f<47?'Ingrid börjar frågan. Blicken går åt sidan före ”bilen” och tillbaka till Emma.':f<67?'Emma släpper ögonkontakten. Pausen ger henne tid att hitta ett försvar.':f<131?'Emma svarar i två omgångar. Stäng av kameraklippet för att se hur Ingrid lyssnar.':'Tillbaka till båda. Ingrid ger Emma ett kort svar och tittar ner.'
+}
+function readPose(){
+ stop()
+ const p=take.pose(f)[$('#actor').value]
+ $('#lift').value=p.lift||0;$('#tilt').value=p.tilt||0
+ $('#angle').value=p.angle;$('#gaze').value=p.gaze*100;$('#blink').value=p.blink*100;$('#mouth').value=p.mouth
+ draw(f)
+}
+$('#pose').ontoggle=()=>$('#pose').open?readPose():draw(f)
+$('#actor').onchange=readPose
+for(const key of ['gaze','angle','blink','mouth','lift','tilt'])$('#'+key).oninput=()=>draw(f)
+$('#resume').onclick=()=>$('#pose').open=false
+function stop(){cancelAnimationFrame(request);voice.pause();playing=false;$('#play').textContent='Spela'}
+function tick(t){
+ if(!playing)return
+ const n=Math.floor(voice.currentTime*take.fps)
+ if(n!==f)draw(n)
+ if(n>=take.total)stop();else request=requestAnimationFrame(tick)
+}
+$('#play').onclick=()=>{
+ $('#pose').open=false
+ if(playing)return stop()
+ if(f===take.total-1)draw(0)
+ playing=true;voice.currentTime=f/take.fps;$('#play').textContent='Pausa'
+ voice.play().catch(e=>{if(e.name!=='AbortError'){stop();$('#err').textContent='Ljudet kunde inte spelas.'}})
+ request=requestAnimationFrame(tick)
+}
+voice.onended=()=>{draw(take.total-1);stop()}
+function jump(n){stop();$('#pose').open=false;draw(n)}
+$('#seek').oninput=e=>jump(+e.target.value)
+$('#prev').onclick=()=>jump(f-1);$('#next').onclick=()=>jump(f+1)
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>jump(+b.dataset.frame))
+for(const key of [...keys,'plate'])$('#'+key).onchange=()=>{$('#pose').open=false;draw(f)}
+function set(keysOn){for(const k of keys)$('#'+k).checked=keysOn.includes(k);jump(f)}
+$('#only').onclick=()=>set(['bg'])
+$('#reset').onclick=()=>{$('#plate').selectedIndex=0;f=0;set(keys.slice(0,5))}
+document.onkeydown=e=>{
+ if(e.target.matches('button,input,select'))return
+ if(e.key===' '){e.preventDefault();$('#play').click()}
+ if(e.key==='ArrowRight')jump(f+1)
+ if(e.key==='ArrowLeft')jump(f-1)
+}
+window.ready=take.load().then(a=>{assets=a;draw(0)}).catch(e=>{$('#err').textContent='Kunde inte läsa bildfilerna. Öppna sidan från projektmappen.';throw e})
+</script></html>

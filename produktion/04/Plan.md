@@ -1,26 +1,48 @@
 # Hipstermania · Toalettkön
 
-[Manus](manus-original.txt) · [Stilreferens](../../referenser/Hipstermania-stil-och-storyboard.png) · [Ingrids blad](../../characters/ingrid/sheets/Ingrid.pdf)
+[Film](Hipstermania-Toalettkon.mp4) · [Bildmanus](Toalettkon-storyboard.pdf) · [Rörlig bakgrund](Konsert-loop.mp4) · [Svensk text](storyboard/Toalettkon.srt) · [Manus](manus-original.txt)
 
-Manuset styr namn, åldrar och dialog. Skissen styr silhuetter, textur och utsnitt. Behåll numreringen 4A, 4B, 4C och 4F tills det är klart om 4D och 4E saknas. Läs de två artiga knackningarna i 4C som en upprepning i första tidsprovet. Testa ett klipp över den tysta minuten.
+Filmen omfattar 4A, 4B, 4C och 4F i manusets ordning. Speltiden är 3 min 26 s. Bildmanuset visar 36 nyckelbilder. På sista sidan finns sex extra bilder för att granska klippen. Tidskoden under varje bild avser just den bildrutan, med 24 rutor per sekund.
 
-## Figurer och röstprov
+## Regi
 
-1. Ingrid, 24. Två små ringar i vänster öra, en i höger. Prova en röd pin på vänster slag. Testa ”Är det han eller bilen du är arg på?” med en kort blick på Emma före ”bilen”. Sänk volymen och släpp ironin helt vid ”Hej. Vi är inte arga.” Håll kortet stilla när vakten kommer.
-2. Emma, 24. Gör motsvarande blad med blick över axeln, försvarstal, sårbarhet, katastroftanke, dammig kind och blängning. Prova ”Med bil. Han bara stod där. Med en bil.” Låt första frasen komma snabbt. Vänta före sista upprepningen så att längtan hinner höras.
-3. Ordningsvakten, 45. Stor mörk silhuett, radio, tumgest, långsam vändning. Spela in två korta ”Mm.” och låt ”Jackorna också.” komma med samma trötta ton.
-4. Tjejen i keps behöver suck, kortreplik och överlämning. Tjejen i basker behöver utgång ur båset och ”Vad händer?”. Gör två olika silhuetter i likadana jeansjackor. Bara kille 1 har egen utskriven replik. Maja och mannen omtalas.
-
-Spela först in Emma och Ingrid tillsammans i 4B. Testa två längder på tystnaden efter ”Nej. Det är jätteskönt.” Välj tagning innan munrörelserna tidsätts.
-
-## Bakgrunder och bildplan
-
-| Del | Bild och spel | Kontinuitet |
+| Tid | Handling | Kontrollera vid omklippning |
 | --- | --- | --- |
-| 4A | Tvåbild med Emma till vänster. Två blickar, kassen, motbilder, närbild på två öppningar. | En burk var. Behåll igenkännbar röd diagonal. |
-| 4B | Stanna i tvåbild genom politiksnacket. Gå närmare Emma vid bilen. Håll kvar på hennes klunk. | Ett annat bås öppnas. Kön flyttas, det röda låset står still. |
-| 4C | Följ blicken till låset. Vidga när kön samlas. Närbild på pannan mot dörren, nyckeln och kortet. | Kassen till golvet. Emma tar Ingrids öl innan hon lägger örat mot dörren. |
-| 4C slut | Vakten fyller bildkanten. Håll på kortet i luften och dammet på kinden. | Emma håller nu båda burkarna. |
-| 4F | Följ vaktens blick ner till burkarna. Tillbaka till Emma när Ingrid försäger sig. | Låt ”Jackorna också.” avsluta utan extra reaktionsreplik. |
+| 00:00 | Emma kollar kön två gånger och rotar i kassen. | Kepsen står närmast bakom Emma. Killarna ser åt annat håll. Först en burk var och sedan två separata knäpp. |
+| 00:16 | Samtalet om politik går över i ett samtal om bilen. | Låt Ingrid reagera på Emmas ton. Ge den andra upprepningen av ”bil” tid att landa. |
+| 01:08 | Ett ledigt bås får kön att röra sig. | Öppna det högra av tre bås. Det vänstra med hjärtat förblir stängt. |
+| 01:10 | Emma upptäcker att låset fortfarande är rött. | Följ blicken åt höger. Behåll båda paren med artiga knackningar. Ett klipp tillbaka till låset och en ny suck kortar manusets tysta minut. |
+| 01:43 | Emma börjar tänka på personen bakom dörren. | Sänk sorlet under viskningen. Ge Ingrids ”Hej” ett mjukare anslag. |
+| 02:04 | Tjejen i basker tittar ut ur grannbåset. | Det varma ljuset kommer från ett annat bås än det med hjärtat. Kassen kommer ner på golvet. |
+| 02:26 | Kepsen erbjuder kortet. Ingrid lämnar sin öl till Emma. | Klippet på händerna visar de två burkarna. Killen i svart ger råd. Killen i blått tittar fortfarande bort. |
+| 02:38 | Emma lyssnar. Vakten avbryter. | Glasögonen kommer intill dörren. Emma har en fläck på kinden i nästa vinkel. Vakten kommer in från vänster. |
+| 03:00 | Vakten får syn på burkarna. | Följ frågan med Emmas blick ner. Varje ”Mm” har en egen tagning. Håll på vakten efter ”Jackorna också.” |
 
-Bygg korridoren i lager med rött konsertljus och publik, kakel med affischer, två separata gröna dörrar, rörliga handtag och lås, samt kö i förgrund. Rita även motbild för vaktens entré. Använd 4A-arbetskopia.mp4 som lokalt 20-sekunders rytmprov med tidigare riggar och effektljud. Röster återstår.
+## Så hänger bilderna ihop
+
+Utgå från [stilbladet](../../referenser/Hipstermania-stil-och-storyboard.png), [bilden med vakten](../../referenser/04-vakten.png) och [Ingrids modellblad](../../characters/ingrid/sheets/Ingrid.pdf). Papperskornet följer figurernas hår, kläder och händer. Ingrid har röd pin på jeansjackan, två ringar i vänster öra och en i höger. En ny vinkel behöver en egen pose för att detaljerna ska hamna på rätt sida.
+
+1. Använd [översikten](../../backgrounds/04-bas.png) för rummets geografi, [tvåbilden](../../backgrounds/04-ko.png) för dialog och [dörren](../../backgrounds/04-dorr.png) för kontakten. Beskär lås, hjärta och handtag tillsammans. Den tecknade dörren finns i flera perspektiv.
+2. Lägg konsertlokalen bakom kaklet. Tre grupper av siluetter har olika rörelsetakt, tyngd och förskjutning mellan axlar och huvud. Ljuskäglan ändrar riktning och intensitet långsamt. Håll det röda spilljuset svagare än ansiktena. Filmens klocka styr rörelsen genom klippen. Den separata ljudlösa bakgrunden återkommer till startläget efter 192 rutor.
+3. Håll kön på ett eget plan där utsnittet tillåter det. Den gröna kepsen och de gula remmarna gör kön lätt att känna igen. I trängre utsnitt räcker det att se en del av skärmen. När vakten kliver fram skymmer han kön.
+4. Använd [dialogriggen](../../scenes/4b/index.html) för större kroppsrörelser med burkarna. I andra vinklar styrs bland annat huvud, hand, blick och mun separat inom valda tecknade poser. Sätt kontaktpunkten först vid knackning, dörrhandtag och kort. Låt axel och handled följa efter. Större rörelser mellan poser löses delvis med klipp.
+5. Kontrollera nästa version utan ljud för att upptäcka flyttade föremål. Lyssna sedan på pauserna och prova texten. Vid en längre omarbetning är händerna vid överlämningarna och vaktens helkroppsvändning de första momenten att ge fler mellanposer.
+
+## Ljud och källor
+
+Emma 1 och Ingrid 1 skapades med göteborgska som dialektönskemål i ElevenLabs. Vakten 1 spelar ordningsvakten. Lily spelar tjejen i basker, Jessica spelar tjejen i keps och Liam spelar killen med glasögon. De sex rösterna har sammanlagt 50 repliker. Korridorljud, steg, burkar, knackningar och kortets skrap ligger under dialogen. Ingen separat musik har lagts till.
+
+[Spelaren](../../scenes/film/index.html) använder samma bildklocka som exporten. För att köra den lokalt med åtkomst till bildlagren kan du starta en lokal webbserver från projektroten och öppna /scenes/film/. För direkt uppspelning räcker MP4-filen.
+
+## Återskapa leveransen
+
+Använd Node med Playwright och Chromium, FFmpeg och Python med NumPy och ReportLab. Bildmanuset använder macOS-versionerna av Arial och Georgia. Allt ljud läses lokalt. Kommandona körs från projektroten.
+
+```sh
+python3 produktion/04/storyboard/klipp.py
+node scenes/film/render.cjs
+node scenes/film/render.cjs --loop
+python3 produktion/04/storyboard/blad.py
+```
+
+Ändra repliklängder och pauser i `storyboard/klipp.py`. Kontrollera även bildbytena i `scenes/film/film.js` vid ändrad klipplängd. Formerna för figurerna finns i `acting.js`, teckningslagren i `layers.js` och rum, publik och ljus i `set.js`. De sju råarken i `storyboard/bilder` är arbetsmaterial före korrigering av detaljerna. Använd PDF-filen för bildgranskning.
