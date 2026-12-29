@@ -1142,11 +1142,23 @@ const politicsI=[
    const k=beat(f,3429,3456,3480,3499),x=307+22*k,yy=418-281*k
    gesture(p,1,[x-25,yy-3,-12,.1])
    S(x,yy,7*Math.sin((f-3456)/4)*k)
-   const loop=new Path2D();loop.arc(0,8,12,0,2*pi)
-   line(loop,'#44301b',5);line(loop,'#d69949',2)
-   path('M-3 15H4L5 87 15 87V98H5V113H-4Z','#734424')
-   line('M-1 16V108','#d99c44',4)
-   O(0,24,16,12,'#b86f2d');O(0,25,11,6,'#65371e')
+   if(options.balm){
+    S(-6,4,-9)
+    path('M-10 -52Q0 -56 10 -52L10 6Q0 10 -10 6Z','#354432')
+    path('M-9 -51Q0 -54 8 -51V-34H-9Z','#748361')
+    line('M-8 -33H9M-8 1H9','#232d26',1.6)
+    line('M-6 -49V-37M-6 -29V-4','#a7b490',1.6)
+    for(const j of [-3,1,5])path('M'+(j-1.6)+' -25l1 1 1-2 1 2 1-1 -1 4h-3Z','#f1ce7b')
+    c.font='bold 4px Arial';c.fillStyle='#ffedb9';c.textAlign='center'
+    c.fillText('FÖRSVARETS',1,-16,15);c.fillText('LÄPPBALSAM',1,-11,15)
+    R()
+   }else{
+    const loop=new Path2D();loop.arc(0,8,12,0,2*pi)
+    line(loop,'#44301b',5);line(loop,'#d69949',2)
+    path('M-3 15H4L5 87 15 87V98H5V113H-4Z','#734424')
+    line('M-1 16V108','#d99c44',4)
+    O(0,24,16,12,'#b86f2d');O(0,25,11,6,'#65371e')
+   }
    R()
   }else if(whisper>0){
    const x=mix(338,p.x+52,whisper),y=mix(392,p.y+23,whisper)

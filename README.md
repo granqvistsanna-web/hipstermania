@@ -4,7 +4,9 @@
 
 [Öppna i Word](produktion/04/Toalettkon-manus-v5.docx) · [Läs som text](produktion/04/v5/manus.txt)
 
-De 46 replikerna är fördelade på 4A Burkarna, 4B Folkpartiet, 4C Dörren och 4F Ölen. I 4B börjar Emma och Ingrid med att prata om likes på Facebook innan de kommer in på Folkpartiet. I manus 5 tar Emma fram två Mariestads i 4A och vakten känner igen märket i 4F. Den animerade öppningen visar fortfarande SLOTS. Filmerna, rösterna och tidsangivelserna nedan hör till tidigare manus.
+[Se filmprovet med Pustervik](produktion/04/v5/Toalettkon-v5.mp4) · [Lyssna på ljudmixen](produktion/04/v5/Toalettkon-v5.mp3) · [Tagningar och export](produktion/04/v5/README.md)
+
+Filmprovet är 3 min 30 s. Det innehåller Facebook-samtalet, 86 likes och vaktens nya slutreplik. I inspelningen säger vakten SLOTS, så burkarna i filmen har samma märke. Det skrivna manuset har kvar Mariestads. De äldre klippningarna nedan har egna tidslinjer.
 
 ## Burkarna · Scen 4A
 
