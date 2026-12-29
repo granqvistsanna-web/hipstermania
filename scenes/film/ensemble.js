@@ -39,9 +39,9 @@ const ensemble=(()=>{
   mat.drawImage(src,0,0);mat.globalCompositeOperation='source-in';mat.fillStyle=ink;mat.fillRect(0,0,w,h)
   const silhouette=mat.canvas
   if(options.contour!==false){
-   output.globalAlpha=.22;output.drawImage(silhouette,3.8*scale,3.1*scale)
-   output.globalAlpha=.78
-   for(const [x,y] of [[1.45,.7],[.3,1.52],[-.98,.62],[-.54,-1],[.94,-.83]])output.drawImage(silhouette,x*scale,y*scale)
+   output.globalAlpha=.095;output.drawImage(silhouette,2.6*scale,2.1*scale)
+   output.globalAlpha=.21
+   for(const [x,y] of [[.85,.35],[.12,.8],[-.64,.3],[-.24,-.58],[.56,-.44]])output.drawImage(silhouette,x*scale,y*scale)
    output.globalAlpha=1
   }
   output.drawImage(src,0,0)
@@ -50,7 +50,7 @@ const ensemble=(()=>{
   // band leaves the background transparent on an exported cel.
   const rim=scratch('rimPass',w,h)
   rim.drawImage(src,0,0);rim.globalCompositeOperation='destination-out'
-  rim.drawImage(src,2.25*scale,1.8*scale)
+  rim.drawImage(src,1.4*scale,1.15*scale)
   rim.globalCompositeOperation='source-in'
   const light=rim.createLinearGradient(0,0,w*.45,h)
   light.addColorStop(0,isEmma?'#ffb473d9':'#ffe6a1e8')
@@ -58,6 +58,7 @@ const ensemble=(()=>{
   light.addColorStop(1,isEmma?'#ff72585e':'#ffb66c73')
   rim.fillStyle=light;rim.fillRect(0,0,w,h)
   rim.clearRect(0,0,w,2*scale);rim.clearRect(0,0,2.5*scale,h)
+  output.globalAlpha=.72
   output.drawImage(rim.canvas,0,0)
  }
  function layer(id){
@@ -371,6 +372,10 @@ const ensemble=(()=>{
   
   const bendUp=clamp((-vy+15)/118,0,1)
   let el=[s[0]+d*(18+22*bendUp)+vx*(.22+.26*ease(58,157,r)),s[1]+(v?103:86)+vy*.11-bendUp*55]
+  if(p.reach&&d<0){
+   el[0]+=p.reach*19
+   el[1]-=p.reach*11
+  }
   if(v)el=[p.x-83+vx*.34,p.y+138+vy*.07]
   if(vx*d>102)el[1]-=ease(102,202,vx*d)*45
   if(back)el=[s[0]+d*31,s[1]+Math.min(96,vy*.56)]
@@ -383,6 +388,9 @@ const ensemble=(()=>{
   if(back){bone(el,wr,w*.98,w*.88,fab);return}
   const a=Math.atan2(wr[1]-el[1],wr[0]-el[0])
   const end=[wr[0]-Math.cos(a)*6,wr[1]-Math.sin(a)*6]
+  if(options.finish&&e&&d<0){
+   S(.6,2.1);bone(el,end,w,w*.81,'#43121f87');R()
+  }
   bone(el,end,w*.99,w*.8,fab,len=>{
    if(!e&&!v)line('M-14 3L-10 '+len,'seam',2.9)
    path('M-19 1L-12 16L-20 28Z',under)
@@ -402,7 +410,7 @@ const ensemble=(()=>{
   path('M-22 35L23 10V36L-22 61Z','scarlet')
   if(options.clock!==undefined){
    S(-.5,35,-29)
-   c.textAlign='center';c.font='bold 6px Georgia';c.fillStyle='#ffebba';c.fillText('Mariestads',0,-2,34);R()
+   c.textAlign='center';c.font=options.label?'bold 9px Georgia':'bold 6px Georgia';c.fillStyle='#ffebba';c.fillText(options.label||'Mariestads',0,-2,34);R()
   }
   path('M-21 6 Q-9 10 20 6V-2H-20Z','metal')
   path('M-20 1V75L-14 80V2Z','#77422e23')

@@ -3,7 +3,7 @@
 Vi kan väl bara köpa en?
 
 2
-00:00:05,042 --> 00:00:07,042
+00:00:04,958 --> 00:00:07,042
 Sextiofyra kronor, Ingrid.
 
 3
@@ -11,10 +11,10 @@ Sextiofyra kronor, Ingrid.
 Du la niohundra på den där tröjan i torsdags.
 
 4
-00:00:10,708 --> 00:00:12,167
+00:00:10,500 --> 00:00:12,042
 Det var en investering.
 
 5
-00:00:12,375 --> 00:00:13,708
+00:00:12,792 --> 00:00:13,958
 Det här är en princip.
 

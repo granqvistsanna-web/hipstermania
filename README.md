@@ -2,9 +2,13 @@
 
 ## Aktuellt rörelseprov · 4A
 
-[Burkarna, 20 sekunder](produktion/04/4a/Burkarna.mp4) · [Före och efter i halv fart](produktion/04/4a/Fore-efter.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
+[Burkarna, 21,4 sekunder](produktion/04/4a/Burkarna.mp4) · [Tidigare glasögonprov i halv fart](produktion/04/4a/Fore-efter.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
 
 Öppningen har en egen klippning i 1080p. Välj **Dubbelkollen** för att följa Emmas glasögon när hon vänder sig. I **Två burkar** kan du följa överlämningen. Slå av och på **Tonad kontur**, **Varmt kantljus** och **Dämpad bakgrund** för att jämföra på samma ruta.
+
+I **Skålen** möts burkarna på ruta 479. Scen 4A har två nya Emma-tagningar och Slotts på burkarna. Vid nästa helfilmsklippning behöver även vaktens replik och de senare burkarna byta från Mariestads till Slotts.
+
+[Arbetsbeskrivning för nästa session](produktion/04/4a/NY-SESSION.md) · [Pustervik i kvällsljus](referenser/Pustervik-kvall.png)
 
 ## Hela filmen · Arbetskopior av manus 4
 

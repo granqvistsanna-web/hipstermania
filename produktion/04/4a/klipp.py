@@ -1,5 +1,5 @@
-"""A separate cut of Burkarna. Keep all four original reads intact."""
-import numpy as np, wave,json,os
+"""A separate cut of Burkarna. Ingrid from v4, local takes for Emma."""
+import numpy as np, wave,json,os,re
 from pathlib import Path
 os.chdir(Path(__file__).parent)
 def read(file):
@@ -15,7 +15,7 @@ def fade(x,n=200):
 take=json.loads(Path('../v4/tider.json').read_text())
 cues=json.loads(Path('../v4/repliker.json').read_text())[:4]
 v=take['voices'][:4]
-total=476
+total=514
 mix=np.zeros(smp(total))
 def add(f,x):
  start=smp(f)
@@ -26,17 +26,36 @@ for n in range(0,len(mix),len(room)-44100):
  x=room[:len(mix)-n].copy()
  fade(x,min(len(x)//2,22050))
  mix[n:n+len(x)]+=x
-mix*=np.interp(np.arange(len(mix)),[smp(i) for i in [0,48,69,219,234,258,278,318,336,396,416,436,451,476]],[1.45,1.3,1,1,.6,.54,1,.9,.72,.92,.6,.62,1.18,.85])
+mix*=np.interp(np.arange(len(mix)),[smp(i) for i in [0,48,69,219,234,258,278,318,336,396,416,436,451,514]],[1.45,1.3,1,1,.6,.54,1,.9,.72,.92,.6,.62,1.18,.85])
 subs=[]
-for cue,voice,start in zip(cues,v,[86,121,173,257]):
- x=read(cue['reuse']+'.wav' if cue['reuse'] else '../v4/roster/03.wav')
- x=fade(x[:smp(voice['end']-voice['f'])].copy())
- x*=min(.85/max(abs(x)),.11/(np.mean(x*x)**.5))
+for cue,voice,start in zip(cues,v,[86,119,173,244]):
+ n=cue['n']
+ if n in (2,4):
+  stem=f'roster/{n:02}'
+  data=json.loads(Path(stem+'.json').read_text())
+  text=''.join(data['characters'])
+  tags={i for m in re.finditer(r'\[[^]]+\]',text) for i in range(*m.span())}
+  chars=[[round(t*24),text[i].lower()] for i,t in enumerate(data['character_start_times_seconds']) if i not in tags]
+  frames=50 if n==2 else 95
+  x=fade(read(stem+'.wav')[:smp(frames)].copy(),480)
+  if n==4:
+   # Ride the whispered punch line up in the pause.
+   x*=np.interp(np.arange(len(x)),[smp(42),smp(58)],[1,1.93])
+  rms=np.array([np.mean(x[smp(i):smp(i+1)]**2)**.5 for i in range(frames)])
+  voice.update(f=start,end=start+frames,chars=chars,env=np.minimum(1,rms/np.percentile(rms,80)).round(2).tolist())
+  x*=min(.85/max(abs(x)),(.084 if n==2 else .098)/np.mean(x*x)**.5)
+  if n==4:
+   a,b=[start+t for t,ch in chars if ch=='d']
+   subs.extend([[a,a+37,'Det var en investering.'],[b,start+91,'Det här är en princip.']])
+  else:subs.append([start,voice['end'],cue['text']])
+ else:
+  x=read(cue['reuse']+'.wav' if cue['reuse'] else '../v4/roster/03.wav')
+  x=fade(x[:smp(voice['end']-voice['f'])].copy())
+  x*=min(.85/max(abs(x)),.11/(np.mean(x*x)**.5))
+  voice['end']+=start-voice['f'];voice['f']=start
+  subs.append([start,voice['end'],cue['text']])
  add(start,x)
  for i,g in [(0.8,.062),(1.4,.039),(1.98,.024)]:add(start+i,x*g)
- voice['end']+=start-voice['f'];voice['f']=start
- if cue['n']==4:subs.extend([[start,start+35,'Det var en investering.'],[start+40,voice['end'],'Det här är en princip.']])
- else:subs.append([start,voice['end'],cue['text']])
 rng=np.random.default_rng(744)
 def rustle(f,d,vol,bw=7):
  u=np.arange(smp(d))/44100
@@ -53,6 +72,19 @@ for f in [70,79]:bump(f,97,.033)
 for f in [143,342,360,394]:
  bump(f,722,.014);bump(f+.28,1320,.008);rustle(f,2.4,.004)
 add(415,read('../storyboard/burkar.wav')*1.1)
+# The two opened cans touch at frame 479. Damped aluminium and liquid.
+rustle(460,17,.005,27)
+rustle(483,20,.004,34)
+def contact(f,scale,gain):
+ u=np.arange(smp(9))/44100
+ hit=np.zeros_like(u)
+ for hz,level,decay in [(258,.41,53),(501,.35,54),(937,.26,46),(1760,.19,57),(2974,.17,78),(4597,.11,103)]:
+  hit+=level*np.sin(2*np.pi*hz*scale*u)*np.exp(-u*decay)
+ hit+=rng.normal(0,.4,len(u))*np.exp(-u*280)
+ add(f,fade(hit*gain,22))
+contact(479,1,.25)
+contact(479.075,1.09,.17)
+bump(479.42,144,.052)
 fade(mix,6000)
 with wave.open('mix.wav','wb') as f:
  f.setparams((1,2,44100,0,'NONE','NONE'))
