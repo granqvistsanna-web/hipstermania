@@ -315,12 +315,31 @@ const ensemble=(()=>{
    return
   }
   S(-b*13,0)
-  path('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L-35 -31Z','skin')
-  path('M-16 -94L-8 -82 -34 -34 -36 -48Z','skin')
-  path('M-34 -73L-7 -74 -3 -31 -39 -29 -40 -59Z','skin')
-  const nx=-15-63*b
-  path('M-14 -81L'+nx+' -22L-16 -25 8 -58Z','skin')
-  if(b>.38)line('M-28 -61L'+(nx+12)+' -34','#ffe2b7',.76)
+  // The far lid and nose share one projection. Clip the far eye at
+  // the bridge instead of painting a second line over the sclera.
+  const farWidth=28-11*b, farX=-7*b-(19-2*b)
+  const bridge=farX+19*farWidth/40
+  const turn=Math.sin(Math.min(b*1.17,1)*pi/2)
+  const tip=-8*b-46*turn
+  if(options.ingridProfile){
+   const cheek=-33+9*turn
+   path('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L'+
+    cheek+' -24Q-38 -36 -37 -65Z','skin')
+   path('M'+bridge+' -59L'+tip+' -20L'+cheek+' -24L-7 -31Z','skin')
+   const edge=u=>mix(bridge,tip,u)+' '+mix(-59,-20,u)
+   const rim=c.createLinearGradient(bridge,-59,tip,-20)
+   rim.addColorStop(0,'#ffe2b7')
+   rim.addColorStop(.51,'#ffe2b7')
+   rim.addColorStop(.87,'#ffe2b700')
+   line('M'+edge(.09)+'L'+edge(.87),rim,.74,'butt')
+  }else{
+   path('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L-35 -31Z','skin')
+   path('M-16 -94L-8 -82 -34 -34 -36 -48Z','skin')
+   path('M-34 -73L-7 -74 -3 -31 -39 -29 -40 -59Z','skin')
+   const nx=-15-63*b
+   path('M-14 -81L'+nx+' -22L-16 -25 8 -58Z','skin')
+   if(b>.38)line('M-28 -61L'+(nx+12)+' -34','#ffe2b7',.76)
+  }
   O(33+6*b,-42,13.4,16,'skin',26)
   for(let j=0;j<(dir===1?2:1);j++){
    const h=new Path2D()
@@ -328,9 +347,15 @@ const ensemble=(()=>{
    line(h,'#ffe9bd',2.45)
   }
   for(const d of [-1,1]){
-   const w=d===-1?28-11*b:30
+   const w=d===-1?farWidth:30
+   const far=options.ingridProfile&&d===-1
+   if(far){
+    S()
+    c.clip(P('M-80 -95H4V-61L'+bridge+' -59L'+tip+' -20H-80Z'))
+   }
    S(-7*b+d*(19-2*b),-60-d*1.2,-2)
    lid({...p,look:dir*p.look},d,w,true);R()
+   if(far)R()
   }
   S(-b*8,-14,0,dir,1);lips(p,0,0,.92,3*y);R()
   R()

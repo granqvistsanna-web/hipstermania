@@ -1,6 +1,8 @@
 # Toalettkön · Fortsättningen
 
-[Tråkigt att du känner så](4B-03.mp4) · [Från skålen till slutet av 4B-03](Toalettkon-4B-03.mp4) · [På eventet](4B-02.mp4) · [Tidigare sekvens till 4B-02](Toalettkon-4B-02.mp4) · [Tidigare prov av Vems?](Toalettkon-4B.mp4) · [Riggstudio](Riggstudio.html) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[Det jättelånga](4B-04.mp4) · [Från skålen till slutet av 4B-04](Toalettkon-4B-04.mp4) · [Riggstudio](Riggstudio.html) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+
+[Tråkigt att du känner så](4B-03.mp4) · [Tidigare sekvens till 4B-03](Toalettkon-4B-03.mp4) · [På eventet](4B-02.mp4) · [Tidigare sekvens till 4B-02](Toalettkon-4B-02.mp4) · [Tidigare prov av Vems?](Toalettkon-4B.mp4)
 
 ## 4B-01 · Vems? · K380–458
 
@@ -20,6 +22,14 @@ K683 är provruta 315 i det längre provet, ruta 224 i delprovet och filmruta 81
 
 K776 motsvarar delprovruta 92, sekvensruta 408 och filmruta 910 utan intro. Båda har stängd mun och ögonkontakt. Tygkassen sitter kvar, glasögonen är raka och mudden är torr. De inre armarna vilar. Öppna Slotts i de yttre händerna med locken på [210, 249, −2.1°] och [408, 250, 2.1°]. Behåll kameran [1.61, 307, 98] vid K777. Utgå från takingIn och defending för hår och huvud, stillE och stillI för burkarna.
 
+## 4B-04 · Det jättelånga · K777–908
+
+[Visningsprov](4B-04.mp4) med 132 nya rutor. Emma släpper på garden efter ”båda dina”. Ingrid kastar en kort blick åt sidan och möter Emma igen vid K827. Emmas leende försvinner under ”jättelånga”. Ingrid håller huvudet stilla genom ”intersektionell analys”. Granskad i normalfart, halvfart och bild för bild, inklusive klippen vid K796 och K904. Inga kända kontakt- eller synkfel i provet.
+
+[Ingrids profil vid K776](Ingrid-profil.jpg) visar tidigare och ny teckning från vänster till höger. Näsryggen följer den inre ögonvrån och spetsen förkortas med huvudvridningen. Den nya 4B-sekvensen och studion använder samma korrigering genom alla delar. Äldre exporter är orörda.
+
+K908 är delprovruta 131, sekvensruta 540 och filmruta 1042 utan intro. Båda har ögonkontakt och stängd mun. Emma tar sats. De inre armarna vilar och de yttre händerna håller öppna Slotts med locken på [206, 249, −2.2°] och [407, 251, 2°]. Kassen sitter kvar, mudden är torr och glasögonen raka. Fortsätt från K909 i tvåbilden [1.12, 291, 188] med slutposerna i reassured, recalling, easeGrip och recallGrip.
+
 ## Skarven
 
 Provrutorna 0–11 är 4A-rutorna 502–513 utan sluttoning, med fortsatt leende, Ingrids blick mot locket och ny handledsteckning. Provruta 12 är K380. För slutklippningen ska dessa tolv rutor ersätta motsvarande slut i 4A. Vid rendering från lager kan greppet fasas in redan under returen från skålen från 4A-ruta 492. Lägg inte till tolv extra rutor. Sista halva sekunden av 4A-mixen övergår till korridorljud. Från K380 är ljudet hämtat direkt ur kortversionens mix. Nästa pass läggs till före AAC-kodning för obruten rumston.
@@ -37,4 +47,4 @@ python3 produktion/04/fortsattning/kontroll.py
 python3 produktion/04/fortsattning/delprov.py
 ```
 
-Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Pausen före citatet** för att granska blickarna eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.
+Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Sidoblicken** eller **Emmas reaktion** för att granska blickarna eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.

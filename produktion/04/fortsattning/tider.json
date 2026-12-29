@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-03.mp4",
-  "total": 409,
+  "exportName": "Toalettkon-4B-04.mp4",
+  "total": 541,
   "sourceStart": 368,
   "voices": [],
   "subs": [
@@ -38,13 +38,28 @@
       346,
       405,
       "Du gillade ”Tråkigt att du känner så”."
+    ],
+    [
+      409,
+      444,
+      "Jag gillade båda dina."
+    ],
+    [
+      444,
+      499,
+      "Även det jättelånga om att du saknade"
+    ],
+    [
+      499,
+      536,
+      "en intersektionell analys."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      409
+      541
     ],
     [
       "4B-01 · Vems?",
@@ -60,6 +75,11 @@
       "4B-03 · Tråkigt att du känner så",
       316,
       409
+    ],
+    [
+      "4B-04 · Det jättelånga",
+      409,
+      541
     ]
   ]
 }
