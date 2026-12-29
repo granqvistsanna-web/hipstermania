@@ -13,6 +13,7 @@ streams = json.loads(subprocess.check_output([
 video, sound, text = streams
 assert (video['width'],video['height'],video['r_frame_rate']) == (1920,1080,'24/1')
 assert int(video['nb_frames']) == data['total']
+assert float(video['start_time']) == float(sound['start_time']) == 0
 assert sound['tags']['language'] == text['tags']['language'] == 'swe'
 assert text['codec_name'] == 'mov_text' and not text['disposition']['forced']
 assert abs(float(sound['duration'])-data['total']/24) < .001
