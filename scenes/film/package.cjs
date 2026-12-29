@@ -5,7 +5,8 @@ const {execFileSync}=require('node:child_process')
 const {pathToFileURL}=require('node:url')
 const local=file=>path.resolve(__dirname,file)
 const read=file=>fs.readFileSync(local(file),'utf8')
-const root=local('../../produktion/04')
+const second=process.argv.includes('--v2')
+const root=local('../../produktion/04'+(second?'/v2':''))
 ;(async()=>{
  const b=await chromium.launch({args:['--allow-file-access-from-files']})
  try{
@@ -26,8 +27,9 @@ const root=local('../../produktion/04')
     frames.forEach((v,n)=>{result[n]=v.toDataURL('image/webp',.97)})
     return result
   })
-  const mp3=execFileSync('ffmpeg',['-v','error','-i',root+'/storyboard/mix.wav','-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})
-  const js=['../4b/arm.js','../4b/rig.js','../4b/take.js','cuts.js','layers.js','acting.js','set.js','ensemble.js','film.js'].map(read).join('\n;\n')
+  const mp3=execFileSync('ffmpeg',['-v','error','-i',root+(second?'/mix.wav':'/storyboard/mix.wav'),'-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})
+  let js=['../4b/arm.js','../4b/rig.js','../4b/take.js','cuts.js','layers.js','acting.js','set.js','ensemble.js','film.js'].map(read).join('\n;\n')
+  if(second)js+='\n;Object.assign(movie,'+fs.readFileSync(root+'/tider.json','utf8')+');\n'+read('v2.js')
   const template=read('inspector.html')
   const dest=root+'/Riggstudio.html'
   fs.writeFileSync(dest,template.replace('<!--RIG-->',()=>'<script>window.studio=true;\n'+js+'\n;const images='+JSON.stringify(images)+'</script>').replace('AUDIO_SOURCE',()=> 'data:audio/mpeg;base64,'+mp3.toString('base64')))

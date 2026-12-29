@@ -31,7 +31,16 @@ aside p,footer{font-size:13px;color:#684e4b}aside .row{margin-top:16px}footer{ma
 <!--RIG-->
 <script>
 const $=id=>document.getElementById(id)
-const clips=[
+const clips=window.revision?[
+ ['Hela filmen',0,movie.total],['Ingrid skymmer kassen',38,122],['Burken byter hand',248,337],
+ ['Jag satt ju mellan er',381,599],['Socialliberal',599,725],['Skolan och tröjärmen',882,994],
+ ['Centralen',1221,1452],['Jag vill bli hämtad',1452,1611],['Nordstan och Lindex',1611,1968],
+ ['Vem hämtade dig?',2021,2264],['Två knackningar',2336,2380],['Tyst i båset',2452,2552],
+ ['Springan',2552,2634],['Pannan mot dörren',2634,2775],['Bara en gång',3038,3214],
+ ['Ölen och kortet',3344,3414],['Glasögonen',3414,3444],['Kortet lämnas tillbaka',3683,3733],
+ ['Vakten vänder sig',3817,3910],['Blicken på burkarna',3910,3959],['Vad konstigt',4041,4090],
+ ['Den här är min',4167,4230],['Jackorna också',4394,movie.total]
+]:[
  ['Hela filmen',0,movie.total],['Emma kollar kön',38,122],['Burken byter hand',248,337],
  ['Ingrid tar en klunk',381,481],['Socialliberal',625,761],['Centralen och bilen',1160,1509],
  ['Emma tar en klunk',1581,1636],['Första knackningen',1768,1824],['Emma knackar',1871,2187],
@@ -114,6 +123,7 @@ window.inspectorReady=(async()=>{
  }))
  actors.emma=Cels.make(actors.emmaImg,true)
  actors.ingrid=Cels.make(actors.ingridImg,false)
+ if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus 2'
  corridor.prep();preparePuppets()
  readyForPlayback=true;$('play').disabled=false;choose();paint(320)
 })().catch(err=>{$('info').textContent=err.message;throw err})

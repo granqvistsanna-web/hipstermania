@@ -100,7 +100,7 @@ const ensemble=(()=>{
  }
  function expression(t,name){
   let p=performanceAt(t,name)
-  if(t.f>=1341&&t.f<1509){
+  if(!t.revised&&t.f>=1341&&t.f<1509){
    const m=take.pose(t.f-1341)[name==='E'?'emma':'ingrid'].mouth
    p.form=m;p.amt=m==='-'?0:.88
   }else if(t.v?.who===name){
@@ -160,13 +160,13 @@ const ensemble=(()=>{
   if(p.dust)for(let j=0;j<22;j++)O(-23+(j%8)-4,-22-(j%8)*.6+rnd(j)*4,3,.8,'#5d34436e',-35)
   lips(p,7*y,-14,1.04,-6*y)
   R()
-  S(cx-y*1,-61,-4*y)
+  S(cx-y*1,-61-(p.slip||0)*6,-4*y+(p.slip||0)*13)
   line('M-4 0H5','tort',6)
   const d1=y>0?-1:1
   for(const d of [-d1,d1]){
    const dist=29-Math.max(0,d*y)*9
    S(d*dist,0)
-   if(d*y<0)line('M'+(d*23)+' -1l'+(d*(8+10*b))+' -1','tort',5,'butt')
+   if(d*y<0)line('M'+(d*23)+' -1l'+(d*(8+10*b))+' '+(-1-(p.slip||0)*11),'tort',5,'butt')
    specs(p,d,1-Math.max(0,d*y)*.47)
    R()
   }
@@ -285,6 +285,7 @@ const ensemble=(()=>{
    path('M-19 1L-12 16L-20 28Z',under)
    c.fillStyle=mat[e?'knit':v?'navy':'seam'];c.fillRect(-w*.86,len-13,w*1.72,24)
    if(e)for(let j=-2;j<=2;j++)line('M'+j*6.6+' '+(len-10)+'v18','shade',2,'butt')
+   if(e&&p.wet&&d===1)O(-3,len-4,14,9,'#330e1f99',-14)
    if(v)line('M-30 '+(len-14)+'h60','#0d1730',4,'butt')
   })
  }
@@ -296,6 +297,10 @@ const ensemble=(()=>{
   path(shape,'bone')
   S();c.clip(shape)
   path('M-22 35L23 10V36L-22 61Z','scarlet')
+  if(options.clock!==undefined){
+   S(-.5,35,-29)
+   c.textAlign='center';c.font='bold 6px Georgia';c.fillStyle='#ffebba';c.fillText('Mariestads',0,-2,34);R()
+  }
   path('M-21 6 Q-9 10 20 6V-2H-20Z','metal')
   path('M-20 1V75L-14 80V2Z','#77422e23')
   line('M-18 74Q0 81 18 74','#b6a08b',2.2);R()
@@ -375,6 +380,7 @@ const ensemble=(()=>{
   const w=[p.x+d*72,p.y+204];sleeve(p,d,w,-d,true)
  }
  function wall(f){
+  f=options.clock??f
   c.drawImage(actors.bg,0,0,640,360)
   if(options.concert!==false)corridor.stageLight(c,f)
  }
@@ -679,6 +685,7 @@ const politicsI=[
    [82,8,7,5,9,.48,-.28,1,1],[102,10,12,6,7,.37,-.46,1.5,1],[119,5,2,1,3,.62,.78,.2,-4],[176,1,1,0,-3,.64,.78,.35,1],[191,4,2,1,-3,.72,.86,.27,0],[202,3,3,1,-2,.67,.68,.4,0],[209,3,3,1,-1,.63,-.45,1.55,0],[222,0,10,1,8,.21,-.51,1.6,2],[238,0,8,1,4,.34,.64,.48,-2],[248,-4,0,-2,-1,.71,.83,.3,-1]
   ],[47,68,109,210,239],224,193)
   const r=pose(t,'I',[[36,0,2,1,1,-.69,-.68,.54,0],[80,-2,2,0,0,-.71,-.79,.89,0],[96,-14,0,-4,1,-.79,-.9,.27,2],[110,-11,2,-1,-3,-.73,-.84,.33,3],[176,-4,0,0,0,-.71,-.77,.39,0],[191,-7,2,-2,-3,-.84,-.8,.61,1],[204,-8,2,-2,-2,-.8,-.69,.95,-2],[217,-3,-2,1,2,-.68,-.91,.43,0],[239,-4,0,0,1,-.79,-.88,.53,1]], [63,117,185,225],453,176)
+  if(t.revised){const step=beat(f,50,91,188,240);r.x-=50*step;r.y-=Math.sin(step*pi)*6}
   layer('I');back(r,-1);back(r,1);body(r)
   layer('E');back(p,1);body(p)
   if(f>66){
@@ -723,6 +730,7 @@ const politicsI=[
   S(x,y,a);const card=new Path2D();card.roundRect(-32,-19,64,38,3)
   path(card,'scarlet');line(card,'#e5ad8f',.78)
   line('M-28 -8H28','#7c2022',4)
+  if(options.clock!==undefined){c.font='bold 11px Arial';c.fillStyle='#f9dfb1';c.fillText('ICA',-14,6)}
   line('M-17 19L-8 -8 3 -18M-23 8L24 13','#e69772',.57);R()
  }
  function cardPass(t){
@@ -746,6 +754,7 @@ const politicsI=[
   const f=t.f
   const p=pose(t,'E',[[3798,0,1,7,2,.88,.89,.45,1],[3810,19,3,14,2,.93,.95,.5,2],[3822,20,3,14,2,.91,.69,.32,4],[3843,18,4,13,3,.91,.69,.62,3],[3855,19,5,14,2,.94,.92,.6,3],[3872,17,5,14,4,.9,.82,.64,3],[3884,-5,2,7,-3,.45,-.58,.35,4],[3900,-4,4,8,-2,.41,-.81,.41,6]], [3802,3833,3874],436,199)
   p.dust=f>3872
+  if(t.revised){p.slip=beat(f,3807,3816,3870,3891);p.dust=false;p.x+=10}
   layer('E')
   body(p)
   drink(p,-1,[p.x-39,284,1,1],1)
@@ -813,10 +822,19 @@ const politicsI=[
   else if(chat)talk(t)
   else if(door)doorAction(t)
   else transfer(t,swap)
-  layer("queue");corridor.extra(c,t.f,-107,23,1)
+  layer("queue");corridor.extra(c,opt.clock??t.f,-107,23,1)
   if(f>=3931&&f<3949){layer("V");c.save();c.resetTransform();arrival(c,t);c.restore()}
   layer(null)
   R();return true
  }
- return {draw}
+ function direct(g,t,opt,act){
+  output=c=g;options=opt;pass=null;materials(g);S(0,0,0,c.canvas.width/W,c.canvas.height/H)
+  const [zoom,x,y]=t.cam
+  c.translate(x*(1-zoom),y*(1-zoom));c.scale(zoom,zoom)
+  layer('bg');wall(t.f)
+  act({layer,ctx:()=>c,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
+  if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}
+  layer(null);R()
+ }
+ return {draw,direct}
 })()

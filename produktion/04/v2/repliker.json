@@ -1,0 +1,422 @@
+[
+  {
+    "n": 1,
+    "scene": "4A",
+    "role": "Ingrid 1",
+    "text": "Vi kan väl bara köpa en?",
+    "reuse": "5"
+  },
+  {
+    "n": 2,
+    "scene": "4A",
+    "role": "Emma 1",
+    "text": "Sextiofyra kronor, Ingrid.",
+    "reuse": "7"
+  },
+  {
+    "n": 3,
+    "scene": "4A",
+    "role": "Ingrid 1",
+    "text": "Du köpte en tröja för niohundra i torsdags.",
+    "reuse": "9"
+  },
+  {
+    "n": 4,
+    "scene": "4A",
+    "role": "Emma 1",
+    "text": "Det var en investering. Det här är en princip.",
+    "reuse": "11"
+  },
+  {
+    "n": 5,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Hörde du vad Majas kille sa när jag frågade varför han röstar på Folkpartiet?",
+    "reuse": null
+  },
+  {
+    "n": 6,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Att han gillar satsningar på skolan.",
+    "reuse": null
+  },
+  {
+    "n": 7,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Ja.",
+    "reuse": null
+  },
+  {
+    "n": 8,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag satt ju mellan er.",
+    "reuse": null
+  },
+  {
+    "n": 9,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Och sen satt han där och bara ”jag är socialliberal”.",
+    "reuse": null
+  },
+  {
+    "n": 10,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Alltså förlåt, men då får man fan raka av sig skägget. Jag satt ju och höll med honom i en halvtimme innan jag fattade.",
+    "reuse": null
+  },
+  {
+    "n": 11,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Om vadå?",
+    "reuse": null
+  },
+  {
+    "n": 12,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Skolan.",
+    "reuse": null
+  },
+  {
+    "n": 13,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Och Maja röstade på Fi i EU-valet. Hur ligger dom ens med varann?",
+    "reuse": null
+  },
+  {
+    "n": 14,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Dom ligger säkert jättebra med varann. Det är det som är så sjukt.",
+    "reuse": null
+  },
+  {
+    "n": 15,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Vet du att han hämtade henne på Centralen i söndags? Hon hade sagt typ tre gånger att han inte behövde. Och så klev hon av och där stod han.",
+    "reuse": null
+  },
+  {
+    "n": 16,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Mm.",
+    "reuse": null
+  },
+  {
+    "n": 17,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Jag vill så jävla gärna bli hämtad nån gång.",
+    "reuse": null
+  },
+  {
+    "n": 18,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag hämtade ju dig i augusti.",
+    "reuse": null
+  },
+  {
+    "n": 19,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Du skulle ju ändå in till Nordstan och köpa en bh.",
+    "reuse": null
+  },
+  {
+    "n": 20,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Nej.",
+    "reuse": null
+  },
+  {
+    "n": 21,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Jo, på Lindex. Jag var ju med.",
+    "reuse": null
+  },
+  {
+    "n": 22,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag sa ju så för att du skulle låta mig komma.",
+    "reuse": null
+  },
+  {
+    "n": 23,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Men du köpte ju en bh.",
+    "reuse": null
+  },
+  {
+    "n": 24,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Ja, vad skulle jag göra? Du följde ju med in.",
+    "reuse": null
+  },
+  {
+    "n": 25,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Alltså jag vill ju kunna komma till jobbet på måndag och säga att jag blev hämtad.",
+    "reuse": null
+  },
+  {
+    "n": 26,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Det kan du la göra?",
+    "reuse": null
+  },
+  {
+    "n": 27,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Ja, men då frågar dom ju av vem.",
+    "reuse": null
+  },
+  {
+    "n": 28,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Har den där varit låst hela tiden?",
+    "reuse": "43"
+  },
+  {
+    "n": 29,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hallå? Det är kö.",
+    "reuse": "45"
+  },
+  {
+    "n": 30,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hur lång tid tar det att dra en lina?",
+    "reuse": "48"
+  },
+  {
+    "n": 31,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Du. Det är ju helt tyst här inne.",
+    "reuse": null
+  },
+  {
+    "n": 32,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Tänk om hon har svimmat?",
+    "reuse": null
+  },
+  {
+    "n": 33,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hej. Vi är inte arga. Vi vill bara veta att du lever.",
+    "reuse": "61"
+  },
+  {
+    "n": 34,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "Vad händer?",
+    "reuse": "64"
+  },
+  {
+    "n": 35,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Hon svarar inte. Du som var där inne, hörde du nåt?",
+    "reuse": null
+  },
+  {
+    "n": 36,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "Det dunkade till i väggen förut. Var inte det ni?",
+    "reuse": null
+  },
+  {
+    "n": 37,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Nej.",
+    "reuse": null
+  },
+  {
+    "n": 38,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Om du hör mig, kan du knacka en gång då?",
+    "reuse": null
+  },
+  {
+    "n": 39,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Bara en gång.",
+    "reuse": null
+  },
+  {
+    "n": 40,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "VAKT! Vi behöver en vakt här inne!",
+    "reuse": null
+  },
+  {
+    "n": 41,
+    "scene": "4C",
+    "role": "Keps",
+    "text": "Vill ni testa med det här?",
+    "reuse": null
+  },
+  {
+    "n": 42,
+    "scene": "4C",
+    "role": "Kille 1",
+    "text": "Mer uppåt.",
+    "reuse": null
+  },
+  {
+    "n": 43,
+    "scene": "4C",
+    "role": "Kille 1",
+    "text": "Nej, andra hållet.",
+    "reuse": null
+  },
+  {
+    "n": 44,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Den är tom. Det är låset som har hakat upp sig.",
+    "reuse": null
+  },
+  {
+    "n": 45,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Är du säker?",
+    "reuse": null
+  },
+  {
+    "n": 46,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Ja, det var jag som stängde den.",
+    "reuse": null
+  },
+  {
+    "n": 47,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Vi trodde att nån hade svimmat.",
+    "reuse": null
+  },
+  {
+    "n": 48,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Det var bra att ni sa till.",
+    "reuse": null
+  },
+  {
+    "n": 49,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Var har ni fått ölen ifrån?",
+    "reuse": "94"
+  },
+  {
+    "n": 50,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "… Baren?",
+    "reuse": "97"
+  },
+  {
+    "n": 51,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Vi säljer inte Mariestads på burk.",
+    "reuse": "99"
+  },
+  {
+    "n": 52,
+    "scene": "4F",
+    "role": "Ingrid 1",
+    "text": "Vad konstigt.",
+    "reuse": null
+  },
+  {
+    "n": 53,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Du med glasögonen. Du får följa med mig.",
+    "reuse": null
+  },
+  {
+    "n": 54,
+    "scene": "4F",
+    "role": "Ingrid 1",
+    "text": "Den här är min.",
+    "reuse": null
+  },
+  {
+    "n": 55,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Men vi försökte ju hjälpa nån?",
+    "reuse": null
+  },
+  {
+    "n": 56,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Mm.",
+    "reuse": "109"
+  },
+  {
+    "n": 57,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Det hade ju faktiskt kunnat ligga en död människa där inne.",
+    "reuse": null
+  },
+  {
+    "n": 58,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Mm.",
+    "reuse": "113"
+  },
+  {
+    "n": 59,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Och då hade vi varit dom enda som gjorde nånting.",
+    "reuse": null
+  },
+  {
+    "n": 60,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Jackorna också.",
+    "reuse": "117"
+  }
+]

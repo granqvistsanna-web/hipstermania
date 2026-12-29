@@ -1,5 +1,11 @@
 # Hipstermania
 
+## Toalettkön · Manus 2
+
+[Se filmen](produktion/04/v2/Toalettkon-v2.mp4) · [Replikprov, 44 sekunder](produktion/04/v2/Replikprov-v2.mp4) · [Riggstudio](produktion/04/v2/Riggstudio.html) · [Bildmanus](produktion/04/v2/Bildmanus-v2.pdf) · [Regi och ljud](produktion/04/v2/README.md)
+
+## Första manuset
+
 [Toalettkön · Film i 2D](produktion/04/Toalettkon-2D.mp4) · [Jämför rörelserna](produktion/04/Toalettkon-jamforelse.mp4) · [Riggstudio](produktion/04/Riggstudio.html) · [Bildmanus](produktion/04/Toalettkon-2D-bildmanus.pdf) · [Regi och export](produktion/04/Plan.md)
 
 Öppna Riggstudio lokalt för att granska filmen med ljud och slå av och på bildlager. De exporterade filmerna sparas lokalt utanför Git. Jämförelseklippet använder också [den tidigare filmen](produktion/04/Hipstermania-Toalettkon.mp4).

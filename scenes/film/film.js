@@ -52,7 +52,8 @@ function display(f,text=false,options){
  const t=frameData(f)
  const {l,n,d}=t
  out.save()
- if(ensemble.draw(out,t,options)){}
+ if(window.revision)window.revision.display(f,options)
+ else if(ensemble.draw(out,t,options)){}
  else if(n===1||n===15)corridor.panorama(out,t)
  else if(f>=movie.insert&&f<movie.insert+168){
    take.draw(out,actors,f-movie.insert,{text:false,concert:c=>corridor.insert(c,f)})

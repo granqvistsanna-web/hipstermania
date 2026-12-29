@@ -9,9 +9,10 @@ const assert=require('node:assert/strict')
   const p=await b.newPage({viewport:{width:1180,height:790}})
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
-  await p.goto(pathToFileURL(path.resolve(__dirname,'../../produktion/04/Riggstudio.html')).href)
+  const second=process.argv.includes('--v2')
+  await p.goto(pathToFileURL(path.resolve(__dirname,'../../produktion/04/'+(second?'v2/':'')+'Riggstudio.html')).href)
   await p.evaluate(()=>window.inspectorReady)
-  if(process.argv[2])await p.screenshot({path:process.argv[2]})
+  if(process.argv[2]?.endsWith('.png'))await p.screenshot({path:process.argv[2]})
   const result=await p.evaluate(()=>{
    const pixels=()=>out.getImageData(0,0,stage.width,stage.height).data.reduce((s,x,i)=>s+(i%4===3&&x>0?1:0),0)
    let counts={}
@@ -22,12 +23,12 @@ const assert=require('node:assert/strict')
    }
    $('all').click()
    $('clip').value=0;choose()
-   const checkpoints=new Set(movie.clips.map(c=>c.f))
+   const checkpoints=new Set((window.revision?.beats||movie.clips).map(c=>c.f))
    for(let i=0;i<clips.length;i++){
     const [,a,b]=clips[i];checkpoints.add(a);checkpoints.add(b-1);checkpoints.add(Math.floor((a+b)/2))
    }
    for(const frame of checkpoints)paint(frame)
-   $('clip').value=18;choose();paint(4320)
+   $('clip').value=18;choose();paint(window.revision?3860:4320)
    counts.V=boxes.V.disabled
    $('clip').value=2;choose()
    return {counts,samples:checkpoints.size}

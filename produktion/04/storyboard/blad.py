@@ -1,6 +1,6 @@
 """Make the print storyboard from the actual film poses in the web player."""
 from pathlib import Path
-import subprocess,tempfile,os
+import subprocess,tempfile,os,sys
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as fonts
 from reportlab.pdfbase.ttfonts import TTFont
@@ -22,6 +22,13 @@ notes.extend([
  ('Lyssna','Emma lutar sig mot dörren med båda burkarna kvar i händerna. Låt det bli tyst innan hon pratar.'),
  ('Vakten kliver in','Den mörkblå axeln kommer från vänster. Jämför med bild 31 där hela gruppen har stannat upp.')
 ])
+v2='--v2' in sys.argv
+if v2:
+ rows=[row.split('|') for row in Path('../v2/regi.txt').read_text().splitlines()]
+ assert len(rows)==48
+ at=[int(row[0]) for row in rows]
+ notes=[row[1:] for row in rows]
+ titles=['Burkarna','Folkpartiet','Centralen','Av vem?','Dörren','Bara en gång','Kortet','Ölen']
 fontdir=Path('/System/Library/Fonts/Supplemental')
 for name,file in [('display','Georgia Bold'),('regular','Arial'),('bold','Arial Bold')]:
  fonts.registerFont(TTFont(name,str(fontdir/(file+'.ttf'))))
@@ -34,24 +41,25 @@ def label(x,y,string,size=10,font='regular',color=ink,right=False):
 def rule(y):
  c.setLineWidth(.65);c.setStrokeColor(HexColor(ink));c.line(31,y,609,y)
 with tempfile.TemporaryDirectory() as out:
- subprocess.run(['node','../../../scenes/film/proof.cjs',out,*map(str,at)],check=True)
- c=Canvas('../Toalettkon-2D-bildmanus.pdf',pagesize=(640,843),pageCompression=1)
+ subprocess.run(['node','../../../scenes/film/proof.cjs',out,*(['--v2'] if v2 else []),*map(str,at)],check=True)
+ c=Canvas('../v2/Bildmanus-v2.pdf' if v2 else '../Toalettkon-2D-bildmanus.pdf',pagesize=(640,843),pageCompression=1)
  c.setTitle('Hipstermania   /   Toalettkön   /   Bildmanus')
- for pg in range(7):
+ for pg in range(len(titles)):
   c.setFillColor(HexColor(paper));c.rect(0,0,640,843,fill=1,stroke=0)
-  label(31,811,'HIPSTERMANIA     /     TOALETTKÖN     /     2D',10,'bold',red)
-  label(609,811,'BILDMANUS     %02d   /   07'%(pg+1),9,'bold',red,True)
+  label(31,811,'HIPSTERMANIA     /     TOALETTKÖN     /     '+('MANUS 2' if v2 else '2D'),10,'bold',red)
+  label(609,811,'BILDMANUS     %02d   /   %02d'%(pg+1,len(titles)),9,'bold',red,True)
   label(30,777,titles[pg],26,'display')
   rule(764)
   for j in range(6):
    z=pg*6+j
    f=at[z]
    seq='4A' if f<381 else '4B' if f<1686 else '4C' if f<4332 else '4F'
+   if v2:seq='4A' if f<381 else '4B' if f<2264 else '4C' if f<3875 else '4F'
    t='%02d:%02d:%02d'%(f//1440,f//24%60,f%24)
    x,y=31+j%2*298,596-(j//2)*229
    c.drawImage(out+'/'+str(f)+'test.png',x,y,280,157.5)
    title,desc=notes[z]
-   label(x,y-17,('%02d'%(z+1) if pg<6 else chr(65+j)),10,'bold',red)
+   label(x,y-17,('%02d'%(z+1) if v2 or pg<6 else chr(65+j)),10,'bold',red)
    label(x+20,y-17,title,11,'display')
    label(x+280,y-17,seq+'    '+t,8.5,'bold',red,True)
    lines=simpleSplit(desc,'regular',9.6,277)
