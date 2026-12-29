@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toalettkön · Riggstudio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8eedc;color:#301921;font:15px/1.45 system-ui,sans-serif;--red:#982936}main{max-width:1410px;margin:auto;padding:2.4vw 4vw}header,.row,.under{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,h2{font:bold 12px system-ui;letter-spacing:1.55px;color:var(--red);text-transform:uppercase}h1{font:bold clamp(30px,4vw,53px)/1.1 Georgia,serif;margin:4px 0 0;letter-spacing:-.04em}
+header{margin-bottom:20px;align-items:end}select,button{background:transparent;color:inherit;font:600 14px system-ui;border:1px solid #aa9280;border-radius:6px;min-height:38px;padding:7px 12px;cursor:pointer}select{max-width:100%}button:enabled:hover,select:hover{background:#eddac0}button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+#play{background:var(--red);border-color:var(--red);color:white;min-width:106px}#play:hover{background:#77182a}canvas{display:block;width:100%;aspect-ratio:16/9;background:repeating-conic-gradient(#dbd4cc 0% 25%,#eae5dd 0% 50%) 0/24px 24px;border-radius:5px}
+.grid{display:grid;grid-template-columns:1fr 240px;gap:26px}input{accent-color:var(--red);cursor:pointer}#seek{display:block;margin:14px 0;width:100%}
+aside{border-top:2px solid #301921}fieldset{margin:0;border:0;padding:0}label{cursor:pointer;display:flex;align-items:center;gap:9px;font-weight:550;min-height:41px;border-bottom:1px solid #ccbba8}
+input[type=checkbox]{width:17px;height:17px;margin:0}label:has(:disabled){opacity:.42;cursor:default}
+.row{justify-content:flex-start;gap:7px}output{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+aside p,footer{font-size:13px;color:#684e4b}aside .row{margin-top:16px}footer{margin-top:24px;padding-top:14px;border-top:1px solid #b5a08a}#line{font:italic 20px/1.45 Georgia;margin:15px 0 0;min-height:30px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}main{padding:18px}button,select{padding:6px 9px}#play{min-width:84px}#line{font-size:17px}header{margin-bottom:12px}}
+</style></head>
+<body><main>
+<header><div><small>Hipstermania &nbsp; / &nbsp; Riggstudio &nbsp; 04</small><h1>Toalettkön</h1></div>
+<select id="clip" aria-label="Välj sekvens"></select></header>
+<div class="grid"><section><canvas width="1280" height="720" aria-label="Förhandsvisning av scenen"></canvas>
+<audio preload="auto" src="AUDIO_SOURCE"></audio>
+<input id="seek" type="range" min="0" value="0" aria-label="Bildruta">
+<div class="under"><div class="row"><button id="play" disabled>▶ Spela</button>
+<button id="prev" title="Föregående bildruta" aria-label="Föregående bildruta">←</button><button id="next" title="Nästa bildruta" aria-label="Nästa bildruta">→</button>
+<select id="speed" aria-label="Uppspelningshastighet"><option value="1">1 ×</option><option value=".5">½ ×</option><option value=".25">¼ ×</option></select>
+<button id="mute">Ljud på</button></div><output id="time">00:00:00</output></div>
+<p id="line"></p></section>
+<aside><h2>Bildlager</h2><fieldset id="layers"></fieldset>
+<div class="row"><button id="all">Visa alla</button><button id="save">Spara PNG</button></div>
+<p id="info" role="status">Läser in bildlagren …</p></aside></div>
+<footer>24 bilder per sekund &nbsp; · &nbsp; Mellanslag spelar eller pausar. Piltangenterna stegar en bildruta i taget. Valda avsnitt upprepas.</footer></main>
+<!--RIG-->
+<script>
+const $=id=>document.getElementById(id)
+const clips=[
+ ['Hela filmen',0,movie.total],['Emma kollar kön',38,122],['Burken byter hand',248,337],
+ ['Ingrid tar en klunk',381,481],['Socialliberal',625,761],['Centralen och bilen',1160,1509],
+ ['Emma tar en klunk',1581,1636],['Första knackningen',1768,1824],['Emma knackar',1871,2187],
+ ['Ingrid bankar',2267,2473],['Viskningen',2473,2836],['Pannan mot dörren',2836,2979],
+ ['Nyckeln',3404,3492],['Kortet byter hand',3554,3624],['Emma tar båda burkarna',3624,3689],
+ ['Örat mot dörren',3798,3899],['Kortet i springan',3899,3949],['Vaktens besked',3966,4135],
+ ['Vakten vänder sig',4196,4376],['Blicken på burkarna',4376,4420],['Emma stoppar Ingrid',4512,4569],['Jackorna också',4802,4943]]
+const names={E:'Emma',I:'Ingrid',V:'Vakten',prop:'Delad rekvisita',queue:'Kön',bg:'Bakgrund',concert:'Publik och scenljus'}
+const flags={},boxes={}
+let start=0,end=movie.total,f=0,raf=0,readyForPlayback=false
+const stamp=n=>[Math.floor(n/1440),Math.floor(n/24)%60,n%24].map(i=>String(i).padStart(2,'0')).join(':')
+clips.forEach(([name,a],i)=>$('clip').add(new Option(stamp(a).slice(0,5)+'   ·   '+name,i)))
+$('clip').value='2'
+for(const [id,title] of Object.entries(names)){
+ const label=document.createElement('label'),box=document.createElement('input')
+ box.type='checkbox';box.checked=true;box.id='layer-'+id;boxes[id]=box
+ label.append(box,title);$('layers').append(label)
+ box.onchange=()=>{flags[id]=box.checked;paint(f)}
+}
+function paint(frame){
+ if(!readyForPlayback)return
+ f=Math.max(start,Math.min(end-1,frame))
+ out.clearRect(0,0,stage.width,stage.height)
+ const active=new Set()
+ display(f,false,{...flags,active})
+ if(active.has('bg')&&flags.bg!==false)active.add('concert')
+ for(const [id,box] of Object.entries(boxes))box.disabled=!active.has(id)
+ $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
+ $('time').textContent=stamp(f)
+ $('seek').value=f
+ $('line').textContent=movie.subs.find(([a,b])=>a<=f&&f<b)?.[2]||''
+}
+function pause(){sound.pause();cancelAnimationFrame(raf);$('play').textContent='▶ Spela'}
+function choose(){
+ pause()
+ const [,a,b]=clips[+$('clip').value];start=a;end=b
+ $('seek').min=a;$('seek').max=b-1;paint(a)
+}
+function tick(){
+ if(sound.paused)return
+ const n=Math.floor(sound.currentTime*24)
+ if(n>=end){
+  if(start===0){pause();paint(end-1);return}
+  sound.currentTime=start/24;paint(start)
+ }else if(n!==f)paint(n)
+ raf=requestAnimationFrame(tick)
+}
+async function toggle(){
+ if(!readyForPlayback)return
+ if(!sound.paused){pause();return}
+ if(f===end-1)paint(start)
+ sound.currentTime=f/24
+ try{await sound.play();$('play').textContent='Ⅱ Pausa';tick()}
+ catch(err){pause();$('info').textContent=err.message}
+}
+sound.onended=()=>{pause();if(start>0){paint(start);toggle()}else paint(end-1)}
+$('clip').onchange=choose
+$('seek').oninput=()=>{pause();paint(+$('seek').value)}
+$('prev').onclick=()=>{pause();paint(f-1)}
+$('next').onclick=()=>{pause();paint(f+1)}
+$('mute').onclick=()=>{sound.muted=!sound.muted;$('mute').textContent=sound.muted?'Ljud av':'Ljud på'}
+$('speed').onchange=()=>{sound.playbackRate=+$('speed').value}
+$('play').onclick=toggle
+$('all').onclick=()=>{for(const [id,box] of Object.entries(boxes))flags[id]=box.checked=true;paint(f)}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=stage.toDataURL();link.download='Toalettkon-'+String(f).padStart(4,'0')+'.png';link.click()
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
+ const key={ArrowLeft:'prev',ArrowRight:'next',Space:'play'}[e.code]
+ if(key){e.preventDefault();$(key).click()}
+})
+window.inspectorReady=(async()=>{
+ actors={}
+ await Promise.all(Object.entries(images).map(async([key,data])=>{
+   const img=new Image();img.src=data;await img.decode()
+   if(isNaN(+key))actors[key]=img
+   else{const cel=surface();cel.getContext('2d').drawImage(img,0,0);frames[+key]=cel}
+ }))
+ actors.emma=Cels.make(actors.emmaImg,true)
+ actors.ingrid=Cels.make(actors.ingridImg,false)
+ corridor.prep();preparePuppets()
+ readyForPlayback=true;$('play').disabled=false;choose();paint(320)
+})().catch(err=>{$('info').textContent=err.message;throw err})
+</script></body></html>

@@ -19,7 +19,7 @@ const target=path.resolve(__dirname,'../../produktion/04')
     function picture(f){corridor.cleanPlate(out,f);return stage.toDataURL()}
     if(picture(0)!==picture(192)||picture(0)===picture(48))throw Error('Fel på bakgrundsslingan')
    })
-  const dest=plate?path.join(target,'Konsert-loop.mp4'):process.argv[2]||path.join(target,'Hipstermania-Toalettkon.mp4')
+  const dest=plate?path.join(target,'Konsert-loop.mp4'):process.argv[2]||path.join(target,'Toalettkon-2D.mp4')
   const tmp=dest+'.tmp.mp4'
   const child=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','pipe:0',
    ...(plate?['-an']:['-i','storyboard/mix.wav','-i','storyboard/Toalettkon.srt','-map','0:v','-map','1:a','-map','2:s']),'-c:v','libx264','-preset','fast',

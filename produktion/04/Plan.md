@@ -1,8 +1,18 @@
 # Hipstermania · Toalettkön
 
-[Film](Hipstermania-Toalettkon.mp4) · [Bildmanus](Toalettkon-storyboard.pdf) · [Rörlig bakgrund](Konsert-loop.mp4) · [Svensk text](storyboard/Toalettkon.srt) · [Manus](manus-original.txt)
+[2D-film](Toalettkon-2D.mp4) · [Jämförelse](Toalettkon-jamforelse.mp4) · [Riggstudio](Riggstudio.html) · [Bildmanus](Toalettkon-2D-bildmanus.pdf) · [Rörlig bakgrund](Konsert-loop.mp4) · [Svensk text](storyboard/Toalettkon.srt) · [Manus](Toalettkon-manus.docx)
 
 Filmen omfattar 4A, 4B, 4C och 4F i manusets ordning. Speltiden är 3 min 26 s. Bildmanuset visar 36 nyckelbilder. På sista sidan finns sex extra bilder för att granska klippen. Tidskoden under varje bild avser just den bildrutan, med 24 rutor per sekund.
+
+## Granska rörelser
+
+Den här versionen följer [originalmanuset](manus-original.txt) och de befintliga rösttagningarna. Jämförelseklippet visar den tidigare filmen till vänster och den nya till höger. Båda följer samma ljudspår.
+
+Öppna Riggstudio i en webbläsare. Välj ett av de 21 avsnitten för att upprepa en rörelse. Välj **Hela filmen** för att följa hela klippningen. Prova **Burken byter hand** i halv fart. Släck **Bakgrund** och **Kön** och stega med piltangenterna. Burken som byter hand ligger på lagret **Delad rekvisita**. Den andra följer Emma. **Spara PNG** ger en bild med genomskinlighet där lagren är avstängda.
+
+Riggarna för Emma, Ingrid och vakten har egna poser. Ögonen kan leda en vändning innan haka och överkropp följer. Vid överlämningar hamnar handflatorna bakom föremålet och fingrarna framför. Korridoren och dörren ligger i samma bakgrund. Publik och ljus kan pausas visuellt genom att stänga av deras lager.
+
+Vissa översikter, närbilder av föremål och bilder av biroller använder fortfarande tecknade poser med enklare delrörelser. I dessa bilder är lagerkontrollerna inaktiva. Ryggarna framför vakten är separata tecknade former. De har mindre rörelsefrihet än ansiktena framifrån.
 
 ## Regi
 
@@ -25,8 +35,8 @@ Utgå från [stilbladet](../../referenser/Hipstermania-stil-och-storyboard.png),
 1. Använd [översikten](../../backgrounds/04-bas.png) för rummets geografi, [tvåbilden](../../backgrounds/04-ko.png) för dialog och [dörren](../../backgrounds/04-dorr.png) för kontakten. Beskär lås, hjärta och handtag tillsammans. Den tecknade dörren finns i flera perspektiv.
 2. Lägg konsertlokalen bakom kaklet. Tre grupper av siluetter har olika rörelsetakt, tyngd och förskjutning mellan axlar och huvud. Ljuskäglan ändrar riktning och intensitet långsamt. Håll det röda spilljuset svagare än ansiktena. Filmens klocka styr rörelsen genom klippen. Den separata ljudlösa bakgrunden återkommer till startläget efter 192 rutor.
 3. Håll kön på ett eget plan där utsnittet tillåter det. Den gröna kepsen och de gula remmarna gör kön lätt att känna igen. I trängre utsnitt räcker det att se en del av skärmen. När vakten kliver fram skymmer han kön.
-4. Använd [dialogriggen](../../scenes/4b/index.html) för större kroppsrörelser med burkarna. I andra vinklar styrs bland annat huvud, hand, blick och mun separat inom valda tecknade poser. Sätt kontaktpunkten först vid knackning, dörrhandtag och kort. Låt axel och handled följa efter. Större rörelser mellan poser löses delvis med klipp.
-5. Kontrollera nästa version utan ljud för att upptäcka flyttade föremål. Lyssna sedan på pauserna och prova texten. Vid en längre omarbetning är händerna vid överlämningarna och vaktens helkroppsvändning de första momenten att ge fler mellanposer.
+4. Använd [2D-riggarna](../../scenes/film/ensemble.js) för blick, mun, huvud, kropp, armar och händer. Sätt kontaktpunkten först vid knackning och kort. Låt axel och handled följa efter. För dialogen om bilen hämtas tajmningen från [dialogprovet](../../scenes/4b/index.html).
+5. Kontrollera nästa version utan ljud för att upptäcka flyttade föremål. Lyssna sedan på pauserna och prova texten. Kontrollera särskilt övergångarna mellan de riggade bilderna och de tecknade birollerna.
 
 ## Ljud och källor
 
@@ -42,7 +52,9 @@ Använd Node med Playwright och Chromium, FFmpeg och Python med NumPy och Report
 python3 produktion/04/storyboard/klipp.py
 node scenes/film/render.cjs
 node scenes/film/render.cjs --loop
+node scenes/film/package.cjs
+node scenes/film/check-studio.cjs
 python3 produktion/04/storyboard/blad.py
 ```
 
-Ändra repliklängder och pauser i `storyboard/klipp.py`. Kontrollera även bildbytena i `scenes/film/film.js` vid ändrad klipplängd. Formerna för figurerna finns i `acting.js`, teckningslagren i `layers.js` och rum, publik och ljus i `set.js`. De sju råarken i `storyboard/bilder` är arbetsmaterial före korrigering av detaljerna. Använd PDF-filen för bildgranskning.
+Jämförelseklippet kan göras om med `node scenes/film/compare.cjs` när även den tidigare filmen ligger i samma mapp. Vid ändrat manus behöver repliklängder och pauser i `storyboard/klipp.py` följas av nya bildbyten i `scenes/film/film.js`, nya speltider i `ensemble.js` och motsvarande avsnitt i `inspector.html`. Tiderna anges i bildrutor från filmens början. De äldre poserna finns i `acting.js` och `layers.js` och rum, publik och ljus i `set.js`. De sju råarken i `storyboard/bilder` är arbetsmaterial före korrigering av detaljerna. Använd PDF-filen för bildgranskning.

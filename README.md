@@ -1,6 +1,8 @@
 # Hipstermania
 
-[Toalettkön · Film](produktion/04/Hipstermania-Toalettkon.mp4) · [Bildmanus](produktion/04/Toalettkon-storyboard.pdf) · [Konsertbakgrund](produktion/04/Konsert-loop.mp4) · [Regi och export](produktion/04/Plan.md)
+[Toalettkön · Film i 2D](produktion/04/Toalettkon-2D.mp4) · [Jämför rörelserna](produktion/04/Toalettkon-jamforelse.mp4) · [Riggstudio](produktion/04/Riggstudio.html) · [Bildmanus](produktion/04/Toalettkon-2D-bildmanus.pdf) · [Regi och export](produktion/04/Plan.md)
+
+Öppna Riggstudio lokalt för att granska filmen med ljud och slå av och på bildlager. De exporterade filmerna sparas lokalt utanför Git. Jämförelseklippet använder också [den tidigare filmen](produktion/04/Hipstermania-Toalettkon.mp4).
 
 ## Tidiga rörelseprov
 

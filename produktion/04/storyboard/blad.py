@@ -8,12 +8,12 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 here=Path(__file__).resolve().parent
 os.chdir(here)
-at=[20,51,96,144,332,349,408,675,778,961,1211,1375,1548,1603,1657,1712,1757,1790,1842,1875,2202,2331,2504,2893,3007,3184,3352,3444,3582,3740,3959,3990,4318,4384,4538,4902]
+at=[20,51,96,144,320,349,422,686,722,961,1211,1375,1548,1603,1657,1712,1757,1772,1842,1875,2202,2331,2504,2893,3007,3184,3352,3444,3582,3740,3959,4008,4325,4388,4552,4902]
 titles=['Två burkar','Folkpartiet','Kön rör sig','Ingen svarar','Räddningsförsöket','Jackorna också']
 notes=[row.split('|') for row in Path('regi.txt').read_text().splitlines()]
 assert len(at)==len(notes)==36
 titles.append('Kontinuitet')
-at.extend([53,1660,2228,3663,3813,3945])
+at.extend([396,1660,2228,3663,3813,3945])
 notes.extend([
  ('Ljus över publiken','Följ det röda ljuset över siluetterna. Varken kö eller publik ska börja om vid ett klipp.'),
  ('Tre bås','Längst till vänster sitter hjärtat under låset. Båset längst till höger öppnas. Kön flyttar sig sist.'),
@@ -35,11 +35,11 @@ def rule(y):
  c.setLineWidth(.65);c.setStrokeColor(HexColor(ink));c.line(31,y,609,y)
 with tempfile.TemporaryDirectory() as out:
  subprocess.run(['node','../../../scenes/film/proof.cjs',out,*map(str,at)],check=True)
- c=Canvas('../Toalettkon-storyboard.pdf',pagesize=(640,843),pageCompression=1)
+ c=Canvas('../Toalettkon-2D-bildmanus.pdf',pagesize=(640,843),pageCompression=1)
  c.setTitle('Hipstermania   /   Toalettkön   /   Bildmanus')
  for pg in range(7):
   c.setFillColor(HexColor(paper));c.rect(0,0,640,843,fill=1,stroke=0)
-  label(31,811,'HIPSTERMANIA     /     TOALETTKÖN',10,'bold',red)
+  label(31,811,'HIPSTERMANIA     /     TOALETTKÖN     /     2D',10,'bold',red)
   label(609,811,'BILDMANUS     %02d   /   07'%(pg+1),9,'bold',red,True)
   label(30,777,titles[pg],26,'display')
   rule(764)

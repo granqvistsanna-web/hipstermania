@@ -1,6 +1,6 @@
 const stage=document.querySelector('canvas'),out=stage.getContext('2d')
 const sound=document.querySelector('audio'),cc=document.getElementById('cc')
-const frames=[],src='../../produktion/04/storyboard/bilder/'
+const frames=[],src='../../produktion/04/storyboard/bilder/',puppets=[]
 let actors
 function surface(w=640,h=360){return Object.assign(document.createElement('canvas'),{width:w,height:h})}
 async function loadFilm(){
@@ -20,10 +20,12 @@ async function loadFilm(){
  }
  actors=await take.load();actors.wide=new Image();actors.wide.src='../../backgrounds/04-bas.png';await actors.wide.decode();corridor.prep()
 }
-window.ready=loadFilm().then(()=>{if(typeof setup==='function')setup()})
-const puppets=[]
-function setup(){
+function preparePuppets(){
  for(let n=1;n<=36;n++)puppets[n]=new Puppet(n)
+}
+if(!window.studio)window.ready=loadFilm().then(setup)
+function setup(){
+ preparePuppets()
  display(0)
  const draw=()=>display(Math.min(movie.total-1,Math.floor(sound.currentTime*24)),cc.checked)
  function tick(){draw();if(!sound.paused)requestAnimationFrame(tick)}
@@ -46,11 +48,12 @@ function frameData(f){
  if(n===33&&s.f<4400&&l>39)n=32
  return {n,l,f,d,begin:s.f,v,source:s.n}
 }
-function display(f,text=false){
+function display(f,text=false,options){
  const t=frameData(f)
  const {l,n,d}=t
  out.save()
- if(n===1||n===15)corridor.panorama(out,t)
+ if(ensemble.draw(out,t,options)){}
+ else if(n===1||n===15)corridor.panorama(out,t)
  else if(f>=movie.insert&&f<movie.insert+168){
    take.draw(out,actors,f-movie.insert,{text:false,concert:c=>corridor.insert(c,f)})
  }else{
@@ -91,7 +94,7 @@ function display(f,text=false){
    out.fillStyle='#fff4d8';out.fillText(s,640,661,1172);out.restore()
   }
  }
- if(f<7||movie.total-f<12){
+ if(!options&&(f<7||movie.total-f<12)){
    out.fillStyle='rgba(23,11,18,'+(f<7?1-f/7:1-(movie.total-f-1)/11)+')'
    out.fillRect(0,0,stage.width,stage.height)
  }

@@ -257,7 +257,8 @@ const corridor=(()=>{
   c.save();c.translate(30,0);gig(c,f,164,148,37,360,true);c.restore()
   wash(c,f,195,true);c.restore()
  }
- return {prep,front,behind,panorama,insert,cleanPlate}
+ function stageLight(c,f){c.save();c.translate(30,0);gig(c,f,164,148,37);c.restore();wash(c,f,195)}
+ return {prep,front,behind,panorama,insert,cleanPlate,stageLight,extra}
 })()
 
 // An insert between the first pry and the guard's arrival. Emma moves about
