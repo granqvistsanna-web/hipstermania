@@ -14,6 +14,13 @@ const full=process.argv.includes('--film')
   async function frame(n,file,opt={},wire=false){
    const image=await page.evaluate(([n,opt,wire])=>{
     const p=rig.draw(n,wire,1,opt)
+    if(p.both){
+      // Midpoints of the open eyelids in the original cels, independent of blinking.
+      const [emma,ingrid]=p.both
+      const e=emma.head.transformPoint({x:636,y:327})
+      const i=ingrid.head.transformPoint({x:521,y:423.5})
+      if(!(e.y-i.y>=25))throw Error('För liten höjdskillnad mellan Emma och Ingrid i ruta '+n)
+    }
     for(const a of p.both||[p]){
       if(!a.joints)continue
       const [s,e,w]=a.joints

@@ -52,7 +52,7 @@ function makeLead(img,emma,cloth){
     const expression={
       mouth:!talk?'-':/[ouåö]/.test(ch)?'o':/[ieyä]/.test(ch)?'e':'a',
       gaze:emma?.88-.85*beat(39,44,55,59):-.9+1.53*beat(26,30,87,93),
-      down:emma?-.38*stress:.49*sip,
+      down:emma?-.30-.38*stress:.32+.49*sip,
       blink:emma?blink(34,90,137):blink(12,86,115)
     }
     const lean=strength*(emma?1+2*ask+3*stress-2*wait:-2*answer+1*sip)
@@ -60,8 +60,11 @@ function makeLead(img,emma,cloth){
     const upperAngle=strength*(emma?3-10*ask-17*stress+4*wait:3-10*sip-8*answer)
     const foreAngle=strength*(emma?-22*ask-35*stress+4*wait:-35*sip-32*answer)
     const grip=strength*(emma?-5*ask+4*stress:-4*sip+4*answer)+(opt.roll||0)
-    const size=duo?.314:.336,x=duo?(emma?51:363):(emma?229:203)
-    const root=new DOMMatrix().translate(x,468-size*1370).scale(size).multiply(about([550,1300],lean))
+    // Both cels end at the waist. Frame Emma lower so their eyes and shoulders differ in height.
+    const [x,waist,size]=duo
+      ? (emma?[70,492,.292]:[349,466,.336])
+      : [emma?229:203,468,.336]
+    const root=new DOMMatrix().translate(x,waist-size*1370).scale(size).multiply(about([550,1300],lean))
     const head=root.multiply(about(neck,tilt))
     const joint=connect(root,shoulder,elbow,wrist,upperAngle,foreAngle,grip,opt.target,[[-28,17],[-58,26]])
     const {arm,sleeve,palm,up,fore:fa}=joint

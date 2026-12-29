@@ -42,4 +42,6 @@ Kör node build.cjs och sedan node check.cjs i projektmappen med Node 20 eller s
 
 [Emmas modellblad](sheets/01-Modell.png) visar fyra helfigurvyer och tre spelposer. Emma har mörk page, sköldpaddsmönstrade bågar, liten vinklad näsa och svarta Dr. Martens med gul söm. Tygkassen hänger på hennes högra axel.
 
+Emma är kortare än Ingrid även i kängorna. När de står bredvid varandra på samma plan ligger Emmas axlar och ögon lägre än Ingrids. Emma tittar lätt uppåt när de möter varandras blick.
+
 [Prova lederna med Ingrid](../../produktion/04/lager/Lagerstudio.html) · [Bildprompter](sheets/Prompt.md)
