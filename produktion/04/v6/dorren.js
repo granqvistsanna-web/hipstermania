@@ -1,14 +1,17 @@
 // Lokal ruta 0 är där killens replik tidigare började. Behåll källans
 // talklocka under replikerna och spela de nya rörelserna på lokal tid.
-window.dorren=(u,opt,t,{pinch,advice})=>{
+window.dorren=(u,opt,t,pinch)=>{
  const between=(a,b,c,d)=>ease(a,b,u)-ease(c,d,u)
+ const reaction=u>=581&&u<611
+ const advice=u>=78&&u<165
+ const reply=u>=165&&u<235
  const wide=u>=397
- const talking=u>=167&&u<215
+ const talking=u>=165&&u<223
  const turn=between(153,169,231,242)
  const flex=between(2,10,11,14)*.26+between(23,29,43,46)*.45+
    between(52,56,75,79)*.3+between(238,257,334,351)*.36+between(336,351,358,370)*.67
  const cam=wide?[1,320,180]:u<23?[2.8,588,224]:u<78?[1.5,585,160]:
-    u<165?[1,320,180]:u<235?[1.36,347,135]:u<263?[2.45,595,249]:
+    u<165?[1,320,180]:u<235?[1.18,190,145]:u<263?[2.45,595,249]:
     u<360?[1.72,570,194]:[1.23,418,171]
  const normal=opt.polish.perform
  opt.polish.perform=p=>{
@@ -16,24 +19,45 @@ window.dorren=(u,opt,t,{pinch,advice})=>{
   if(p.role!=='I')return
   p.squint=.35*turn+.17*flex
   p.lipTilt=-5*turn
-  // Tillfälliga munformer för Ingrids nya replik.
+  // Ingrid 1. Läppslut på b, m och p, sedan en paus före ett kort, rundat ”nu”.
   if(talking){
    const [h,w]=ensembleMouth(u)
    p.mouth=[h,w,w>7?.45:0,.14];p.jaw=h*.21
   }
  }
  function ensembleMouth(n){
-  const stops=[[167,1,7],[169,4,9],[171,0,6],[174,5,6],[176,1,6],[178,4,7],
-   [181,1,7],[183,4,9],[185,1,7],[187,3,8],[189,0,6],[191,6,8],[194,1,7],
-   [196,0,6],[198,4,9],[201,1,7],[204,3,8],[207,1,7],[210,4,5],[214,0,6]]
+  const stops=[[165,1,7],[167,4,9],[169,0,6],[170,3,7],[172,5,5],[174,2,7],
+   [176,4,8],[178,3,9],[180,1,7],[182,4,8],[184,3,9],[185,1,7],
+   [186,0,6],[187,0,6],[189,5.6,9],[192,3,8],[195,2,8],[198,1,8],
+   [200,0,6],[201,0,6],[203,4.7,9],[206,2,7],[208,3,8],[211,1,7],
+   [212,0,6],[214,0,6],[215,2,7],[217,5,4.5],[219,4,5],[221,1,5],[222,0,6]]
   const i=stops.findLastIndex(([f])=>f<=n),[a,h,w]=stops[i],[b,y,z]=stops[i+1]||stops[i]
   return a===b?[h,w]:[h+(y-h)*(n-a)/(b-a),w+(z-w)*(n-a)/(b-a)]
  }
  ensemble.direct(out,{...t,noQueue:true,cam},opt,r=>{
+  // Samma röstrutor som i Meshstudio. Korridoren och ljuset kommer från filmen.
+  if(advice||reaction){
+   r.layer('queue')
+   r.ctx().drawImage(jeans(advice?3787+u-78:4148+u-581),0,0,640,360)
+   return
+  }
   if(wide)return runUp(r)
-  if(u>=78&&u<235)advice(r)
+  if(reply){
+   r.layer('queue')
+   const boys=jeans(4148+Math.min(29,Math.floor((u-165)*.5)),(name,p)=>{
+    const duck=between(182,194,214,228)
+    if(name==='hide')return null
+    p.look=.83-.71*ease(211,218,u)
+    p.nod=4*duck+7*ease(214,221,u)
+    p.turn=-.12+.05*duck+.09*ease(212,224,u)
+    p.lift=22-35*ease(168,185,u)
+    p.blink=between(172,174,175,179)+between(216,218,219,223)
+    return [130,.92]
+   })
+   r.ctx().drawImage(boys,0,0,640,360)
+  }
   const {layer,body,back,drink,pose,track,plastic,blink}=r
-  const e=pose(t,'E',[[0,0,0,6,2,.81,.92,.3,2]],[],269,207)
+  const e=pose(t,'E',[[0,0,0,6,2,.81,.92,.3,2]],[],reply?286:269,207)
   const i=pose(t,'I',[[0,10,7,6,4,.9,.9,.95,-4]],[],421,172)
   const stop=between(28,31,43,47)
   e.bag=i.bag=false
@@ -55,9 +79,9 @@ window.dorren=(u,opt,t,{pinch,advice})=>{
    [231,544,213,-13,0],[244,544,213,-33,1],[250,544,213,-33,1],[258,544,213,-52,3],
    [335,544,208,-42,5],[343,544,202,-28,3],[351,544,201,-48,9],
    [354,516,219,-6,-3],[363,508,230,-9,-5],[396,501,224,-15,-6]])
-  i.x+=bend;i.y+=bend*.6;i.roll+=bend*.5
+  i.x+=bend+(reply?16:0);i.y+=bend*.6;i.roll+=bend*.5
   i.yaw-=1.73*turn;i.look-=1.9*between(148,153,227,233);i.down-=1.18*turn
-  i.angle+=-6*turn+6*between(187,192,196,200)
+  i.angle+=-6*turn+4*between(181,184,185,190)+8*between(213,217,219,225)
   i.roll-=8*turn;i.headX=i.yaw*3;i.drag-=5*between(155,164,166,176)
   const glance=between(358,372,384,394)
   i.yaw-=1.58*glance;i.look-=1.84*glance;i.down-=.68*glance;i.roll-=6*glance

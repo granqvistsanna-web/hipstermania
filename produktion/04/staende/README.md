@@ -1,5 +1,19 @@
 # Hipstermania i stående format
 
+## Manus 6
+
+[Helfilmen](Toalettkon-v6-9x16.mp4) · [Dörren](Dorren-9x16.mp4)
+
+Helfilmen har 5 285 rutor vid 24 b/s. Dörrens 819 rutor börjar på ruta 3 614. Båda använder svensk text i Helvetica Bold och kopierar ljudet från den [liggande versionen](../v6/README.md). Bygg först de liggande filmerna och använd sedan följande kommandon från projektroten.
+
+```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+node produktion/04/staende/render.cjs film --v6
+node produktion/04/staende/render.cjs film --dorren
+```
+
+## Manus 5
+
 [Toalettkön](Toalettkon-9x16.mp4) · [Sejdeln](Sejdeln-9x16.mp4)
 
 Båda filmerna är i 1080 × 1920 med 24 bilder per sekund. De använder respektive ljudmix i full längd. De svenska undertexterna ligger i bilden. Originalfilmerna har kvar sin valbara text.

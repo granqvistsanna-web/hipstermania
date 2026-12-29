@@ -2,7 +2,7 @@
 // Samma kamera för alla lager så att grepp och blicklinjer förblir synkade.
 window.mobil=(()=>{
  const shots=[
- [96,349,292,342],[137,228,184,309],[163,223,224,370],[181,424,213,332],
+ [96,349,292,342],[137,204,205,317],[163,223,224,370],[181,424,213,332],
  [229,218,180,422],[288,337,358,375],[328,429,210,326],[389,229,191,318],
  [460,218,225,373],[503,323,351,379],[572,279,87,257],[589,363,87,257],[614,327,363,378],
  [677,229,212,345],[800,443,206,337],[825,228,202,334],[940,340,355,375],
@@ -40,8 +40,18 @@ window.mobil=(()=>{
   }
   c.save();c.resetTransform();c.drawImage(grain,0,0,c.canvas.width,c.canvas.height);c.restore()
  }
- function rig(c,f){
-  const [,x,w,bottom]=shots.findLast(a=>a[0]<=f)
+ // Klockan för omtaget går även när en äldre replikbild hålls still.
+ const doorShots=[
+  [0,488,171,326],[23,406,347,378],[78,308,435,383],
+  [165,356,319,373],[235,498,154,320],[336,483,209,347],
+  [360,370,353,378],[397,357,390,398],[478,328,214,328],[581,308,435,383],[611,332,416,404]]
+ function framing(f,u){
+  const retake=u>=0&&(u<263||u>=336)
+  const shot=retake?doorShots.findLast(a=>a[0]<=u):shots.findLast(a=>a[0]<=f)
+  return shot
+ }
+ function rig(c,f,u){
+  const [,x,w,bottom]=framing(f,u)
   const k=c.canvas.width/w
   c.setTransform(k,0,0,k,c.canvas.width/2-k*x,c.canvas.height-k*bottom)
  }
@@ -95,7 +105,7 @@ window.mobil=(()=>{
   let lines,sz
   const words=str.split(' '),len=t=>c.measureText(t).width
   for(sz=62;sz>=42;sz--){
-   c.font='bold '+sz+'px Arial'
+   c.font='bold '+sz+'px Helvetica, sans-serif'
    if(len(str)<830){lines=[str];break}
    const opts=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')])
    const width=pair=>Math.max(...pair.map(len))
@@ -110,10 +120,10 @@ window.mobil=(()=>{
   })
   c.restore()
  }
- function caption(c,f,str){
+ function caption(c,f,str,u){
   if(!str)return
-  const [,,width,bottom]=shots.findLast(a=>a[0]<=f)
-  const high=width>=285?1920-(bottom+9)*1080/width:0
+  const [,,width,bottom]=framing(f,u)
+  const high=u>=336&&u<360?1590:u>=165&&u<235?558:width>=285?1920-(bottom+20)*1080/width:0
   text(c,str,f>=3397&&f<3489?420:high)
  }
  return {rig,wall,text,caption,texture}

@@ -86,7 +86,7 @@ window.revision=(()=>{
   if(f>=1648&&f<1800)k=Math.min(k,1465)
   return rig
  }
- const clips=[['Hela filmen',0,total],['Pustervik',0,96],['Dubbelkollen',96,163],
+ const clips=[['Hela filmen',0,total],['Pustervik',0,96],['Blicken över axeln',96,163],
   ['Remmen och trycket',154,328],['Investeringen',328,503],['Två grepp',488,572],
   ['Knäpp och skål',572,677],['Kommentaren',661,1063],['Ironin',1063,1411],
   ['Likes och klunken',1411,1648],['Mobilen',1630,1890],['Skägget',1890,2080],

@@ -7,9 +7,15 @@ const studio=dir+'/../fortsattning/polish/'+(short?'Ljusstudio':'Hojdstudio')+'.
 const mode=process.argv[2], frames=process.argv.slice(3).filter(s=>!s.startsWith('--')).map(Number)
 const read=file=>fs.readFileSync(file,'utf8')
 const timing=short?JSON.parse(read(dir+'/../4g/tider.json')):null
-const count=short?timing.total:5030
-const name=short?'Sejdeln':'Toalettkon'
-const captions=short?timing.subs:read(dir+'/../v5/Toalettkon-v5.srt').trim().split(/\r?\n\r?\n/).map(s=>{
+const excerpt=process.argv.includes('--dorren')
+const v6=excerpt||process.argv.includes('--v6')
+if(short&&v6)throw Error('Välj antingen Sejdeln eller manus 6')
+const door=v6?JSON.parse(read(dir+'/../v6/tider.json')):null
+const span=v6?door.end-door.start:0
+const count=short?timing.total:excerpt?span:v6?3614+span+5030-4178:5030
+const name=short?'Sejdeln':excerpt?'Dorren':v6?'Toalettkon-v6':'Toalettkon'
+const track=excerpt?'v6/Dorren':v6?'v6/Toalettkon-v6':'v5/Toalettkon-v5'
+const captions=short?timing.subs:read(dir+'/../'+track+'.srt').trim().split(/\r?\n\r?\n/).map(s=>{
  const [,times,...words]=s.split(/\r?\n/)
  return [...times.split(' --> ').map(t=>{
   const [h,m,s,ms]=t.split(/[:,]/).map(Number)
@@ -25,9 +31,13 @@ function edit(before,after){
 }
 // Injicera den stående kameran före bakgrundspasset, efter ordinarie zoom.
 // Ändringarna gäller bara för den här renderingen.
+if(v6){
+ edit('else late(opt)','else if(flags.omtag)dorren(flags.u,opt,frameData(k),pinch);else late(opt)')
+ edit('if(!after&&!close)advice(r)','')
+}
 if(!short){
 edit('function layer(id){',`function layer(id){
- if(id==='bg'&&options.mobile)mobil.rig(output,options.clock)
+ if(id==='bg'&&options.mobile)mobil.rig(output,options.clock,options.u)
  if(pass==='bg'&&options.mobile)mobil.wall(c,options.clock)`)
 edit('S(0,0,0,c.canvas.width/960)',`if(options.mobile)S(-290*c.canvas.width/420,0,0,c.canvas.width/420)
  else S(0,0,0,c.canvas.width/960)`)
@@ -61,7 +71,8 @@ async function setup(browser){
  await page.setContent(html,{timeout:120000})
  await page.evaluate(()=>window.inspectorReady)
  await page.addScriptTag({path:dir+'/mobil.js'})
- await page.evaluate(({preview,captions,timing})=>{
+ if(v6)await require('../v6/load-door.cjs')(page,mode==='prov')
+ await page.evaluate(({preview,captions,timing,door,excerpt,span})=>{
   stage.width=preview?432:1080;stage.height=preview?768:1920
   window.timing=timing
   window.cues=captions
@@ -70,12 +81,20 @@ async function setup(browser){
    const sub=cues.find(([a,b])=>f>=a&&f<b)?.[2]
    if(window.pubFilm)pubFilm(f,sub)
    else{
-    revision.display(f,{mobile:true})
-    mobil.caption(out,f,sub)
+    const local=excerpt?f:f-3614
+    let frame=f,u,omtag=false
+    if(door&&local>=0&&local<span){
+     u=local+door.start
+     const [start,src,play,take]=door.shots.findLast(row=>row[0]<=u)
+     frame=src+(play?u-start:0)
+     omtag=take
+    }else if(door&&local>=span)frame=4178+local-span
+    revision.display(frame,{mobile:true,u,omtag,contact:{}})
+    mobil.caption(out,frame,sub,u)
    }
    return stage.toDataURL('image/jpeg',.965).split(',')[1]
   }
- },{preview:mode==='prov',captions,timing})
+ },{preview:mode==='prov',captions,timing,door,excerpt,span})
  if(short)await page.addScriptTag({content:require('./pub.cjs')(read(root+'/scenes/film/sejdeln.js'))})
  return page
 }
@@ -91,12 +110,12 @@ async function run(){
    return
   }
   if(mode!=='film')throw Error('Välj prov eller film')
-  const sound=dir+(short?'/../4g/mix.wav':'/../v5/mix.wav')
+  const sound=v6?dir+'/../'+track+'.mp4':dir+(short?'/../4g/mix.wav':'/../v5/mix.wav')
   const tmp=here+'/mobil.mp4'
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','-','-i',sound,
    '-map','0:v','-map','1:a','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1',
    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','h264_videotoolbox','-b:v','11M',
-   '-c:a','aac','-b:a','192k','-metadata:s:a:0','language=swe','-movie_timescale','88200','-movflags','+faststart',tmp],{stdio:['pipe','ignore','inherit']})
+   ...(v6?['-c:a','copy']:['-c:a','aac','-b:a','192k']),'-metadata:s:a:0','language=swe','-movie_timescale','88200','-movflags','+faststart',tmp],{stdio:['pipe','ignore','inherit']})
   const done=once(ff,'exit')
   const pool=short?[p]:[p,...await Promise.all([setup(browser),setup(browser)])]
   try{

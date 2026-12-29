@@ -3319,13 +3319,15 @@ window.revision=(()=>{
   [153,1.09,343,145],[221,1.61,150,178],[292,1.03,318,214],
   [409,3.16,320,180],[451,1.14,311,146]
  ].map(([f,...cam])=>({f,cam}))
- const clips=[['Hela öppningen',0,514],['Dubbelkollen',0,67],['Tygkassen',67,153],['Tröjan',153,257],['Försvaret',257,332],['Två burkar',332,409],['Två knäpp',409,451],['Skålen',451,514],['Grepp om tygkanten',65,97],['Tyget släpper',312,345],['Överlämning',365,409],['Emmas ring',409,433],['Ingrids ring',421,446]]
+ const clips=[['Hela öppningen',0,514],['Blicken över axeln',0,67],['Tygkassen',67,153],['Tröjan',153,257],['Försvaret',257,332],['Två burkar',332,409],['Två knäpp',409,451],['Skålen',451,514],['Grepp om tygkanten',65,97],['Tyget släpper',312,345],['Överlämning',365,409],['Emmas ring',409,433],['Ingrids ring',421,446]]
  const emma=[
   [0,0,3,-2,3,.32,.5,.75,1],[7,2,2,-1,1,.43,-.94,.1,-2],[13,-4,-1,-3,-5,-.35,-.96,-.3,-4],
   [19,-12,-4,-6,-2,-.91,-.9,.16,-2],[26,-12,-3,-6,-1,-.9,-.85,.13,-2],
-  [29,-11,-3,-5,-2,-.83,.57,.65,0],[39,1,3,1,2,.56,.76,.95,0],
-  [42,3,3,2,1,.61,.8,.83,-1],[45,3,2,1,1,.54,-.99,-.1,-3],[51,-8,-3,-5,-5,-.88,-1,-.04,-4],
-  [56,-10,-3,-5,-4,-.92,-.98,0,-4],[60,-9,-2,-4,-3,-.88,.59,1.3,-2],[68,1,4,0,5,.25,.3,1.45,0],
+  // En enda blick över axeln. Håll riktningen genom klippet vid 41.
+  // Ögonen hittar kassen före hakan, sedan följer axlarna.
+  [34,-11,-3,-5,-2,-.87,-.91,.1,-3],[43,-10,-3,-5,-3,-.86,-.89,.12,-3],
+  [46,-10,-3,-5,-3,-.84,-.23,1.24,-2],[51,-8,-2,-4,-1,-.54,-.22,1.38,-1],
+  [58,-2,2,-1,4,.09,-.23,1.43,0],[62,0,3,0,5,.21,-.24,1.46,0],[68,1,4,0,5,.19,-.25,1.49,0],
   [79,1,11,1,11,.16,-.32,1.57,0],[93,-3,13,-1,9,.1,-.4,1.58,0],[103,-2,13,-1,10,.1,.79,.63,0],
   [114,4,5,3,2,.69,.83,-.2,-4],[120,6,2,4,1,.78,.85,0,-5],[130,8,0,4,-4,.79,.89,.06,-7],
   [144,2,4,1,3,.44,.28,1.25,-2],[152,8,2,4,-3,.72,.91,.26,-6],[161,13,-3,6,-5,.87,.96,-.25,-7],
@@ -3535,17 +3537,9 @@ window.revision=(()=>{
   const {f}=t
   const {layer,pose,body,back,sleeve,hold,can,track,beat,blink,K,S,R,O,line,path,mix,clamp,ctx}=r
   const c=()=>ctx(),rise=(a,b)=>ease(a,b,f)
-  const a=pose(t,'E',emma,[12,35,62,107,183,212,234,251,300,355,402,458,496],218,193)
+  const a=pose(t,'E',emma,[12,52,107,183,212,234,251,300,355,402,458,496],218,193)
   const b=pose(t,'I',ingrid,[26,76,121,160,220,287,374,443,485],458,174)
   a.bag=false
-  // Eyes snap to the queue before the turn. Carry the head through
-  // the frontal pose and let the fringe settle two frames later.
-  if(f>=35&&f<=75){
-   a.yaw=K(f,[35,.24,41,.63,44,.61,47,.34,50,-.29,54,-.84,57,-.92,60,-.89,64,-.42,68,.10,72,.19,75,.18])
-   a.headX=a.yaw*3
-   a.look=K(f,[35,.6,42,.78,45,-.95,57,-.88,60,.49,67,.37,75,-.24])
-   a.blink=blink(f,63)
-  }
   a.smile=-4*beat(f,193,206,244,251)+3*beat(f,452,462,466,478)
   b.smile=3.6*beat(f,201,216,250,265)-3*beat(f,89,102,111,118)
   const laugh=beat(f,243,247,250,258)
@@ -6294,7 +6288,7 @@ window.revision=(()=>{
   if(f>=1648&&f<1800)k=Math.min(k,1465)
   return rig
  }
- const clips=[['Hela filmen',0,total],['Pustervik',0,96],['Dubbelkollen',96,163],
+ const clips=[['Hela filmen',0,total],['Pustervik',0,96],['Blicken över axeln',96,163],
   ['Remmen och trycket',154,328],['Investeringen',328,503],['Två grepp',488,572],
   ['Knäpp och skål',572,677],['Kommentaren',661,1063],['Ironin',1063,1411],
   ['Likes och klunken',1411,1648],['Mobilen',1630,1890],['Skägget',1890,2080],

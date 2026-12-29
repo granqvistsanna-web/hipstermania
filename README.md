@@ -2,9 +2,13 @@
 
 ## Toalettkön · Manus 6 · Dörren
 
-[Se omtaget av 4C](produktion/04/v6/Dorren.mp4) · [Öppna i Word](produktion/04/Toalettkon-manus-v6.docx) · [Läs som text](produktion/04/v6/manus.txt) · [Klippning och ljud](produktion/04/v6/README.md)
+[Se helfilmen i 9:16](produktion/04/staende/Toalettkon-v6-9x16.mp4) · [Dörren i 9:16](produktion/04/staende/Dorren-9x16.mp4) · [Granskningsprompt](produktion/04/plan/Granska-hela-filmen.md)
 
-Ingrid hinner lirka med kortet innan killen lägger sig i. Vakten avbryter mitt i ansatsen. Ingrids nya replik visas i bild i väntan på en rösttagning.
+Emma tittar över axeln en gång innan hon öppnar kassen. Mobilfilmen har svensk text i Helvetica Bold. Den liggande filmens valbara textspår anger Helvetica.
+
+[Se omtaget av 4C](produktion/04/v6/Dorren.mp4) · [Se hela filmen](produktion/04/v6/Toalettkon-v6.mp4) · [Öppna i Word](produktion/04/Toalettkon-manus-v6.docx) · [Läs som text](produktion/04/v6/manus.txt) · [Klippning och ljud](produktion/04/v6/README.md)
+
+Ingrid hinner lirka med kortet innan killen lägger sig i. Vakten avbryter mitt i ansatsen. Ingrids nya replik hörs vid 00:14 i utdraget och 02:44,6 i helfilmen.
 
 ## Toalettkön · Film till manus 5
 

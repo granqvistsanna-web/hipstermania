@@ -153,24 +153,33 @@ function makeScene(images,lines,stage){
   if(!gl)throw Error('WebGL 2 behövs för att visa nätet.')
   const uniform=program(gl)
   const rigs=Object.fromEntries(Object.keys(actors).filter(key=>images[actors[key][0]]).map(key=>[key,prepare(key,images)]))
-  return function draw(f,wire=false,strength=1){
+  return function draw(f,wire=false,strength=1,blocking=null){
     const shot=shots.findIndex(([a,b])=>f>=a&&f<b)
     if(shot<0)throw Error('Okänd bildruta '+f)
     const t=f-shots[shot][0],s=(a,b)=>ease(a,b,t),beat=(a,b,c,d)=>s(a,b)-s(c,d)
     const line=lines.find(v=>v.f<=f&&f<v.end)||{chars:[],env:[],f}
-    ctx.clearRect(0,0,stage.width,stage.height);ctx.save();ctx.scale(stage.width/800,stage.height/450)
-    const zoom=[1.45,1.3,1.4,1.25,1.25,1.64,1.64][shot]
-    ctx.drawImage(images[5],-135,-55,800*zoom,450*zoom)
-    ctx.fillStyle='rgba(25,27,42,.49)';ctx.fillRect(0,0,800,450)
-    const light=ctx.createRadialGradient(40,105,5,40,105,540)
-    light.addColorStop(0,'rgba(200,43,43,'+(.34+.045*Math.sin(f/12))+')')
-    light.addColorStop(1,'rgba(133,23,53,0)')
-    ctx.fillStyle=light;ctx.fillRect(0,0,800,450)
-    ctx.restore()
+    ctx.clearRect(0,0,stage.width,stage.height)
+    // En scen kan ha sin egen korridor och lägga figurerna på ett eget lager.
+    if(images[5]){
+      ctx.save();ctx.scale(stage.width/800,stage.height/450)
+      const zoom=[1.45,1.3,1.4,1.25,1.25,1.64,1.64][shot]
+      ctx.drawImage(images[5],-135,-55,800*zoom,450*zoom)
+      ctx.fillStyle='rgba(25,27,42,.49)';ctx.fillRect(0,0,800,450)
+      const light=ctx.createRadialGradient(40,105,5,40,105,540)
+      light.addColorStop(0,'rgba(200,43,43,'+(.34+.045*Math.sin(f/12))+')')
+      light.addColorStop(1,'rgba(133,23,53,0)')
+      ctx.fillStyle=light;ctx.fillRect(0,0,800,450)
+      ctx.restore()
+    }
     gl.clear(gl.COLOR_BUFFER_BIT)
     let triangles=0
     function actor(name,x0,scale,pose){
       const r=rigs[name],p={turn:0,nod:0,lean:0,reach:0,lift:0,look:.45,blink:0,...pose}
+      if(blocking){
+        const placement=blocking(name,p)
+        if(!placement)return
+        ;[x0,scale]=placement
+      }
       for(const key of ['turn','nod','lean','reach','lift'])p[key]*=strength
       face(r,p,line,f)
       const points=new Float32Array(4*r.vertices.length)
