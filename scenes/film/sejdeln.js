@@ -659,6 +659,58 @@ window.sejdeln=(()=>{
   const footY=(305+plant*1.13-y)/s-19*lift
   return {footX,footY,lift}
  }
+ // Emma's street jacket. Keep the red knit visible between the two zip tapes.
+ const moss='#707553',fold='#444b38',welt='#93916a',brass='#dfb36c'
+ function jacket(p){
+  S(p.x,p.y,p.roll)
+  for(const d of [-1,1]){
+   S(0,0,0,d,1)
+   draw('M18 1L58 12Q79 19 78 73L81 198Q56 205 11 202L13 85Z',fold)
+   draw('M22 1L58 12Q79 17 78 73L80 195Q55 201 16 198L17 80Z',moss)
+   draw('M71 55L64 98 68 150 77 191 76 115ZM32 183L57 177 68 179Z','#30382966')
+   pen('M18 68L17 197M18 187Q44 190 77 186',welt,1.6)
+   pen('M15 72L14 199','#d2ad71',1.65)
+   // Slanted welt pocket, with a folded lip and a rivet at each end.
+   draw('M34 157L57 111 68 117 44 164Z',fold)
+   pen('M39 156L61 114',welt,6)
+   for(const [x,y] of [[40,154],[60,116]])ovalAt(x,y,1.6,1.6,brass)
+   draw('M19 0L45 14 49 51 20 40 14 91Z',fold)
+   draw('M18 2L41 6 46 43 23 32 15 73Z','#969365')
+   pen('M20 4L38 8 43 39 24 30','#d7bd827d',1.5)
+   ovalAt(36,29,3.8,3.8,fold);ovalAt(36,28,3.1,3.1,brass)
+   R()
+  }
+  draw('M13 180H18L19 195H12Z',brass)
+  pen('M15 189v3',fold,2)
+  R()
+ }
+ function jacketArm(r,p,d,wr,drawHand,depth,elbowOut){
+  // Use the same joint solution and hand origin as the indoor sleeve.
+  const {s,elbow,z,ez}=r.armPose({...p,free:{depth,elbowOut}},d,wr,true)
+  r.options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:true,ez})
+  r.bone(s,elbow,27,25,moss,len=>{
+   S(0,0,0,d,1)
+   draw('M-25 7L-10 '+(len*.68)+' -24 '+len+'Z',fold)
+   pen('M21 0L20 '+(len-9),welt,1.7)
+   pen('M-22 19Q0 24 23 18','#42463491',2)
+   R()
+  })
+  return ()=>{
+   const dx=wr[0]-elbow[0],dy=wr[1]-elbow[1]
+   const axis=Math.atan2(-dx,dy)*180/pi,end=Math.hypot(dx,dy)-6
+   S(...elbow,axis)
+   const sleeve='M-24 0Q-24 -24 -2 -24Q23 -24 25 0L20 '+end+'H-19Z'
+   pen(sleeve,'#20213188',3);draw(sleeve,moss)
+   draw('M-24 -1L-10 7 -19 6 -13 '+(end*.78)+' -20 '+end+'Z',fold)
+   pen('M18 -9L15 '+(end-12),welt,1.6)
+   S(0,end)
+   draw('M-20 -15Q0 -11 21 -15L19 0Q0 5 -19 0Z',fold)
+   pen('M-18 -12Q0 -8 19 -12M-18 -2Q0 2 18 -2',welt,1.3)
+   ovalAt(11,-6,2.7,2.7,brass)
+   S(0,0,-axis);drawHand(axis);R()
+   R();R()
+  }
+ }
  // The strap, wrist and both sewn tabs share a single pose. The cloth
  // picks up the weight transfer a little later than the shoulder.
  function totePose(r,p,f,phase){
@@ -667,20 +719,22 @@ window.sejdeln=(()=>{
   const tug=r.beat(f,91,101,108,128)-.14*r.beat(f,126,133,135,143)
   const tilt=p.roll*pi/180
   const shoulder=[-50*Math.cos(tilt)-13*Math.sin(tilt)+p.shoulders[-1][0],
-    14*Math.cos(tilt)-50*Math.sin(tilt)+.5*p.shoulders[-1][1]-1.5*lift]
+    9*Math.cos(tilt)-50*Math.sin(tilt)+.5*p.shoulders[-1][1]-1.5*lift]
   const x=-40+1.6*step+3*lift,y=65+Math.cos(2*phase-.6)-8*lift+1.2*settle
-  const bx=-102+3.1*lag+2*tug,by=151+2.4*Math.cos(phase*2-1.8)-6*tug
-  const turn=-3.2+3.3*lag+1.1*tug
+  // Keep the weight below the shoulder. The hem trails the grip on each step.
+  const scale=.82
+  const bx=-59+3*lag+2*tug,by=137+1.6*Math.cos(phase*2-1.8)-6*tug
+  const turn=-1.8+2.2*Math.sin(phase-1.96)+1.1*tug
   const a=turn*pi/180
-  const tab=d=>[bx+d*47*Math.cos(a)-6*Math.sin(a),by+d*47*Math.sin(a)+6*Math.cos(a)]
-  return {x,y,bx,by,turn,lag,lift,shoulder,tab,wr:[x-17,y+15]}
+  const tab=d=>[bx+scale*(d*47*Math.cos(a)-8*Math.sin(a)),by+scale*(d*47*Math.sin(a)+8*Math.cos(a))]
+  return {x,y,bx,by,turn,scale,lag,lift,shoulder,tab,wr:[x-17,y+15]}
  }
  function strap(r,s,back){
   const {x,y,shoulder:[sx,sy],tab}=s
   const [tx,ty]=tab(back?-1:1)
   let band
   if(back){
-   band='M'+sx+' '+sy+'C'+(sx-26)+' '+(sy+23)+' '+(tx+63)+' '+(ty-54)+' '+tx+' '+ty
+   band='M'+sx+' '+sy+'Q'+(sx-31)+' '+(sy+59)+' '+tx+' '+ty
   }else{
    // Thumb side behind the webbing. The four finger pads return in front.
    S(x,y)
@@ -688,8 +742,8 @@ window.sejdeln=(()=>{
    r.path('M-16 5Q-16 -5 -11 -10L-6 -17Q-1 -22 2 -17Q3 -15 0 -12L-1 -7L9 -10Q16 -10 14 -5L8 3L-9 12Z','skin')
    pen('M-11 -7L-6 -14','#ffb18a',1.25)
    R()
-   band='M'+(sx-12)+' '+(sy+7)+' Q'+(sx-9)+' '+(sy-2)+' '+sx+' '+(sy-2)+' C'+(sx+8)+' '+(sy-2)+' '+(x+4)+' '+(sy+8)+' '+x+' '+y+
-    ' C'+(x-3)+' '+(y+19)+' '+(tx+6)+' '+(ty-23)+' '+tx+' '+ty
+   band='M'+(sx-9)+' '+(sy+3)+' Q'+(sx-7)+' '+(sy-2)+' '+sx+' '+(sy-2)+' C'+(sx+8)+' '+(sy-2)+' '+(x+4)+' '+(sy+8)+' '+x+' '+y+
+    ' Q'+(x+6)+' '+(y+29)+' '+tx+' '+ty
    S(2.4,2.4);pen(band,'#260e1d7d',12);R()
   }
   r.line(band,'#735863',11.4,'butt')
@@ -697,19 +751,19 @@ window.sejdeln=(()=>{
   S(-3.2,0);pen(band,'#b69b8859',.85);R()
  }
  function tote(r,s){
-  S(s.bx,s.by,s.turn)
-  const sag=15+1.8*s.lag-1.6*s.lift
+  S(s.bx,s.by,s.turn,s.scale)
+  const sag=19+1.8*s.lag-1.6*s.lift
   const edge='M-63 1Q-9 '+sag+' 62 0'
-  const outline=edge+' Q60 24 65 67L67 126Q64 136 57 135L-54 138Q-69 136 -68 129L-65 76Z'
+  const outline=edge+' Q56 34 64 76L66 123Q65 133 55 134Q-4 143 -54 136Q-68 134 -66 122L-62 76Q-57 37 -63 1Z'
   S(3,3);draw(outline,'#160d2055');R()
   draw('M-63 1Q0 -9 62 0L42 34H-50Z','#13131d')
   pen('M-63 1Q0 -9 62 0','#4f4250',3)
   r.path(outline,'canvasBlack')
   S(2,7,0,.94,.92);revision.print(r,sag,.45,.12);R()
-  draw('M-59 8L-43 12 -52 69 -52 20 -64 94ZM53 11L48 59 59 26 64 109Z','#0a071882')
+  draw('M-59 8L-43 12 -52 69 -52 20 -62 94ZM53 11L48 59 59 26 64 109Z','#0a071882')
   draw('M-62 128L-44 97 -47 130L-18 134ZM61 131L42 110 50 131Z','#5745537a')
   pen(edge,'#564755',4);S(0,4);pen(edge,'#120f1b',1.8);R()
-  pen('M-60 12L-63 128Q-60 134 -53 132L55 130','#9f808267',1.4)
+  pen('M-59 12Q-56 52 -62 122Q-62 130 -53 131Q-4 138 55 129','#9f808267',1.4)
   // The spare handle doubles back into the opening, clear of the print.
   const loop='M-47 8 Q-46 -5 -37 2 Q'+(5*s.lag)+' 12 38 1 Q47 -4 47 7'
   S(1,3);pen(loop,'#080614a6',10);R()
@@ -791,14 +845,14 @@ window.sejdeln=(()=>{
   const bag=e?totePose(r,p,f,phase):null
   if(bag){
    strap(r,bag,true)
-   arms.push(arm(r,p,-1,bag.wr,axis=>carry(r,bag,axis),73,.61))
+   arms.push(jacketArm(r,p,-1,bag.wr,axis=>carry(r,bag,axis),73,.61))
    const wave=r.beat(f-lead,76,96,101,121)
    const swing=Math.cos(phase)*(1-wave)
    const wrist=[87+8*swing+9*wave-6*Math.sin(pi*wave),194+5*swing-116*wave]
    // Bring the elbow in before the wrist passes the belt line. Keeping
    // forearm length in projection avoids a sudden flip of the open hand.
    const pole=.65-1.05*wave-.49*Math.sin(pi*wave)
-   arms.push(arm(r,p,1,wrist,axis=>dismiss(r,axis,wave,f),78,pole))
+   arms.push(jacketArm(r,p,1,wrist,axis=>dismiss(r,axis,wave,f),78,pole))
   }else for(const d of [-1,1]){
    const swing=d*Math.cos(phase)
    arms.push(arm(r,p,d,[d*(87+8*swing),194+5*swing],()=>fingers(r,d,d*(90-8*swing)),76,1))
@@ -807,6 +861,7 @@ window.sejdeln=(()=>{
   c.clip(new Path2D('M-200 -200H200V202H-200Z'))
   r.body(p);R()
   if(bag){
+   jacket(p)
    strap(r,bag,false)
    tote(r,bag)
   }

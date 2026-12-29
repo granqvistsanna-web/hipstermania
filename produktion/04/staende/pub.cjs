@@ -14,7 +14,7 @@ module.exports = (source,lift=false) => {
  change('320-72*d','320-12*d')
  change('(e?184:448)','(e?215:425)')
  change('const z=1.56-.0024*(f-street)','const z=1.84-.0015*(f-street)')
- change('-97+(f-street)*.19',lift?'-227+(f-street)*.08':'-289+(f-street)*.08')
+ change('-97+(f-street)*.19','-289+(f-street)*.08')
  change("box(0,0,640,360,'#16153041')","box(0,-320,640,760,'#16153041')")
  change('ctx.fillRect(0,0,1920,1080)','ctx.fillRect(0,0,stage.width,stage.height)')
  if(lift){
@@ -67,10 +67,11 @@ module.exports = (source,lift=false) => {
   if(f>=black){box(0,0,w,h,'#000');return}
   const cam=[1,320,180]
   const overview=interior&&f<188
-  const width=window.lyft?(wide?194:interior?(overview?456:392):380):(wide?202:interior?410:386)
-  const bottom=window.lyft?(wide?390:interior?(overview?598:545):465):(wide?359:interior?491:399)
+  // Lämna plats för hela kassen vid höften i gångbilden.
+  const width=window.lyft?(wide?194:interior?(overview?456:392):440):(wide?202:interior?410:386)
+  const bottom=window.lyft?(wide?390:interior?(overview?598:545):510):(wide?359:interior?491:399)
   const zoom=w/width
-  const ox=w/2-(wide?338:320)*zoom,oy=h-bottom*zoom
+  const ox=w/2-(wide?338:window.lyft&&!interior?311:320)*zoom,oy=h-bottom*zoom
   S(ox,oy,0,zoom)
   if(interior)portraitRoom(f)
   else{
