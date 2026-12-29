@@ -247,7 +247,8 @@ window.revision=(()=>{
     const c=r.ctx();c.font='bold 4px Arial';c.fillStyle='#ffedb9';c.textAlign='center'
     c.fillText('FÖRSVARETS',0,-19,16);c.fillText('LÄPPBALSAM',0,-14,16)
    }
-   for(let j=3;j>=0;j--){
+   if(r.hands?.simple)r.hands.balm(beat(3555,3563,3570,3580))
+   else for(let j=3;j>=0;j--){
     const w=6-1.2*j-1.7*beat(3555+j,3563+j,3570,3580)
     if(r.hands){
      const close=beat(3555+j,3563+j,3570,3580)+.65*beat(3592+j,3597+j,3600,3607)
@@ -405,6 +406,10 @@ window.revision=(()=>{
    const pad=29+3*close
    if(r.hands){
     const push=beat(3784,3806,3810,3822)+beat(3836,3856,3862,3876)+beat(3966,3979,3981,3991)
+    if(r.hands.simple){
+     r.hands.thumb(close,push)
+     R();return
+    }
     const ty=-9-5*close,tx=pad+push*1.35
     const skin='M-5 7Q4 -4 10 -7L18 '+(ty-1)+'  '+(tx-3)+' '+(ty-4.8)+
      'Q'+(tx+4)+' '+(ty-5)+' '+(tx+4)+' '+ty+'Q'+(tx+4)+' '+(ty+4)+' '+tx+' '+(ty+4.5)+

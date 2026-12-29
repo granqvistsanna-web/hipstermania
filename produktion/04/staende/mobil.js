@@ -48,7 +48,7 @@ window.mobil=(()=>{
  function framing(f,u){
   const retake=u>=0&&(u<263||u>=336)
   const shot=retake?doorShots.findLast(a=>a[0]<=u):shots.findLast(a=>a[0]<=f)
-  return shot
+  return window.lyft?lyft.frame(shot,retake):shot
  }
  function rig(c,f,u){
   const [,x,w,bottom]=framing(f,u)
@@ -79,12 +79,15 @@ window.mobil=(()=>{
   for(const y of [-191,-177])line('M0 '+y+'q160 108 278 0q94 50 231 -6q89 88 220 0',3,'#140f1c')
   rect(-100,-8,840,14,'#170f1d');rect(-100,0,840,3,'#58383a')
   rect(-100,360,840,96,'#29202c')
+  if(window.lyft)lyft.floor(c)
   rect(-100,360,840,3,'#151322')
   const lamp=c.createRadialGradient(361,-79,8,361,-79,215)
   lamp.addColorStop(0,'#ff953c58');lamp.addColorStop(1,'#ff682200')
   rect(120,-310,490,320,lamp)
   // Bakbelyst emaljskylt, kedjor och skruvar.
-  c.translate(f<137||f>=2305&&f<2360?365:352,-86);c.rotate(-.021)
+  const top=c.getTransform().inverse().transformPoint({x:0,y:0}).y
+  const signY=window.lyft&&top<=-106?Math.min(-53,Math.max(-86,top+65)):-86
+  c.translate(f<137||f>=2305&&f<2360?365:352,signY);c.rotate(-.021)
   for(const x of [-60,60])rect(x,-220,2.7,208,'#17121d')
   function plaque(w,h,r,color){
    c.fillStyle=color;c.beginPath();c.roundRect(-w/2,-h/2,w,h,r);c.fill()
@@ -124,6 +127,7 @@ window.mobil=(()=>{
   if(!str)return
   const [,,width,bottom]=framing(f,u)
   const high=u>=336&&u<360?1590:u>=165&&u<235?558:width>=285?1920-(bottom+20)*1080/width:0
+  if(window.lyft&&bottom>=400&&width>=285)return text(c,str,1470)
   text(c,str,f>=3397&&f<3489?420:high)
  }
  return {rig,wall,text,caption,texture}

@@ -2,6 +2,8 @@
 
 ## Toalettkön · Manus 6 · Dörren
 
+[Se filmen med enklare händer i 16:9](produktion/04/v6/Toalettkon-v6-enkla.mp4) · [Jämför tolv gester i halvfart](produktion/04/v6/Hander-enkla-jamforelse.mp4)
+
 [Se helfilmen i 9:16](produktion/04/staende/Toalettkon-v6-9x16.mp4) · [Dörren i 9:16](produktion/04/staende/Dorren-9x16.mp4) · [Granskningsprompt](produktion/04/plan/Granska-hela-filmen.md)
 
 Emma tittar över axeln en gång innan hon öppnar kassen. Mobilfilmen har svensk text i Helvetica Bold. Den liggande filmens valbara textspår anger Helvetica.

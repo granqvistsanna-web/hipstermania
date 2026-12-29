@@ -1,5 +1,11 @@
 # Hipstermania i stående format
 
+## Mindre luft över Emma och Ingrid
+
+[Toalettkön, manus 6](Toalettkon-v6-lyft-9x16.mp4) · [Dörren](Dorren-lyft-9x16.mp4) · [Toalettkön, manus 5](Toalettkon-lyft-9x16.mp4) · [Sejdeln](Sejdeln-lyft-9x16.mp4)
+
+Lägg till `--lyft` i kommandona nedan för att placera Emma och Ingrid högre i bild när båda syns. I korridoren styr [lyft.js](lyft.js) utsnittet för varje tvåbild. På gatan och i puben styr [pub.cjs](pub.cjs) kameran. Versionerna sparas separat så att de tidigare filmerna finns kvar.
+
 ## Manus 6
 
 [Helfilmen](Toalettkon-v6-9x16.mp4) · [Dörren](Dorren-9x16.mp4)

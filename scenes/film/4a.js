@@ -466,6 +466,10 @@ window.revision=(()=>{
     if(!pinch)continue
     const wrap=rise(d<0?70:73,d<0?74:77)*(1-rise(d<0?324:325,d<0?328:329))
     S(d*(71+9*spread),dip*.18-3-4*(1-pinch),-d*13,-d*(.66+.34*wrap),.24+.76*wrap)
+    if(r.hands?.simple){
+     r.hands.bag(pinch)
+     R();continue
+    }
     path('M-1 -8L21 -9 24 0 0 1Z','skin')
     for(let j=3;j>=0;j--){
      const release=rise((d<0?320:321)+j*.82,(d<0?325:326)+.7*j)
@@ -540,26 +544,33 @@ window.revision=(()=>{
    'L'+local(p+2,q-7)+'Q'+local(p+4,q-3)+local(p+3,q-1)+
    'Q'+local(p+2,q+2)+local(p-2,q+1)+'Q'+local(g+2,h+3)+local(g-2,h+1)+
    'Q'+local(m+1,n+4)+local(m-3,n+1)+'L-3 5 -2 -1Z'
-  path(palm,'skin')
-  for(const [a,b] of [[g,h],[p,q]]){
-   const z=a-bx-2.2,w=b-by+1
-   line('M'+z+' '+w+'l1.5 -4 -2 -5','#ac463b',1.05,'butt')
+  if(r.hands?.simple){
+   path('M'+local(x-8,y-6)+'L'+local(x+10,y-4)+
+    'Q'+local(p+10,q)+local(g,h)+'Q'+local(g-2,h+4)+local(m-3,n+1)+'L-3 5 -2 -1Z','skin')
+   line('M'+local(g,h)+'q1 -3 -1 -6','#a84439cc',1.04)
+  }else{
+   path(palm,'skin')
+   for(const [a,b] of [[g,h],[p,q]]){
+    const z=a-bx-2.2,w=b-by+1
+    line('M'+z+' '+w+'l1.5 -4 -2 -5','#ac463b',1.05,'butt')
+   }
   }
   // Opposing thumb. Its pad flattens against the bead of the lid.
   const pad=hy+3.4-.7*stress
-  if(r.options?.polish){
+  if(r.options?.polish&&!r.hands?.simple){
    line('M'+local(m-2,n-2)+'l1 -4 -1 -3','#a4433b96',.92)
    line('M'+local(g-2,h-7)+'l2 -1','#ba564489',.8)
   }
   path('M4 3L'+local(m+2,n-6)+'L'+local(hx+4+.7*stress,hy-2)+'Q'+local(hx+3,pad+1)+local(hx-2-.7*stress,pad)+
    'Q'+local(hx-4,pad-.4)+local(hx-3.7,hy-3)+'L'+local(hx-3,hy-8)+'Z','skin')
-  if(r.hands){
+  if(r.hands&&!r.hands.simple){
    S(hx-bx,hy-by-.85,6*stress)
    path('M-2.1 -3Q.4 -4 2.2 -3L2 .4Q0 1.6 -2 .4Z','#ffb18a99')
    line('M-2 2l3 .2','#b74e3f77',.6)
    R()
   }
-  line('M'+local(m-1.6,n-6)+'l2 5 -1.35 2.4','#a74238',1.05,'butt')
+  if(r.hands?.simple)line('M'+local(m-1.6,n-5)+'q2 3 1 6','#a84439cc',1.04)
+  else line('M'+local(m-1.6,n-6)+'l2 5 -1.35 2.4','#a74238',1.05,'butt')
   R()
   // The nail finds the underside, the last joint rolls in, then the
   // finger unhooks. The ring travels in front of the pad during contact.
@@ -578,15 +589,21 @@ window.revision=(()=>{
    'L'+(ex-crook-2.5)+' '+(ey-1.5)+'Q'+(ex-5)+' '+(ey+4)+' '+ex+' '+(ey+3.3)+
    'Q'+(ex+4.4)+' '+(ey+2.6)+' '+(ex+3.1)+' '+(ey-1)+
    'L'+(ex-crook+3.5)+' '+(ey-4)+'L'+(a+3.8)+' '+(b+2.1)+'L4 3Z'
-  path(finger,'skin')
-  // Narrow, warm nail plane. Its leading edge disappears beneath
-  // the near rail, then turns back towards the palm on release.
-  S(ex-.9,ey-.5,-19+23*seat-14*resistance+19*beat(time,1,3,4,7))
-  path('M-3 -1.6Q-1 -3 1 -2L3 .3Q2 1.8 -.8 1.9Z','#ffb18a')
-  line('M-.8 1.8Q1 2 3 .3','#d06b56',.63,'butt')
-  R()
-  line('M'+(a-2.7)+' '+(b+1.1)+'l3.7 '+(1.6-.9*curl),'#b55443',.92,'butt')
-  line('M'+(ex+3.1)+' '+(ey-1)+'L'+(ex-crook+3.5)+' '+(ey-4)+'L'+(a+3.8)+' '+(b+2.1)+'L2 3.4','#a94c404f',.89)
+  if(r.hands?.simple){
+   const bend=a-1.5
+   line('M2 0Q'+(bend-3)+' '+(b-1)+' '+bend+' '+(b+1)+
+    'Q'+(ex-crook)+' '+(ey-3)+' '+ex+' '+ey,'skin',7.4)
+  }else{
+   path(finger,'skin')
+   // Narrow, warm nail plane. Its leading edge disappears beneath
+   // the near rail, then turns back towards the palm on release.
+   S(ex-.9,ey-.5,-19+23*seat-14*resistance+19*beat(time,1,3,4,7))
+   path('M-3 -1.6Q-1 -3 1 -2L3 .3Q2 1.8 -.8 1.9Z','#ffb18a')
+   line('M-.8 1.8Q1 2 3 .3','#d06b56',.63,'butt')
+   R()
+   line('M'+(a-2.7)+' '+(b+1.1)+'l3.7 '+(1.6-.9*curl),'#b55443',.92,'butt')
+   line('M'+(ex+3.1)+' '+(ey-1)+'L'+(ex-crook+3.5)+' '+(ey-4)+'L'+(a+3.8)+' '+(b+2.1)+'L2 3.4','#a94c404f',.89)
+  }
   R()
   // The cuff follows the wrist with a short delay.
   const lag=track(time-1.25,openingKeys)[2]

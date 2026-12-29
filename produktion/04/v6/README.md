@@ -32,3 +32,23 @@ node produktion/04/v6/render.cjs prov 29 90 112 139 191 258 351 457 470 595 635
 node produktion/04/v6/render.cjs film
 python3 produktion/04/v6/helfilm.py
 ```
+
+## Enklare händer
+
+[Hela filmen i 16:9](Toalettkon-v6-enkla.mp4) · [Jämförelse i halvfart, 30 sekunder](Hander-enkla-jamforelse.mp4)
+
+I jämförelsen syns den tidigare versionen till vänster och den nya till höger. De tolv utsnitten är utan ljud. Helfilmen har samma ljud och valbara svenska text som Toalettkon-v6.mp4.
+
+[Handriggen](../../../scenes/film/enkla-hander.js) samlar fingrarna i en rundad form med två korta linjer. Pekfingret får en egen rörelse när det lyfter fliken. Enskilda fingrar syns också när Emma visar fyra och när Ingrid för två fingrar till munnen. Redan tecknade bakgrundsfigurer är oförändrade.
+
+Bygg varianten från projektroten efter exporten ovan. Använd en egen arbetsmapp för bildrutorna.
+
+```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+work="$(mktemp -d)"
+pass=produktion/04/fortsattning/polish
+node scenes/film/package.cjs --enkla "$work"
+node "$pass/render.cjs" "$work" --enkla render
+node "$pass/render.cjs" "$work" --enkla mix
+python3 "$pass/granska.py" --enkla --jamfor
+```

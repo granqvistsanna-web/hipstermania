@@ -1,0 +1,130 @@
+{
+  "fore-halvfart": [
+    {
+      "file": "Toalettkon-v6.mp4",
+      "sha256": "7cd9ee90122273d9d400a240549afd5f50faa927c968251348b48027d6adf1a1",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "e45127ff51a34c5a021867da54554923074b7cc88cf8f6cb1ceb2b4ca4dd47e6",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 23.32,
+      "peak_change": 46.85,
+      "exact_repeats": 29
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "sha256": "ba54a07d3a3cd54161dd9918498ba3fa03389f51a274913a9d7950fdabf21db0",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "a8cb213a37ec7c340f0e14a8a4a40c349c1c4b1d2e29c2366257a2e1eb095574",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 15.05,
+      "peak_change": 50.08,
+      "exact_repeats": 27
+    }
+  ],
+  "pass1": [
+    {
+      "file": "Toalettkon-v6.mp4",
+      "sha256": "bf98b0b05c83f38d689a6547b7bd2e444bcf6c5445b038ab562b4edab307ea6f",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "8ea3e11ec68c0e436bc8784e20cc0ec0d9ae863e508aca4cf60ecb90c1164262",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 23.32,
+      "peak_change": 46.85,
+      "exact_repeats": 29
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "sha256": "cde41440f4035b59bdcd0608868d3b59c0387561ae44e69fc6a975d9ae025dd9",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "9cd40038b8ad5652f9dd4ee369976ee6dfe17842c8b8b70beff4d5b77f7b2cd1",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 15.05,
+      "peak_change": 48.85,
+      "exact_repeats": 26
+    }
+  ],
+  "halvfart": [
+    {
+      "file": "Toalettkon-v6.mp4",
+      "sha256": "bf98b0b05c83f38d689a6547b7bd2e444bcf6c5445b038ab562b4edab307ea6f",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "8ea3e11ec68c0e436bc8784e20cc0ec0d9ae863e508aca4cf60ecb90c1164262",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 23.32,
+      "peak_change": 46.85,
+      "exact_repeats": 29
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "sha256": "cde41440f4035b59bdcd0608868d3b59c0387561ae44e69fc6a975d9ae025dd9",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "9cd40038b8ad5652f9dd4ee369976ee6dfe17842c8b8b70beff4d5b77f7b2cd1",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 15.05,
+      "peak_change": 48.85,
+      "exact_repeats": 26
+    }
+  ],
+  "pass2": [
+    {
+      "file": "Toalettkon-v6.mp4",
+      "sha256": "bf98b0b05c83f38d689a6547b7bd2e444bcf6c5445b038ab562b4edab307ea6f",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "8ea3e11ec68c0e436bc8784e20cc0ec0d9ae863e508aca4cf60ecb90c1164262",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 23.32,
+      "peak_change": 46.85,
+      "exact_repeats": 29
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "sha256": "cde41440f4035b59bdcd0608868d3b59c0387561ae44e69fc6a975d9ae025dd9",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "9cd40038b8ad5652f9dd4ee369976ee6dfe17842c8b8b70beff4d5b77f7b2cd1",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 15.05,
+      "peak_change": 48.85,
+      "exact_repeats": 26
+    }
+  ]
+}

@@ -135,7 +135,9 @@ window.sejdeln=(()=>{
  }
  // Two fields on the same set. The wide includes the curved bar to the left.
  // All furniture, actors and street action stay in the same world coordinates.
- const close=188,wideCam=[.57,259/.43,86/.43]
+ const close=188
+ const field=(zoom,left,top)=>[zoom,left/(1-zoom),top/(1-zoom)]
+ const wideCam=field(.59,276,82),tableCam=field(.887,82,25)
  const choose=a=>a[Math.floor(rand()*a.length)]
  function wood(x,y,w,h,step,light=false){
   S(x,y)
@@ -149,34 +151,6 @@ window.sejdeln=(()=>{
    }
   }
   box(0,0,w,h,grad(0,0,0,h,'#160d21a6','#9a4f2112','#250f1e75'));R()
- }
- function sign(){
-  S(320,26,0,1,.91)
-  glow(0,-6,182,68,'#ffe6ae63')
-  for(let x of [-84,84])pen('M'+x+' -44v22','#2d1f24',3)
-  box(-108,-22,216,47,'#181725');box(-106,-21,212,44,'#987456')
-  box(-104,-20,208,40,grad(0,-20,0,20,'#ffc682','#fff1c8','#fbd79d'))
-  box(-102,-19,204,37,'#fff5d75c')
-  box(-104,20,208,2,'#d7ad73')
-  for(const d of [1,-1]){
-   S(81*d,1,-3*d,d,1)
-   pen('M7 -6Q16 -9 14 2Q14 8 7 8','#af7438',2.4)
-   pen('M8 -5Q15 -8 13 3','#ffefbf',1.25)
-   draw('M-10 -9H9V12H-10Z',grad(-10,0,9,0,'#a85117','#ffae17','#ffcd36','#d56a0f','#94431e'))
-   box(-8,-5,2,13,'#fff1c185')
-   pen('M-10 11H9M-10 9H8','#b97735',1.7)
-   for(let j=-8;j<9;j+=4)ovalAt(j,-9+rand()*2,3,3+rand(),'#fff6d5')
-   pen('M-10 -7v14','#ba8251',1.1);R()
-  }
-  c.textAlign='center';c.fillStyle='#aa1726'
-  c.font='600 29px "Trebuchet MS",sans-serif'
-  const name='Sejdeln',width=c.measureText(name).width+14
-  let left=-width/2
-  for(const ch of name){
-   const w=c.measureText(ch).width
-   c.fillText(ch,left+w/2,9);left+=w+2.3
-  }
-  R()
  }
  function menu(x,y,w,h,heading,rows,angle=0){
   S(x,y,angle)
@@ -207,7 +181,7 @@ window.sejdeln=(()=>{
  }
  function backbar(){
   // Green mirror and bottles, then the blue glass-door cooler.
-  S(-280,-26)
+  S(-144,-26,0,1.14,1)
   box(-7,-8,245,197,'#1c1720')
   box(0,0,231,173,grad(0,0,231,0,'#05ac9c','#114854','#10333c','#087c78','#00ae93'))
   for(const i of [3,225])box(i,2,3,170,'#8effe3')
@@ -220,7 +194,7 @@ window.sejdeln=(()=>{
    box(3,y,225,5,'#122832');box(4,y,223,1.5,'#b3ffde')
   }
   glow(210,66,79,128,'#00f9c532');R()
-  S(-435,24)
+  S(-302,24)
   box(0,0,144,157,'#141726');box(5,3,134,30,'#263b72')
   c.font='bold italic 23px Georgia';c.fillStyle='#e7d6bc';c.textAlign='center';c.fillText('Spendrups',72,25)
   for(let x of [7,75]){
@@ -234,9 +208,9 @@ window.sejdeln=(()=>{
    draw('M'+(x+32)+' 42h18l-37 92h-10Z','#9cd1fc2e')
   }
   glow(61,62,122,92,'#4754ff51');R()
-  menu(-419,-53,113,68,'På fat',['Stor stark','Dagens öl'], -3)
+  menu(-286,-53,113,68,'På fat',['Stor stark','Dagens öl'], -3)
   // Flag at the cooler.
-  S(-438,-30,14,.86)
+  S(-308,-30,14,.86)
   pen('M-2 -7V51','#cd9b55',2.8)
   box(0,0,40,26,'#105598');box(12,0,5,26,'#fbb72b');box(0,11,40,5,'#fbb72b');R()
  }
@@ -263,7 +237,7 @@ window.sejdeln=(()=>{
   // Reflections of the shelf lighting, and the handles in the bar varnish.
   glow(-131,129,130,19,'#83ffbd47')
   for(let j=0;j<16;j++){
-   const x=-431+22*j
+   const x=-398+21*j
    ovalAt(x,160-7*((j-6)/8)**2,7,9,'#ffdf7940')
   }
   pen('M-517 386Q-240 403 -7 349','#331924',9)
@@ -271,10 +245,10 @@ window.sejdeln=(()=>{
   pen('M-517 382Q-240 399 -7 345','#ffdb83',1.3)
   for(const x of [-402,-263,-122])pen('M'+x+' '+(389-.00067*(x+387)**2)+'v-25l-9 -6','#b37135',6)
   // Porcelain medallions and long handles along the brass font.
-  pen('M-437 151Q-285 168 -95 145','#321823',15)
-  pen('M-437 145Q-285 162 -95 139','#c58d4c',8)
+  pen('M-404 151Q-256 168 -77 145','#321823',15)
+  pen('M-404 145Q-256 162 -77 139','#c58d4c',8)
   for(let j=0;j<16;j++){
-   const x=-431+22*j,y=137-8*((j-6)/8)**2
+   const x=-398+21*j,y=137-8*((j-6)/8)**2
    S(x,y)
    box(-3,-28,6,42,'#4d2922')
    S(0,-13,-5+rand()*10)
@@ -388,10 +362,12 @@ window.sejdeln=(()=>{
   for(let y of [327,360,400,447])pen('M-485 '+y+'h1200','#55221d',2)
   wood(-485,-73,1200,384,23)
   backbar()
+  S(78,0,0,1.18,1)
   counter()
+  R()
   glow(-173,137,281,123,'#ffab4314')
-  box(-485,-150,540,633,'#190e231a')
-  menu(23,30,123,128,'Kvällens',['Pytt i panna','Fish & chips','Nachos','Pommes'], -2)
+  box(-485,-150,626,633,'#190e231a')
+  menu(-455,-19,123,128,'Kvällens',['Pytt i panna','Fish & chips','Nachos','Pommes'], -2)
   menu(527,36,100,122,'Fatöl',['Ljus lager','Pilsner','Mörk lager','IPA','Stout'],2)
   ceiling()
   // Shopfront. Metal mullions, green transom panes, red brick below.
@@ -429,9 +405,7 @@ window.sejdeln=(()=>{
    const x=161+j*39+(i%2)*14
    box(x,215+i*15,37,14,choose(['#7d3525','#63312a','#642a20']))
   }
-  glow(318,38,191,68,'#ffce821e')
-  sign()
-  festoon(-88,-43,276,43,.76)
+  festoon(-158,-53,334,27,.76)
   festoon(459,-38,224,45,.84)
   // Screw heads on the window, and the bench at the window table.
   for(const x of [174,464])for(const y of [37,191])ovalAt(x,y,1.5,1.5,'#31212b')
@@ -623,7 +597,7 @@ window.sejdeln=(()=>{
   R()
  }
  function arm(r,p,d,wr,draw,depth=65,pole=.58){
-  const free={depth,elbowOut:pole,overJacket:true,draw(len,axis){S(0,0,-axis);draw();R()}}
+  const free={depth,elbowOut:pole,overJacket:true,draw(len,axis){S(0,0,-axis);draw(axis);R()}}
   r.sleeve({...p,free},d,wr,-d,true)
   return free.forearm
  }
@@ -685,6 +659,119 @@ window.sejdeln=(()=>{
   const footY=(305+plant*1.13-y)/s-19*lift
   return {footX,footY,lift}
  }
+ // The strap, wrist and both sewn tabs share a single pose. The cloth
+ // picks up the weight transfer a little later than the shoulder.
+ function totePose(r,p,f,phase){
+  const step=Math.sin(phase-.73),lag=Math.sin(phase-1.3)
+  const lift=r.beat(f,87,98,105,125),settle=r.beat(f,108,113,115,122)
+  const tug=r.beat(f,91,101,108,128)-.14*r.beat(f,126,133,135,143)
+  const tilt=p.roll*pi/180
+  const shoulder=[-50*Math.cos(tilt)-13*Math.sin(tilt)+p.shoulders[-1][0],
+    14*Math.cos(tilt)-50*Math.sin(tilt)+.5*p.shoulders[-1][1]-1.5*lift]
+  const x=-40+1.6*step+3*lift,y=65+Math.cos(2*phase-.6)-8*lift+1.2*settle
+  const bx=-102+3.1*lag+2*tug,by=151+2.4*Math.cos(phase*2-1.8)-6*tug
+  const turn=-3.2+3.3*lag+1.1*tug
+  const a=turn*pi/180
+  const tab=d=>[bx+d*47*Math.cos(a)-6*Math.sin(a),by+d*47*Math.sin(a)+6*Math.cos(a)]
+  return {x,y,bx,by,turn,lag,lift,shoulder,tab,wr:[x-17,y+15]}
+ }
+ function strap(r,s,back){
+  const {x,y,shoulder:[sx,sy],tab}=s
+  const [tx,ty]=tab(back?-1:1)
+  let band
+  if(back){
+   band='M'+sx+' '+sy+'C'+(sx-26)+' '+(sy+23)+' '+(tx+63)+' '+(ty-54)+' '+tx+' '+ty
+  }else{
+   // Thumb side behind the webbing. The four finger pads return in front.
+   S(x,y)
+   ovalAt(-5,3,21,15,'#2d081c51',-.6)
+   r.path('M-16 5Q-16 -5 -11 -10L-6 -17Q-1 -22 2 -17Q3 -15 0 -12L-1 -7L9 -10Q16 -10 14 -5L8 3L-9 12Z','skin')
+   pen('M-11 -7L-6 -14','#ffb18a',1.25)
+   R()
+   band='M'+(sx-12)+' '+(sy+7)+' Q'+(sx-9)+' '+(sy-2)+' '+sx+' '+(sy-2)+' C'+(sx+8)+' '+(sy-2)+' '+(x+4)+' '+(sy+8)+' '+x+' '+y+
+    ' C'+(x-3)+' '+(y+19)+' '+(tx+6)+' '+(ty-23)+' '+tx+' '+ty
+   S(2.4,2.4);pen(band,'#260e1d7d',12);R()
+  }
+  r.line(band,'#735863',11.4,'butt')
+  r.line(band,'canvasBlack',9.7,'butt')
+  S(-3.2,0);pen(band,'#b69b8859',.85);R()
+ }
+ function tote(r,s){
+  S(s.bx,s.by,s.turn)
+  const sag=15+1.8*s.lag-1.6*s.lift
+  const edge='M-63 1Q-9 '+sag+' 62 0'
+  const outline=edge+' Q60 24 65 67L67 126Q64 136 57 135L-54 138Q-69 136 -68 129L-65 76Z'
+  S(3,3);draw(outline,'#160d2055');R()
+  draw('M-63 1Q0 -9 62 0L42 34H-50Z','#13131d')
+  pen('M-63 1Q0 -9 62 0','#4f4250',3)
+  r.path(outline,'canvasBlack')
+  S(2,7,0,.94,.92);revision.print(r,sag,.45,.12);R()
+  draw('M-59 8L-43 12 -52 69 -52 20 -64 94ZM53 11L48 59 59 26 64 109Z','#0a071882')
+  draw('M-62 128L-44 97 -47 130L-18 134ZM61 131L42 110 50 131Z','#5745537a')
+  pen(edge,'#564755',4);S(0,4);pen(edge,'#120f1b',1.8);R()
+  pen('M-60 12L-63 128Q-60 134 -53 132L55 130','#9f808267',1.4)
+  // The spare handle doubles back into the opening, clear of the print.
+  const loop='M-47 8 Q-46 -5 -37 2 Q'+(5*s.lag)+' 12 38 1 Q47 -4 47 7'
+  S(1,3);pen(loop,'#080614a6',10);R()
+  pen(loop,'#514653',9);r.line(loop,'canvasBlack',6.6)
+  for(const u of [-47,47]){
+   S(u,8)
+   box(-5,-4,10,15,'#2a252e')
+   pen('M-4 -3H4V9H-4ZM-4 -3L4 9M-4 9L4 -3','#96838a',.9);R()
+  }
+  R()
+ }
+ function carry(r,s,axis){
+  // Origin at the cuff. Find the grip in this same coordinate system.
+  const a=axis*pi/180,u=Math.cos(a),v=Math.sin(a)
+  const dx=s.x-s.wr[0]-6*v,dy=s.y-s.wr[1]+6*u
+  S(dx,dy)
+  const seam=w=>[w*u-dx-v*1.7,w*v-dy+u*1.7].join(' ')+' '
+  const back='M'+seam(9.7)+'Q-19 2 -12 -6L-5 -10L4 7Q-2 17 -9 16L'+seam(-9.7)+'Z'
+  r.path(back,'skin')
+  pen('M-14 -4Q-10 -7 -7 -6','#ffb28e',1)
+  // Stagger the knuckles, then hook the fingertips around the far edge.
+  for(let i=3;i>=0;i--){
+   const press=s.lift*(i===0?1.5:.65)
+   const end=[7.2,8.5,7,4][i]-press
+   const h=-10.3+i*6.6
+   S(0,h)
+   const curve='M-9 6Q-3 -1 1 0L'+(end-2)+' .4Q'+(end+2)+' .8 '+end+' 3.2'
+   r.line(curve,'#a14a40',8.15)
+   r.line(curve,'skin',7.2)
+   pen('M-7 4Q-2 -.8 1 -1.3','#ffbc9b91',1.15)
+   pen('M'+(end-2)+' 2l1.5 1','#ffb996',1.25)
+   R()
+  }
+  r.path('M-17 2Q-12 -4 -6 -6L-6 -2 -8 2 -6 6 -7 10 -6 14 -11 16 -18 12Z','skin')
+  pen('M-14 3l2 -2M-12 9l2 -2','#b550435e',.9)
+  R()
+ }
+ function dismiss(r,axis,lift,f){
+  // The heel follows the forearm. The palm opens a beat before "hem".
+  S(0,0,axis+90)
+  r.path('M-2 -9Q6 -8 12 -10L18 9Q9 12 -2 9Z','skin')
+  S(6,0,-6+lift*28)
+  const open=r.beat(f,111,120,124,136)
+  const thumb=-8-11*open
+  r.line('M3 -4Q7 -10 12 '+thumb+'l4 -1','#993d39',9)
+  r.line('M3 -4Q7 -10 12 '+thumb+'l4 -1','skin',8)
+  r.path('M-2 -8Q10 -12 17 -8L21 6Q15 13 3 10L-1 8Z','skin')
+  for(let i=3;i>=0;i--){
+   const spread=r.beat(f,111+i,119+i,124+i,135+i)
+   S(13,-8+i*5.6,[-6,-1,4,10][i]*spread)
+   const len=[16,18,16,11][i]+2*spread
+   const curl=(1-spread)*3.2+1.2+i*.34
+   const digit='M-2 0Q5 -1 '+(len-5)+' .3L'+len+' '+curl
+   r.line(digit,'#9b3d38',7.25)
+   r.line(digit,'skin',6.3)
+   pen('M'+(len-3)+' '+(curl*.6)+'l2 1','#ffb896b0',1.2)
+   R()
+  }
+  r.path('M-2 -7L7 -9Q12 -12 15 -7L13 -3 15 0 14 4 14 9 3 10Z','skin')
+  pen('M4 -7Q9 -5 9 -2M7 6l3 -2','#ac493d8a',1.1)
+  R();R()
+ }
  function walk(r,f,e){
   const {x,y,s,phase}=root(f,e),p=acting(r,f,e,phase),wide=f<street
   const role=p.role
@@ -701,26 +788,27 @@ window.sejdeln=(()=>{
    }
   }
   const arms=[]
-  const wave=e?r.beat(f-lead,80,96,101,116):0
-  for(const d of [-1,1]){
+  const bag=e?totePose(r,p,f,phase):null
+  if(bag){
+   strap(r,bag,true)
+   arms.push(arm(r,p,-1,bag.wr,axis=>carry(r,bag,axis),73,.61))
+   const wave=r.beat(f-lead,76,96,101,121)
+   const swing=Math.cos(phase)*(1-wave)
+   const wrist=[87+8*swing+9*wave-6*Math.sin(pi*wave),194+5*swing-116*wave]
+   // Bring the elbow in before the wrist passes the belt line. Keeping
+   // forearm length in projection avoids a sudden flip of the open hand.
+   const pole=.65-1.05*wave-.49*Math.sin(pi*wave)
+   arms.push(arm(r,p,1,wrist,axis=>dismiss(r,axis,wave,f),78,pole))
+  }else for(const d of [-1,1]){
    const swing=d*Math.cos(phase)
-   if(e&&d===-1){
-    arms.push(arm(r,p,d,[-59,98+2*swing],()=>fingers(r,1,-57),80,1.1))
-   }else{
-    const wrist=[d*(87+8*swing+wave*18),194+5*swing-wave*123]
-    arms.push(arm(r,p,d,wrist,()=>fingers(r,d,d*(90-8*swing-wave*120),wave),76,1))
-   }
+   arms.push(arm(r,p,d,[d*(87+8*swing),194+5*swing],()=>fingers(r,d,d*(90-8*swing)),76,1))
   }
   S()
   c.clip(new Path2D('M-200 -200H200V202H-200Z'))
-  p.bag=e
   r.body(p);R()
-  if(e){
-   S(-85,179,-6+4*Math.sin(phase-.7))
-   r.path('M-65 -3L65 3 55 142 -61 136Z','canvasBlack')
-   pen('M-60 3L61 9M-58 6L-55 129','#725662',2)
-   revision.print(r,0,0,0)
-   R()
+  if(bag){
+   strap(r,bag,false)
+   tote(r,bag)
   }
   for(const draw of arms)draw()
   R()
@@ -730,9 +818,10 @@ window.sejdeln=(()=>{
   if(f>=black){box(0,0,1920,1080,'#000');return}
   const interior=f>=pub
   S(0,0,0,3)
-  const wide=interior&&f<close
+  const cam=interior?(f<close?wideCam:tableCam):[1,320,180]
   if(interior){
-   if(wide){c.translate(259,86);c.scale(wideCam[0],wideCam[0])}
+   const [zoom,x,y]=cam
+   c.translate(x*(1-zoom),y*(1-zoom));c.scale(zoom,zoom)
    room(f)
   }
   else{
@@ -759,7 +848,7 @@ window.sejdeln=(()=>{
    g.addColorStop(1,interior?'#ee5b2319':'#19193a53')
    ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);ctx.restore()
   }}
-  ensemble.direct(out,{f,cam:wide?wideCam:[1,320,180],noQueue:true},{bg:false,concert:false,rigid:true,ingridProfile:true,finish:true,clock:f,joints,polish:{perform(){}},lighting},r=>{
+  ensemble.direct(out,{f,cam,noQueue:true},{bg:false,concert:false,rigid:true,ingridProfile:true,finish:true,clock:f,joints,polish:{perform(){}},lighting},r=>{
    if(interior)seats(r,f)
    else {walk(r,f,false);walk(r,f,true)}
   })

@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path')
 const {chromium}=require('playwright')
 const {spawn,execFileSync}=require('node:child_process'),{once}=require('node:events')
 const dir=__dirname, root=path.resolve(dir,'../../..'), work=root+'/renders/staende'
+const lift=process.argv.includes('--lyft')
 const short=process.argv.includes('--pub')
 const studio=dir+'/../fortsattning/polish/'+(short?'Ljusstudio':'Hojdstudio')+'.html'
 const mode=process.argv[2], frames=process.argv.slice(3).filter(s=>!s.startsWith('--')).map(Number)
@@ -13,7 +14,7 @@ if(short&&v6)throw Error('Välj antingen Sejdeln eller manus 6')
 const door=v6?JSON.parse(read(dir+'/../v6/tider.json')):null
 const span=v6?door.end-door.start:0
 const count=short?timing.total:excerpt?span:v6?3614+span+5030-4178:5030
-const name=short?'Sejdeln':excerpt?'Dorren':v6?'Toalettkon-v6':'Toalettkon'
+const name=(short?'Sejdeln':excerpt?'Dorren':v6?'Toalettkon-v6':'Toalettkon')+(lift?'-lyft':'')
 const track=excerpt?'v6/Dorren':v6?'v6/Toalettkon-v6':'v5/Toalettkon-v5'
 const captions=short?timing.subs:read(dir+'/../'+track+'.srt').trim().split(/\r?\n\r?\n/).map(s=>{
  const [,times,...words]=s.split(/\r?\n/)
@@ -34,6 +35,13 @@ function edit(before,after){
 if(v6){
  edit('else late(opt)','else if(flags.omtag)dorren(flags.u,opt,frameData(k),pinch);else late(opt)')
  edit('if(!after&&!close)advice(r)','')
+}
+if(lift&&!short){
+ edit('stops,w=640,h=430','stops,w=640,h=525')
+ edit('const yaw=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])',`const yaw=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])
+  if(options.mobile&&back&&!free)hand(wr[0],wr[1],1,yaw/rad,.6,'flat',.91)`)
+ edit('if(options.bagInsert&&!e)', 'if(options.mobile)lyft.hip(e,path,line);if(options.bagInsert&&!e)')
+ edit("const neck=P('M-13 22", "if(options.mobile)lyft.hem(e,path,line);const neck=P('M-13 22")
 }
 if(!short){
 edit('function layer(id){',`function layer(id){
@@ -70,6 +78,7 @@ async function setup(browser){
  page.on('pageerror',e=>console.error(e))
  await page.setContent(html,{timeout:120000})
  await page.evaluate(()=>window.inspectorReady)
+ if(lift)await page.addScriptTag({path:dir+'/lyft.js'})
  await page.addScriptTag({path:dir+'/mobil.js'})
  if(v6)await require('../v6/load-door.cjs')(page,mode==='prov')
  await page.evaluate(({preview,captions,timing,door,excerpt,span})=>{
@@ -95,7 +104,7 @@ async function setup(browser){
    return stage.toDataURL('image/jpeg',.965).split(',')[1]
   }
  },{preview:mode==='prov',captions,timing,door,excerpt,span})
- if(short)await page.addScriptTag({content:require('./pub.cjs')(read(root+'/scenes/film/sejdeln.js'))})
+ if(short)await page.addScriptTag({content:require('./pub.cjs')(read(root+'/scenes/film/sejdeln.js'),lift)})
  return page
 }
 async function run(){

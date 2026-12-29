@@ -1,0 +1,59 @@
+Bildserier utöver Intervall.csv. w är liggande och p stående.
+Efter formatet följer skala och sedan rutnummer. Intervall a:b omfattar a fram till men inte b. Ett tredje tal anger steg.
+Översikt med ljud ur liggande före-kopia vid 0, 2, …, 22 s och stående 158, 159, …, 167 s.
+Utöver dessa ingår mobiltextens mittbilder för 80 textblock. Efter sista omtaget kontrollerades berörda utsnitt på nytt.
+fore w 0.77 0 70 96 114 133 137 150 163 178 201 262 300 368 410 461 490 512 536 551 570 579 601 620 652 675
+fore w 0.77 680 790 812 862 956 1022 1110 1210 1236 1283 1375 1460 1545 1590 1650 1690 1730 1793 1846 1871 1940 2015 2100 2177 2212 2256 2290 2316 2359 2370
+fore w 0.77 2415 2437 2451 2470 2517 2535 2564 2605 2632 2664 2726 2750 2769 2833 2885 2930 3034 3114 3150 3221 3265 3355 3407 3456 3495 3565 3620 3659 3731 3786
+fore w 0.88 3787 3797 3802 3816 3842 3865 3939 3952 3977 4004 4022 4045 4050 4122 4123 4138 4150 4170 4184 4210 4233 4247 4265 4366 4398 4413 4432 4433
+fore w 0.85 4460 4518 4588 4640 4668 4703 4749 4768 4787 4794 4830 4860 4907 4939 4989 5016 5078 5106 5166 5239 5284
+fore p 0.8 0 70 96 114 137 149 163 186 219 244 307 350 403 466 516 555 582 601 635 696 820 911 960 1072 1225 1306 1417 1553
+fore p 0.83 1595 1644 1669 1739 1812 1851 1872 1910 1982 2033 2090 2171 2208 2269 2310 2377 2435 2461 2522 2562 2620 2739 2788 2888 2940 3050 3121 3218
+fore p 0.85 3270 3352 3415 3462 3512 3577 3635 3691 3725 3740 3770 3787
+fore p 0.83 3816 3878 3958 4035 4050 4124 4154 4200 4249 4270 4311 4379 4405 4462 4542 4651 4700 4764 4818 4865 4916 4953 4994 5040 5110 5150 5240 5284
+fore w 0.48 96:165:1
+fore w 0.44 541:561 577:588 592:604 1849:1878
+efter w 0.5 3785:3804 3810:3819 3864:3867 3951:3955 4020:4025 4047:4052 4136:4148
+efter w 0.45 4234:4267 4366:4369 4396:4424 4478:4509:2
+mobilutkast p 0.85 1610 1623 1640 2113 2169 2176 2186 2468 2484 2494 2505 2517 2538 2735 2748 3018 3079 3617 3639 3656 3678 3718 3748 3927 4249 4857 4878 4887
+efter p 0.96 0 114 137 150 1619 1753 1830 2110 2167 2490 2494 2588 3019 3624 3656 3657 3687 3722 3748 3787 3884 3981 4137 4249 4368 4417 4498 4764 5030 5284
+efter p 0.57 1583 1584 1655 1656 2075 2076 2195 2196 2435 2436 2603 2604 3011 3012 3095 3096 3611 3612 3767 3768 4136:4146 4243:4253 4406:4416
+efter w 0.47 3951:4015
+efter w 0.46 0 95:98 2449:2459 2609:2621 3678:3691 3720:3744
+
+Separata ljuddelar i sekunder. anull betyder oförändrad hastighet.
+fore/Toalettkon-v6.mp4 20 35 anull
+fore/Toalettkon-v6.mp4 35 52 anull
+fore/Toalettkon-v6.mp4 52 69 anull
+fore/Toalettkon-v6.mp4 69 86 anull
+fore/Toalettkon-v6.mp4 86 103 anull
+fore/Toalettkon-v6.mp4 103 120 anull
+fore/Toalettkon-v6.mp4 120 137 anull
+fore/Toalettkon-v6.mp4 137 154 anull
+fore/Toalettkon-v6.mp4 154 171 anull
+fore/Toalettkon-v6.mp4 171 188 anull
+fore/Toalettkon-v6.mp4 188 205 anull
+fore/Toalettkon-v6.mp4 205 220.209 anull
+fore/Toalettkon-v6.mp4 140.8 150.55 atempo=0.82
+fore/Toalettkon-v6.mp4 208 219.5 atempo=0.84
+fore/Toalettkon-v6-9x16.mp4 0 20 anull
+../../produktion/04/v5/repliker/43-Emma.wav 0 3.54 atempo=0.68
+../../produktion/04/v5/repliker/27-Ingrid.wav 0 3.54 atempo=0.73
+../../produktion/04/v5/roster/Emma-140511.mp3 116 131 anull
+efter/Toalettkon-v6-9x16.mp4 0 17 anull
+efter/Toalettkon-v6-9x16.mp4 17 34 anull
+efter/Toalettkon-v6-9x16.mp4 34 51 anull
+efter/Toalettkon-v6-9x16.mp4 51 68 anull
+efter/Toalettkon-v6-9x16.mp4 68 85 anull
+efter/Toalettkon-v6-9x16.mp4 85 102 anull
+efter/Toalettkon-v6-9x16.mp4 102 119 anull
+efter/Toalettkon-v6-9x16.mp4 119 136 anull
+efter/Toalettkon-v6-9x16.mp4 136 153 anull
+efter/Toalettkon-v6-9x16.mp4 153 170 anull
+efter/Toalettkon-v6-9x16.mp4 170 187 anull
+efter/Toalettkon-v6-9x16.mp4 187 204 anull
+efter/Toalettkon-v6-9x16.mp4 204 220.209 anull
+Fore-efter.mp4 0 16.5 anull
+Fore-efter.mp4 16.5 32.584 anull
+
+Före/efter, visuell kontroll av slutklipp, rutor 43 198 336 429 542 643 691 775.
