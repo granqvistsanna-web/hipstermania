@@ -102,7 +102,7 @@ async function setup(browser,custom){
  await page.evaluate(t=>{window.timing=t},require(root+'/produktion/04/4g/tider.json'))
  const balance=require(base+'balans/lager.cjs')
  const pub=require('../../staende/pub.cjs')(balance.pub(read(root+'/scenes/film/sejdeln.js')).replace('openingRig.print(','revision.print('),true)
- await page.addScriptTag({content:pub})
+ await page.addScriptTag({content:custom.pub?custom.pub(pub):pub})
  await custom.install(page)
  return page
 }

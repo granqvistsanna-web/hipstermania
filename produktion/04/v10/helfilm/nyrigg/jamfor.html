@@ -1,0 +1,70 @@
+<style>
+ dialog.par{width:min(96vw,calc(79vh + 70px))}
+ .spelare{display:grid;grid-template-columns:1fr}
+ .par .spelare{grid-template-columns:1fr 1fr;gap:6px}
+ .spelare figure{min-width:0;margin:0}
+ figure[hidden],dialog:not(.par) figcaption{display:none}
+ figcaption{font-size:14px;color:#edb17b;margin:0 0 6px}
+ .rad button[aria-pressed=true]{background:#edb17b;color:#1a161e}
+ .rad #compare{margin-left:auto}
+ @media(max-height:700px){dialog video{max-height:56vh}}
+</style>
+<script>
+ // Efter styr tid, hastighet och ljud för båda halvorna.
+ const pairButton=document.createElement('button')
+ pairButton.id='compare'
+ pairButton.textContent='Jämför'
+ pairButton.setAttribute('aria-pressed','false')
+ d.querySelector('header').insertBefore(pairButton,d.querySelector('header button'))
+ const wrapper=document.createElement('div')
+ wrapper.className='spelare'
+ v.before(wrapper)
+ function panel(label,video){
+  const fig=document.createElement('figure'),caption=document.createElement('figcaption')
+  caption.textContent=label
+  fig.append(caption,video)
+  wrapper.append(fig)
+  return fig
+ }
+ const old=document.createElement('video')
+ old.muted=true
+ old.playsInline=true
+ old.setAttribute('aria-label','V10 Tajt före riggbytet')
+ const beforePanel=panel('Före',old)
+ beforePanel.hidden=true
+ panel('Efter',v)
+ let checking=0
+ function align(){
+  if(!old.readyState||beforePanel.hidden||!d.open)return
+  const gap=v.currentTime-old.currentTime
+  if(v.paused||Math.abs(gap)>.075)old.currentTime=v.currentTime
+  old.playbackRate=v.playbackRate
+ }
+ function follow(){
+  cancelAnimationFrame(checking)
+  if(beforePanel.hidden||!d.open||v.paused)return
+  if(!old.seeking)align()
+  checking=requestAnimationFrame(follow)
+ }
+ function resume(){
+  if(beforePanel.hidden||!d.open)return
+  align()
+  if(!v.paused&&!v.seeking){old.play().catch(()=>{});follow()}
+ }
+ function stopOld(){cancelAnimationFrame(checking);old.pause()}
+ pairButton.onclick=()=>{
+  const both=d.classList.toggle('par')
+  beforePanel.hidden=!both
+  pairButton.setAttribute('aria-pressed',String(both))
+  if(!both){stopOld();return}
+  if(!old.src)old.src='../tajt/Toalettkon-v10-tajt-9x16.mp4'
+  resume()
+ }
+ old.onloadedmetadata=resume
+ v.addEventListener('playing',resume)
+ v.addEventListener('seeked',resume)
+ v.addEventListener('seeking',stopOld)
+ v.addEventListener('waiting',stopOld)
+ v.addEventListener('pause',()=>{stopOld();align()})
+ d.addEventListener('close',stopOld)
+</script>

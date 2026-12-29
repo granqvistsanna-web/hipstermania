@@ -1,14 +1,16 @@
 const fs=require('node:fs'),path=require('node:path')
 const {chromium}=require('playwright')
 const {spawn}=require('node:child_process'),{once}=require('node:events')
+const newRig=process.env.NYRIGG==='1'
+if(newRig)Object.assign(process.env,{TAJT:'1',KONTINUITET:'1',GREPP:'1',SAMSPEL:'0'})
 const root=path.resolve(__dirname,'../../../..'),work=path.join(root,'renders/helfilm10',process.env.TAJT==='1'?'tajt':'')
 const [mode,...args]=process.argv.slice(2)
 process.argv=[process.execPath,__filename,mode==='small'?'mini':mode,'--balans','--wide']
 const {setup}=require('./studio.cjs')
 const continuity=process.env.KONTINUITET==='1'
-const rig=continuity?require('./kontinuitet/rigg.cjs'):require('./rigg.cjs')
+const rig=newRig?require('./nyrigg/rigg.cjs'):continuity?require('./kontinuitet/rigg.cjs'):require('./rigg.cjs')
 const timeline=require(work+'/tid.json')
-const target=continuity?path.join(work,'kontinuitet'):work
+const target=newRig?path.join(root,'renders/helfilm10/nyrigg'):continuity?path.join(work,'kontinuitet'):work
 fs.mkdirSync(target,{recursive:true})
 const input=name=>JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(__dirname+'/underlag/'+name+'.json.gz')))
 const poses=input('kurvor')
@@ -16,6 +18,7 @@ const old=input('regi')
 const clock=require('../../v9/polering/klocka.cjs')(old)
 if(poses.length!==6147)throw Error('Fel antal rutor')
 const custom={
+ pub:rig.pub,
  studio:html=>rig.studio(html,root),
  async install(page){
   if(continuity){
@@ -23,6 +26,7 @@ const custom={
    await page.addScriptTag({path:__dirname+'/kontinuitet/kamera.js'})
   }
   await page.addScriptTag({content:rig.door()})
+  if(newRig)await rig.installShoes(page)
   await page.evaluate(([rows,poses,time])=>{
    const original=pic
    window.takeFrame=n=>{
