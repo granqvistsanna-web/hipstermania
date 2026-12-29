@@ -18,9 +18,9 @@
 
 [Jämför Ingrids profil före och efter](Ingrid-profil.jpg). Vänster kolumn visar den tidigare klippningen, höger kolumn visar den nya. På rutorna 96, 204 och 406 ser man hur näsryggen följer den inre ögonvrån när Ingrid pratar, sänker blicken mot tröjan och till sist tittar på burken. Samma teckning, slitna jeansjacka och gröna SLOTS Pilsner används i båda versionerna av 4A och i [filmen fram till 4B-07](../fortsattning/Pustervik-Toalettkon-4B-07.mp4).
 
-Tjejen i keps har en egen mobil och ritas sist i kölagret framför Emma. Ingrids lediga hand vilar mot jackslaget innan hon för den mot locket. Skuggorna under hakorna följer huvudvridningen och klipps mot halsen.
+Tjejen i keps har en egen mobil och ritas sist i kölagret framför Emma. Ingrids arm till vänster i bild hänger längs jackan. Handen kommer in i bild vid kassen och börjar lyftas först när Emma släpper burken. Skuggorna under hakorna följer huvudvridningen och klipps mot halsen.
 
-På rutorna 124–152 följer kameran den svarta kassen. Det vita trycket med knytnäven och kvinnosymbolen följer tyget under den lösa remmen. Följ händerna vid kassens kant på rutorna 70–81 och 321–329. Handen till höger i bild kommer fram sist. När Ingrid tar emot burken sluter hon pekfingret först och lillfingret sist. Emma håller kvar handflatan under botten innan hon vänder pekfingret mot sin egen öppningsring. Munposerna följer de befintliga tagningarna, inklusive skrattet och pausen före ”Det här är en princip”.
+På rutorna 124–152 följer kameran den svarta kassen. Det vita trycket med knytnäven och kvinnosymbolen följer tyget under den lösa remmen. Följ händerna vid kassens kant på rutorna 70–81 och 321–329. Handen till höger i bild kommer fram sist. När Ingrid tar emot burken sluter hon pekfingret först och lillfingret sist. Emma håller kvar handflatan under botten innan hon vänder pekfingret mot sin egen öppningsring. Munposerna följer de befintliga tagningarna, inklusive pausen före ”Det här är en princip”.
 
 ## Arbetsfiler
 
@@ -28,7 +28,7 @@ På rutorna 124–152 följer kameran den svarta kassen. Det vita trycket med kn
 
 [Fraseringen](frasering.py) bearbetar satsmelodi och vokallängd i de befintliga rösttagningarna med Praat. Skrattet och mellanrummet före ”Det här är en princip” lämnas orörda. Emmas näsa ligger i ansiktets koordinater under glasögonbryggan och följer huvudvridningen.
 
-[Exteriören](../../../scenes/film/pustervik.js) använder ett eget bildfält och [kvällsfotot](../../../referenser/Pustervik-kvall.png) som förlaga. I [ljudbygget](pustervik.py) är trafik, spårvagnsklocka och småljud syntetiserade. Dörren släpper fram ett utdrag ur seriens korridorljud. Det tonar ut under inomhusscenens första halvsekund. Röstfilerna är oförändrade. Mixen från föregående klippning finns i Git på `beb5d0f`.
+[Exteriören](../../../scenes/film/pustervik.js) använder ett eget bildfält och [kvällsfotot](../../../referenser/Pustervik-kvall.png) som förlaga. I [ljudbygget](pustervik.py) är trafik, spårvagnsklocka och småljud syntetiserade. Dörren släpper fram ett utdrag ur seriens korridorljud. Det tonar ut under inomhusscenens första halvsekund. Emmas båda nya tagningar ligger i roster/emma2-02 och roster/emma2-04 med egna teckentider. Originalfilerna ligger kvar. Mixen från föregående klippning finns i Git på `beb5d0f`.
 
 ## Export från projektroten
 

@@ -2,6 +2,14 @@
 
 [Från Pustervik till slutet av 4B-09](Pustervik-Toalettkon-4B-09.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-09.mp4) · [Hur ligger dom ens?](4B-09.mp4) · [Från skålen](Toalettkon-4B-09.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
+## Emma 2 och Ingrids vilopos
+
+[Startprompt för 4B-10](../plan/NY-SESSION-4B-10.md)
+
+De två hela filmerna överst innehåller handpasset och alla elva nya tagningar med ElevenLabs-rösten `emma 2`. Röstinstruktionen är `[strong Gothenburg accent, broad göteborgska]` med `[annoyed]` före ”Asså, var du tvungen …”. De tidsanpassade tagningarna med teckentider finns som `roster/emma2-*` i 4a och fortsattning. De tidigare inspelningarna ligger kvar. Ingrids repliker och Emmas suck är oförändrade.
+
+I 4A hänger Ingrids högra arm, till vänster i bild, längs sidan under sidsteget. Handen lyfts från höften efter överlämningen. Vid kräkgesten i 4B-07 börjar effekten `roster/krak.wav` från Sound på K1384. Den hörs som starkast vid kontakten mellan pekfinger och tunga. Filmen klipper fortfarande till Emma på K1846 och slutar på K1904. Utgå från slutposen i anteckningen om 4B-09 nedan. De äldre arbetskopiorna har tidigare ljud.
+
 ## Händerna från Pustervik till 4B-09
 
 [Arbetskopia med Pustervik](Pustervik-Toalettkon-4B-09-Hander.mp4) · [Arbetskopia från kön](Burkarna-Toalettkon-4B-09-Hander.mp4) · [Före och efter i halvfart](Hander-fore-efter.mp4) · [Riggstudio för intro och 4A](../4a/Riggstudio.html) · [Riggstudio för 4B](Riggstudio.html)

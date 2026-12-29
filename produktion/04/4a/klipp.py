@@ -32,7 +32,7 @@ subs=[]
 for cue,voice,start in zip(cues,v,[86,119,173,244]):
  n=cue['n']
  if n in (2,4):
-  stem=f'roster/{n:02}'
+  stem=f'roster/emma2-{n:02}'
   data=json.loads(Path(stem+'.json').read_text())
   text=''.join(data['characters'])
   tags={i for m in re.finditer(r'\[[^]]+\]',text) for i in range(*m.span())}
@@ -40,8 +40,8 @@ for cue,voice,start in zip(cues,v,[86,119,173,244]):
   frames=50 if n==2 else 95
   x=fade(read(stem+'.wav')[:smp(frames)].copy(),480)
   if n==4:
-   # Ride the whispered punch line up in the pause.
-   x*=np.interp(np.arange(len(x)),[smp(42),smp(58)],[1,1.93])
+   # Lift the quieter aside after the pause.
+   x*=np.interp(np.arange(len(x)),[smp(42),smp(58)],[1,1.5])
   x=phrasing(n,x)
   rms=np.array([np.mean(x[smp(i):smp(i+1)]**2)**.5 for i in range(frames)])
   voice.update(f=start,end=start+frames,chars=chars,env=np.minimum(1,rms/np.percentile(rms,80)).round(2).tolist())

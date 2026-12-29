@@ -1,4 +1,5 @@
-"""Accent and emphasis on isolated performances. No time shift in the mix."""
+"""Replace individual v4 performances on the original picture clock."""
+from pathlib import Path
 import json
 import numpy as np
 import parselmouth
@@ -43,7 +44,11 @@ def redirect(source,v4,read,sample):
     lines=json.loads((v4/'repliker.json').read_text())
     voices=json.loads((v4/'tider.json').read_text())['voices']
     result=source.astype(float)
-    for n in (14,15,18,19,20,21):
+    # The short cut retains the original recording of the corridor, the
+    # sneeze and the two breaths. Cancel the old dry voice and its echoes
+    # sample for sample, including the half-sample rounding at K1068.
+    roster=Path(__file__).parent/'roster'
+    for n in (7,14,15,18,19,20,21,23):
         take=lines[n-1]['reuse'] or f'roster/{n:02}'
         x=read((v4/take).with_suffix('.wav')).astype(float)
         active=np.flatnonzero(abs(x)>max(.004*32768,.012*max(abs(x))))
@@ -52,9 +57,23 @@ def redirect(source,v4,read,sample):
         x[:135]*=ramp
         x[-135:]*=ramp[::-1]
         x*=min(.85*32768/max(abs(x)),.105*32768/np.sqrt(np.mean(x*x)))
-        delta=direct(n,x)-x
-        start=sample(1068)+sample(voices[n-1]['f'])-sample(1113)
+        frame=voices[n-1]['f']
+        shift=0 if n==7 else sample(1068)-sample(1113)
+        if n in (15,20):
+            y=direct(n,x)
+            start=sample(frame)+shift
+        else:
+            key='event' if n==7 else str(n)
+            y=read(roster/f'emma2-{key}.wav').astype(float)
+            if n in contours:
+                y=direct(n,y)
+            y*=min(.84*32768/max(abs(y)),.105*32768/np.sqrt(np.mean(y*y)))
+            # The first half of 07 is now the separate quote on R483.
+            start=sample(492) if n==7 else sample(frame)+shift
         for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:
-            pos=start+round(delay*44100)
-            result[pos:pos+len(delta)]+=delta*gain
+            old=pos=start+round(delay*44100)
+            if n not in (15,20):
+                old=shift+round((frame/24+delay)*44100)
+            result[old:old+len(x)]-=x*gain
+            result[pos:pos+len(y)]+=y*gain
     return result

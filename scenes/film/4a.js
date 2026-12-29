@@ -45,7 +45,7 @@ window.revision=(()=>{
   [461,-14,0,-1,0,-.74,-.89,.2,-2],[469,-14,-2,-1,0,-.72,-.91,.28,-2],[473,-18,1,-2,-2,-.74,-.79,1.12,-1],
   [479,-23,-2,-4,1,-.77,-.73,1.28,-1],[484,-21,1,-3,3,-.74,-.87,.39,-2],
   [490,-16,3,-1,1,-.71,-.89,.27,-1],[503,-13,-1,0,-1,-.68,-.87,.24,-3],[513,-13,1,0,1,-.69,-.87,.22,-3]]
- // Mouth poses on the actual 4A performances. Keep the two plosives
+ // Mouth poses on the Emma 2 pickups and Ingrid 1. Keep the two plosives
  // around "princip" tight, and give Ingrid a shorter, drier retort.
  const buyOne=[
   [86,0,6,0,0],[87,1.7,7,.8,0],[88,3.2,9,.88,0],[89,2,7,.4,0],
@@ -72,9 +72,9 @@ window.revision=(()=>{
   [269,1.66,8,.98,0],[272,4.1,9,.54,.22],[274,2.4,7,.4,.15],[277,4.45,9.8,.92,0],
   [280,2.8,8.1,.55,0],[282,1.6,7,.36,0],[284,0,6,0,0],[305,0,6,0,0],
   [307,3.2,8,.63,0],[309,2,7.4,.42,0],[311,4.5,8.8,.34,.45],[313,2.75,8,.42,0],
-  [315,3.6,8.8,.58,.21],[317,2,7,.35,0],[318,0,6,0,0],[319,0,6,0,0],
+  [315,3.6,8.8,.58,.21],[317,2,7,.35,0],[318,1.8,7,.35,0],[319,0,6,0,0],[320,0,6,0,0],
   [321,2.2,7,.35,0],[324,4.1,9.7,.94,0],[326,2.15,7,.47,0],[328,1.65,8,.94,0],
-  [330,3.6,9.5,.91,0],[332,0,6,0,0]]
+  [330,3.6,9.5,.91,0],[332,0,6,0,0],[334,0,6,0,0]]
  function acting(f,r,a,b){
   const {track,beat}=r
   if(f>=86&&f<117)b.mouth=track(f,buyOne)
@@ -151,32 +151,40 @@ window.revision=(()=>{
   }
   R();R()
  }
- // Ingrid rests two fingers against the denim just below the lapel.
- // Release the fabric as the receiving hand takes the weight.
- function lapel(f,r,b){
-  const {S,R,line,path,beat,track}=r
-  const [x,y,angle]=track(f,[[0,-46,86,-62],[34,-47,88,-60],[67,-49,88,-59],
-   [85,-46,81,-69],[121,-47,84,-68],[191,-45,86,-63],[233,-47,91,-60],
-   [277,-48,91,-60],[296,-37,66,-61],[309,-29,51,-60],[345,-29,52,-60],
-   [376,-30,53,-60],[389,-31,58,-59],
-   [397,-32,50,-81],[403,-32,41,-93],[408,-32,44,-101]])
-  const loose=ease(382,407,f)
-  return {wrist:[b.x+x,b.y+y],depth:88,elbowOut:.56,
+ // Screen left, Ingrid's right arm. Let the wrist trail the sidestep.
+ // The palm stays edge-on at the hip until Emma releases the can.
+ function idleArm(f,r,b){
+  const {S,R,line,path,track,mix}=r
+  const [x,y,angle]=track(f,[
+   [0,-67,205,83],[55,-66,205,82],[66,-70,206,85],
+   [79,-53,201,76],[86,-57,199,78],[95,-73,202,89],[105,-65,204,81],
+   [128,-67,205,83],[165,-68,204,84],[193,-66,205,81],
+   [206,-60,200,78],[219,-70,204,86],[235,-66,205,82],
+   [294,-67,205,83],[317,-65,203,81],[373,-64,202,80],
+   [389,-65,201,81],[394,-68,203,84],[399,-67,196,76],
+   [403,-59,177,49],[406,-48,153,19],[408,-42,134,1]])
+  const lift=ease(396,411,f)
+  return {wrist:[b.x+x,b.y+y],depth:86,elbowOut:.22+.32*lift,
    overJacket:true,draw(len,axis){
     S(0,0,angle-axis)
     const phi=(axis-angle)*Math.PI/180
     const base=w=>[w*Math.cos(phi),w*Math.sin(phi)]+' '
-    path('M'+base(9)+'Q9 -12 18 -13L24 -10 23 10Q19 15 10 12L'+base(-9)+'Z','skin')
-    line('M6 -5Q15 -16 25 -15','skin',8.3)
-    line('M14 -10l6 -1','#b84b3e',1)
+    // Anchor the heel to the actual denim seam as the palm turns.
+    const width=.73+.27*lift
+    path('M'+base(9)+'Q9 -10 18 -10L23 -7 21 9Q14 12 '+base(-9)+'Z','skin')
+    S(0,0,0,1,width)
+    line('M6 -5Q15 -15 24 -13','skin',8)
+    line('M13 -9l7 -1','#b84b3e',1)
     for(let i=3;i>=0;i--){
-     S([17,19,18,16][i],-9+6.4*i,[-4,1,6,12][i]+loose*3)
-     const length=[19,18,13,9][i]-[0,3,4,4][i]*ease(382-i*1.6,405-i,f)
-     line('M-3 0L'+(length-6)+' 0l6 '+(3.2-loose),'skin',7.35)
-     if(i<3)line('M-3 3.1L'+(length-6)+' 3.2l4 2','#b04b40',.95)
+     const open=ease(398+i,409+i,f)
+     S([17,19,18,16][i],-9+6.2*i,[-3,0,4,9][i]+open*2)
+     const length=[18,18,14,10][i]+open*i
+     const tip=mix(-3-i*.55,1.8,open)
+     line('M-3 0L'+(length-6)+' 0l6 '+tip,'skin',7.4)
+     if(i<3)line('M-3 3.1L'+(length-6)+' 3.2l5 '+tip,'#b04b40',.95)
      R()
     }
-    R()
+    R();R()
    }}
  }
  function display(f,options={},continuation){
@@ -233,7 +241,7 @@ window.revision=(()=>{
   // Once the cans clear the bag the cuff owns the heel of each palm.
   // The receiving fingers close from the index down, then take the load.
   if(f<514){
-   if(f<409)b.free=lapel(f,r,b)
+   if(f<409)b.free=idleArm(f,r,b)
    b.seat=1
    b.pressure=.15+.58*beat(f,379,387,392,405)+.42*beat(f,468,479,482,494)
    b.littleFinger=.48*beat(f,380,384,386,393)+.32*beat(f,473,480,482,491)

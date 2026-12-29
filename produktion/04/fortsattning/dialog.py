@@ -76,22 +76,22 @@ def dialogue(end,read,sample):
     # Leave room for the look before the sigh. Preserve the same corridor
     # reflections as the spoken takes and let the exhale die away naturally.
     mix_take(read(here/'roster/suck.wav')[:sample(30)].astype(float),870,.37)
-    likes=read(here/'roster/likes.wav').astype(float)
-    # Remove sixteen frames of silence before "Från dig".
-    mix_take(np.concatenate([likes[:sample(76)],likes[sample(92):]]),1038)
+    # The gag builds into the tongue contact at K1389–1393.
+    mix_take(read(here/'roster/krak.wav').astype(float),revised(1384),.78)
+    mix_take(read(here/'roster/emma2-likes.wav').astype(float),1038)
     subs.extend([[1038,1080,'Jag hade 86 likes'],[1080,1110,'och han hade en.'],
                  [1120,1177,'Från dig, min bästa kompis.'],[1186,1224,'Blir inte det weird?']])
     for n,start in enumerate([380,464,483,762],5):
-        path=here/'roster'/f'{n:02}'
+        path=here/'roster'/f'emma2-{n:02}' if n in (5,7) else here/'roster'/f'{n:02}'
         x=read(path.with_suffix('.wav')).astype(float)
         text=''.join(json.loads(path.with_suffix('.json').read_text())['characters'])
         lines[n]=text
         mix_take(x,start)
-        stop=start+round(len(x)*24/44100)
+        stop={5:463,7:567}.get(n,start+round(len(x)*24/44100))
         if n==8:
             first,second=text.split('. ',1)
             subs.extend([[start,812,first+'.'],[812,stop,second]])
-        else:subs.append([start,min(stop,463) if n==5 else stop,text])
+        else:subs.append([start,stop,text])
     script=(cut/'manus.txt').read_text()
     old=json.loads((cut.parent/'repliker.json').read_text())
     script=script.replace('EMMA\n\n'+old[8]['text'],'Emma suckar irriterat.',1)
