@@ -1,0 +1,55 @@
+"""K is the short cut clock. Endpoints in PASSES are inclusive."""
+from pathlib import Path
+import json
+import wave
+import numpy as np
+
+here = Path(__file__).resolve().parent
+cut = here.parent/'v4/kort'
+PASSES = [('4B-01', 'Vems?', 380, 458)]
+rate = 44100
+def sample(f):
+    return round(f*rate/24)
+
+def read(file):
+    with wave.open(str(file)) as w:
+        assert w.getsampwidth() == 2 and w.getframerate() == rate and w.getnchannels() == 1
+        return np.frombuffer(w.readframes(w.getnframes()), '<i2')
+
+def stamp(f):
+    seconds, ms = divmod(round(f*1000/24), 1000)
+    return f'00:{seconds//60:02}:{seconds%60:02},{ms:03}'
+
+def assemble(passes):
+    first, end = passes[0][2], passes[-1][3]+1
+    assert first == 380 and all(a[3]+1 == b[2] for a,b in zip(passes,passes[1:]))
+    start = first-12
+    # Carry the last half second of the toast under the blend. The old
+    # opening's can effects run to K379.44. Use clean hall sound instead.
+    lead = read(here.parent/'4a/mix.wav')[sample(502):sample(514)]
+    voice = read(cut/'mix.wav')[sample(first):sample(end)]
+    with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
+        assert w.getframerate() == 48000 and w.getnchannels() == 2
+        room = np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).mean(axis=1)
+    room = np.interp(np.arange(0,len(room),48000/rate),np.arange(len(room)),room)
+    room *= 32768*.012/np.sqrt(np.mean(room**2))
+    t = np.linspace(0,1,len(lead))
+    angle = np.clip((t-.18)/.5,0,1)*np.pi/2
+    tail = np.cos(angle)*lead + np.sin(angle)*room[sample(start):sample(first)]
+    mix = np.concatenate([np.rint(tail).astype('<i2'), voice])
+    assert len(mix) == sample(end-start)
+    with wave.open(str(here/'mix.wav'),'wb') as w:
+        w.setparams((1,2,rate,0,'NONE','NONE'))
+        w.writeframes(mix.tobytes())
+    cues = json.loads((cut/'tider.json').read_text())['subs']
+    subs = [[a-start,b-start,text] for a,b,text in cues if first<=a<end]
+    assert all(0<=a<b<=end-start for a,b,_ in subs)
+    clips = [['Med skarven från skålen',0,end-start]]+[
+        [ident+' · '+name,a-start,b+1-start] for ident,name,a,b in passes]
+    data = dict(total=end-start, sourceStart=start, voices=[], subs=subs, passes=clips)
+    (here/'tider.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    (here/'Toalettkon.srt').write_text('\n'.join(
+        f'{i}\n{stamp(a)} --> {stamp(b)}\n{text}\n' for i,(a,b,text) in enumerate(subs,1)))
+
+if __name__ == '__main__':
+    assemble(PASSES)

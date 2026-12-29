@@ -169,14 +169,18 @@ const ensemble=(()=>{
  }
  function lips(p,x,y,s,a=0){
   S(x,y,a,s)
-  const h=p.amt*(p.form==='o'?8:p.form==='e'?4:7)
+  const h=p.mouth?.[0]??p.amt*(p.form==='o'?8:p.form==='e'?4:7)
   if(h<1.25)line('M-6 0 Q0 '+(p.smile||0)+' 6 0','ink',3.3)
   else{
-   let w=p.form==='o'?5.4:p.form==='e'?10:8.6
+   const w=p.mouth?.[1]??(p.form==='o'?5.4:p.form==='e'?10:8.6)
    const shape=P('M-'+w+' 0 Q-'+w+' -'+h+' -1 -'+h+' Q'+w+' -'+h+' '+w+' 0 Q'+w+' '+(h+1.6)+' 0 '+(h+1.6)+' Q-'+w+' '+h+' -'+w+' 0')
    path(shape,'ink');c.clip(shape)
-   if(p.form==='e')O(0,-h,11,2.4,'#ffe9c2')
-   if(p.form==='a')O(1,h+1,7,3,'#cb4c47')
+   if(p.mouth){
+    const [,,teeth,tongue]=p.mouth
+    if(teeth)O(0,-h,11,2.4*teeth,'#ffe9c2')
+    if(tongue)O(1,h+1,7,3*tongue,'#cb4c47')
+   }else if(p.form==='e')O(0,-h,11,2.4,'#ffe9c2')
+   else if(p.form==='a')O(1,h+1,7,3,'#cb4c47')
   }
   R()
  }
@@ -421,7 +425,12 @@ const ensemble=(()=>{
    else O(11,2-rib/2,2.4,2.4,'bone')
    O(0,1,17.8,3.8,fold)
    if(p.insert)p.cuff=yaw
-   else line('M0 0V10','skin',17)
+   else if(p.seat){
+    p.cuff=yaw
+    // Retract the round cap behind the cuff as the wrist turns in.
+    const inset=10*p.seat
+    line('M0 '+inset+'V10','skin',17)
+   }else line('M0 0V10','skin',17)
    R()
   }
   R()
@@ -433,7 +442,7 @@ const ensemble=(()=>{
   const angle=p.roll*rad
   const s=[p.x+(v?86:57)*d*Math.cos(angle)-31*Math.sin(angle),p.y+31+(v?86:57)*d*Math.sin(angle)]
   const vx=wr[0]-s[0],vy=wr[1]-s[1],r=Math.max(.001,Math.hypot(vx,vy)),u=vx/r,z=vy/r
-  
+
   const bendUp=clamp((-vy+15)/118,0,1)
   let el=[s[0]+d*(18+22*bendUp)+vx*(.22+.26*ease(58,157,r)),s[1]+(v?103:86)+vy*.11-bendUp*55]
   if(p.reach&&d<0){
@@ -508,7 +517,7 @@ const ensemble=(()=>{
  function wrist(o,d){
   const [x,y,a,grip]=o
   S(x,y,a)
-  
+
   R()
   let offset=24+(1-grip)*32
   return [x-d*offset*Math.cos(a*rad)-45*Math.sin(a*rad),y+45*Math.cos(a*rad)-d*offset*Math.sin(a*rad)]
@@ -522,7 +531,7 @@ const ensemble=(()=>{
   if(order!=='front'){
    sleeve(p,d,wr,-d)
    S(...wr,a,dir,1)
-   if(!p.insert)path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
+   if(!p.insert&&!p.seat)path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
    line('M2 -5Q6 -16 13 -17L'+(21+k*5)+' '+(-23+6*k),'skin',8.6)
    R()
   }
@@ -543,6 +552,26 @@ const ensemble=(()=>{
    for(const [j,end] of fingers.slice(0,3).entries()){
     const y=-8+7.5*j
     line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'L'+end+' '+y,'#913333',1.14,'butt')
+   }
+   R();return
+  }
+  if(p.seat){
+   // Connect the heel to the actual edge of the turned sleeve. The root
+   // of the palm is in cuff space, the pads remain in lid space.
+   const theta=p.cuff-t,u=dir*Math.cos(theta),v=Math.sin(theta)
+   const root=w=>[mix(-6,-6*u-w*v,p.seat),mix(w,-6*v+w*u,p.seat)]+' '
+   const load=p.pressure*p.seat
+   const [q,m,g,l]=[33,35,32,27].map((x,i)=>x-load*[.75,1,1.55,.5][i])
+   const last=l-2.2*p.littleFinger
+   const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
+   const y=-15.6-load*.7
+   path('M'+root(-8.5)+'Q2 -11 10 '+y+'L'+(q-.3)+' '+(y-.7)+
+    'Q'+(q+7)+' -14 '+(q+1.6)+' -8Q'+(m+7)+' -4 '+(m+1.2)+' .1'+
+    'Q'+(g+7)+' 4 '+(g+.6)+' 7.6L'+(last+2.6)+' 8Q'+(last+6)+' 15 '+(last-1)+' 15.2'+
+    'L12 15.5Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
+   for(const [j,end] of [q,m,g].entries()){
+    const y=-7.6+j*7.7
+    line('M'+(15+j*.65)+' '+(y+.5-load*.7)+'Q23 '+y+' '+(end+1.1)+' '+(y-.3),'#a3423a',1.01,'round')
    }
    R();return
   }
@@ -842,7 +871,7 @@ const politicsI=[
    [3237,-12,6,-5,-2,-.89,-.88,.79,4],[3256,-7,5,-2,-3,-.76,-.85,.64,3],[3279,2,0,1,3,-.63,-.88,.47,1],[3326,1,4,0,-1,-.64,.65,.49,0],[3404,2,4,0,-2,-.7,-.72,.92,0],[3454,0,2,0,-3,-.74,-.7,.72,0],[3468,5,-1,2,2,-.61,-.65,-.42,-3],[3488,2,2,0,0,-.73,-.67,.08,0]
   ],[1711,1881,1961,2066,2141,2197,2301,2355,2421,2464,2552,2638,2746,2831,3079,3165,3221,3289,3457],435-43*shout-14*whisper,172-10*lean)
   if(f>1800&&f<2480){r.yaw=y;r.look=clamp(y*1.2,-.86,.9);r.x+=18*lean}
-  
+
   const aKnock=f>=1855&&f<1923||f>=2123&&f<2196
   const bKnock=f>=2309&&f<2371
   layer("I");if(!bKnock)back(r,1)

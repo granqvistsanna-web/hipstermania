@@ -56,6 +56,10 @@ if(movie.opening){
  delete names.V
  Object.assign(names,{bag:'Tygkasse',door:'Entrédörr',guests:'Vid entrén',smokers:'Förgrund',smoke:'Rök',doorLight:'Ljus från dörren',paper:'Papperskorn',contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
 }
+if(movie.passes){
+ delete names.V
+ Object.assign(names,{bag:'Tygkasse',contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
+}
 const flags={},boxes={}
 let start=0,end=movie.total,f=0,raf=0,readyForPlayback=false
 const stamp=n=>[Math.floor(n/1440),Math.floor(n/24)%60,n%24].map(i=>String(i).padStart(2,'0')).join(':')
@@ -76,9 +80,13 @@ function paint(frame){
  else display(f,false,{...flags,active})
  if(f>=0&&active.has('bg')&&flags.bg!==false)active.add('concert')
  if(flags.bg===false)active.delete('depth')
- for(const [id,box] of Object.entries(boxes)){box.disabled=!active.has(id);if(preRoll)box.parentElement.style.display=box.disabled?'none':''}
+ for(const [id,box] of Object.entries(boxes)){box.disabled=!active.has(id);if(preRoll||movie.passes)box.parentElement.style.display=box.disabled?'none':''}
  $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
  $('time').textContent=preRoll?(f<0?'Intro '+(f+96):'Ruta '+f)+' · '+stamp(f<0?f+96:f):stamp(f)
+ if(movie.passes){
+  const k=movie.sourceStart+f
+  $('time').textContent=(k<380?'4A · '+(k+134):'K'+k)+' · '+stamp(f)
+ }
  $('seek').value=f
  $('line').textContent=movie.subs.find(([a,b])=>a<=f&&f<b)?.[2]||''
 }
@@ -133,8 +141,13 @@ window.inspectorReady=(async()=>{
  actors.emma=Cels.make(actors.emmaImg,true)
  actors.ingrid=Cels.make(actors.ingridImg,false)
  if(movie.opening){document.querySelector('h1').textContent='Burkarna';document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen 4A';$('clip').value=0}
+ else if(movie.passes){
+  document.querySelector('h1').textContent='Vems?'
+  document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen 4B'
+  $('clip').value=0
+ }
  else if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus '+(movie.shortEdit?'4 · Kort version':window.revision.clips?'4':'2')
  corridor.prep();preparePuppets()
- readyForPlayback=true;$('play').disabled=false;choose();paint(movie.opening?19:window.revision?.clips?end-17:320)
+ readyForPlayback=true;$('play').disabled=false;choose();paint(movie.passes?0:movie.opening?19:window.revision?.clips?end-17:320)
 })().catch(err=>{$('info').textContent=err.message;throw err})
 </script></body></html>

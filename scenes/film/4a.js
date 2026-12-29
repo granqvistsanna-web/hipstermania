@@ -45,13 +45,13 @@ window.revision=(()=>{
   [461,-14,0,-1,0,-.74,-.89,.2,-2],[469,-14,-2,-1,0,-.72,-.91,.28,-2],[473,-18,1,-2,-2,-.74,-.79,1.12,-1],
   [479,-23,-2,-4,1,-.77,-.73,1.28,-1],[484,-21,1,-3,3,-.74,-.87,.39,-2],
   [490,-16,3,-1,1,-.71,-.89,.27,-1],[503,-13,-1,0,-1,-.68,-.87,.24,-3],[513,-13,1,0,1,-.69,-.87,.22,-3]]
- function display(f,options={}){
+ function display(f,options={},continuation){
   const shot=beats.findLast(s=>s.f<=f)
   const t={f,cam:shot.cam,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,establishing:f<41}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
-  ensemble.direct(out,t,{...options,clock:f,label:"Slotts",finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig))
+  ensemble.direct(out,t,{...options,clock:f,label:"Slotts",finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
  }
- function act(t,r){
+ function act(t,r,continuation){
   const {f}=t
   const {layer,pose,body,back,sleeve,hold,can,track,beat,blink,K,S,R,O,line,path,mix,clamp,ctx}=r
   const c=()=>ctx(),rise=(a,b)=>ease(a,b,f)
@@ -94,6 +94,8 @@ window.revision=(()=>{
   a.atBag=beat(f,50,68,337,354)
   a.shoulders={'-1':[12*reach-2*brace,3*load-9*reach-4*laugh],1:[6*offer,-5*offer+3*load-2*laugh]}
   b.shoulders={1:[-9*answer,-7*answer]}
+  // A continuation can play the same two-shot with the same prop layers.
+  const next=continuation?.(t,r,a,b)
   pass('I');back(b,-1);body(b)
   pass('E');if(f>=451)back(a,1);body(a)
   const [bx,by,rot]=track(f,[[0,190,331,-5],[41,191,329,-3],[66,190,317,-4],[81,207,288,5],[109,213,284,2],[125,218,263,-2],[132,218,266,-1],[145,220,264,1],[155,211,290,5],[197,200,301,3],[222,198,302,1],[257,194,303,1],[302,199,292,2],[327,205,296,1],[348,211,284,0],[359,205,303,1],[374,173,354,-7],[403,166,382,-11],[475,161,386,-9]])
@@ -118,10 +120,10 @@ window.revision=(()=>{
   R()
   // The same two lids travel through both cuts. Before the lift they
   // ride in the bag, emerging as Emma pulls the front gusset down.
-  const left=track(f,[[345,181,306,-4],[350,178,307,-5],[356,167,259,-8],[362,161,219,-8],[368,169,210,-6],[383,176,226,-3],[407,209,246,1],
+  const left=next?.left||track(f,[[345,181,306,-4],[350,178,307,-5],[356,167,259,-8],[362,161,219,-8],[368,169,210,-6],[383,176,226,-3],[407,209,246,1],
    [451,198,249,-2],[459,189,257,-4],[464,201,246,-2],[470,241,213,4],[475,278,190,9],
    [478,298,186,12],[479,304.45,186,12],[481,294,183,9],[486,274,194,5],[499,213,241,0],[506,202,249,-3],[513,204,246,-2]])
-  const right=track(f,[[345,242,308,4],[351,244,310,3],[357,246,272,4],[363,251,226,6],[369,265,215,7],[376,292,222,2],
+  const right=next?.right||track(f,[[345,242,308,4],[351,244,310,3],[357,246,272,4],[363,251,226,6],[369,265,215,7],[376,292,222,2],
    [383,328,216,1],[387,338,217,0],[391,344,222,-3],[398,380,229,-5],[408,402,245,2],
    [451,409,249,1],[464,417,255,3],[469,406,243,-2],[474,373,205,-7],
    [478,344,187,-10],[479,337.55,186,-12],[481,345,185,-10],[484,361,197,-6],[491,389,235,0],[502,410,252,4],[513,404,245,2]])

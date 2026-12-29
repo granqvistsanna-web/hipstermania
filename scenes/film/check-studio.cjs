@@ -9,7 +9,7 @@ const assert=require('node:assert/strict')
   const p=await b.newPage({viewport:{width:1180,height:790}})
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
-  const version=process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
+  const version=process.argv.includes('--4b')?'fortsattning':process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
   const second=!!version
   await p.goto(pathToFileURL(path.resolve(__dirname,'../../produktion/04/'+(second?version+'/':'')+(process.argv.includes('--short')?'kort/':'')+'Riggstudio.html')).href)
   await p.evaluate(()=>window.inspectorReady)
@@ -37,9 +37,9 @@ const assert=require('node:assert/strict')
     }
    }
    for(const frame of checkpoints)paint(frame)
-   if(!movie.opening){$('clip').value=movie.shortEdit?16:18;choose();paint(window.revision?.clips?start+6:window.revision?3860:4320)}
-   counts.V=movie.opening?false:boxes.V.disabled
-   $('clip').value=movie.opening?5:2;choose()
+   if(!movie.opening&&!movie.passes){$('clip').value=movie.shortEdit?16:18;choose();paint(window.revision?.clips?start+6:window.revision?3860:4320)}
+   counts.V=movie.opening||movie.passes?false:boxes.V.disabled
+   $('clip').value=movie.passes?0:movie.opening?5:2;choose()
    return {counts,samples:checkpoints.size}
   })
   console.log(result)
@@ -65,7 +65,7 @@ const assert=require('node:assert/strict')
       const joints=[]
       if(n<0)pustervik(out,n+96,{active})
       else display(n,false,{active,joints})
-      if(movie.opening&&n>=0){
+      if((movie.opening||movie.passes)&&n>=0){
        const visible=new Set()
        const distance=(a,b,z=0)=>Math.hypot(a[0]-b[0],a[1]-b[1],z)
        for(const {role,d,s,elbow,wr,z,ez} of joints){
@@ -75,11 +75,11 @@ const assert=require('node:assert/strict')
         const upper=distance(s,elbow,ez),lower=distance(elbow,wr,z-ez)
         if(!(Math.abs(upper-96)<.01&&Math.abs(lower-91)<.01))
          throw Error('Armlängd '+id+' på ruta '+n)
-        if(prev&&!cuts.has(n)&&(distance(wr,prev.wr)>15||distance(elbow,prev.elbow)>12))
+        if(prev&&!cuts.has(n)&&(distance(wr,prev.wr)>(movie.passes?3:15)||distance(elbow,prev.elbow)>(movie.passes?3:12)))
          throw Error('Hopp i '+id+' på ruta '+n)
         previous.set(id,{wr,elbow});poses++
        }
-       if(visible.size!==(n>=409&&n<451?2:4))throw Error('Fel antal armkedjor på ruta '+n)
+       if(visible.size!==(movie.opening&&n>=409&&n<451?2:4))throw Error('Fel antal armkedjor på ruta '+n)
       }
       if(active.size)separate++
       const data=out.getImageData(0,0,320,180).data
