@@ -114,8 +114,12 @@ const corridor=(()=>{
    g.fillRect(rnd(j*3.1)*224,rnd(j*8.6)*360,.8,.8)
   }
  }
- function gig(c,f,w,x,y,depth=360,loop=false){
+ function pulse(f){
   const u=f/24
+  return .5+.3*Math.sin(u*2.15)+.15*Math.sin(u*4.4)
+ }
+ function gig(c,f,w,x,y,depth=360,loop=false,lightFrame=f){
+  const u=f/24,lightTime=lightFrame/24
   const theta=2*Math.PI*(f%192)/192
   c.save();c.beginPath();c.rect(0,0,w,depth);c.clip()
   c.fillStyle='#471426';c.fillRect(0,0,w,depth)
@@ -126,9 +130,9 @@ const corridor=(()=>{
   const haze=c.createRadialGradient(w*.52,115,3,w*.52,115,w*.61)
   haze.addColorStop(0,'#e63428');haze.addColorStop(1,'#65172700')
   c.fillStyle=haze;c.fillRect(0,0,w,165)
-  const flash=loop?.5+.33*Math.sin(theta*3)+.14*Math.sin(theta*5):.5+.3*Math.sin(u*2.15)+.15*Math.sin(u*4.4)
+  const flash=loop?.5+.33*Math.sin(theta*3)+.14*Math.sin(theta*5):pulse(lightFrame)
   c.fillStyle='rgba(36,10,26,'+(.38-.22*flash)+')';c.fillRect(0,0,w,139)
-  const cone=loop?x-w*(.55+.33*Math.sin(theta*2)+.1*Math.sin(theta*4)):x-w*(.55+.33*Math.sin(u*1.65)+.1*Math.sin(u*3.41))
+  const cone=loop?x-w*(.55+.33*Math.sin(theta*2)+.1*Math.sin(theta*4)):x-w*(.55+.33*Math.sin(lightTime*1.65)+.1*Math.sin(lightTime*3.41))
   c.save();c.globalCompositeOperation='screen'
   c.translate(x,y);c.rotate(Math.atan2(x-cone,124))
   const beam=c.createLinearGradient(-64,0,64,0)
@@ -265,12 +269,12 @@ const corridor=(()=>{
   const {width:w,height:h}=actors.wide
   c.drawImage(actors.wide,403*w/640,24*h/360,112*w/640,285*h/360,472,0,169,360)
  }
- function widePlate(c,f,lights,heart){
+ function widePlate(c,f,lights,heart,lightFrame=f){
   if(heart)return heartPlate(c)
   c.drawImage(wide,0,0)
   if(lights){
-   c.save();c.translate(9,0);gig(c,f,125,115,41,297);c.restore()
-   wash(c,f,137)
+   c.save();c.translate(9,0);gig(c,f,125,115,41,297,false,lightFrame);c.restore()
+   wash(c,lightFrame,137)
   }
  }
  function waiting(c,f,phone=false,rear=null){
@@ -307,7 +311,7 @@ const corridor=(()=>{
   stroke(c,-14,5,-12,-6-7*check,5,'#fc9680')
   c.restore();if(!phone)extra(c,f,34,65,.96)
  }
- return {prep,front,behind,panorama,insert,cleanPlate,stageLight,extra,widePlate,waiting}
+ return {pulse,prep,front,behind,panorama,insert,cleanPlate,stageLight,extra,widePlate,waiting}
 })()
 
 // An insert between the first pry and the guard's arrival. Emma moves about

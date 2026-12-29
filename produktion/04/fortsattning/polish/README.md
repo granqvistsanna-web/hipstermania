@@ -4,6 +4,38 @@
 
 Den vänstra bilden i jämförelsen är [filmprovet till manus 5](../../v5/Toalettkon-v5.mp4). Den högra är omtaget. Båda använder samma ruta och samma ljudtid. Jämförelsen visar 12 rutor per sekund och har ett gemensamt ljudspår i halvfart. Huvudfilmen är 3 min 29,58 s med valbar svensk text.
 
+## Ljussättning
+
+[Se ljusversionen](Toalettkon-ljus.mp4) · [Jämför sex utsnitt](Ljus-fore-efter.mp4) · [Öppna ljusstudion](Ljusstudio.html)
+
+Jämförelsen visar den tidigare filmen till vänster och den nya till höger. Den är ljudlös och tar 15 sekunder. Hela filmen har kvar rösterna och den valbara svenska texten.
+
+Välj **Mobilen** och gå till ruta 1700 för att prova alla tre reglagen. **Ljusets styrka** blandar in den nya ljussättningen. **Ljus från scenen** styr det röda återkastet och kantljuset inne i kön. **Ingrids mobil** påverkar handen, jackan och ansiktet när skärmen är vänd mot henne. **Originalljus** visar samma ruta med den tidigare ljussättningen. **Återställ** sätter alla tre reglage till 100 %. Reglagen gäller under förhandsvisningen och när du sparar PNG.
+
+| Bildruta | Vad du kan granska |
+| --- | --- |
+| 61 | Ljuset på gatan följer entrédörrens öppning. |
+| 642 | Scenljuset når hår och kläder från vänster. |
+| 1700 | Mobilens ljus följer handen och avtar när Ingrid stoppar undan telefonen. |
+| 2520 | Svalare ljus vid dörren och en röd markering vid låset. |
+| 3575 | Den gröna hudsalvan med vitt lock och tre kronor följer fotoreferensen. Repliken är fortfarande ”Försvarets läppbalsam!”. |
+| 4088 | Vaktens ansikte får ett mjukt ljus uppifrån. |
+
+### Bygg ljusversionen
+
+Använd samma verktyg som för filmen nedan. För en annan grundinställning, ändra procenttalen i `defaults` i [lighting.js](../../../../scenes/film/lighting.js) före bygget. `amount` går från 0 till 100, `spill` och `screen` från 0 till 150. Standardinställningen är 100 för alla tre. Filmerna sparas utanför Git.
+
+```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+pass=produktion/04/fortsattning/polish
+work=$(mktemp -d)
+node scenes/film/package.cjs --ljus
+node "$pass/light-test.cjs"
+node "$pass/render.cjs" "$work" render --ljus
+node "$pass/render.cjs" "$work" mix --ljus
+python3 "$pass/granska.py" --ljus --jamfor
+```
+
 ## Klippning och röster
 
 Hela filmen följer [v5:s klippning och tagningar](../../v5/README.md), från Pustervik till ”Jackorna också. Kom här.” Tidigare exporter och den separata arbetsversionen 4C-01 ligger kvar. Inga nya scener eller repliker har lagts till. Vid klipp mellan vida bilder och närbilder har jag justerat utsnitten och fördelat om rörelser inom befintlig speltid.

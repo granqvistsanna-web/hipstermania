@@ -562,6 +562,7 @@ window.revision=(()=>{
   b.pocket={pull:pull-.43*beat(k,1358,1373,1376,1385),part:part+.92*beat(k,1345,1356,1370,1381)}
   const angle=b.roll+a,rad=Math.PI/180
   const at=new DOMMatrix().translate(b.x,b.y).rotate(b.roll).translate(x,y).rotate(a)
+  r.options.lighting?.handset(at.e,at.f,ease(1087,1105,k)-ease(1338,1359,k))
   const target=at.transformPoint({x:dx,y:dy})
   const blend=ease(1067,1072,k)
   const wrist=[mix(b.x-61,target.x,blend),mix(b.y+103,target.y,blend)]

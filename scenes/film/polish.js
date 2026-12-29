@@ -94,7 +94,7 @@ window.revision=(()=>{
   const rig=time()
   voice=lines.find(v=>v.f<=f&&f<v.end)
   const polish={perform,door,late:rig==='s'}
-  const opt={...flags,polish,clock:f,label:'SLOTS',finish:true,ingridProfile:true,rigid:true}
+  const opt={...flags,lighting:window.filmLight?.frame(f,flags),polish,clock:f,label:'SLOTS',finish:true,ingridProfile:true,rigid:true}
   // Keep the dialogue clock integral through fractional body in-betweens.
   movie.voices=voice?[{...voice,f:k-(f-voice.f),end:k+voice.end-f}]:[]
   if(rig==='intro')return pustervik(out,f,opt)
@@ -216,12 +216,15 @@ window.revision=(()=>{
    S(x,y,angle)
    path('M-31 0L-13 -13Q2 -17 7 -4L3 15 -31 17Z','skin')
    line('M-20 1Q-14 -17 5 -19','skin',8)
-   path('M-10 -52Q0 -56 10 -52V13H-10Z','#354432')
-   path('M-10 -51Q0 -54 10 -51V-34H-10Z','#748361')
-   line('M-8 -33H9M-6 -49V-38','#b6ba82',1.3)
-   for(const j of [-5,0,5])path('M'+(j-2)+' -29l1 1 1-2 1 2 1-1 -1 4h-3Z','#f1ce7b')
-   const c=r.ctx();c.font='bold 4px Arial';c.fillStyle='#ffedb9';c.textAlign='center'
-   c.fillText('FÖRSVARETS',0,-19,16);c.fillText('LÄPPBALSAM',0,-14,16)
+   if(window.drawHudsalva)drawHudsalva(r)
+   else{
+    path('M-10 -52Q0 -56 10 -52V13H-10Z','#354432')
+    path('M-10 -51Q0 -54 10 -51V-34H-10Z','#748361')
+    line('M-8 -33H9M-6 -49V-38','#b6ba82',1.3)
+    for(const j of [-5,0,5])path('M'+(j-2)+' -29l1 1 1-2 1 2 1-1 -1 4h-3Z','#f1ce7b')
+    const c=r.ctx();c.font='bold 4px Arial';c.fillStyle='#ffedb9';c.textAlign='center'
+    c.fillText('FÖRSVARETS',0,-19,16);c.fillText('LÄPPBALSAM',0,-14,16)
+   }
    for(let j=3;j>=0;j--){
     const w=6-1.2*j-1.7*beat(3555+j,3563+j,3570,3580)
     line('M-15 '+(-6+6*j)+'H'+w,'skin',7.4)

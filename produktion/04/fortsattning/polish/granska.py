@@ -6,8 +6,9 @@ import sys
 import os
 
 os.chdir(Path(__file__).parent)
-movie = 'Hipstermania-Toalettkon.mp4'
-before = '../../v5/Toalettkon-v5.mp4'
+lighting = '--ljus' in sys.argv
+movie = 'Toalettkon-ljus.mp4' if lighting else 'Hipstermania-Toalettkon.mp4'
+before = 'Hipstermania-Toalettkon.mp4' if lighting else '../../v5/Toalettkon-v5.mp4'
 def probe(path):
     return json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',path]))['streams']
 
@@ -23,8 +24,22 @@ assert pts==list(range(5030))
 for stream in ['a','s']:
     fields='pts,duration,data_hash'
     assert packets(movie,stream,fields)==packets(before,stream,fields),stream
-print('5030 rutor. AAC och svensk text identiska med v5.',flush=True)
-if '--jamfor' in sys.argv:
+print('5030 rutor. AAC och svensk text identiska med', before, flush=True)
+if lighting and '--jamfor' in sys.argv:
+    # Six synchronous excerpts, 60 frames each. Original left, new light right.
+    args,clips=[],[]
+    for i,frame in enumerate([28,596,1648,3108,3545,4056]):
+        for src in [before,movie]:
+            args.extend(['-ss',str(frame/24),'-t','2.5','-i',src])
+        for j in [2*i,2*i+1]:
+            clips.append(f'[{j}:v]setpts=PTS-STARTPTS,scale=960:540[v{j}]')
+        clips.append(f'[v{2*i}][v{2*i+1}]hstack=inputs=2[p{i}]')
+    clips.append('[p0][p1][p2][p3][p4][p5]concat=n=6:v=1:a=0[v]')
+    sp.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',';'.join(clips),
+            '-map','[v]','-an','-c:v','libx264','-preset','veryfast','-crf','16',
+            '-movflags','+faststart','Ljus-fore-efter.mp4'],check=True)
+    assert probe('Ljus-fore-efter.mp4')[0]['nb_frames']=='360'
+elif '--jamfor' in sys.argv:
     sp.run(['ffmpeg','-v','error','-y','-i',before,'-i',movie,'-filter_complex',
             '[0:v]scale=864:486[v0];[1:v]scale=864:486[v1];[v0][v1]hstack=inputs=2:shortest=1,setpts=2*PTS[v];[1:a]atempo=0.5[a]',
             '-map','[v]','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','17','-r','12','-c:a','aac',

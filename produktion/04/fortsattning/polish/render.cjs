@@ -5,14 +5,17 @@ const {pathToFileURL}=require('node:url')
 const fs=require('node:fs'),path=require('node:path')
 const {spawn,execFileSync}=require('node:child_process')
 const {once}=require('node:events')
-const [dir,mode,...args]=process.argv.slice(2)
+const lighting=process.argv.includes('--ljus')
+const [dir,mode,...args]=process.argv.slice(2).filter(s=>s!=='--ljus')
+const studio=lighting?'Ljusstudio.html':'Riggstudio.html'
+const output=lighting?'Toalettkon-ljus.mp4':'Hipstermania-Toalettkon.mp4'
 fs.mkdirSync(dir,{recursive:true})
 const stops=[0,96,328,503,677,1063,1411,1648,1890,2080,2305,2430,2555,2762,3092,3397,3614,3787,4003,4253,4495,4681,5030]
-const file=n=>path.resolve(dir,n+'.mp4')
+const file=n=>path.resolve(dir,(lighting?'ljus-':'')+n+'.mp4')
 const start=async browser=>{
  const page=await browser.newPage()
  page.on('pageerror',err=>console.error(err))
- await page.goto(pathToFileURL(__dirname+'/Riggstudio.html').href)
+ await page.goto(pathToFileURL(path.join(__dirname,studio)).href)
  await page.evaluate(async()=>{
   await window.inspectorReady
   stage.width=1920;stage.height=1080
@@ -91,9 +94,9 @@ async function render(page,n,end){
   }
   if(arms.length!==14958||arms.some(a=>a.at(-1)>187))throw Error('Kontrollera armarnas räckvidd och antal')
   if(mode==='check')return
-  const list=path.resolve(dir,'list.txt')
+  const list=path.resolve(dir,lighting?'ljus-list.txt':'list.txt')
   fs.writeFileSync(list,files.map(p=>"file '"+p+"'").join('\n'))
-  execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,'-i','../../v5/mix.wav','-i','../../v5/Toalettkon-v5.srt','-map','0:v','-map','1:a','-map','2:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe','-disposition:s:0','0','-video_track_timescale','24','-movflags','+faststart','Hipstermania-Toalettkon.mp4'],{cwd:__dirname})
+  execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,'-i','../../v5/mix.wav','-i','../../v5/Toalettkon-v5.srt','-map','0:v','-map','1:a','-map','2:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe','-disposition:s:0','0','-video_track_timescale','24','-movflags','+faststart',output],{cwd:__dirname})
   return
  }
  const browser=await chromium.launch()

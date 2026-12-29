@@ -51,21 +51,23 @@ const ensemble=(()=>{
   // band leaves the background transparent on an exported cel.
   const rim=scratch('rimPass',w,h)
   rim.drawImage(src,0,0);rim.globalCompositeOperation='destination-out'
-  rim.drawImage(src,1.4*scale,1.15*scale)
+  const edge=options.lighting?.edge||0
+  rim.drawImage(src,(1.4+1.6*edge)*scale,1.15*scale)
   rim.globalCompositeOperation='source-in'
   const light=rim.createLinearGradient(0,0,w*.45,h)
   light.addColorStop(0,isEmma?'#ffb473d9':'#ffe6a1e8')
   light.addColorStop(.5,isEmma?'#ff8368ad':'#ffce87bd')
   light.addColorStop(1,isEmma?'#ff72585e':'#ffb66c73')
   rim.fillStyle=light;rim.fillRect(0,0,w,h)
-  rim.clearRect(0,0,w,2*scale);rim.clearRect(0,0,2.5*scale,h)
-  output.globalAlpha=.72
+  rim.clearRect(0,0,w,2*scale);rim.clearRect(0,0,Math.max(2.5,2+1.6*edge)*scale,h)
+  output.globalAlpha=Math.min(1,.72+.26*edge)
   output.drawImage(rim.canvas,0,0)
  }
  function layer(id){
   if(pass){
    c.restore()
    if(options[pass]!==false){
+    options.lighting?.layer(c,pass,output.getTransform())
     output.save();output.resetTransform()
     if(options.finish)finish(c.canvas,pass)
     else output.drawImage(c.canvas,0,0)
@@ -299,6 +301,11 @@ const ensemble=(()=>{
   R()
   R()
  }
+ function complexion(s,dir=1){
+  const skin=P(s)
+  path(skin,'skin')
+  options.lighting?.face(c,skin,dir)
+ }
  function emmaHead(p){
   const y=p.yaw,b=Math.abs(y),cx=y*25
   const side=Math.sign(y)||1
@@ -314,7 +321,7 @@ const ensemble=(()=>{
   // Only the chin and lower lip travel with the jaw. Keep the nose,
   // bridge and lenses on the skull through a sustained vowel.
   const jaw=p.jaw||0
-  path('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 '+(7+jaw)+' -6 '+jaw+' Q-38 -4 -48 -61Z','skin')
+  complexion('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 '+(7+jaw)+' -6 '+jaw+' Q-38 -4 -48 -61Z')
   S(-y*10,-1,options.rigid?-p.drag*.31:0,options.rigid?1:side,1)
   path('M-64 -72 Q-54 -128 -4 -128 Q40 -129 53 -88 L38 -91 32 -88 18 -105 20 -86 9 -84 4 -74 -3 -83 -21 -80 -24 -94 -28 -78 -40 -75 -45 -61 -52 -35Z','bob')
   R()
@@ -383,8 +390,8 @@ const ensemble=(()=>{
   const tip=noseTip(b)
   if(options.ingridProfile){
    const cheek=-33+9*turn
-   path('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L'+
-    cheek+' -24Q-38 -36 -37 -65Z','skin')
+   complexion('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L'+
+    cheek+' -24Q-38 -36 -37 -65Z',dir)
    path('M'+bridge+' -59L'+tip+' -20L'+cheek+' -24L-7 -31Z','skin')
    const edge=u=>mix(bridge,tip,u)+' '+mix(-59,-20,u)
    const rim=c.createLinearGradient(bridge,-59,tip,-20)
@@ -1040,7 +1047,7 @@ const politicsI=[
  function guardHead(p){
   const y=p.yaw,dir=y<0?-1:1,b=Math.abs(y)
   S(0,0,0,dir,1)
-  path('M-51 26L-47 -50 Q-46 -88 -6 -91 Q31 -96 46 -63 L53 16Z','skin')
+  complexion('M-51 26L-47 -50 Q-46 -88 -6 -91 Q31 -96 46 -63 L53 16Z',dir)
   S(-b*5,-1,0,1+b*.14,1)
   path('M-46 -10L-46 -52Q-42 -86 -8 -88L-18 -81 1 -84 -17 -76 7 -80 -12 -70 4 -73 -19 -63 -13 -64 -24 -54 -27 -22L-39 -10Z','ink')
   R()
@@ -1126,6 +1133,7 @@ const politicsI=[
   P('M25 350 Q45 272 82 250Q47 239 53 187Q65 128 111 99Q167 73 202 118L218 143Q240 146 228 177L219 187Q248 235 194 246L202 248Q244 247 262 350Z'),
   P('M400 350Q404 289 465 247L495 225 493 212Q476 213 462 163L455 186 457 107Q462 75 501 67Q479 38 509 16 Q538 2 548 41L537 66 Q591 77 553 80 Q590 135 536 185L542 209Q616 254 623 350Z')]
  function watch(t){
+  options.lighting?.reverseAngle()
   const f=t.f,close=t.n===36
   const p=pose(t,'V',[
    [3966,8,7,-2,2,.75,.73,0,0],[3979,1,1,0,-2,.52,.45,.6,0],[4007,4,0,2,1,.81,.94,.13,0],[4025,1,0,0,1,.73,.7,.2,0],[4045,-3,3,-2,2,-.33,-.71,.31,0],[4059,0,0,0,-1,.21,.6,.34,0],[4073,4,1,2,-1,.62,.9,.42,0],[4095,3,4,2,1,.45,.59,.65,0],[4115,1,0,0,0,.4,.48,.41,0],
@@ -1455,7 +1463,7 @@ const politicsI=[
   const [zoom,x,y]=t.cam
   c.translate(x*(1-zoom),y*(1-zoom));c.scale(zoom,zoom)
   layer('bg')
-  if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false,opt.heart)
+  if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false,opt.heart,opt.lighting?opt.clock:t.f)
   else wall(t.f)
   act({options,layer,doorAction,armPose,noseTip,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}

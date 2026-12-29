@@ -187,8 +187,9 @@ const pustervik=(()=>{
   }
   R()
  }
+ const doorOpen=f=>ease(38,69,f)-.15*ease(85,101,f)
  function entrance(f,on){
-  const k=ease(38,69,f)-.15*ease(85,101,f),x=475+66*k,y=375+6*k
+  const k=doorOpen(f),x=475+66*k,y=375+6*k
   if(on('doorLight')){
    box(475,308,80,137,'#cc5731');box(478,315,72,125,'#ef9542')
    for(let j=0;j<4;j++){
@@ -440,6 +441,7 @@ const pustervik=(()=>{
   entrance(f,on)
   if(on('smokers'))smokers(f,false,options.polish)
   if(on('smoke'))smokers(f,true,options.polish)
+  options.lighting?.street(c,doorOpen(f))
   if(on('paper')){
    S();c.globalCompositeOperation='source-atop';c.drawImage(paper,0,0,960,540);R()
   }

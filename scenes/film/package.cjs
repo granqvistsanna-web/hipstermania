@@ -5,7 +5,8 @@ const {execFileSync}=require('node:child_process')
 const {pathToFileURL}=require('node:url')
 const local=file=>path.resolve(__dirname,file)
 const read=file=>fs.readFileSync(local(file),'utf8')
-const polish=process.argv.includes('--polish')
+const lighting=process.argv.includes('--ljus')
+const polish=lighting||process.argv.includes('--polish')
 const version=polish?'fortsattning/polish':process.argv.includes('--4b')?'fortsattning':process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
 const second=!!version
 const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.includes('--short')?'/kort':''))
@@ -36,13 +37,16 @@ const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.inc
   if(version==='4a')js+='\n;'+read('pustervik.js')
   if(version==='fortsattning')js+='\n;'+read('4a.js')
   if(polish){
+    if(lighting)js+='\n;'+read('lighting.js')+'\n;'+read('hudsalva.js')
     const data=file=>fs.readFileSync(root+'/'+file,'utf8')
     js+='\n;'+read('pustervik.js')+'\n;'+read('4a.js')+'\n;window.openingRig=window.revision;'
     js+='Object.assign(movie,'+data('../tider.json')+');\n'+read('fortsattning.js')
     js+='\n;const polishEdit='+data('../../v5/tider.json')+';const soundPeaks='+data('fonem.json')+';\n'+read('polish.js')
   }else if(second)js+='\n;Object.assign(movie,'+fs.readFileSync(root+'/tider.json','utf8')+');\n'+read(version+'.js')
-  const template=read('inspector.html').replace('<script type="application/x-rig-ui">','<script>')
-  const dest=root+'/Riggstudio.html'
+  let template=read('inspector.html').replace('<script type="application/x-rig-ui">','<script>')
+  if(lighting)template=template.replace('<!--LIGHT-PANEL-->',()=>read('light-controls.html'))
+    .replace('/*LIGHT-CONTROLS*/',()=>read('light-controls.js'))
+  const dest=root+(lighting?'/Ljusstudio.html':'/Riggstudio.html')
   fs.writeFileSync(dest,template.replace('<!--RIG-->',()=>'<script>window.studio=true;\n'+js+'\n;const images='+JSON.stringify(images)+'</script>').replace('AUDIO_SOURCE',()=> 'data:audio/'+(pcm?'wav':'mpeg')+';base64,'+audio.toString('base64')))
   console.log(dest,fs.statSync(dest).size)
  }finally{await b.close()}

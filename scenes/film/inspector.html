@@ -24,7 +24,7 @@ aside p,footer{font-size:13px;color:#684e4b}aside .row{margin-top:16px}footer{ma
 <select id="speed" aria-label="Uppspelningshastighet"><option value="1">1 ×</option><option value=".5">½ ×</option><option value=".25">¼ ×</option></select>
 <button id="mute">Ljud på</button></div><output id="time">00:00:00</output></div>
 <p id="line"></p></section>
-<aside><h2>Bildlager</h2><fieldset id="layers"></fieldset>
+<aside><!--LIGHT-PANEL--><h2>Bildlager</h2><fieldset id="layers"></fieldset>
 <div class="row"><button id="all">Visa alla</button><button id="save">Spara PNG</button></div>
 <p id="info" role="status">Läser in bildlagren …</p></aside></div>
 <footer>24 bilder per sekund &nbsp; · &nbsp; Mellanslag spelar eller pausar. Piltangenterna stegar en bildruta i taget. Valda avsnitt upprepas.</footer></main>
@@ -128,7 +128,7 @@ $('save').onclick=()=>{
  link.href=stage.toDataURL();link.download=(f<0?'Pustervik-':'Toalettkon-')+String(f<0?f+96:f).padStart(4,'0')+'.png';link.click()
 }
 document.addEventListener('keydown',e=>{
- if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.target.closest('#light-panel')||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
  const key={ArrowLeft:'prev',ArrowRight:'next',Space:'play'}[e.code]
  if(key){e.preventDefault();$(key).click()}
 })
@@ -153,6 +153,7 @@ window.inspectorReady=(async()=>{
  }
  else if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus '+(movie.shortEdit?'4 · Kort version':window.revision.clips?'4':'2')
  corridor.prep();preparePuppets()
+ /*LIGHT-CONTROLS*/
  readyForPlayback=true;$('play').disabled=false;choose();paint(movie.polish?0:movie.passes?0:movie.opening?19:window.revision?.clips?end-17:320)
 })().catch(err=>{$('info').textContent=err.message;throw err})
 </script></body></html>

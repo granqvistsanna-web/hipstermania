@@ -1,0 +1,19 @@
+<style>
+#light-panel{padding-bottom:17px;border-bottom:2px solid #301921}
+#light-panel h2{margin-bottom:5px}
+#light-panel label{border:none;font-size:14px;min-height:26px;justify-content:space-between}
+#light-panel output{font-size:13px;font-weight:500}
+#light-panel input{display:block;width:100%;margin:1px 0 9px}
+#light-panel .row{margin-top:13px}
+#light-panel button{flex:1;padding-inline:5px}
+#light-panel button[aria-pressed=true]{color:white;background:var(--red)}
+#light-panel fieldset{display:block}
+#light-panel + h2{margin-top:16px}
+@media(min-width:851px){#layers label{min-height:34px;font-size:14px}}
+@media(max-width:850px){#light-panel fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 20px}}
+</style>
+<div id="light-panel">
+<h2 id="light-title">Ljussättning</h2>
+<fieldset id="light-sliders" aria-labelledby="light-title"></fieldset>
+<div class="row"><button id="original" aria-pressed="false">Originalljus</button><button id="reset-light">Återställ</button></div>
+</div>

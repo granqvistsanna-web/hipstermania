@@ -2,6 +2,10 @@
 
 ## Toalettkön · Aktuellt manus 5
 
+[Se filmen med ny ljussättning](produktion/04/fortsattning/polish/Toalettkon-ljus.mp4) · [Jämför 15 sekunder](produktion/04/fortsattning/polish/Ljus-fore-efter.mp4) · [Öppna ljusstudion](produktion/04/fortsattning/polish/Ljusstudio.html)
+
+I jämförelsen syns originalljuset till vänster och den nya versionen till höger. I [ljusstudion](produktion/04/fortsattning/polish/README.md#ljussättning) går det att följa hur scenljuset faller på figurerna och hur Ingrids mobil lyser upp ansiktet.
+
 [Öppna i Word](produktion/04/Toalettkon-manus-v5.docx) · [Läs som text](produktion/04/v5/manus.txt)
 
 [Se filmprovet med Pustervik](produktion/04/v5/Toalettkon-v5.mp4) · [Lyssna på ljudmixen](produktion/04/v5/Toalettkon-v5.mp3) · [Tagningar och export](produktion/04/v5/README.md)
