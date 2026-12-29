@@ -1,6 +1,7 @@
 """A separate cut of Burkarna. Ingrid from v4, local takes for Emma."""
 import numpy as np, wave,json,os,re
 from pathlib import Path
+from frasering import phrasing
 os.chdir(Path(__file__).parent)
 def read(file):
  with wave.open(str(file)) as f:
@@ -41,6 +42,7 @@ for cue,voice,start in zip(cues,v,[86,119,173,244]):
   if n==4:
    # Ride the whispered punch line up in the pause.
    x*=np.interp(np.arange(len(x)),[smp(42),smp(58)],[1,1.93])
+  x=phrasing(n,x)
   rms=np.array([np.mean(x[smp(i):smp(i+1)]**2)**.5 for i in range(frames)])
   voice.update(f=start,end=start+frames,chars=chars,env=np.minimum(1,rms/np.percentile(rms,80)).round(2).tolist())
   x*=min(.85/max(abs(x)),(.084 if n==2 else .098)/np.mean(x*x)**.5)
@@ -51,6 +53,7 @@ for cue,voice,start in zip(cues,v,[86,119,173,244]):
  else:
   x=read(cue['reuse']+'.wav' if cue['reuse'] else '../v4/roster/03.wav')
   x=fade(x[:smp(voice['end']-voice['f'])].copy())
+  x=phrasing(n,x)
   x*=min(.85/max(abs(x)),.11/(np.mean(x*x)**.5))
   voice['end']+=start-voice['f'];voice['f']=start
   subs.append([start,voice['end'],cue['text']])

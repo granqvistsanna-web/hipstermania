@@ -16,13 +16,15 @@
 
 ## Arbetsfiler
 
-[Scenens rörelser](../../../scenes/film/4a.js) följer lockens mittpunkter, med greppen ritade i respektive burks koordinatsystem. I [armriggen](../../../scenes/film/ensemble.js) betyder −1 axeln till vänster i bild och +1 axeln till höger. Djupet förkortar den synliga armen. Överarm och underarm har längderna 96 och 91 i scenens koordinater. Närbildens två fria händer har egna tecknade poser.
+[Scenens rörelser](../../../scenes/film/4a.js) följer lockens mittpunkter, med greppen ritade i respektive burks koordinatsystem. I [armriggen](../../../scenes/film/ensemble.js) betyder −1 axeln till vänster i bild och +1 axeln till höger. Djupet förkortar den synliga armen. Överarm och underarm har längderna 96 och 91 i scenens koordinater. I **Två knäpp** har öppningshänderna 21 nyckelposer med egna banor för handled, tumstöd, knoge och fingertopp. Emma söker efter ringens kant. Ingrid sätter tummen tidigare och drar undan pekfingret snabbare. På ruta 420 respektive 433 går förseglingen upp. [Jämför händerna i halv fart](Hander-fore-efter.mp4).
 
-[Exteriören](../../../scenes/film/pustervik.js) använder ett eget bildfält och [kvällsfotot](../../../referenser/Pustervik-kvall.png) som förlaga. I [ljudbygget](pustervik.py) är trafik, spårvagnsklocka och småljud syntetiserade. Dörren släpper fram ett utdrag ur seriens korridorljud. Det tonar ut under inomhusscenens första halvsekund. Originalmixen och röstfilerna ligger kvar.
+[Fraseringen](frasering.py) bearbetar satsmelodi och vokallängd i de befintliga rösttagningarna med Praat. Skrattet och mellanrummet före ”Det här är en princip” lämnas orörda. Emmas näsa ligger i ansiktets koordinater under glasögonbryggan och följer huvudvridningen.
+
+[Exteriören](../../../scenes/film/pustervik.js) använder ett eget bildfält och [kvällsfotot](../../../referenser/Pustervik-kvall.png) som förlaga. I [ljudbygget](pustervik.py) är trafik, spårvagnsklocka och småljud syntetiserade. Dörren släpper fram ett utdrag ur seriens korridorljud. Det tonar ut under inomhusscenens första halvsekund. Röstfilerna är oförändrade. Mixen från föregående klippning finns i Git på `beb5d0f`.
 
 ## Export från projektroten
 
-Använd Node med Playwright och Chromium, Python 3 med NumPy samt FFmpeg och ffprobe. Om inomhusljudet eller tiderna ändras kör du först `python3 produktion/04/4a/klipp.py`.
+Använd Node med Playwright och Chromium, Python 3 med NumPy samt FFmpeg och ffprobe. För att bygga om inomhusmixen krävs även `praat-parselmouth==0.4.7`. Kör då först `python3 produktion/04/4a/klipp.py`.
 
 ```sh
 python3 produktion/04/4a/pustervik.py

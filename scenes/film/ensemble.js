@@ -246,6 +246,14 @@ const ensemble=(()=>{
    line(shine,'#e397565d',1.25)
    R()
   }
+  // The nose stays on the facial plane under the bridge. Only the
+  // tip crosses the centre line as she turns through the frontal pose.
+  const tip=11*sn,base=4.8*cs
+  S(-2*sn,28,2*y)
+  path('M-1 -11L'+(tip-5)+' 1Q'+(tip-4)+' 3 '+(tip+1)+' 3L'+base+' 1Z','#c84d414e')
+  path('M-1 -11L'+(tip-4)+' 0L'+(tip+3)+' 1L2 -6Z','#ff9d81')
+  line('M'+(tip-3.8)+' .5L'+(tip+2.6)+' 1.5','#b8493d',1.45,'butt')
+  R()
   R()
  }
  function emmaHead(p){
@@ -412,7 +420,8 @@ const ensemble=(()=>{
    if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
    else O(11,2-rib/2,2.4,2.4,'bone')
    O(0,1,17.8,3.8,fold)
-   line('M0 0V10','skin',17)
+   if(p.insert)p.cuff=yaw
+   else line('M0 0V10','skin',17)
    R()
   }
   R()
@@ -513,12 +522,30 @@ const ensemble=(()=>{
   if(order!=='front'){
    sleeve(p,d,wr,-d)
    S(...wr,a,dir,1)
-   path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
+   if(!p.insert)path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
    line('M2 -5Q6 -16 13 -17L'+(21+k*5)+' '+(-23+6*k),'skin',8.6)
    R()
   }
   if(order==='back')return
   S(...wr,a,dir,1)
+  // Close-up replacement. One continuous silhouette like the painted
+  // knuckles in 04-vakten. Compression starts at the index.
+  if(p.insert){
+   const pressure=p.squeeze,theta=p.cuff-t
+   const u=dir*Math.cos(theta),v=Math.sin(theta)
+   const root=w=>[-6*u-w*v,-6*v+w*u].join(' ')
+   const fingers=[35,37,35,30].map((x,i)=>x-pressure*(.9-i*.21)+(dir<0?.55*i:0))
+   const [q,m,g,l]=fingers
+   // The wrist terminates on the actual cuff seam, including its roll.
+   const outline='M'+root(-9)+'L6 -14 14 -16 '+(q-3)+' -16Q'+(q+2)+' -16 '+q+' -8'+
+    'Q'+(m+2)+' -7 '+m+' -.5Q'+(g+3)+' 4 '+g+' 7L'+(l+1)+' 7.5Q'+(l+2)+' 14 '+(l-2)+' 14L10 15 '+root(9)+'Z'
+   path(outline,'skin')
+   for(const [j,end] of fingers.slice(0,3).entries()){
+    const y=-8+7.5*j
+    line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'L'+end+' '+y,'#913333',1.14,'butt')
+   }
+   R();return
+  }
   path('M-6 -7Q1 -14 11 -15L21 -12 18 11Q9 16 -6 8Z','skin')
   for(let j=3;j>=0;j--){
    const curl=ease(.07*j,.76+.07*j,k),fan=(1-curl)*(-15+j*9)
