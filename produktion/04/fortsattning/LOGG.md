@@ -2,6 +2,29 @@
 
 [Från Pustervik till slutet av 4B-09](Pustervik-Toalettkon-4B-09.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-09.mp4) · [Hur ligger dom ens?](4B-09.mp4) · [Från skålen](Toalettkon-4B-09.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
+## Händerna från Pustervik till 4B-09
+
+[Arbetskopia med Pustervik](Pustervik-Toalettkon-4B-09-Hander.mp4) · [Arbetskopia från kön](Burkarna-Toalettkon-4B-09-Hander.mp4) · [Före och efter i halvfart](Hander-fore-efter.mp4) · [Riggstudio för intro och 4A](../4a/Riggstudio.html) · [Riggstudio för 4B](Riggstudio.html)
+
+Bildnumren börjar på noll i filmen med Pustervik. Dra av 96 för filmen från kön och 598 för riggstudion i 4B. Arbetskopiorna har 2 296 respektive 2 200 rutor i 1920 × 1080 vid 24 bilder per sekund. Jämförelseprovet är tyst. Originalet ligger till vänster och den nya animationen till höger.
+
+| Filmrutor | Vad som ändrats |
+| --- | --- |
+| 0–95 | Tummen slår mot tändaren. Fingrarna kupar sig i följd. Cigaretten och glöden följer handens vridning. Dörrgreppet följer handtaget i perspektiv. |
+| 96–439 | Mobilgreppet i förgrunden har böjda fingertoppar. Emma släpper tygkanten ett finger i taget och vrider in tummarna bakom den. |
+| 440–504 | Ingrids hand gled tidigare nedför etiketten efter att fingrarna slutits. Hon tar nu sitt slutliga grepp direkt. Båda håller samma burk på 479–484. Emmas tumme viker undan innan fingrarna rullas av. |
+| 505–609 | Nageln går in under ringen och den stödjande tummen plattas till. Knäppen ligger kvar på 516 och 529. Burkarna möts bara på 575. Emma fjädrar tillbaka först. |
+| 610–1530 | Fingrarna sträcks och viks i följd när Emma visar fyra. Greppen följer burkarna genom sucken, replikerna och den första klunken på 1467–1481. |
+| 1531–1804 | Tummen går bakom skalet. Efter fickan viker Ingrid in tummen och de tre yttre fingrarna så pekfingret syns mot tungan på 1780–1784. |
+| 1805–2086 | Emmas hand böjs mer under skäggesten och trycket mot ärmen. Ingrids andra klunk ligger på 1999–2021, näsan mot mudden på 2047–2066. |
+| 2087–2295 | Tummen vänder in mjukt på 2216–2227. Knogarna följer med när tummen för vecket åt sidan en gång på 2246–2265. Fläcken är kvar när Emma släpper. Slutposen är oförändrad. |
+
+Båda riggstudiorna har provspelats med `node scenes/film/check-studio.cjs --4a --full` respektive `--4b --full`. Kontrollerna följer armlängder och armbågar, mäter greppen mot burkarnas koordinater och räknar kontaktrutor. Största avvikelsen i 3 618 mätningar av burkgreppen var under 0,00004 i riggens koordinater. Kontrollen av mobilen omfattar 223 rutor med fingergrepp och 67 med fickmask.
+
+De två arbetskopiorna har samma AAC-ljud och samma svenska undertexter med samma tider som respektive 4B-09-original. Versionen med Pustervik spelades upp i normalfart utan tappade rutor. Efter justeringen av tumvinkeln på 2216–2227 renderades hela den sista delen om från 2087. Alla 209 rutor i slutdelen stämmer med motsvarande bilder i helfilmen. De 2 200 inomhusrutorna har jämförts i ordning med helfilmen från ruta 96.
+
+I helbilden utanför Pustervik går det fortfarande bara att läsa dörrgreppet som en liten silhuett. Kassen skymmer avsiktligt fingertopparna längst ner i lyftet. På 2237 byts utsnittet till närbild av Emma. Fortsätt från K1905 enligt poserna nedan.
+
 ## 4B-09 · Hur ligger dom ens? · K1696–1904
 
 209 rutor. Ingrid samlar sig under ”Maja röstade ju på Fi”. Hon höjer burken en aning på ”ens” och väntar. Emma börjar svara innan hon får syn på fläcken. Hon nyper om sin egen mudd och gnuggar en gång. Hon behåller ölen i den andra handen. Vid K1846 klipper vi till Emma och stannar kvar genom den tysta slutblicken.
@@ -17,7 +40,7 @@ Granskat 4B-09 och de ändrade partierna i normalfart och halvfart utan tappade 
 - 4B-07. Ingrid släpper telefonen, lyfter pekfingret mot tungan och gör en tydligare kräkgest. Handen kommer ner på en egen båge. K1233–1304 är fortsatt bortklippta.
 - Ingrids hår har mjukare korn och några tunna ljusa och mörka strån i knuten och luggen från första bilden i kön. De sitter i respektive hårdels koordinater.
 
-Använd [handprompten](../plan/HANDER-TILL-4B-09.md) för ett separat pass. Den anger filmrutor inklusive introt. K följer animationsplanen. Den aktuella klipplistan i tider.json översätter K till R. Från K1305 är R = K + 161, sekvensruta = K − 207 och filmruta med Pustervik = K + 391. Följande äldre anteckningar och bildnummer gäller respektive tidigare export.
+[Handprompten](../plan/HANDER-TILL-4B-09.md) anger filmrutor inklusive introt. K följer animationsplanen. Den aktuella klipplistan i tider.json översätter K till R. Från K1305 är R = K + 161, sekvensruta = K − 207 och filmruta med Pustervik = K + 391. Följande äldre anteckningar och bildnummer gäller respektive tidigare export.
 
 [Föregående film](Pustervik-Toalettkon-4B-08.mp4) · [Skolan och ärmen](4B-08.mp4)
 

@@ -568,14 +568,15 @@ const ensemble=(()=>{
     if(wool)wool.palm()
     S(0,0,0,width,1-.09*press)
     const pull=wool?.pull||0,slide=wool?.slide||0
-    const peak=x=>pull*Math.max(0,1-((x+slide)/19)**2)
+    // The ribs follow the same quadratic edge as the cuff.
+    const peak=x=>pull*(1-(x/18)**2)
     const cuff=P('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q'+
      (-slide)+' '+(5+pull*2)+' -18 1Z')
     path(cuff,e?'knit':'seam')
     line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
     if(e)for(let i=-2;i<=2;i++){
      const x=i*6.4
-     if(pull)line('M'+(x-slide*.58)+' '+peak(x)+'Q'+x+' -6 '+(x+i*.34)+' '+(2-rib),fold,1.8,'butt')
+     if(pull)line('M'+(x-slide*.5*(1-(x/18)**2))+' '+peak(x)+'Q'+x+' -6 '+(x+i*.34)+' '+(2-rib),fold,1.8,'butt')
      else line('M'+x+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
     }
     else O(11,2-rib/2,2.4,2.4,'bone')
@@ -588,7 +589,10 @@ const ensemble=(()=>{
      if(options.contact)options.contact.stain=c.getTransform()
      path('M-7 -10L1 -10 3 -8Q10 -10 9 -3L13 -1 11 3 8 3Q6 10 1 8L-4 10Z','#340c24aa')
      path('M-6 -4Q0 -10 4 -5L6 0 2 6 -6 4Z','#310c1f88')
-     line('M-2 -3l1 3','#ce7655',1.25)
+     // A broken, absorbed edge leaves the underlying knit visible.
+     path('M-5 5L-7 10 -1 9 0 7 3 8 4 5Z','#350e215e')
+     line('M-2 -3l1 3M2 3l.4 1.2','#bd6554',.83)
+     line('M4 -7l1 8','#240d1f87',1.2)
      R();R()
     }
     R()
@@ -742,7 +746,8 @@ const ensemble=(()=>{
    sleeve(p,d,wr,-d)
    S(...wr,a,dir,1)
    if(!p.insert&&!p.seat)path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
-   line('M2 -5Q6 -16 13 -17L'+(21+k*5)+' '+(-23+6*k),'skin',8.6)
+   const thumb=p.spread||0
+   line('M2 -5Q6 -16 13 -17L'+(21+k*5+4*thumb)+' '+(-23+6*k-4*thumb),'skin',8.6)
    R()
   }
   if(order==='back')return
@@ -755,7 +760,7 @@ const ensemble=(()=>{
    const pressure=p.squeeze,theta=p.cuff-t
    const u=dir*Math.cos(theta),v=Math.sin(theta)
    const root=w=>[-6*u-w*v,-6*v+w*u].join(' ')
-   const fingers=[35,37,35,30].map((x,i)=>x-pressure*(.9-i*.21)+(dir<0?.55*i:0))
+   const fingers=[34,36,33,29].map((x,i)=>x-pressure*[1.4,1.8,1.1,.4][i]+(dir<0?.45*i:0))
    const [q,m,g,l]=fingers
    // The wrist terminates on the actual cuff seam, including its roll.
    const outline='M'+root(-9)+'L6 -14 14 -16 '+(q-3)+' -16Q'+(q+2)+' -16 '+q+' -8'+
@@ -763,7 +768,7 @@ const ensemble=(()=>{
    path(outline,'skin')
    for(const [j,end] of fingers.slice(0,3).entries()){
     const y=-8+7.5*j
-    line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'L'+end+' '+y,'#913333',1.14,'butt')
+    line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'Q24 '+(y-.7*pressure)+' '+(end-5)+' '+y+'l5 '+(.55-pressure*.94),'#913333',1.14,'butt')
    }
    R();return
   }
@@ -777,16 +782,18 @@ const ensemble=(()=>{
    const last=l-2.2*p.littleFinger
    const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
    if(p.spread>0){
-    // At full reach the pads fan in front of the cylinder. Bring each
-    // fingertip to its closed position before joining the silhouette.
-    const fan=p.spread
-    path('M'+root(-8.5)+'Q2 -12 12 -15L21 -13 21 13 12 15Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
+    // Keep four separate, jointed fingers through the catch. Their
+    // pads arrive index first, with a delayed flex at the last joint.
+    path('M'+root(-8.5)+'Q2 -12 12 -15L19 -13 19 13 12 15Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
     for(let j=3;j>=0;j--){
-     const open=1-ease(.07*j,.76+.07*j,1-fan)
-     const w=[q,m,g,last][j]-9+open*[2,3,3,3][j]
-     S(10,-11.8+7.8*j,open*[-14,-5,4,15][j])
-     line('M-1 0L'+(w-6)+' 0l6 '+(open*1.6-.35),'skin',8.2)
-     if(j<3)line('M5 3.8L'+(w-.8)+' 3.6','#a3423a',1.01)
+     const close=1-p.spread
+     const open=1-ease(.09*j,.68+.095*j,close)
+     const hook=ease(.13+.09*j,.72+.09*j,close)
+     const w=[q,m,g,last][j]-10+open*[2,3,3,2][j]
+     const bend=open*(2.2-j*.55)-1.75*(1-hook)*close
+     S(10,-11.8+7.8*j,open*[-16,-6,5,14][j])
+     line('M-1 0L'+(w-7)+' 0q4 0 7 '+bend,'skin',8.2)
+     if(j<3)line('M5 3.8L'+(w-7)+' 3.65l7 '+bend,'#a3423a',1.01)
      R()
     }
     R();return
@@ -798,7 +805,7 @@ const ensemble=(()=>{
     'L12 15.5Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
    for(const [j,end] of [q,m,g].entries()){
     const y=-7.6+j*7.7
-    line('M'+(15+j*.65)+' '+(y+.5-load*.7)+'Q23 '+y+' '+(end+1.1)+' '+(y-.3),'#a3423a',1.01,'round')
+    line('M'+(15+j*.65)+' '+(y+.5-load*.7)+'Q22 '+(y-load*.85)+' '+(end-4)+' '+(y-.3)+'l5 '+(.48-load*.96),'#a3423a',1.01,'round')
    }
    R();return
   }

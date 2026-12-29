@@ -223,7 +223,18 @@ const pustervik=(()=>{
   pen('M-3 -50L'+(-9-9*shift)+' -2M6 -50L'+(10+2*shift)+' -2',ink,11)
   shape('M-20 -43L-14 -87Q1 -96 12 -84L22 -37Z','#2e2437')
   pen('M-7 -81L'+((x-hx)*.58)+' -71L'+(x-hx+3)+' '+(y-hy),'#453149',11)
-  oval(x-hx+3,y-hy,4,5,'#ff9461')
+  // The door narrows in perspective. Keep the knuckles on the
+  // moving brass pull, not on the host's moving shoulder.
+  S(x-hx+7*(555-x)/80,306-6*k+69*(1+.12*k)-hy)
+  const grip=ease(32,40,f)-.5*ease(83,95,f)
+  shape('M6 4L-1 5 -4 1 -2 -5 5 -3Z','#f58053')
+  pen('M4 1L0 -5 -3 -4','#ff9d67',2.7)
+  for(let i=0;i<3;i++){
+   const h=i*2.35-2
+   pen('M2 '+h+'l'+(-5+grip+i*.23)+' .6','#ff9260',2.5)
+   if(i)pen('M1 '+(h-1.1)+'l-3 .45','#ae4737',.65)
+  }
+  R()
   S(-4-3*shift,-96,.07-.24*ease(56,69,f)+.18*ease(70,80,f))
   shape('M-10 -10L5 -12 7 9 -9 12 -10 3 -14 3Z','#f28258')
   shape('M-14 -7Q-9 -24 6 -16Q17 -13 9 10L0 8 -2 -5Z',shadow)
@@ -333,11 +344,14 @@ const pustervik=(()=>{
   pen('M'+(mx-1.5)+' '+my+'l24.5 3','#f7d8a6',3.3,'butt')
   pen('M'+(mx-1.5)+' '+my+'l8.5 1','#ae613a',3.4,'butt')
   oval(mx+23,my+3,2,2,drag>.15?'#ff3e1b':'#514044')
-  glow(mx+23,my+3,15,12,'#ff310965')
+  if(drag>0)glow(mx+23,my+3,15*drag,12*drag,'#ff310965')
   S(tx,ty)
   box(-4,12,8,17,'#bc3b2b');box(-4,9,8,5,'#d7ad77')
   pen('M-8 22L5 18M-9 26L4 23M-8 30L3 28',skin,5)
-  pen('M-5 24L-7 14 -2 12',skin,6)
+  const strike=ease(7,11,f)-ease(21,27,f)
+  oval(-2,10,2.4,2,'#483042')
+  pen('M-5 24L-8 15 -2 '+(7+5*strike),skin,5.6)
+  pen('M-4 22l7 -2M-4 26l6 -1.5',cheek,1)
   if(spark>0){
    S(0,10,0,spark)
    glow(0,-8,37,35,'#ff7b12be')
@@ -351,9 +365,13 @@ const pustervik=(()=>{
   S(wx,wy,1.22*(1-cup))
   shape('M-12 1L-14 -11 -3 -20 6 -19 12 -8 6 3Z',skin)
   for(let i=0;i<4;i++){
-   const h=-15-i*1.6*cup+4*(1-cup)
-   pen('M'+(7-i*4)+' -9L'+(6-i*4)+' '+h+'l-5 -3',skin,5)
-   if(i<3)pen('M'+(5-i*4)+' -11l-1 -8',cheek,.95)
+   const curl=ease(1+i,9+i,f)-ease(24+i,37+i,f)
+   const h=-12-[4,7,6,3][i]*curl
+   pen('M'+(7-i*4)+' -9L'+(6-i*4)+' '+h+'l'+(-2-3*curl)+' '+(-4+2*curl),skin,5)
+  }
+  for(let i=0;i<3;i++){
+   const curl=ease(1+i,9+i,f)-ease(24+i,37+i,f)
+   pen('M'+(5-i*4)+' -9l-1 '+(-2-[4,6,5][i]*curl),cheek,.95)
   }
   pen('M-15 0L6 10','#98533e',8)
   R()
@@ -381,7 +399,7 @@ const pustervik=(()=>{
   pen('M-29 12L19 12','#753338',2)
   const x=57-2*drop+13*Math.sin(drop*pi),y=-12+59*drop
   sleeve(-30,38,x-12,y+17,62,69,'#89394a',27)
-  S(x,y,-.55*drop)
+  S(x,y,-.55*drop+.075*Math.sin(pi*ease(21,37,f)))
   pen('M-23 13L-4 23','#562336',7)
   shape('M-21 20L-18 6 -9 -6 3 -4 7 7 -5 21Z',skin)
   for(let i=2;i>=0;i--){
@@ -389,7 +407,12 @@ const pustervik=(()=>{
    if(i>0)pen('M-4 '+(2+i*4)+'h6',cheek,1)
   }
   pen('M-16 0L16 0',cream,3.1,'butt');pen('M-16 0H-7','#b55d3c',3.1)
-  pen('M-11 4Q-4 -1 -4 -6',skin,5.7)
+  // Index rests over the paper, the middle finger supports below.
+  const relax=ease(25,38,f)
+  pen('M-12 5Q-10 -4 -5 -4L'+(4-2*relax)+' -3',skin,5.5)
+  pen('M-12 6Q-10 2 -6 2L3 3',skin,5)
+  pen('M-15 9Q-13 3 -8 1',skin,6)
+  pen('M-12 8L-7 4',cheek,1)
   oval(16,0,1.8,1.9,'#ff4c1a')
   glow(16,0,7+7*(1-drop),7+7*(1-drop),'#ff4e188a')
   R();R()

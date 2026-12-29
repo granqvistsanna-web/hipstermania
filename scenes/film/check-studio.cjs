@@ -59,16 +59,53 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
       out.clearRect(0,0,320,180)
       const k=movie.passes?window.revision.sourceFrame(n):-1
-      const contact=k>=909&&k<=1904?{}:undefined
+      const contact=(movie.opening&&n>=340)||movie.passes?{}:undefined
       const joints=[]
       if(n<0)pustervik(out,n+96,{active})
       else display(n,false,{active,joints,contact})
       if(contact){
+       const {can,redCan,redGrip,hand,support}=contact
+       // Use the two actual paint matrices. The close-up replaces
+       // both lids, so only check the tabs there.
+       if(movie.passes||n<409||n>=451){
+        for(const [lid,palm,x,y] of [[can,hand,27,42],[redCan,redGrip,-27,45]]){
+         if(movie.opening&&n<382&&lid===can)continue
+         const m=lid.inverse().multiply(palm)
+         const delta=Math.hypot(m.e-x,m.f-y,m.a+Math.sign(x),m.b)
+         if(!(delta<.01))throw Error('Glidande ölgrepp '+n+' '+delta)
+         maxSlip=Math.max(maxSlip,delta)
+         grips++
+        }
+        if(movie.opening&&n<=388){
+         const m=can.inverse().multiply(support)
+         if(!(Math.hypot(m.e-9,m.f-81,m.a-1,m.b)<.01))throw Error('Överlämning '+n)
+         if(n>=383)shared++
+        }
+        if(movie.opening&&n>=451){
+         // Horizontal support of the two rotated rim ellipses.
+         const radius=m=>Math.hypot(16.9*m.a,4.7*m.c)
+         const touching=can.e-redCan.e<=radius(can)+radius(redCan)
+         if(touching!==(n===479))throw Error('Skål på fel ruta '+n)
+         if(touching)clinks++
+        }
+       }else{
+        for(const [key,hit] of [['ETab',420],['ITab',433]]){
+         if(n<hit-4||n>hit+1)continue
+         const {seat,tip,lid,tx,ty,hx,hy}=contact[key]
+         const pad=lid.inverse().transformPoint(tip)
+         if(!(seat===1&&Math.hypot(pad.x-tx,pad.y-ty,hx-15,hy+2)<.01))
+          throw Error('Nagel eller tumstöd '+n)
+         tabs++
+        }
+       }
+      }
+      if(contact&&k>=909&&k<=1904){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -175,7 +212,10 @@ const assert=require('node:assert/strict')
       for(let j=0;j<data.length;j+=256)light+=data[j]
       if(light<500)throw Error('Tom bildruta '+n)
     }
-    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames}
+    if(movie.opening&&(shared!==6||tabs!==12||clinks!==1))throw Error('Ofullständig kontaktkontroll')
+    if(movie.passes&&movie.total===1698&&(mimeFrames!==5||lipFrames!==38||rubFrames!==20||wipeFrames!==20))
+     throw Error('Fel antal kontakter i 4B-09')
+    return {grips,maxSlip,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

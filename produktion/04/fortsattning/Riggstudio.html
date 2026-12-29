@@ -1527,14 +1527,15 @@ const ensemble=(()=>{
     if(wool)wool.palm()
     S(0,0,0,width,1-.09*press)
     const pull=wool?.pull||0,slide=wool?.slide||0
-    const peak=x=>pull*Math.max(0,1-((x+slide)/19)**2)
+    // The ribs follow the same quadratic edge as the cuff.
+    const peak=x=>pull*(1-(x/18)**2)
     const cuff=P('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q'+
      (-slide)+' '+(5+pull*2)+' -18 1Z')
     path(cuff,e?'knit':'seam')
     line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
     if(e)for(let i=-2;i<=2;i++){
      const x=i*6.4
-     if(pull)line('M'+(x-slide*.58)+' '+peak(x)+'Q'+x+' -6 '+(x+i*.34)+' '+(2-rib),fold,1.8,'butt')
+     if(pull)line('M'+(x-slide*.5*(1-(x/18)**2))+' '+peak(x)+'Q'+x+' -6 '+(x+i*.34)+' '+(2-rib),fold,1.8,'butt')
      else line('M'+x+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
     }
     else O(11,2-rib/2,2.4,2.4,'bone')
@@ -1547,7 +1548,10 @@ const ensemble=(()=>{
      if(options.contact)options.contact.stain=c.getTransform()
      path('M-7 -10L1 -10 3 -8Q10 -10 9 -3L13 -1 11 3 8 3Q6 10 1 8L-4 10Z','#340c24aa')
      path('M-6 -4Q0 -10 4 -5L6 0 2 6 -6 4Z','#310c1f88')
-     line('M-2 -3l1 3','#ce7655',1.25)
+     // A broken, absorbed edge leaves the underlying knit visible.
+     path('M-5 5L-7 10 -1 9 0 7 3 8 4 5Z','#350e215e')
+     line('M-2 -3l1 3M2 3l.4 1.2','#bd6554',.83)
+     line('M4 -7l1 8','#240d1f87',1.2)
      R();R()
     }
     R()
@@ -1701,7 +1705,8 @@ const ensemble=(()=>{
    sleeve(p,d,wr,-d)
    S(...wr,a,dir,1)
    if(!p.insert&&!p.seat)path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
-   line('M2 -5Q6 -16 13 -17L'+(21+k*5)+' '+(-23+6*k),'skin',8.6)
+   const thumb=p.spread||0
+   line('M2 -5Q6 -16 13 -17L'+(21+k*5+4*thumb)+' '+(-23+6*k-4*thumb),'skin',8.6)
    R()
   }
   if(order==='back')return
@@ -1714,7 +1719,7 @@ const ensemble=(()=>{
    const pressure=p.squeeze,theta=p.cuff-t
    const u=dir*Math.cos(theta),v=Math.sin(theta)
    const root=w=>[-6*u-w*v,-6*v+w*u].join(' ')
-   const fingers=[35,37,35,30].map((x,i)=>x-pressure*(.9-i*.21)+(dir<0?.55*i:0))
+   const fingers=[34,36,33,29].map((x,i)=>x-pressure*[1.4,1.8,1.1,.4][i]+(dir<0?.45*i:0))
    const [q,m,g,l]=fingers
    // The wrist terminates on the actual cuff seam, including its roll.
    const outline='M'+root(-9)+'L6 -14 14 -16 '+(q-3)+' -16Q'+(q+2)+' -16 '+q+' -8'+
@@ -1722,7 +1727,7 @@ const ensemble=(()=>{
    path(outline,'skin')
    for(const [j,end] of fingers.slice(0,3).entries()){
     const y=-8+7.5*j
-    line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'L'+end+' '+y,'#913333',1.14,'butt')
+    line('M'+(14+1.3*j)+' '+(y+1-pressure*.7)+'Q24 '+(y-.7*pressure)+' '+(end-5)+' '+y+'l5 '+(.55-pressure*.94),'#913333',1.14,'butt')
    }
    R();return
   }
@@ -1736,16 +1741,18 @@ const ensemble=(()=>{
    const last=l-2.2*p.littleFinger
    const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
    if(p.spread>0){
-    // At full reach the pads fan in front of the cylinder. Bring each
-    // fingertip to its closed position before joining the silhouette.
-    const fan=p.spread
-    path('M'+root(-8.5)+'Q2 -12 12 -15L21 -13 21 13 12 15Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
+    // Keep four separate, jointed fingers through the catch. Their
+    // pads arrive index first, with a delayed flex at the last joint.
+    path('M'+root(-8.5)+'Q2 -12 12 -15L19 -13 19 13 12 15Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
     for(let j=3;j>=0;j--){
-     const open=1-ease(.07*j,.76+.07*j,1-fan)
-     const w=[q,m,g,last][j]-9+open*[2,3,3,3][j]
-     S(10,-11.8+7.8*j,open*[-14,-5,4,15][j])
-     line('M-1 0L'+(w-6)+' 0l6 '+(open*1.6-.35),'skin',8.2)
-     if(j<3)line('M5 3.8L'+(w-.8)+' 3.6','#a3423a',1.01)
+     const close=1-p.spread
+     const open=1-ease(.09*j,.68+.095*j,close)
+     const hook=ease(.13+.09*j,.72+.09*j,close)
+     const w=[q,m,g,last][j]-10+open*[2,3,3,2][j]
+     const bend=open*(2.2-j*.55)-1.75*(1-hook)*close
+     S(10,-11.8+7.8*j,open*[-16,-6,5,14][j])
+     line('M-1 0L'+(w-7)+' 0q4 0 7 '+bend,'skin',8.2)
+     if(j<3)line('M5 3.8L'+(w-7)+' 3.65l7 '+bend,'#a3423a',1.01)
      R()
     }
     R();return
@@ -1757,7 +1764,7 @@ const ensemble=(()=>{
     'L12 15.5Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
    for(const [j,end] of [q,m,g].entries()){
     const y=-7.6+j*7.7
-    line('M'+(15+j*.65)+' '+(y+.5-load*.7)+'Q23 '+y+' '+(end+1.1)+' '+(y-.3),'#a3423a',1.01,'round')
+    line('M'+(15+j*.65)+' '+(y+.5-load*.7)+'Q22 '+(y-load*.85)+' '+(end-4)+' '+(y-.3)+'l5 '+(.48-load*.96),'#a3423a',1.01,'round')
    }
    R();return
   }
@@ -2399,7 +2406,7 @@ window.revision=(()=>{
   [153,1.09,343,145],[221,1.61,150,178],[292,1.03,318,214],
   [409,3.16,320,180],[451,1.14,311,146]
  ].map(([f,...cam])=>({f,cam}))
- const clips=[['Hela öppningen',0,514],['Dubbelkollen',0,67],['Tygkassen',67,153],['Tröjan',153,257],['Försvaret',257,332],['Två burkar',332,409],['Två knäpp',409,451],['Skålen',451,514]]
+ const clips=[['Hela öppningen',0,514],['Dubbelkollen',0,67],['Tygkassen',67,153],['Tröjan',153,257],['Försvaret',257,332],['Två burkar',332,409],['Två knäpp',409,451],['Skålen',451,514],['Grepp om tygkanten',65,97],['Tyget släpper',312,345],['Överlämning',365,409],['Emmas ring',409,433],['Ingrids ring',421,446]]
  const emma=[
   [0,0,3,-2,3,.32,.5,.75,1],[7,2,2,-1,1,.43,-.94,.1,-2],[13,-4,-1,-3,-5,-.35,-.96,-.3,-4],
   [19,-12,-4,-6,-2,-.91,-.9,.16,-2],[26,-12,-3,-6,-1,-.9,-.85,.13,-2],
@@ -2536,9 +2543,10 @@ window.revision=(()=>{
   path(cover,'navy');line(cover,'metal',1.55)
   O(-8,-22,3.1,3.1,'ink');O(-7.4,-22.6,1.2,1.2,'seam')
   for(let j=3;j>=0;j--){
-   S(15,3+6.4*j,-9+j*2)
-   line('M0 0h-'+[13,16,14,9][j],'skin',7.4)
-   if(j<3)line('M0 3.1h-10','#a4453b',1)
+   S(15,3+6.4*j,-9+j*2+scroll*[2,1,0,0][j])
+   const pad=[13,16,14,9][j]
+   line('M1 0h-'+(pad-4)+'l-5 '+(1.6-.42*j),'skin',7.4)
+   if(j<3)line('M0 3.1h-'+(pad-5)+'l-4 1','#a4453b',1)
    R()
   }
   R();R()
@@ -2563,7 +2571,7 @@ window.revision=(()=>{
     line('M14 -10l6 -1','#b84b3e',1)
     for(let i=3;i>=0;i--){
      S([17,19,18,16][i],-9+6.4*i,[-4,1,6,12][i]+loose*3)
-     const length=[19,18,13,9][i]-[0,3,4,4][i]*loose
+     const length=[19,18,13,9][i]-[0,3,4,4][i]*ease(382-i*1.6,405-i,f)
      line('M-3 0L'+(length-6)+' 0l6 '+(3.2-loose),'skin',7.35)
      if(i<3)line('M-3 3.1L'+(length-6)+' 3.2l4 2','#b04b40',.95)
      R()
@@ -2629,7 +2637,7 @@ window.revision=(()=>{
    b.seat=1
    b.pressure=.15+.58*beat(f,379,387,392,405)+.42*beat(f,468,479,482,494)
    b.littleFinger=.48*beat(f,380,384,386,393)+.32*beat(f,473,480,482,491)
-   b.spread=beat(f,288,315,379,386)
+   b.spread=beat(f,288,315,378,387)
    if(f>=340){
     a.seat=1
     a.pressure=.22+.54*beat(f,342,354,360,374)+.44*beat(f,466,478,481,493)
@@ -2669,48 +2677,55 @@ window.revision=(()=>{
   // ride in the bag, emerging as Emma pulls the front gusset down.
   const left=next?.left||track(f,[[345,181,306,-4],[350,178,307,-5],[356,167,259,-8],[362,161,219,-8],[368,169,210,-6],[383,176,226,-3],[407,209,246,1],
    [451,198,249,-2],[459,189,257,-4],[464,201,246,-2],[470,241,213,4],[475,278,190,9],
-   [478,298,186,12],[479,304.45,186,12],[481,294,183,9],[486,274,194,5],[499,213,241,0],[506,202,249,-3],[513,204,246,-2]])
+   [478,298,186,12],[479,304.45,186,12],[481,293,182,9],[484,282,185,6],[486,274,194,5],[499,213,241,0],[506,202,249,-3],[513,204,246,-2]])
   const right=next?.right||track(f,[[345,242,308,4],[351,244,310,3],[357,246,272,4],[363,251,226,6],[369,265,215,7],[376,292,222,2],
    [383,328,216,1],[387,338,217,0],[391,344,222,-3],[398,380,229,-5],[408,402,245,2],
    [451,409,249,1],[464,417,255,3],[469,406,243,-2],[474,373,205,-7],
-   [478,344,187,-10],[479,337.55,186,-12],[481,345,185,-10],[484,361,197,-6],[491,389,235,0],[502,410,252,4],[513,404,245,2]])
+   [478,344,187,-10],[479,337.55,186,-12],[481,343,186,-11],[484,361,197,-6],[491,389,235,0],[502,410,252,4],[513,404,245,2]])
   const settle=rise(332,345)
   const [lx,ly,la]=left.map((n,j)=>mix([bx-31,by+21-51*spread,-4+rot*.6][j],n,settle))
   const [x,y,angle]=right.map((n,j)=>mix([bx+30,by+23-55*spread,4+rot*.6][j],n,settle))
   const mine=[lx,ly,la,rise(339,349)]
-  const take=rise(379,386)
+  const take=rise(378,386)
   // The heel of Emma's palm takes the weight under the base. Rotate
   // it away as the last finger uncurls, then reach for her own tab.
   function support(front){
-   const exit=rise(389,393)
-   const [wx,wy,wa]=track(f,[[389,352,300,-2],[393,351,316,1],[397,320,295,5],[401,286,258,-4],[405,260,230,-21],[408,249,223,-32]])
+   const exit=rise(389,395)
+   const [wx,wy,wa]=track(f,[[389,352,300,-2],[392,350,312,2],[395,335,309,6],[398,312,286,4],[401,286,258,-4],[405,260,230,-21],[408,249,223,-32]])
    const turn=rise(398,408)
    const t=angle*Math.PI/180
    const wr=[mix(x+9*Math.cos(t)-81*Math.sin(t),wx,exit),mix(y+81*Math.cos(t)+9*Math.sin(t),wy,exit)]
    if(!front)sleeve({...a,seat:0},1,wr,-1)
    S(...wr,mix(angle,wa,exit))
+   if(r.contact&&front)r.contact.support=ctx().getTransform()
    if(!front){
     path('M-16 -23Q3 -29 10 -12L9 6 -13 8 -25 0Z','skin')
    }else{
     path('M10 3L6 -16 -12 -15 -25 -6Q-25 5 -11 6L5 8Z','skin')
     for(let j=3;j>=0;j--){
-     const unroll=rise(389+j,396+j)
+     const unroll=rise(388+j,394+j)
      const fold=rise(398+2-j,408-j)
-     S(3,-21+6.6*j,mix((-6+4*j)*(1-unroll)+(15-7*j)*unroll,1-j,turn))
+     const pad=beat(f,373+j,382+j,387+j,393+j)
+     S(3,-19+6.4*j+1.1*pad,mix((-6+4*j)*(1-unroll)+(18-9*j)*unroll,1-j,turn))
      const w=[24,27,26,21][j]+6*unroll-fold*[0,6,9,10][j]
-     const bend=1-unroll+fold*[5,4,3,2][j]
+     const bend=1-unroll+fold*[5,4,3,2][j]+pad*(2-j*.38)
      line('M0 0L-'+(w-7)+' 0q-4 0 -7 '+bend,'skin',7.9)
      if(j<3)line('M-6 3.1L-'+(w-7)+' 3.6q-3 0 -6 '+bend,'#a44138',1.18)
      R()
     }
-    line('M7 -6Q11 -15 10 -24L'+(9-9*turn)+' '+(-28+4*turn),'skin',8)
-    line('M3 -12Q6 -16 6 -21','#b55141',1.1)
+    // The thumb rolls down the rim first, clear of Ingrid's little finger.
+    const tuck=beat(f,369,377,385,392),peel=beat(f,385,390,394,401)
+    const tx=9-9*turn+5*peel,ty=-28+4*turn+10*tuck+5*peel
+    line('M6 -5Q12 -11 '+tx+' '+ty,'skin',8.4)
+    line('M3 -9Q6 -12 '+(tx-4)+' '+(ty+2),'#b55141',1.1)
    }
    R()
   }
-  const meet=rise(371,383),ready=rise(288,315)
-  const io=[mix(mix(b.x+33,362,ready),x,meet),mix(mix(b.y+125,243,ready),y,meet),
-    mix(mix(-23,10,ready),angle,meet),take+.71*(1-ready),27+15*rise(394,408),11*(1-meet)]
+  // Set the heel on the final drinking grip before closing. Sliding
+  // a closed hand down the label after the transfer loses the weight.
+  const meet=rise(371,381),ready=rise(288,315)
+  const io=[mix(mix(b.x+33,362,ready),x,meet),mix(mix(b.y+110,228,ready),y,meet)-11*beat(f,370,376,378,382),
+    mix(mix(-23,10,ready),angle,meet),take+.71*(1-ready),42,11*(1-meet)]
   // Back palms, cylinder and fingers are separate passes even with
   // both actors on the same can. No hand swap on contact.
   pass('I');hold(b,1,io,-1,'back')
@@ -2722,9 +2737,12 @@ window.revision=(()=>{
     const wy=mix(a.y+185,by+1.4*d*rot-4,approach)
     const wr=[mix(wx,d<0?lx-27-45*Math.sin(la*Math.PI/180):x+9-81*Math.sin(angle*Math.PI/180),dive),mix(wy,d<0?ly+45:y+81,dive)]
     sleeve(a,d,wr,-d)
-    S(...wr,rot,-d,1)
+    const reachIn=beat(f,d<0?320:322,329,334,340)
+    S(...wr,rot+d*19*reachIn,-d,1)
     path('M-5 -9L10 -15Q20 -17 25 -11L31 -1 28 9 10 14 -6 8Z','skin')
-    line('M3 -6Q9 -22 18 -17L24 -11','skin',8.4)
+    // Opposed thumb behind the front panel. Duck it in before
+    // the palm clears the inside of the bag.
+    line('M3 -6Q9 -22 18 -17L'+(24-5*reachIn)+' '+(-11+6*reachIn),'skin',8.4)
     line('M12 -13L19 -11','#ba51477a',.9)
     R()
    }
@@ -2780,9 +2798,10 @@ window.revision=(()=>{
     S(d*(71+9*spread),dip*.18-3-4*(1-pinch),-d*13,-d*(.66+.34*wrap),.24+.76*wrap)
     path('M-1 -8L21 -9 24 0 0 1Z','skin')
     for(let j=3;j>=0;j--){
-     const curl=clamp(pinch*1.35-j*.11,0,1)
+     const release=rise((d<0?320:321)+j*.82,(d<0?325:326)+.7*j)
+     const curl=clamp(pinch*1.35-j*.11,0,1)*(1-release)
      const tip=-5+curl*[15,18,16,12][j]
-     line('M'+(j*6)+' -6q3 0 3 4v'+(tip+2),'skin',6.9)
+     line('M'+(j*6)+' -6q3 0 3 4l0 '+(tip*.64+1)+'l'+(.9*curl)+' '+(tip*.36+1),'skin',6.9)
      if(j<3&&tip>0)line('M'+(j*6+5.9)+' -2v'+(tip+1.8),'#a14439',1.04)
     }
     R()
@@ -2847,16 +2866,21 @@ window.revision=(()=>{
   }
   // Opposing thumb. Its pad flattens against the bead of the lid.
   const pad=hy+3.4-.7*stress
-  path('M4 3L'+local(m+2,n-6)+'L'+local(hx+4,hy-2)+'Q'+local(hx+3,pad+1)+local(hx-2,pad)+
+  path('M4 3L'+local(m+2,n-6)+'L'+local(hx+4+.7*stress,hy-2)+'Q'+local(hx+3,pad+1)+local(hx-2-.7*stress,pad)+
    'Q'+local(hx-4,pad-.4)+local(hx-3.7,hy-3)+'L'+local(hx-3,hy-8)+'Z','skin')
   line('M'+local(m-1.6,n-6)+'l2 5 -1.35 2.4','#a74238',1.05,'butt')
   R()
   // The nail finds the underside, the last joint rolls in, then the
   // finger unhooks. The ring travels in front of the pad during contact.
   const catchX=mix(lx,tx+.4,seat),catchY=mix(ly,ty-1.9,seat)
+  if(r.contact){
+   const lid=r.ctx().getTransform()
+   r.contact[role+'Tab']={seat,lid,tip:lid.transformPoint({x:catchX-.4,y:catchY+1.9}),tx,ty,hx,hy}
+  }
   const a=jx-bx+(emma?0:1.75*curl),b=jy-by
   const ex=catchX-bx,ey=catchY-by
-  const crook=1.5+2.3*curl+1.25*beat(time,1,3,4,7)
+  const resistance=beat(time,-5,-2,-1,.6)
+  const crook=1.5+2.3*curl+1.25*beat(time,1,3,4,7)+1.55*resistance
   S(bx,by)
   const finger='M3 -3Q0 -5 -4 -2L'+(a-2.5)+' '+(b-3)+
    'Q'+(a-4)+' '+(b-2)+' '+(a-3.7)+' '+(b+1)+
@@ -2864,6 +2888,12 @@ window.revision=(()=>{
    'Q'+(ex+4.4)+' '+(ey+2.6)+' '+(ex+3.1)+' '+(ey-1)+
    'L'+(ex-crook+3.5)+' '+(ey-4)+'L'+(a+3.8)+' '+(b+2.1)+'L4 3Z'
   path(finger,'skin')
+  // Narrow, warm nail plane. Its leading edge disappears beneath
+  // the near rail, then turns back towards the palm on release.
+  S(ex-.9,ey-.5,-19+23*seat-14*resistance+19*beat(time,1,3,4,7))
+  path('M-3 -1.6Q-1 -3 1 -2L3 .3Q2 1.8 -.8 1.9Z','#ffb18a')
+  line('M-.8 1.8Q1 2 3 .3','#d06b56',.63,'butt')
+  R()
   line('M'+(a-2.7)+' '+(b+1.1)+'l3.7 '+(1.6-.9*curl),'#b55443',.92,'butt')
   line('M'+(ex+3.1)+' '+(ey-1)+'L'+(ex-crook+3.5)+' '+(ey-4)+'L'+(a+3.8)+' '+(b+2.1)+'L2 3.4','#a94c404f',.89)
   R()
@@ -3369,12 +3399,13 @@ window.revision=(()=>{
    S(6,0,bend,scale,-.94)
    path('M-2 -7Q9 -16 20 -14L26 -10 26 10Q18 16 11 13Q3 10 -2 7Z','skin')
    for(let j=3;j>=0;j--){
-    const open=span*beat(k,599+j*1.4,606+j*1.45,634-j*.9,648-j*1.1)
+    const open=span*beat(k,600+j,607+j*2.25,632-j,645-j)
+    const uncurl=beat(k,604+j,613+j,629-j,641-j)
     const len=[21.5,23,20,14.2][j]
     const fan=[-17,-4,8,22][j]*open+(1-open)*[5,2,-1,-4][j]
     S([19,22,21,18][j],-10.4+6.9*j,fan)
     const tip=len*(.38+.62*open)
-    const curl=(1-open)*1.5
+    const curl=(1-uncurl)*[3.6,3,2.5,2][j]
     const joint=tip*.59
     const roll=(1-open)*[3,1,-1,-3][j]+[-1.3,-.4,.4,1.8][j]*open
     const finger='M-2 0Q'+(joint*.6)+' -.45 '+joint+' '+roll*.22+
@@ -3384,7 +3415,7 @@ window.revision=(()=>{
     R()
    }
    // The thumb folds in, leaving exactly four fingertips in silhouette.
-   S(7,-8,19+span*19)
+   S(7,-8,19+beat(k,601,611,634,647)*21)
    path('M-4 5Q-4 -5 3 -5L11 -5Q18 -5 22 -1Q24 4 19 5L10 3 4 7Z','skin')
    line('M2 -4Q12 -7 20 -2Q24 3 19 5L10 3','#ae473d',1.1)
    R();R();R()
@@ -3784,8 +3815,8 @@ window.revision=(()=>{
    const root=w=>[w*Math.cos(theta),w*Math.sin(theta)].join(' ')
    if(back){
     // Thumb slides around the far side of the glass, ahead of the index.
-    const tip=28+9*tuck-4*seat+4*returnGrip-14*letGo
-    const pad=-21+11*tuck-3*seat+3*returnGrip-5*letGo
+    const tip=28+9*tuck-4*seat+4*returnGrip-14*letGo-5*mime
+    const pad=-21+11*tuck-3*seat+3*returnGrip-5*letGo+6*mime
     if(r.contact)r.contact.thumb=ctx().getTransform().transformPoint({x:tip,y:pad})
     line('M7 -4Q12 -14 '+tip+' '+pad,'skin',8.4)
     line('M16 -10Q20 -12 23 -13','#ac463b',1)
@@ -3794,13 +3825,21 @@ window.revision=(()=>{
     for(let j=3;j>=0;j--){
      const close=ease(1070+j,1078+j,k)-ease(1375-j*1.6,1383-j*1.6,k)
      const grip=ease(1086+j,1099+j,k)-ease(1338+j,1353+j,k)
-     const length=mime*[6,-4,-3,-1][j]+[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
-     const fan=mime*[3,17,14,12][j]+mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
+     // The index clears the other knuckles before the wrist turns.
+     const fold=beat(k,1377-j,1387-j,1393+j,1403+j)
+     const length=fold*[6,-4,-3,-1][j]+[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
+     const fan=fold*[3,21,17,15][j]+mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
      const curl=[0,1.8,2,1.6][j]+1.6*close+2*letGo
      S([19,21,20,18][j],-9.5+6.6*j,fan)
      if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
-     line('M-3 0L'+length*.58+' 0 '+length+' '+curl,'skin',j===3?6.6:7.3)
-     if(j<3)line('M-1 3.2L'+length*.58+' 3.3 '+length*.9+' '+(3.2+.65*curl),'#b54f40',.71+.28*close)
+     const joint=length*.58,knuckle=fold*(j?-2.5:-1.35)-.85*close
+     line('M-3 0L'+joint+' '+knuckle+'Q'+(joint+2)+' '+knuckle+' '+length+' '+curl,'skin',j===3?6.6:7.3)
+     if(!j&&fold){
+      S(length-2,curl-1,-9,fold,fold)
+      path('M-2 -1Q2 -2 3 0L2 1H-2Z','#ffae8b')
+      R()
+     }
+     if(j<3)line('M-1 3.2L'+joint+' '+(3.3+knuckle)+' '+length*.9+' '+(3.2+.65*curl),'#b54f40',.71+.28*close)
      R()
     }
    }
@@ -4016,6 +4055,7 @@ window.revision=(()=>{
   [1630,415,155,12],[1632,409,166,7],[1636,411,204,2],[1642,446,251,-2],
   [1646,456,259,1],[1654,451,257,2],[1666,447,257,2],[1676,447,257,2],[1695,451,251,2.3]]
  // Palm axis in the field, finger spacing in knuckle coordinates.
+ const fingerSpan=(spread,j)=>spread*(1-.09*j)*(1-.12*j*(1-spread))**2
  function curledHand(r,angle,spread,bend){
   const {S,R,line,path}=r
   return (_,axis)=>{
@@ -4024,7 +4064,7 @@ window.revision=(()=>{
    S(0,0,turn)
    path('M'+root(8)+'Q6 -12 16 -13L23 -9 24 11Q16 15 9 12L'+root(-8)+'Z','skin')
    for(let j=3;j>=0;j--){
-    const span=spread*(1-.09*j)
+    const span=fingerSpan(spread,j)
     S([17,19,18,15][j],-9.4+6.6*j,[-16,-3,8,19][j]*span+3)
     const len=[19,20,17,13][j]*(.47+.53*span),curl=(1-span)*bend
     line('M-3 0L'+(len*.6)+' 0q4 0 '+(len*.4)+' '+curl,'skin',7.4)
@@ -4044,7 +4084,7 @@ window.revision=(()=>{
    [1491,105,82,-10,.42],[1500,99,166,56,.15],[1508,93,201,87,0]])
   const lift=r.beat(k,1424,1443,1491,1508)
   return {wrist:[a.x+x,a.y+y],depth:37+46*lift,elbowOut:.31+.24*lift,
-   overJacket:true,draw:curledHand(r,angle,spread,2)}
+   overJacket:true,draw:curledHand(r,angle,spread,2+1.6*r.beat(k,1440,1451,1457,1466))}
  }
  // Offer the outside of the cuff. The contact point slides along the
  // knit as Ingrid leans in, then the wrist takes the stain away with it.
@@ -4056,7 +4096,7 @@ window.revision=(()=>{
    [1689,327,227,-61,.21],[1695,315,246,-54,.25]])
   const lift=r.beat(k,1632,1652,1678,1697)
   const free=a.free={wrist:[x,y],depth:37+48*lift,elbowOut:.31-.13*lift,
-   wipe:true,overJacket:true,draw:curledHand(r,angle,spread,4),press:dab,wet:ease(1655,1665,k)}
+   wipe:true,overJacket:true,draw:curledHand(r,angle,spread*(1-.55*dab),4+1.3*dab),press:dab,wet:ease(1655,1665,k)}
   const lock=r.beat(k,1654,1656,1675,1682)
   if(!lock)return
   const mag=Math.abs(b.yaw)
@@ -4156,6 +4196,9 @@ window.revision=(()=>{
  // fingers catch the fold, then the thumb drags it across the palm once.
  function rub(k,r,free,spread){
   const {S,R,line,path,beat,mix,ctx,contact}=r
+  // At the palm change, inherit the last curl and thumb tip from
+  // curledHand. Uncover the fold gradually as the palm turns in.
+  const roll=ease(1825,1836,k)
   const turn=beat(k,1824,1842,1881,1901)
   const close=beat(k,1842,1855,1873,1885)
   const pull=4*turn+5*close+2*beat(k,1856,1865,1870,1879)
@@ -4168,17 +4211,20 @@ window.revision=(()=>{
   free.draw=()=>{
    S(0,0,90)
    for(let j=3;j>=0;j--){
-    const bend=beat(k,1841-j,1853-j,1875+j,1886+j)
-    const span=spread*(1-.09*j)
+    const bend=beat(k,1840+j,1851+j,1875+j,1885+j)
+    const pressure=beat(k,1846+j,1855+j,1870+j,1883+j)
+    const follow=slide*pressure*[.21,.32,.49,.59][j]
+    const span=mix(fingerSpan(spread,j),spread*(1-.09*j),roll)
     const x=[17,19,18,15][j],y=-9.4+6.6*j
     const len=[19,20,17,13][j]*(.47+.53*span),curl=(1-span)*4
     const joint=mix(len*.6,5-j*.35,bend),tip=mix(len,[-3,-5,-4,-1][j]+slide*.31,bend)
-    const h=mix(curl,3-j*.9,bend)
-    S(x,y,([-16,-3,8,19][j]*span+3)*(1-bend))
+    const h=mix(curl,3-j*.9,bend)+follow*.42
+    S(x-pressure*[1,1.8,1.35,.8][j],y+follow,([-16,-3,8,19][j]*span+3)*(1-bend))
     line('M-3 0L'+joint+' 0Q'+(joint+4)+' '+(bend*3)+' '+tip+' '+h,'skin',7.4)
-    if(j<3){
-     const root=j===0?mix(3,-5,bend):-2-3*bend
-     line('M'+root+' 3.25L'+joint+' 3.32l2 '+(curl*.46),'#ac453b',1.04)
+    if(j<3&&(j!==0||roll<1||bend>.12)){
+     const root=j===0?mix(-2,mix(joint,1,bend),roll):-2-2*bend
+     const width=j?1:Math.max(1-roll,ease(.12,.42,bend))
+     if(width>0)line('M'+root+' 3.25L'+joint+' 3.32l2 '+(curl*.46+.78*pressure),'#ac453b',1.04*width)
     }
     R()
    }
@@ -4189,17 +4235,28 @@ window.revision=(()=>{
    if(crease>0){
     S(pull-2,1+slide,0,crease,crease)
     if(contact)contact.fold=ctx().getTransform()
-    path('M0 -7L9 -4Q14 -1 9 3L-2 6Z','#792d33')
-    path('M-3 -7L7 -4Q12 -1 8 3L-3 6Z','knit')
-    path('M-2 -3L8 -2Q10 1 6 3L-3 4Z','#370e24bb')
-    line('M-2 -4L6 -3','#490d1d',1.25)
-    line('M4 3L8 1','#ae5242',.84)
+    path('M-3 -7L9 -5Q16 -1 10 5L-4 8Z','#511526')
+    path('M-4 -6L8 -4Q14 -1 9 4L-4 6Z','knit')
+    path('M-2 -3L8 -2Q12 1 7 3L-3 4Z','#370e24bb')
+    line('M-3 -5L7 -3Q11 -2 9 1','#9d4040',1.1)
+    line('M2 5L8 3','#480f20',1.25)
+    line('M6 -1l2 1','#ca7253',.84)
     R()
    }
    const padX=mix(25-6*spread,pull+.2,wrap),padY=mix(-6-14*spread,1+slide,wrap)
-   const base=mix(15,8.5,wrap),mid=mix(-15,-9,wrap)
-   line('M6 -5Q'+base+' '+(mid-2*wrap)+' '+(base+2)+' '+mid+'L'+padX+' '+padY,'skin',8.4)
-   line('M'+(12-4*wrap)+' -9Q'+(base+5)+' '+(mid+1)+' '+(padX+3)+' '+(padY-.3),'#ad493d',1.13)
+   // Lead the pad with the basal joint. The thumb bends around
+   // the fold instead of stretching as the cloth moves sideways.
+   const base=mix(15,6.6+slide*.28,wrap),mid=mix(-15,-8+slide*.64,wrap)
+   const point=(x,y)=>[x,y]+' '
+   const joint=point(mix(padX,base+3,roll),mix(padY,mid,roll))
+   path('M4 -7Q'+point(base,mid+4*(1-roll)-6*wrap)+point(base+3,mid-3*roll)+'L12 2Z','skin')
+   line('M6 -5Q'+point(base,mid-3*wrap)+joint+'L'+point(padX,padY),'skin',8.4)
+   line('M'+point(12-6*wrap,-9+slide*.62*wrap)+'Q'+point(mix(16,base+5,roll),mix(-7-4*spread,mid-1,roll))+point(mix(21,padX+3.45,roll),mix(-5-8*spread,padY-.86,roll)),'#ad493d',1.06)
+   if(wrap){
+    S(padX,padY,-16+slide*2,wrap,wrap)
+    path('M-1 -2Q2 -2 2 0L1 2Q-1 3 -2 1Z','#f99e81')
+    R()
+   }
    if(contact)contact.pad=ctx().getTransform().transformPoint({x:padX,y:padY})
    R()
   }
@@ -4345,9 +4402,9 @@ window.revision=(()=>{
    ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',989,1032],['Jag kan ta bort den',1032,1068],
    ['Fickan och mobilgreppet',1066,1110],['Folkpartiet',1091,1163],['Satsningar på skolan',1163,1305],
    ['Blicken före citatet',1305,1346],
-   ['Mobilen ner i fickan',1326,1385],['Kväljningen och skrattet',1375,1414],
+   ['Mobilen ner i fickan',1326,1385],['Kräkgesten',1377,1406],['Kväljningen och skrattet',1375,1414],
    ['1 · Skägget',1414,1553],['2 · Om vadå och klunken',1553,1631],['3 · Ölen och ärmen',1631,1696],
-   ['Fi och frågan',1696,1796],['Blicken på mudden',1796,1846],['Ett tag i ärmen',1846,1905]])
+   ['Fi och frågan',1696,1796],['Blicken på mudden',1796,1846],['Ett tag i ärmen',1846,1905],['Tumme och veck',1843,1887]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
  return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846].map(k=>({f:local(k)})),clips}
