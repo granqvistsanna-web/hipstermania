@@ -208,8 +208,7 @@ window.revision=(()=>{
   if(k>=584&&k<=665)a.free=four(k,r,a)
   return {left:track(k,heldE),right:track(k,heldI)}
  }
- // 4B-03. Ingrid offers a quick correction. Emma waits, then changes
- // register for the quote. The look back, not a head bob, ends the line.
+ // 4B-03. Let the sigh finish before Emma looks back up.
  const takingIn=[...explaining.slice(-3),...bodyKeys([
   [690,12,.9,4,-1.6,.83,.94,.12,-5],[697,11,.8,3.8,-1.2,.82,.93,.14,-4],
   [701,10,.5,3.3,-1.2,.81,.92,.16,-3],[708,6,-.6,1.7,-2.8,.74,.92,.14,0],
@@ -240,18 +239,6 @@ window.revision=(()=>{
   [697,4.2,10.3,.96,0],[699,1.8,8,.75,0],[700,1.3,6,.45,0],
   [702,4.4,6.1,0,.2],[704,1.6,7.4,.94,0],[705,1.6,7.4,.86,0],
   [707,3.4,5.9,0,0],[709,2.2,5.5,0,0],[711,0,6,0,0]]
- const quotation=[
-  [714,0,6,0,0],[715,1.8,6.5,.4,0],[717,5.4,5.2,.08,0],
-  [719,3,6,.2,0],[721,4.1,9.6,.92,0],[723,2.3,8.4,.45,0],
-  [725,6,8.9,0,.83],[727,3.9,8,.2,.3],[728,2,7.8,.55,0],
-  [730,3.9,9.5,.8,0],[732,2.8,8,.42,0],[734,0,6,0,0],
-  [736,0,6,0,0],[738,1.7,7,.54,0],[740,4,5.8,0,.06],
-  [742,3.8,5.9,0,0],[744,1.75,6.6,.35,0],[746,2.6,8.1,.64,0],
-  [747,1.6,7,.6,0],[748,3.5,7.6,0,.42],[750,1.6,6.9,.48,0],
-  [752,3.2,5.1,0,0],[753,2.7,5.3,0,0],[755,1.8,7.7,.76,0],
-  [757,3.4,8.8,.31,.14],[759,2.4,8,.39,0],[761,3,8.2,.5,0],
-  [763,1.9,7,.72,0],[765,1.55,7,.84,0],[767,3.65,5.4,0,0],
-  [769,2.1,5.5,0,0],[771,0,6,0,0]]
  const stillE=[...heldE.slice(-2),[697,212,250,-1.6],[710,208,248,-2.5],
   [717,208,248,-2.5],[728,211,247,-1.8],[739,210,249,-2.1],[776,210,249,-2.1]]
  const stillI=[...heldI.slice(-2),[687,408,249,2],[694,403,246,1.1],
@@ -259,7 +246,7 @@ window.revision=(()=>{
   [751,405,250,2],[761,409,252,2.4],[768,409,252,2.4],[776,408,250,2.1]]
  function quote(t,r,a,b){
   const k=t.f-134,{track,pose,beat}=r
-  Object.assign(a,pose(t,'E',takingIn,[],218,193),{bag:false,mouth:track(k,quotation)})
+  Object.assign(a,pose(t,'E',takingIn,[],218,193),{bag:false,mouth:[0,6,0,0]})
   Object.assign(b,pose(t,'I',defending,[],458,174),{mouth:track(k,defence)})
   const offer=beat(k,686,696,701,711),doubt=beat(k,741,751,761,775)
   const breath=beat(k,702,711,713,721),accent=beat(k,718,725,729,739)
@@ -273,7 +260,7 @@ window.revision=(()=>{
   a.smile=-1.4*beat(k,675,681,685,693)-2*beat(k,694,704,714,718)
   b.smile=1.9*beat(k,706,712,719,727)-.85*doubt
   // The promise of a smile goes first. Keep one corner compressed while
-  // she checks the can. Emma delivers the quote through level lips.
+  // she checks the can. Let Emma hold the look before the sigh.
   b.lipTilt=-5*beat(k,707,713,719,728)+5*doubt
   b.squint=beat(k,716,726,741,750)*.22
   a.squint=.25*beat(k,694,702,708,716)+.12*beat(k,736,741,759,765)
@@ -370,7 +357,7 @@ window.revision=(()=>{
  // Ingrid out of the silence. Emma only moves her eyes during the sip.
  const counting=[...reassured.slice(-3),...bodyKeys([
   [912,6,1,1.3,-.6,.74,.92,.16,-3],[915,5,1.9,1,1,.71,.88,.25,-2],
-  [919,8,-2,2.4,-5,.78,.95,.05,-6],[923,10,-.3,3,-2.5,.8,.93,.12,-5],
+  [919,8,-1.35,2.4,-5,.78,.95,.05,-6],[923,10,-.3,3,-2.5,.8,.93,.12,-5],
   [929,9,.5,2.7,-1.7,.79,.92,.15,-4],[935,8,.7,2.3,-1.1,.77,.93,.14,-3],
   [941,9,-.6,2.6,-3.3,.8,.94,.13,-4],[950,10,1,3,-.9,.8,.92,.17,-2],
   [957,9,1.5,2.5,-.5,.78,.92,.17,-2],[962,7,1,1.8,-1.4,.74,.91,.16,-1],
@@ -399,17 +386,6 @@ window.revision=(()=>{
   [1052,-13,2.6,-.7,-.7,-.69,-.36,1.5,-1],[1059,-10,4,.2,-4,-.55,-.38,1.58,0],
   [1067,-8,5.5,1,-6,-.44,-.41,1.61,0]
  ])]
- const likes=[
-  [909,1.6,7,.4,0],[911,5.1,8.5,0,.7],[912,0,6,0,0],[913,3,9,.76,0],
-  [915,1.7,7,.6,0],[917,3.3,8.2,.55,.13],[919,6.4,9,.12,.87],[921,5.8,8.9,0,.8],
-  [923,2.1,7,.35,0],[925,4.8,8.4,.12,.71],[926,3.1,8,.48,0],[927,1.5,6,.1,0],
-  [929,4.8,5.3,0,.15],[931,1.9,6.4,.41,0],[933,2.9,9,.8,0],[935,3.5,5.1,0,0],
-  [937,1.6,8.4,1,0],[938,1.6,8.3,1,0],[940,4.6,9.3,.64,.34],[942,2.1,7.3,.76,0],
-  [944,1.56,8.3,1,0],[946,2,8,.46,.39],[948,5.2,8.6,.15,.64],[950,3,9.7,.87,0],
-  [952,1.7,8,.9,0],[954,1.5,8,.93,0],[956,0,6,0,0],[962,0,6,0,0],
-  [964,5.4,8.2,.03,.7],[966,2.1,7.9,.64,0],[969,5.3,8.5,0,.76],[971,2.1,7,.45,0],
-  [973,3.1,8.8,.73,0],[975,0,6,0,0],[977,0,6,0,0],[979,4.8,9.5,.7,.18],
-  [980,5.6,9.8,.72,.31],[982,3.7,9,.7,0],[984,1.8,7.6,.66,0],[986,0,6,0,0]]
  const concede=[
   [999,0,6,0,0],[1003,2,4.7,0,0],[1005,1.6,4.5,0,0],[1017,1.6,4.5,0,0],
   [1019,0,6,0,0],[1031,0,6,0,0],[1033,3.3,8,.28,.21],[1034,4.1,8.4,.03,.51],
@@ -472,9 +448,9 @@ window.revision=(()=>{
  }
  function oneLike(t,r,a,b){
   const k=t.f-134,{track,pose,beat}=r
-  Object.assign(a,pose(t,'E',counting,[],218,193),{bag:false,mouth:track(k,likes)})
+  Object.assign(a,pose(t,'E',counting,[],218,193),{bag:false,mouth:[0,6,0,0]})
   Object.assign(b,pose(t,'I',stalling,[],458,174),{mouth:track(k,concede)})
-  const me=beat(k,914,919,923,931),one=beat(k,975,980,990,1002)
+  const me=beat(k,912,921,923,931),one=beat(k,975,980,990,1002)
   const lift=beat(k,989,1004,1016,1031),swallow=beat(k,1021,1025,1026,1031)
   const pocket=ease(1045,1067,k)
   a.blink=beat(k,956,958,959,962)+beat(k,1049,1051,1052,1055)
@@ -486,7 +462,7 @@ window.revision=(()=>{
   b.smile=-1.6*beat(k,981,991,996,1002)-2.4*swallow
   b.dry=.48+.42*lift
   b.nod+=.09*b.mouth[0]-1.6*swallow
-  a.shoulders={'-1':[me,-3*me-one],1:[one,-2*me-1.6*one]}
+  a.shoulders={'-1':[me,-1.7*me-one],1:[one,-2*me-1.6*one]}
   b.shoulders={1:[-6*lift,-7*lift+2*pocket],'-1':[-3*pocket,1.6*lift-4*pocket]}
   a.seat=b.seat=1
   a.pressure=.22+.53*me+.44*one
@@ -579,7 +555,7 @@ window.revision=(()=>{
    [1335,-23,23,-54],[1344,-24,18,-50],[1352,-25,6,-40],
    [1359,-25,1,-37],[1367,-25,-2,-39],[1374,-22,-5,-45]])
   const returnGrip=ease(1337,1356,k),letGo=ease(1361,1375,k)
-  const withdraw=ease(1371,1381,k),rest=ease(1390,1412,k)
+  const withdraw=ease(1372,1380,k),rest=ease(1397,1412,k)
   const pull=beat(k,1073,1084,1087,1094),part=beat(k,1067,1074,1085,1096)
   const tuck=ease(1070,1078,k),seat=ease(1087,1104,k)
   b.pocket={pull:pull-.43*beat(k,1358,1373,1376,1385),part:part+.92*beat(k,1345,1356,1370,1381)}
@@ -589,9 +565,13 @@ window.revision=(()=>{
   const blend=ease(1067,1072,k)
   const wrist=[mix(b.x-61,target.x,blend),mix(b.y+103,target.y,blend)]
   // Once the pocket supports the case, the wrist rolls independently.
-  const [outX,outY,turn]=track(k,[[1371,-65,90,-42],[1377,-65,96,-45],
-   [1383,-73,106,-29],[1389,-81,123,24],[1396,-95,152,65],
-   [1403,-97,185,76],[1410,-93,201,93],[1413,-93,201,93]])
+  // The phone is supported by the pocket before the index straightens.
+  // Leave the case, mime a gag at the corner of the mouth, then drop.
+  const mime=beat(k,1376,1387,1393,1403)
+  const [outX,outY,turn]=track(k,[[1371,-65,90,-42],[1376,-66,94,-45],
+   [1380,-70,77,-59],[1385,-66,32,-45],[1389,-57,20,-28],
+   [1393,-57,20,-28],[1398,-62,56,-48],[1403,-72,117,-9],
+   [1409,-89,179,73],[1413,-93,201,93]])
   wrist[0]=mix(wrist[0],b.x+outX,withdraw)
   wrist[1]=mix(wrist[1],b.y+outY,withdraw)
   let axis
@@ -613,8 +593,8 @@ window.revision=(()=>{
     for(let j=3;j>=0;j--){
      const close=ease(1070+j,1078+j,k)-ease(1375-j*1.6,1383-j*1.6,k)
      const grip=ease(1086+j,1099+j,k)-ease(1338+j,1353+j,k)
-     const length=[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
-     const fan=mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
+     const length=mime*[6,-4,-3,-1][j]+[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
+     const fan=mime*[3,17,14,12][j]+mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
      const curl=[0,1.8,2,1.6][j]+1.6*close+2*letGo
      S([19,21,20,18][j],-9.5+6.6*j,fan)
      if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
@@ -626,7 +606,7 @@ window.revision=(()=>{
    R()
   }
   b.free={wrist,lift:1,depth:88+5*seat-56*rest,
-   elbowOut:.58-.08*ease(1075,1094,k)-.19*rest,overJacket:true,
+   elbowOut:.58-.08*ease(1075,1094,k)-.19*rest+.16*beat(k,1396,1402,1404,1411),overJacket:true,
    draw(len,orientation){axis=orientation}}
   return {
    back(){palm(true)},
@@ -712,7 +692,9 @@ window.revision=(()=>{
   [464,keys('0m 3s 4a 6t 8o 10o 12n 14m')],
   [483,keys('0m 2e 4n 6m 8A 10i 12a 14s 16m 19n 21i 23l 25e 27n 29s 32t 35e 38s 41m 48m 50t 52n 55o 58t 60i 61t 62a 63t 65u 67t 69e 71n 73e 75s 77s 79o 81o 84m')],
   [762,keys('0m 2e 4n 6a 8t 10i 12a 14e 16n 17e 19u 20m 21a 23a 25i 27n 29o 31n 33i 35s 37t 40m 52m 54t 56e 58s 59a 60s 62o 63t 65o 67n 69s 71t 73i 75t 77s 79n 81i 83s 85e 88t 91m')],
-  [860,keys('0i 2n 4o 6n 9i 12i 14t 17s 20u 22n 24t 26a 28n 30i 32n 33t 35e 37m 38m 40o 42s 45e 47i 49s 50m 51m 53u 55t 57t 59m')]]
+  [860,[[0,0,6,0,0],[12,0,6,0,0],[15,1.8,5,0,0],[17,3.8,6,0,0],
+   [21,2.4,6,0,0],[26,0,6,0,0]]],
+  [1038,keys('0m 2i 3a 5t 6a 8e 9o 11t 13i 15o 17s 20e 22s 24s 26l 29a 31i 33t 36s 39s 41m 43o 45t 48A 50n 52a 54e 56t 58m 61e 63e 66n 70m 82m 84s 86t 88o 91n 93t 96i 98i 101t 104m 108m 109i 111n 112m 113a 115s 116t 118a 121t 124o 126m 128m 130i 132s 136s 139m 151m 153l 155i 157i 158n 160t 161e 163t 165e 168t 170u 171i 173i 175e 178t 181m')]]
  // 4B-07. Hold the glance across the edit from K1232 to K1305.
  // Keep both faces in the same frame through the silent impression.
  const exact=[...changing.slice(-2),...bodyKeys([
@@ -767,10 +749,11 @@ window.revision=(()=>{
   b.squint=.32*gulp
   b.swallow=gulp-.5*gag
   b.retch=gag
+  b.tongue=gag
   b.nod+=.1*b.mouth[0]-2*gulp+5.4*gag
   b.headX-=4*gag
-  if(k>=1385)b.mouth=track(k,[[1385,0,6,0,0],[1387,3,6,.1,.4],[1390,7.8,10.8,0,2.2],
-   [1392,7,10,0,2.1],[1395,3.2,6,0,.7],[1397,0,6,0,0]])
+  if(k>=1385)b.mouth=track(k,[[1385,0,6,0,0],[1387,3,6,.1,.4],[1390,9.3,12,.53,1.6],
+   [1393,9,12,.49,1.6],[1395,3.2,6,0,.7],[1397,0,6,0,0]])
   a.shoulders={'-1':[release,-4*release-2*chuckle],1:[stifle,-2*stifle-5*release-2*chuckle]}
   b.shoulders={'-1':[-3-2*stow+4*shrug,-1-5*stow-8*shrug],1:[-3*shrug,-8*shrug]}
   a.seat=b.seat=1
@@ -928,6 +911,150 @@ window.revision=(()=>{
   const right=sipLid(k,r,b,secondSip,1608,1630)
   return {left:track(k,ownBeer),right}
  }
+ // 4B-09. Ingrid resumes on the breath after the second dab. Emma
+ // answers at once, but only notices the wet wool halfway through.
+ const resume=[...choke.slice(-2),...bodyKeys([
+  [1700,-13,.5,-1,-1.7,-.76,-.94,.2,-1],[1706,-9,-1.3,.3,2.4,-.7,-.93,.19,-2],
+  [1714,-9,-.6,.4,1,-.7,-.93,.2,-2],[1718,-9,-.6,.4,1,-.7,-.57,.96,-1],
+  [1725,-12,1.3,-.6,-2.4,-.65,-.53,1.08,-1],[1732,-12,1,-.6,-1.9,-.65,-.94,.19,-2],
+  [1740,-14,.2,-1.3,1.6,-.78,-.96,.14,-2],[1749,-14,1,-1.3,.2,-.77,-.95,.18,-1],
+  [1755,-13,.7,-1,1.4,-.75,-.95,.18,-2],[1764,-19,2,-3.3,-1.6,-.81,-.96,.21,-3],
+  [1773,-21,-.4,-4.2,3.8,-.81,-.96,.17,-6],[1779,-20,-.4,-4,3.2,-.81,-.96,.17,-5],
+  [1786,-18,.9,-3.6,.9,-.8,-.94,.18,-4],[1796,-18,.9,-3.6,.9,-.8,-.94,.18,-4],
+  [1806,-18,.9,-3.6,.9,-.8,-.94,.18,-3],[1818,-15,1,-2,.1,-.76,-.93,.18,-1],
+  [1831,-15,.4,-2,1.3,-.76,-.93,.18,-1],[1839,-15,.4,-2,1.3,-.76,-.42,1.4,-1],
+  [1850,-15,1.4,-2,-2,-.69,-.47,1.45,-1],[1857,-15,1.4,-2,-2,-.69,-.95,.21,-1],
+  [1867,-14,1.1,-1.4,-.2,-.76,-.95,.22,0],[1884,-14,1.1,-1.4,-.2,-.76,-.95,.22,0],
+  [1896,-16,1.5,-2,-1.8,-.78,-.95,.26,1],[1904,-16,1.5,-2,-1.8,-.78,-.95,.26,1]
+ ])]
+ const notice=[...shave.slice(-2),...bodyKeys([
+  [1706,11,1,3,-1,.78,.94,.17,-2],[1717,7,.6,1.8,-2.1,.74,.92,.16,-1],
+  [1733,7,.6,1.8,-2.1,.74,.92,.16,-1],[1746,9,1.5,2.4,.4,.77,.94,.18,-1],
+  [1760,9,1.5,2.4,.4,.77,.94,.18,-1],[1766,9,1.5,2.4,.4,.77,.94,.18,-3],
+  [1777,5,-.4,1.4,-4.1,.69,.94,.17,-4],[1788,5,-.4,1.4,-4.1,.69,.94,.17,-4],
+  [1795,6,-1.1,1.7,-5,.72,.95,.15,-2],[1801,11,1.4,3,.6,.79,.96,.16,-1],
+  [1810,10,.5,2.8,-2,.79,.95,.17,-2],[1816,12,1.6,3,1.4,.8,.95,.18,-4],
+  [1821,11,1.1,2.9,-.3,.8,.4,1.86,-3],[1825,10,.7,2.7,-.2,.77,.34,1.91,-2],
+  [1834,6,3.6,1.9,6.6,.52,.33,1.94,1],[1843,3,5.1,1.1,9.3,.41,.19,2.06,2],
+  [1853,3,4.7,1.1,8.5,.41,.18,2,2],[1861,4,4.3,1.4,7.3,.44,.22,1.9,1],
+  [1868,4,4.3,1.4,7.3,.44,.22,1.9,1],[1879,2,3.2,.8,4,.46,.12,1.84,0],
+  [1886,2,3.2,.8,4,.46,.12,1.84,0],[1893,2,3.5,.8,4.7,.46,.12,1.87,0],
+  [1904,2,3.5,.8,4.7,.46,.12,1.87,0]
+ ])]
+ const election=keys('1696m 1698a 1700i 1702a 1704t 1706o 1707s 1708t 1709a 1711e 1712u 1713m 1714m 1716o 1719s 1721t 1724i 1727i 1730i 1733e 1736u 1739s 1741a 1742l 1744e 1747t 1749m 1754m 1756a 1758u 1761t 1763l 1765i 1767t 1768e 1770t 1771o 1772m 1774e 1775n 1777s 1779m 1780e 1782s 1784a 1786a 1788n 1791m')
+ const surely=keys('1795t 1796o 1797m 1798l 1799i 1801t 1803e 1806s 1808a 1810t 1811e 1813t 1814i 1816A 1818t 1820t 1823e 1825m 1826m 1828A 1830a 1831m 1832e 1834s 1836a 1839a 1841n 1844m 1853m 1854t 1856e 1858t 1860a 1862t 1864e 1865t 1867s 1868o 1869m 1871e 1874s 1876o 1879s 1881t 1883u 1885u 1887t 1890m')
+ const redBeer=[[1695,209,252,-2.5],[1707,207,254,-2],[1728,211,256,-1.4],
+  [1757,211,256,-1.4],[1777,205,252,-2.6],[1791,205,252,-2.6],[1803,211,246,-.9],
+  [1811,211,247,-1],[1819,215,241,.4],[1828,213,243,-.2],[1842,201,253,-2.1],
+  [1857,201,254,-2.1],[1876,198,256,-2.2],[1893,197,259,-2.5],[1904,197,259,-2.5]]
+ const blueBeer=[[1695,451,251,2.3],[1708,455,254,3],[1717,455,254,3],
+  [1726,446,240,.5],[1734,446,241,.7],[1748,453,252,2.4],[1756,453,252,2.4],
+  [1767,446,246,1],[1776,439,229,-1.3],[1780,439,229,-1],[1791,446,247,1],
+  [1801,446,247,1],[1819,453,254,2.3],[1855,453,254,2.3],[1875,451,252,1.8],[1904,451,252,1.8]]
+ // In the sleeve frame +Y follows the forearm. The index and middle
+ // fingers catch the fold, then the thumb drags it across the palm once.
+ function rub(k,r,free,spread){
+  const {S,R,line,path,beat,mix,ctx,contact}=r
+  const turn=beat(k,1824,1842,1881,1901)
+  const close=beat(k,1842,1855,1873,1885)
+  const pull=4*turn+5*close+2*beat(k,1856,1865,1870,1879)
+  const slide=beat(k,1856,1869,1879,1891)*8
+  free.wool={turn,pull,slide,palm(){
+   S(0,0,90)
+   path('M-2 -8Q6 -12 16 -13L23 -9 24 11Q16 15 9 12L-2 8Z','skin')
+   R()
+  }}
+  free.draw=()=>{
+   S(0,0,90)
+   for(let j=3;j>=0;j--){
+    const bend=beat(k,1841-j,1853-j,1875+j,1886+j)
+    const span=spread*(1-.09*j)
+    const x=[17,19,18,15][j],y=-9.4+6.6*j
+    const len=[19,20,17,13][j]*(.47+.53*span),curl=(1-span)*4
+    const joint=mix(len*.6,5-j*.35,bend),tip=mix(len,[-3,-5,-4,-1][j]+slide*.31,bend)
+    const h=mix(curl,3-j*.9,bend)
+    S(x,y,([-16,-3,8,19][j]*span+3)*(1-bend))
+    line('M-3 0L'+joint+' 0Q'+(joint+4)+' '+(bend*3)+' '+tip+' '+h,'skin',7.4)
+    if(j<3){
+     const root=j===0?mix(3,-5,bend):-2-3*bend
+     line('M'+root+' 3.25L'+joint+' 3.32l2 '+(curl*.46),'#ac453b',1.04)
+    }
+    R()
+   }
+   // The folded lip is sandwiched between the curled pads and thumb.
+   // Keep the fold and its small cast shadow in the palm's coordinates.
+   const wrap=beat(k,1843,1855,1874,1887)
+   const crease=beat(k,1847,1855,1875,1886)
+   if(crease>0){
+    S(pull-2,1+slide,0,crease,crease)
+    if(contact)contact.fold=ctx().getTransform()
+    path('M0 -7L9 -4Q14 -1 9 3L-2 6Z','#792d33')
+    path('M-3 -7L7 -4Q12 -1 8 3L-3 6Z','knit')
+    path('M-2 -3L8 -2Q10 1 6 3L-3 4Z','#370e24bb')
+    line('M-2 -4L6 -3','#490d1d',1.25)
+    line('M4 3L8 1','#ae5242',.84)
+    R()
+   }
+   const padX=mix(25-6*spread,pull+.2,wrap),padY=mix(-6-14*spread,1+slide,wrap)
+   const base=mix(15,8.5,wrap),mid=mix(-15,-9,wrap)
+   line('M6 -5Q'+base+' '+(mid-2*wrap)+' '+(base+2)+' '+mid+'L'+padX+' '+padY,'skin',8.4)
+   line('M'+(12-4*wrap)+' -9Q'+(base+5)+' '+(mid+1)+' '+(padX+3)+' '+(padY-.3),'#ad493d',1.13)
+   if(contact)contact.pad=ctx().getTransform().transformPoint({x:padX,y:padY})
+   R()
+  }
+ }
+ function dampHand(k,r,a){
+  const [x,y,angle,spread]=r.track(k,[
+   [1695,315,246,-54,.25],[1702,306,258,-68,.35],[1715,279,282,-112,.28],
+   [1725,271,283,-128,.16],[1756,271,283,-128,.16],[1778,275,280,-117,.18],
+   [1794,275,280,-117,.18],[1808,283,269,-97,.21],[1817,294,244,-75,.37],
+   [1826,296,235,-79,.45],[1837,289,234,-102,.6],[1845,284,231,-106,.5],
+   [1852,284,231,-115,.3],[1863,286,233,-112,.17],[1875,278,233,-119,.12],
+   [1883,277,231,-117,.14],[1894,274,239,-114,.2],[1904,274,239,-114,.2]])
+  const up=r.beat(k,1797,1839,1880,1903)
+  a.free={wrist:[x,y],depth:37+48*(1-ease(1678,1697,k))+37*ease(1695,1716,k)+16*up,
+   elbowOut:.31+.19*ease(1695,1714,k)-.22*up,overJacket:true,wet:1}
+  const {elbow}=r.armPose(a,1,a.free.wrist,true)
+  const axis=Math.atan2(y-elbow[1],x-elbow[0])*180/Math.PI
+  a.free.draw=curledHand(r,r.mix(angle,axis,ease(1818,1825,k)),spread,4)
+  if(k>=1825)rub(k,r,a.free,spread)
+ }
+ function together(t,r,a,b){
+  const k=t.f-134,{track,pose,beat,blink}=r
+  Object.assign(a,pose(t,'E',notice,[],218,193),{bag:false,mouth:k<1795?[0,6,0,0]:track(k,surely)})
+  Object.assign(b,pose(t,'I',resume,[],458,174),{mouth:track(k,election)})
+  const recover=beat(k,1696,1705,1706,1715),fi=beat(k,1716,1725,1732,1748)
+  const ask=beat(k,1754,1774,1780,1794),answer=beat(k,1794,1801,1819,1836)
+  const stress=beat(k,1809,1816,1821,1831),find=beat(k,1818,1836,1852,1874)
+  const quiet=ease(1856,1882,k),pinch=beat(k,1844,1857,1872,1886)
+  // The pupils arrive before her chin. Stay with the cloth through the
+  // silence instead of lifting her eyes for another punch line.
+  a.down+=.74*ease(1818,1822,k)
+  a.look+=.22*ease(1830,1838,k)-.12*ease(1870,1883,k)
+  a.blink=blink(k,1707,1750,1790,1830,1889)
+  a.smile=1.4*(1-ease(1696,1720,k))+2.6*beat(k,1766,1779,1793,1810)+1.2*answer-1.6*find
+  a.lipTilt=-5*answer-2*find
+  a.squint=.16*ask+.19*answer+.13*find
+  a.dry=.64*answer+.81*quiet
+  a.mouth[0]*=1-.19*quiet
+  a.nod+=.12*a.mouth[0]+1.4*stress+.8*pinch
+  b.blink=blink(k,1719,1750,1810,1861)
+  b.swallow=.6*recover
+  b.smile=.8*recover+2.1*beat(k,1815,1829,1841,1865)
+  b.dry=.55+.27*ask
+  b.lipTilt=-4*ask
+  b.squint=.12*fi+.21*ask+.14*answer
+  b.nod+=.13*b.mouth[0]-.9*recover
+  a.shoulders={'-1':[2*stress,-3*stress+2*quiet],1:[-5*find,-3*find+2*quiet]}
+  b.shoulders={'-1':[-3,-1+1.6*recover],1:[-3*ask,-3*fi-6*ask]}
+  a.seat=b.seat=1
+  a.pressure=.22+.4*stress+.24*pinch
+  b.pressure=.15+.27*fi+.48*ask
+  a.littleFinger=.27*stress
+  b.littleFinger=.36*beat(k,1761,1770,1773,1780)
+  dampHand(k,r,a)
+  return {left:track(k,redBeer),right:track(k,blueBeer)}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -952,13 +1079,48 @@ window.revision=(()=>{
     b.angle+=2.6*beat(frame,820,830,836,852)
    }
    if(start===860){
-    const stress=beat(frame,886,892,895,902)
-    a.dry=.94
-    a.squint=.19+.26*stress
-    a.brow+=3*stress
-    a.angle+=1.8*stress
-    a.lipTilt=-5*stress
-    a.nod+=1.6*stress
+    const intake=beat(frame,863,870,872,878),out=beat(frame,872,878,882,894)
+    a.blink=beat(frame,871,874,880,885)
+    a.squint=.19+.26*intake
+    a.dry=1
+    a.smile=-2.7*beat(frame,860,867,895,905)
+    a.brow+=2.5*out
+    a.angle+=3.8*out-1.6*intake
+    a.lipTilt=-5*out
+    a.nod+=2.8*out-1.7*intake
+    for(const d of [-1,1])a.shoulders[d][1]+=3*out-2*intake
+   }
+   if(start===1038){
+    // Use real recording time while the can choreography waits on K985–989.
+    const u=frame-start,friend=beat(u,97,113,132,147),you=beat(u,85,94,98,105)
+    const ask=beat(u,149,162,174,183),flinch=beat(u,99,111,118,146)
+    a.blink=beat(u,37,39,40,43)+beat(u,137,139,140,143)
+    a.angle+=3.8*you+1.6*friend-3*ask
+    a.headX+=4*you-3*friend
+    a.x+=2.8*you-3*friend+1.5*ask
+    a.roll+=.8*you-.9*friend+.5*ask
+    a.y+=1.2*friend-1.6*ask
+    b.x+=3*flinch
+    b.y+=1.6*flinch-.9*ask
+    b.roll+=1.1*flinch
+    a.brow+=3*friend-1.3*ask
+    a.squint+=.2*you-.13*friend
+    a.look-=.48*beat(u,136,140,145,148)
+    a.down+=.98*beat(u,136,140,145,148)
+    a.nod+=.13*a.mouth[0]+2.7*you+1.5*friend-1.6*ask
+    a.lipTilt=-3.6*ask
+    a.dry=.72*ask
+    a.shoulders[1][1]+=3*friend
+    b.blink+=beat(u,102,104,105,109)
+    b.down+=1.2*beat(u,104,108,136,140)
+    b.look+=.55*beat(u,104,108,136,140)
+    b.headX+=2.5*flinch
+    b.angle-=4.6*flinch
+    b.brow+=3.5*flinch
+    b.smile-=1.5*flinch
+    b.nod+=2.1*flinch
+    props.left[1]+=3*friend-2*ask
+    props.right[1]+=2*flinch
    }
    return props
   }
@@ -969,21 +1131,23 @@ window.revision=(()=>{
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
-  const camera=k>=475&&k<634?[1.445,230,103]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
+  const camera=k>=475&&k<634?[1.445,230,103]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:school
-  if((frame>=380&&frame<570)||(frame>=762&&frame<926))action=revisedAct(frame,action)
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:together
+  if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
   opening.display(film(k),{...options,camera},action)
  }
  const clips=[...movie.passes,['Asså, var du tvungen?',12,96],['Vadå?',96,115],['När Majas kille skrev',115,202]]
  for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684],
-   ['Bara ironiskt',684,714],['Ironi funkar inte på Facebook',714,777],
+   ['Bara ironiskt',684,714],['Emmas suck',714,777],
    ['Båda dina',777,812],['Sidoblicken',804,844],['Emmas reaktion',829,869],['Intersektionell analys',867,909],
-   ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',987,1032],['Jag kan ta bort den',1032,1068],
+   ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',989,1032],['Jag kan ta bort den',1032,1068],
    ['Fickan och mobilgreppet',1066,1110],['Folkpartiet',1091,1163],['Satsningar på skolan',1163,1305],
    ['Blicken före citatet',1305,1346],
    ['Mobilen ner i fickan',1326,1385],['Kväljningen och skrattet',1375,1414],
-   ['1 · Skägget',1414,1553],['2 · Om vadå och klunken',1553,1631],['3 · Ölen och ärmen',1631,1696]])
+   ['1 · Skägget',1414,1553],['2 · Om vadå och klunken',1553,1631],['3 · Ölen och ärmen',1631,1696],
+   ['Fi och frågan',1696,1796],['Blicken på mudden',1796,1846],['Ett tag i ärmen',1846,1905]])
   clips.push([name,local(first),local(end)])
- return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641].map(k=>({f:local(k)})),clips}
+ clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
+ return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846].map(k=>({f:local(k)})),clips}
 })()

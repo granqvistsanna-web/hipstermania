@@ -1,6 +1,25 @@
 # Toalettkön · Fortsättningen
 
-[Från Pustervik till slutet av 4B-08](Pustervik-Toalettkon-4B-08.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-08.mp4) · [Skolan och ärmen](4B-08.mp4) · [Från skålen](Toalettkon-4B-08.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[Från Pustervik till slutet av 4B-09](Pustervik-Toalettkon-4B-09.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-09.mp4) · [Hur ligger dom ens?](4B-09.mp4) · [Från skålen](Toalettkon-4B-09.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+
+## 4B-09 · Hur ligger dom ens? · K1696–1904
+
+209 rutor. Ingrid samlar sig under ”Maja röstade ju på Fi”. Hon höjer burken en aning på ”ens” och väntar. Emma börjar svara innan hon får syn på fläcken. Hon nyper om sin egen mudd och gnuggar en gång. Hon behåller ölen i den andra handen. Vid K1846 klipper vi till Emma och stannar kvar genom den tysta slutblicken.
+
+Granskat 4B-09 och de ändrade partierna i normalfart och halvfart utan tappade bilder. Stegat genom 4B-09 och kräkgesten bild för bild. Flyttade handen från hakan, justerade armbågens båge efter kräkgesten och mjukade upp axelrörelsen på ”Jag hade”. Riggprovet följde 6 792 armposer, fem rutor med pekfingret vid munnen och 20 rutor med tummen mot vecket. Alla 209 bilder i delprovet matchar helfilmens slut. Inga kända kontakt- eller synkfel i provet.
+
+**Fortsätt på K1905.** Sista bilden är delprovruta 208, sekvensruta 1697 och filmruta 2295 med Pustervik. Behåll närbilden [2.38, 128, 178] och utgå från notice, resume, redBeer, blueBeer och dampHand i fortsattning.js. Emmas fria handled ligger på [274, 239]. Tummen har släppt vecket, fingrarna är lätt böjda och fläcken sitter på [−15, −8] i mudden. Hon tittar fortfarande ner. Ingrid ser på henne. De öppna burkarna är kvar i ytterhänderna på [197, 259, −2.5°] respektive [451, 252, 1.8°]. Mobilen i fickan, glasögonen raka, kassen på axeln.
+
+### Ändringar i den sammanhängande filmen
+
+- 4B-03. Emma suckar irriterat. Sucken ersätter Facebook-repliken och dess text. Andetaget i roster/suck.wav är en separat effekt från Sound.
+- 4B-05. Ny svensk tagning med Emma 1 från ElevenLabs i roster/likes.wav och teckentider i likes.json. ”Jag hade 86 likes och han hade en. Från dig, min bästa kompis. Blir inte det weird?” Sexton tysta rutor är klippta före ”Från dig”. Ingrid tittar undan och tar klunken först när Emma talat färdigt.
+- 4B-07. Ingrid släpper telefonen, lyfter pekfingret mot tungan och gör en tydligare kräkgest. Handen kommer ner på en egen båge. K1233–1304 är fortsatt bortklippta.
+- Ingrids hår har mjukare korn och några tunna ljusa och mörka strån i knuten och luggen från första bilden i kön. De sitter i respektive hårdels koordinater.
+
+Använd [handprompten](../plan/HANDER-TILL-4B-09.md) för ett separat pass. Den anger filmrutor inklusive introt. K följer animationsplanen. Den aktuella klipplistan i tider.json översätter K till R. Från K1305 är R = K + 161, sekvensruta = K − 207 och filmruta med Pustervik = K + 391. Följande äldre anteckningar och bildnummer gäller respektive tidigare export.
+
+[Föregående film](Pustervik-Toalettkon-4B-08.mp4) · [Skolan och ärmen](4B-08.mp4)
 
 ## 4B-08 · Skolan och ärmen · K1414–1695
 
@@ -42,7 +61,7 @@ K1232 är delprovruta 164, sekvensruta 1013 och ruta 1611 med Pustervik. Båda h
 
 Granskad i normalfart, halvfart och bild för bild. Riggprovet följde alla fem fingertopparna från K1076 genom K1232 och kontrollerade att greppet ligger stilla efter K1104. De avkodade bilderna är identiska i alla tre exporterna där klippen överlappar. Inga kända kontakt- eller synkfel i provet.
 
-## Reviderad dialog och bild
+## Tidigare dialog och bild till 4B-08
 
 I [den sammanhängande filmen](Pustervik-Toalettkon-4B-08.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
 
@@ -106,4 +125,4 @@ python3 produktion/04/fortsattning/kontroll.py
 python3 produktion/04/fortsattning/delprov.py
 ```
 
-Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Mobilen ner i fickan** för att granska greppet, **Kväljningen och skrattet** för reaktionen eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.
+Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Ett tag i ärmen** för att granska fingrar och stickning, **Kväljningen och skrattet** för kräkgesten eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.

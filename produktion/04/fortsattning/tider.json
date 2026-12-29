@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-08.mp4",
-  "total": 1405,
+  "exportName": "Toalettkon-4B-09.mp4",
+  "total": 1698,
   "sourceStart": 368,
   "retime": [
     [
@@ -28,15 +28,39 @@
       714
     ],
     [
-      926,
+      906,
       777
     ],
     [
-      1381,
+      1038,
+      909
+    ],
+    [
+      1080,
+      963
+    ],
+    [
+      1100,
+      980
+    ],
+    [
+      1109,
+      985
+    ],
+    [
+      1220,
+      989
+    ],
+    [
+      1224,
+      991
+    ],
+    [
+      1465,
       1232
     ],
     [
-      1382,
+      1466,
       1305
     ]
   ],
@@ -83,86 +107,111 @@
       "Det var så konstigt skrivet."
     ],
     [
-      492,
-      553,
-      "Ironi funkar inte på Facebook."
-    ],
-    [
-      558,
-      593,
+      538,
+      573,
       "Jag gillade båda dina."
     ],
     [
-      593,
-      648,
+      573,
+      628,
       "Även det jättelånga om att du saknade"
     ],
     [
-      648,
-      685,
+      628,
+      665,
       "en intersektionell analys."
     ],
     [
-      690,
-      744,
-      "Ja, men jag hade åttiosex likes."
+      670,
+      712,
+      "Jag hade 86 likes"
     ],
     [
-      744,
-      772,
-      "Han hade en."
+      712,
+      742,
+      "och han hade en."
     ],
     [
-      813,
-      848,
+      752,
+      809,
+      "Från dig, min bästa kompis."
+    ],
+    [
+      818,
+      856,
+      "Blir inte det weird?"
+    ],
+    [
+      897,
+      932,
       "Jag kan ta bort den."
     ],
     [
-      872,
-      943,
+      956,
+      1027,
       "Hörde du förresten varför han röstar på Folkpartiet?"
     ],
     [
-      944,
-      1013,
+      1028,
+      1097,
       "Han ”gillar satsningar på skolan”."
     ],
     [
-      1025,
-      1097,
+      1109,
+      1181,
       "Och sen när han sa ”jag är socialliberal” …"
     ],
     [
-      1123,
-      1210,
+      1207,
+      1294,
       "Men raka av dig hipsterskägget då, för fan."
     ],
     [
-      1210,
-      1262,
+      1294,
+      1346,
       "Jag hann ju sitta där och hålla med honom"
     ],
     [
-      1262,
-      1289,
+      1346,
+      1373,
       "i en halvtimme."
     ],
     [
-      1293,
-      1309,
+      1377,
+      1393,
       "Om vadå?"
     ],
     [
-      1320,
-      1340,
+      1404,
+      1424,
       "Skolan."
+    ],
+    [
+      1489,
+      1549,
+      "Maja röstade ju på Fi i EU-valet."
+    ],
+    [
+      1549,
+      1587,
+      "Hur ligger dom ens med varann?"
+    ],
+    [
+      1589,
+      1647,
+      "Dom ligger säkert jättebra med varann."
+    ],
+    [
+      1647,
+      1687,
+      "Det är det som är så sjukt."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      1405
+      1698
     ],
     [
       "4B-01 · Vadå?",
@@ -177,32 +226,37 @@
     [
       "4B-03 · Ironiskt",
       394,
-      558
+      538
     ],
     [
       "4B-04 · Det jättelånga",
-      558,
-      690
+      538,
+      670
     ],
     [
       "4B-05 · Han hade en",
-      690,
-      849
+      670,
+      933
     ],
     [
       "4B-06 · Mobilen och Folkpartiet",
-      849,
-      1014
+      933,
+      1098
     ],
     [
       "4B-07 · Socialliberal",
-      1014,
-      1123
+      1098,
+      1207
     ],
     [
       "4B-08 · Skolan och ärmen",
-      1123,
-      1405
+      1207,
+      1489
+    ],
+    [
+      "4B-09 · Hur ligger dom ens?",
+      1489,
+      1698
     ]
   ]
 }

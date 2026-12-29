@@ -6,8 +6,6 @@ from parselmouth.praat import call
 
 # Time from the audible take in frames, then pitch offset in semitones.
 contours = {
-    9: [0,0,4,-.9,9,2.4,12,1.3,15,-1,19,1.9,23,-1,27,.5,30,-1.7,
-        32,3.8,35,1.8,38,-2.1,41,-.8,45,1.2,49,-.7,53,-2,56,-2.5,59,0],
     14:[0,0,3,-.6,6,1.5,9,-.9,14,1.5,18,-1,24,1.6,26,.1,31,-1,
         37,2,40,-.8,46,1.1,50,-.8,54,1.5,57,-.9,61,1.8,64,.1,68,0],
     15:[0,0,5,1.4,8,-.4,14,-.7,18,1.7,22,-.8,28,1.1,33,-.5,
@@ -34,18 +32,9 @@ def direct(n,x):
         step=np.interp(24*t,curve[::2],curve[1::2])
         call(pitch,'Add point',t,call(tier,'Get value at index',i)*2**(step/12))
     call([manip,pitch],'Replace pitch tier')
-    if n==9:
-        timing=call(manip,'Extract duration tier')
-        for f,stretch in [(0,1),(24,1),(28,.87),(31,1),(33,1.28),(36,1),(39,.89),(42,1),(60,1)]:
-            call(timing,'Add point',f/24,stretch)
-        call([manip,timing],'Replace duration tier')
     out=call(manip,'Get resynthesis (overlap-add)').values[0]*32768
     out=np.pad(out,(0,max(0,len(x)-len(out))))[:len(x)]
     f=np.arange(len(x))*24/44100
-    if n==9:
-        # Put the stress on "inte", then drop the last syllable abruptly.
-        out*=np.interp(f,[0,9,14,19,26,32,35,39,45,54,59],
-                         [.94,1.08,.92,1.16,.9,1.34,1.32,.94,1.08,.92,.6])
     blend=np.minimum(1,np.minimum(f,f[::-1])*4)
     return x+(out-x)*blend
 

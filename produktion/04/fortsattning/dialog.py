@@ -1,20 +1,22 @@
 """Revised dialogue clock R. K remains the reference for acting and short-cut sound."""
 import json
-from frasering import direct, redirect
+from frasering import redirect
 import numpy as np
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
 # R and K at every change of pace. Unchanged sections play at 24 fps.
-MAP = [(380,380),(464,436),(483,459),(570,492),(762,684),(860,714),(926,777),(1381,1232),(1382,1305)]
+MAP = [(380,380),(464,436),(483,459),(570,492),(762,684),(860,714),(906,777),
+       (1038,909),(1080,963),(1100,980),(1109,985),(1220,989),(1224,991),
+       (1465,1232),(1466,1305)]
 
 def revised(k):
-    if 1233<=k<1305:return 1382
+    if 1233<=k<1305:return 1466
     for (r0,k0),(r1,k1) in zip(MAP,MAP[1:]):
         if k0<=k<k1:
             return r0+round((k-k0)*(r1-r0)/(k1-k0))
-    return k+77 if k>=1305 else k
+    return k+161 if k>=1305 else k
 
 def dialogue(end,read,sample):
     source = redirect(read(cut/'mix.wav'),cut.parent,read,sample)
@@ -40,37 +42,51 @@ def dialogue(end,read,sample):
         section[split:]+=tail
     bed(380,570,380,492)
     wav[at(570):at(762)]=source[sample(492):sample(684)]
-    bed(762,926,684,777)
+    bed(762,906,684,777)
+    wav[at(906):at(1038)]=source[sample(777):sample(909)]
+    # The source hall loops after 35 seconds with a two-second overlap.
+    loop=len(hall)-2*44100
+    bed(1038,1224,909-792,991-792)
     # Round on the destination clock. A half-sample boundary can change
     # the length by one sample when the new dialogue offsets the cut.
     # K1233–1304 are out. Crossfade the remaining glance through room
     # tone, removing the last reflection of the discarded answer.
-    tail=np.concatenate([source[sample(777):sample(1233)],source[sample(1305):sample(end)]])
-    edge=sample(1233)-sample(777)
+    tail=np.concatenate([source[sample(991):sample(1233)],source[sample(1305):sample(end)]])
+    edge=sample(1233)-sample(991)
     fade=sample(2)
-    room=hall[sample(1231):sample(1231)+5*fade]
+    room=hall[sample(1231)-loop:sample(1231)-loop+5*fade]
     fadeout=np.interp(np.arange(len(room)),[0,fade,4*fade,5*fade],[0,1,1,0])
     section=tail[edge-fade:edge-fade+len(room)]
     section[:]=section*(1-fadeout)+room*fadeout
-    size=len(wav)-at(926)
+    size=len(wav)-at(1224)
     assert abs(size-len(tail))<=1
-    wav[at(926):]=np.pad(tail[:size],(0,max(0,size-len(tail))),mode='edge')
-    subs=[[revised(a),revised(b),text] for a,b,text in cues if 777<=a<1233 or 1305<=a<end or 531<=a<684]
+    wav[at(1224):]=np.pad(tail[:size],(0,max(0,size-len(tail))),mode='edge')
+    subs=[[revised(a),revised(b),text] for a,b,text in cues if 777<=a<909 or 991<=a<1233 or 1305<=a<end or 531<=a<684]
     subs.append([572,609,'På eventet.'])
     lines={}
-    for n,start in enumerate([380,464,483,762,860],5):
-        path=here/'roster'/f'{n:02}'
-        x=read(path.with_suffix('.wav')).astype(float)
-        if n==9:x=direct(n,x)
-        text=''.join(json.loads(path.with_suffix('.json').read_text())['characters'])
-        lines[n]=text
-        x*=min(27852/max(abs(x)),3440/np.sqrt(np.mean(x*x)))
+    def mix_take(x,start,gain=1):
+        x*=gain*min(27852/max(abs(x)),3440/np.sqrt(np.mean(x*x)))
         ramp=np.linspace(0,1,145)
         x[:145]*=ramp
         x[-145:]*=ramp[::-1]
-        for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:
+        for delay,level in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:
             i=at(start)+round(44100*delay)
-            wav[i:i+len(x)]+=x*gain
+            wav[i:i+len(x)]+=x*level
+
+    # Leave room for the look before the sigh. Preserve the same corridor
+    # reflections as the spoken takes and let the exhale die away naturally.
+    mix_take(read(here/'roster/suck.wav')[:sample(30)].astype(float),870,.37)
+    likes=read(here/'roster/likes.wav').astype(float)
+    # Remove sixteen frames of silence before "Från dig".
+    mix_take(np.concatenate([likes[:sample(76)],likes[sample(92):]]),1038)
+    subs.extend([[1038,1080,'Jag hade 86 likes'],[1080,1110,'och han hade en.'],
+                 [1120,1177,'Från dig, min bästa kompis.'],[1186,1224,'Blir inte det weird?']])
+    for n,start in enumerate([380,464,483,762],5):
+        path=here/'roster'/f'{n:02}'
+        x=read(path.with_suffix('.wav')).astype(float)
+        text=''.join(json.loads(path.with_suffix('.json').read_text())['characters'])
+        lines[n]=text
+        mix_take(x,start)
         stop=start+round(len(x)*24/44100)
         if n==8:
             first,second=text.split('. ',1)
@@ -78,6 +94,8 @@ def dialogue(end,read,sample):
         else:subs.append([start,min(stop,463) if n==5 else stop,text])
     script=(cut/'manus.txt').read_text()
     old=json.loads((cut.parent/'repliker.json').read_text())
+    script=script.replace('EMMA\n\n'+old[8]['text'],'Emma suckar irriterat.',1)
+    lines[11]='Jag hade 86 likes och han hade en. Från dig, min bästa kompis. Blir inte det weird?'
     lines[7]+=' '+old[6]['text'].split('. ',1)[1]
     for n,line in lines.items():
         script=script.replace(old[n-1]['text'],line,1)

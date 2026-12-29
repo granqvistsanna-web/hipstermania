@@ -58,12 +58,13 @@ const assert=require('node:assert/strict')
     const active=new Set()
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
+    let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
       out.clearRect(0,0,320,180)
       const k=movie.passes?window.revision.sourceFrame(n):-1
-      const contact=k>=909&&k<=1695?{}:undefined
+      const contact=k>=909&&k<=1904?{}:undefined
       const joints=[]
       if(n<0)pustervik(out,n+96,{active})
       else display(n,false,{active,joints,contact})
@@ -106,6 +107,35 @@ const assert=require('node:assert/strict')
         if(!(x>=-17.1&&x<=-13&&y>=-12.1&&y<=-4.9))throw Error('Mudd på K'+k+' '+x+' '+y)
         wipeFrames++
        }
+       if(k>=1389&&k<=1393){
+        const index=mouth.inverse().transformPoint(contact.fingers.at(-1))
+        if(Math.hypot(index.x+5,index.y-6)>8)throw Error('Kräkgest på K'+k+' '+index.x+' '+index.y)
+        mimeFrames++
+       }
+       if(k>=1696){
+        const {redCan,redGrip,cuff,stain,pad,fold}=contact
+        const fingers=redCan.inverse().multiply(redGrip)
+        if(Math.hypot(fingers.e+27,fingers.f-45,fingers.a-1,fingers.b)>.01)
+         throw Error('Emma tappar greppet på K'+k)
+        const spot=cuff.inverse().multiply(stain)
+        if(!(spot.e>=-15.1&&spot.e<=-5.9&&spot.f>=-8.1&&spot.f<=2.4)||
+           previousStain&&Math.hypot(spot.e-previousStain.e,spot.f-previousStain.f)>1.3)
+         throw Error('Fläcken glider på K'+k)
+        previousStain=spot
+        if(k>=1855&&k<=1874){
+         const local=fold.inverse().transformPoint(pad)
+         const touch=cuff.inverse().transformPoint(pad)
+         if(Math.hypot(local.x-2.2,local.y)>.01)throw Error('Tummen släpper vecket på K'+k)
+         if(previousTouch){
+          if(touch.x>previousTouch.x+.01)throw Error('Extra gnuggning på K'+k)
+          drag+=previousTouch.x-touch.x
+         }
+         previousTouch=touch
+         rubFrames++
+        }
+        if(k===1904&&(rubFrames!==20||Math.abs(drag-8)>.01||Math.abs(spot.e+15)>.01||Math.abs(spot.f+8)>.01))
+         throw Error('Ofullständig rörelse i mudden')
+       }
        if(k>=1565&&k<=1646){
         const {x,y}=can.inverse().transformPoint(contact.nose)
         if(Math.abs(x)<18&&y>-5)throw Error('Burken vid näsan på K'+k)
@@ -131,7 +161,8 @@ const assert=require('node:assert/strict')
         const reach=role==='I'&&d===-1&&gesture&&k>=1046&&k<=1413
         const recoil=role==='I'&&d===-1&&k>=1631&&k<=1645
         const offer=moving&&k>=1646&&k<=1689
-        const [maxWrist,maxElbow]=offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
+        const mime=reach&&k>=1377&&k<=1412
+        const [maxWrist,maxElbow]=mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
         if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>maxWrist||distance(elbow,prev.elbow)>maxElbow))
          throw Error('Hopp i '+id+' på ruta '+n+' K'+k+' '+distance(wr,prev.wr)+' '+distance(elbow,prev.elbow))
         previous.set(id,{wr,elbow});poses++
@@ -144,7 +175,7 @@ const assert=require('node:assert/strict')
       for(let j=0;j<data.length;j+=256)light+=data[j]
       if(light<500)throw Error('Tom bildruta '+n)
     }
-    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,lipFrames,phoneFrames,pocketFrames}
+    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}
