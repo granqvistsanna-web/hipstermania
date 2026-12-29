@@ -1,0 +1,57 @@
+{
+  "fil": "Toalettkon-Ingrid-PNG-16x9.mp4",
+  "antal_rutor": 5285,
+  "bilder_per_sekund": 24,
+  "format": "1920 × 1080",
+  "sekunder": 220.208333,
+  "ljud_som_kallan": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+  "identiska_texter": 80,
+  "lagsta_kontrast_fore_toning": 21.096,
+  "rorelsekontroll": [
+    [
+      96,
+      137
+    ],
+    [
+      541,
+      561
+    ],
+    [
+      575,
+      610
+    ],
+    [
+      1554,
+      1601
+    ],
+    [
+      1720,
+      1780
+    ],
+    [
+      2445,
+      2461
+    ],
+    [
+      2606,
+      2625
+    ],
+    [
+      3657,
+      3690
+    ],
+    [
+      3787,
+      3810
+    ],
+    [
+      3952,
+      4022
+    ],
+    [
+      4234,
+      4265
+    ]
+  ],
+  "stora_andringar_i_foljd": []
+}
