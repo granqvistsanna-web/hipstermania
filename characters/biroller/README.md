@@ -13,3 +13,5 @@
 Arbetsnamnen skiljer figurerna från rösternas namn. Längder, kläder utanför filmens utsnitt och spelanvisningar är förslag. De två jeansjackorna följer färgerna i filmprov 5. Alla tider i bladen räknas från första rutan med Pustervik.
 
 Återskapa PDF-filen med `python3 characters/biroller/blad.py` på macOS med ReportLab, Arial och Georgia. Bilderna är 1448 × 1086 pixlar. Behåll storlek och placering om de används som texturer.
+
+[Prova bildriggen i Meshstudio](../../produktion/04/biroller/Meshstudio.html) · [Se hur poserna används i filmen](../../produktion/04/biroller/README.md)
