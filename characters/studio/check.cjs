@@ -28,6 +28,30 @@ const fs=require('node:fs/promises')
      if(!ctx.getImageData(180,282,1,1).data[3])throw Error('Tom ruta '+f)
     }
    }
+   for(const role of ['E','I']){
+    const model=fresh(role,5)
+    for(const [x,y,angle] of [[0,0,0],[-13,14,-9],[11,-8,14]]){
+     Object.assign(model.arms[0],{x,y,angle})
+     for(let i=47;i<=50;i++){
+      const [phone,hand]=sample(model,i,true).arms
+      if(!phone.caseBack||!hand.tap)throw Error('Mobilens lager')
+      const target=localPoint(screenSpot,phone.angle)
+      const finger=localPoint(fingerPad(hand.open),hand.angle)
+      for(let j=0;j<2;j++)if(Math.abs(phone.wr[j]+target[j]-hand.wr[j]-finger[j])>.01)throw Error('Fingret missar mobilen')
+     }
+    }
+   }
+   // The lapel in the source artwork has a red badge. Only Före keeps it.
+   for(const after of [false,true]){
+    const pose=sample(fresh('I',0),48,after)
+    if(pose.p.lipstick!==(after?'pink':false))throw Error('Fel läppfärg på Ingrid')
+    const ctx=surface(360,480).getContext('2d')
+    ctx.translate(180,200)
+    drawFigure(ctx,pose)
+    const [red,,blue]=ctx.getImageData(209,232,1,1).data
+    if(after?red>=blue:red<=blue)throw Error('Fel jackslag på Ingrid')
+    if(sample(fresh('E',0),48,after).p.lipstick!==(after?'red':false))throw Error('Fel läppfärg på Emma')
+   }
    return {count,min}
   })
   console.log(result);assert(result.min>29)
@@ -61,12 +85,15 @@ const fs=require('node:fs/promises')
    const [dl]=await Promise.all([p.waitForEvent('download'),click(id)])
    return fs.readFile(await dl.path())
   }
+  await click('#jacket')
+  assert(await p.isChecked('#jacket'))
   const json=await save('#save'),saved=await read()
   const png=await save('#png');assert.equal(png.readUInt32BE(16),2240)
   await click('#reset');assert.notEqual(saved,await read())
   await p.setInputFiles('#file',{name:'pose.json',mimeType:'application/json',buffer:json})
   await p.waitForFunction(()=>document.querySelector('#message').textContent==='Posen är öppnad')
   assert.equal(await read(),saved)
+  assert(await p.isChecked('#jacket'))
   for(const mode of ['after','before','both']){
    await click('[data-view='+mode+']')
    assert.equal(await p.locator('.pane:visible').count(),mode==='both'?2:1)
@@ -92,6 +119,11 @@ const fs=require('node:fs/promises')
    await p.setViewportSize({width,height:800})
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Bredd '+width)
   }
+  await click('[data-tab=body]');assert.equal(await p.locator('#jacket').count(),0)
+  await click('[data-role=E]');await click('[data-id="5"]')
+  assert(await p.isChecked('#jacket'))
+  await click('#jacket');await click('#undo');assert(await p.isChecked('#jacket'))
+  await click('#reset');assert(!await p.isChecked('#jacket'))
   assert.deepEqual(errors,[]);console.log('OK: båda riggar, uppspelning, dragning, ångra, export, import och skärmbredder.')
  }finally{await b.close()}
 })().catch(err=>{console.error(err.message.slice(0,320),err.stack.split('\n').slice(-2));process.exitCode=1})

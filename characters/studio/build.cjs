@@ -15,9 +15,16 @@ const heads=read('../../produktion/04/v9/originaltempo/ansikten/huvuden.js')
  .replace('side*(p.brow||0)*.014','(side*p.brow+p.asym)*.014')
  .replace('s*(p.brow||0)*Math.PI','(s*p.brow+p.asym)*Math.PI')
 const hips=cut(read('../../produktion/04/v6/granskning/lyft.js'),' function hip(',' function floor(').replaceAll('366','660')
-const shared=[heads,hips,cut(duo,' function torso(',' return {unit,prepare'),
+const emma=require('./emma.cjs'),ingrid=require('./ingrid.cjs')
+const street=read('../../scenes/film/sejdeln.js')
+const jacket=emma.jacket(cut(street,' const moss=', ' // The strap, wrist'))
+ .replace('function jacket(p){','function jacket(p){const draw=path,pen=line,ovalAt=O')
+ .replace('function jacketArm(r,p,d,wr,drawHand,depth,elbowOut){',
+          '$&const draw=path,pen=line,ovalAt=O,pi=Math.PI')
+const shared=[jacket,emma.installPin.toString(),heads,hips,cut(duo,' function torso(',' return {unit,prepare'),
  cut(film,' function bone(',' function fittedSleeve('),
- cut(film,' function lips(',' function lid('),cut(film,' function slots(',' // Fingers fan')].join('\n')
+ emma.lips(cut(film,' function lips(',' function lid(')),cut(film,' function slots(',' // Fingers fan')].join('\n')
+const styled=ingrid.style(shared,'p.newIngrid')
 const images=['emma','ingrid'].map(id=>'data:image/png;base64,'+read('../'+id+'/cels/04b.png','base64'))
 async function build(){
  // Only embed the two small regions used by the shoe masks.
@@ -27,7 +34,8 @@ async function build(){
    .extract({left,top,width,height:120}).png().toBuffer()
   images.push('data:image/png;base64,'+png.toString('base64'))
  }
- const code=['"use strict"','const sources='+JSON.stringify(images),shared,read('rigg.js'),read('studio.js')].join('\n;\n')
+ images.push('data:image/png;base64,'+read('emma-pin.png','base64'))
+ const code=['"use strict"','const sources='+JSON.stringify(images),styled,read('rigg.js'),read('studio.js')].join('\n;\n')
  new Function(code)
  const html=read('studio.html').replace('/* STYLE */',()=>read('studio.css')).replace('/* SCRIPT */',()=>code)
  fs.writeFileSync(path.join(__dirname,'Karaktarsstudio.html'),html)

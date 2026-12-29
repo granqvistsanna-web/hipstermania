@@ -69,7 +69,17 @@ function controls(){
  for(const [k,text,min,max] of fields[tab]){
   content+='<label class="control"><span class="row">'+text+'<output for="v-'+k+'"></output></span><input type="range" id="v-'+k+'" aria-label="'+text+'" min="'+min+'" max="'+max+'"></label>'
  }
+ if(tab==='body'&&state.role==='E')content+='<label class="framing"><input id="jacket" type="checkbox">Grön jacka med pin i Efter</label>'
  $('#panel').innerHTML=content
+ if($('#jacket')){
+  $('#jacket').checked=!!state.body.jacket
+  $('#jacket').onchange=ev=>{
+   const prev=snapshot()
+   if(ev.target.checked)state.body.jacket=true
+   else delete state.body.jacket
+   record(prev);thumbnails();render()
+  }
+ }
  if(tab==='arms'){
   $('#hand option').textContent=handsList[presets[state.id][side+1][5]]+' (grundpose)'
   $('#hand').value=target().hand
@@ -183,7 +193,9 @@ function render(){
 function thumbnails(){
  all('#poses canvas').forEach((el,id)=>{
   const size=canvasSize(el);if(!size)return
-  const p=sample(fresh(state.role,id),48,true)
+  const model=fresh(state.role,id)
+  model.body.jacket=state.body.jacket
+  const p=sample(model,48,true)
   paint(size.g,size.w,size.h,p,true)
  })
 }
@@ -196,10 +208,13 @@ function avatars(){
  }
 }
 function refresh(){controls();thumbnails();render()}
-function choose(role,id){
+function choose(role,id,reset=false){
  pause();const old=snapshot()
- if(id!==undefined){state=characters[role]=fresh(role,id);frame=48;startPlay=true;side=id===6?0:1;record(old)}
- else state=characters[role]
+ if(id!==undefined){
+  const model=fresh(role,id)
+  if(!reset&&characters[role].body.jacket)model.body.jacket=true
+  state=characters[role]=model;frame=48;startPlay=true;side=id===6?0:1;record(old)
+ }else state=characters[role]
  refresh()
 }
 function changeView(v){
@@ -216,7 +231,7 @@ all('[data-view]').forEach(el=>el.onclick=()=>changeView(el.dataset.view))
 $('#poses').innerHTML=presets.map(([label],i)=>'<button data-id="'+i+'"><canvas></canvas>'+label+'</button>').join('')
 all('[data-id]').forEach(el=>el.onclick=()=>choose(state.role,+el.dataset.id))
 $('#rig').onclick=()=>{bones=!bones;buttons();render()}
-$('#reset').onclick=()=>choose(state.role,state.id)
+$('#reset').onclick=()=>choose(state.role,state.id,true)
 $('#undo').onclick=()=>historyStep(past,future)
 $('#redo').onclick=()=>historyStep(future,past)
 let last,elapsed,raf
@@ -304,6 +319,7 @@ function readPose(text){
   }
  }
  copy([...fields.face,...fields.body],s.body,result.body)
+ if(s.role==='E'&&s.body.jacket===true)result.body.jacket=true
  result.arms.forEach((arm,j)=>{
   copy(fields.arms,s.arms[j],arm)
   const h=s.arms[j].hand
@@ -339,6 +355,15 @@ $('#png').onclick=()=>{
 document.querySelector('main').inert=true
 materials().then(()=>{
  ready=true;avatars()
+ if(location.hash==='#ingrid'){
+  characters.I=fresh('I',0);state=characters.I;tab='face'
+ }
+ if(location.hash==='#mobil'||location.hash==='#jacka'){
+  const coat=location.hash==='#jacka'
+  characters.E=fresh('E',coat?0:5);characters.I=fresh('I',5);state=characters.E
+  state.body.jacket=true
+  if(coat)tab='body'
+ }
  if(location.hash==='#helfigur'){
   characters.E=fresh('E',0);characters.I=fresh('I',0);state=characters.E
   changeView('pair')

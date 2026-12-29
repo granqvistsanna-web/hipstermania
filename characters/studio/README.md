@@ -2,6 +2,12 @@
 
 Öppna [Karaktarsstudio.html](Karaktarsstudio.html) direkt i webbläsaren. Bilder, reglage och båda riggarna ligger i samma fil. Ingen server behövs.
 
+[Se Ingrids ansikte](Karaktarsstudio.html#ingrid) i vila. Efter visar ljusblonda ögonbryn, fräknar, svagt rosa läppar och en jeansjacka utan märkknapp. Prova **Vrid huvudet**, **Ögonbryn** och **Öppna munnen** under **Ansikte**.
+
+[Prova Mobil](Karaktarsstudio.html#mobil) för att se hur pekfingret går bakom telefonens kant. Skärmen är vänd mot figuren. Dra i telefonen i Efter så följer pekhanden med under trycket på rutorna 47–50. Pekhandens egna reglage finjusterar träffpunkten.
+
+[Prova Emmas jacka](Karaktarsstudio.html#jacka) för att se märket i vila. Under **Kropp** kan du slå på och av den gröna jackan. Valet följer Emma mellan poser och sparas i JSON-filen. **Återställ** tar av jackan. Läppfärgen följer hennes munformer i Efter.
+
 Öppna [Emma och Ingrid i helfigur](Karaktarsstudio.html#helfigur) för att se båda i Vila. **Tillsammans** visar de två förbättrade riggarna på samma golvlinje. Välj Emma eller Ingrid för att justera en figur i taget. Båda följer samma tidslinje och kommer med i **Spara bild**. **Spara pose** gäller den valda figuren.
 
 Slå på **Helfigur** i **Jämför** för att se samma karaktär från topp till tå före och efter. Stäng av **Helfigur** för att se händer och ansikten närmare.
@@ -22,4 +28,4 @@ De åtta provrörelserna är gjorda för studion. Två fingrar bygger på Ingrid
 
 ## Utveckling
 
-Redigera rigg.js, studio.js, studio.html och studio.css. Bygg med `node characters/studio/build.cjs` från projektroten. Bygget använder sharp, filmens ritfunktioner och karaktärernas 04b.png och 01-Modell.png. Testa med `node characters/studio/check.cjs` när Playwright och Chromium finns tillgängliga. Ange NODE_PATH till Playwright-installationens node_modules om den är extern.
+Redigera rigg.js, studio.js, emma.cjs, ingrid.cjs, studio.html och studio.css. Jackans geometri hämtas från scenes/film/sejdeln.js och märket från emma-pin.png. Bygg med `node characters/studio/build.cjs` från projektroten. Bygget använder sharp, filmens ritfunktioner och karaktärernas 04b.png och 01-Modell.png. Testa med `node characters/studio/check.cjs` när Playwright och Chromium finns tillgängliga. Ange NODE_PATH till Playwright-installationens node_modules om den är extern.

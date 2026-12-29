@@ -3,7 +3,7 @@ const rad=Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),mix=(a,b,h)=>a+(b
 function ease(a,b,n){const t=clamp((n-a)/(b-a),0,1);return t*t*(3-2*t)}
 function surface(width,height){return Object.assign(document.createElement('canvas'),{width,height})}
 const P=d=>typeof d==='string'?new Path2D(d):d, actors={},options={rigid:true,label:'SLOTS'}
-let c,E,I,boots,sneakers
+let c,E,I,boots,sneakers,pin
 const mat={ink:'#281721',seam:'#b4aa95',shade:'#561426',metal:'#947c6a',bone:'#ffe2ae',canvasBlack:'#23212b'}
 function S(x=0,y=0,a=0,w=1,h=w){c.save();c.translate(x,y);c.rotate(a*rad);c.scale(w,h)}
 function R(){c.restore()}
@@ -11,7 +11,8 @@ function path(d,col){c.fillStyle=mat[col]||col;c.fill(P(d))}
 function line(d,col,w=2,cap='round'){c.strokeStyle=mat[col]||col;c.lineWidth=w;c.lineCap=cap;c.lineJoin='round';c.stroke(P(d))}
 function O(x,y,w,h,col,a=0){c.beginPath();c.ellipse(x,y,w,h,a*rad,0,Math.PI*2);c.fillStyle=mat[col]||col;c.fill()}
 async function materials(){
- ;[E,I,boots,sneakers]=await Promise.all(sources.map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
+ ;[E,I,boots,sneakers,pin]=await Promise.all(sources.map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
+ installPin(pin)
  actors.originalE=E;actors.originalI=I
  function pattern(img,x,y,w,h,color,alpha){
   const g=surface(w*2,h*2).getContext('2d')
@@ -39,6 +40,16 @@ const presets=[
  ['Skåla',[-36,39,-106,98,14,'can'],[69,148,106,115,-139,'soft'],[-5,-8,.57,6]],
  ['Händer i sidan',[-67,142,-118,99,128,'soft'],[68,142,117,97,-128,'soft'],[-3,6,-.52,-2]]
 ]
+function guidedElbow(s,wr,goal){
+ const pivot=s.map((v,j)=>mix(v,wr[j],96/187))
+ let amount=1
+ for(const [center,limit] of [[s,96],[wr,91]]){
+  const dx=goal[0]-pivot[0],dy=goal[1]-pivot[1],a=dx*dx+dy*dy
+  const u=pivot[0]-center[0],v=pivot[1]-center[1],b=u*dx+v*dy
+  if(a>.00001)amount=Math.min(amount,(-b+Math.sqrt(Math.max(0,b*b-a*(u*u+v*v-limit*limit))))/a)
+ }
+ return pivot.map((v,j)=>mix(v,goal[j],amount))
+}
 function sample(state,f,after){
  const {role,id,body}=state,e=role==='E',data=presets[id],two=id===1
  const beat=(a,b,u,v)=>ease(a,b,f)-ease(u,v,f)
@@ -46,7 +57,7 @@ function sample(state,f,after){
  const wave=beat(30,40,57,69)*Math.sin((f-39)*.42),arc=Math.sin(h*Math.PI)
  const [lean,tilt,turn,smile]=data[3],g=after?lead:h
  const roll=body.roll+lean*h*(after?(e?.72:1.18):1)
- const p={id,role,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
+ const p={id,role,newIngrid:after&&!e,lipstick:after&&(e?'red':'pink'),jacket:e&&after&&body.jacket,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
   look:clamp(body.look/100+(id===5?-.56:turn)*beat(5,14,76,90),-1,1),
   blink:Math.max(body.blink/100, two&&!e?1-ease(after?5:38,after?10:44,f)+ease(90,96,f):beat(5,8,9,13)),
   brow:body.brow+(id===7?7:0)*g,asym:after?(e?-2:4)*g:0,
@@ -79,7 +90,8 @@ function sample(state,f,after){
   }
   if(after&&active&&!rest){x+=bend*d*(special?-2:prop?-12:k&&id===2?54:k&&(id===3||id===5)?-27:17);y-=bend*(special?8:11)}
   if(id===2&&k)x+=wave*14
-  if(id===5&&k)x-=beat(40,47,50,56)*8
+  if(id===5&&after&&!k){x-=6*t;y+=14*t}
+  if(id===5&&k&&!after)x-=beat(40,47,50,56)*8
   const len=Math.max(1,Math.hypot(x-s[0],y-s[1])),r=Math.min(1,186/len)
   const wr=[mix(s[0],x,r),mix(s[1],y,r)]
   let elbow=armPose(rig,d,wr,false).elbow
@@ -91,14 +103,7 @@ function sample(state,f,after){
     goal[0]=d*(e?72:73)+ctrl.ex-1.25*roll
     goal[1]=(e?130:125)+ctrl.ey+d*roll
    }
-   const pivot=s.map((v,j)=>mix(v,wr[j],96/187))
-   let amount=1
-   for(const [center,limit] of [[s,96],[wr,91]]){
-    const dx=goal[0]-pivot[0],dy=goal[1]-pivot[1],a=dx*dx+dy*dy
-    const u=pivot[0]-center[0],v=pivot[1]-center[1],b=u*dx+v*dy
-    if(a>.00001)amount=Math.min(amount,(-b+Math.sqrt(Math.max(0,b*b-a*(u*u+v*v-limit*limit))))/a)
-   }
-   elbow=pivot.map((v,j)=>mix(v,goal[j],amount))
+   elbow=guidedElbow(s,wr,goal)
   }
   const axis=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])/rad
   let angle=mix(prop?0:special?(after?-112:-4):d*169,ta,t)
@@ -112,8 +117,67 @@ function sample(state,f,after){
   return {d,wr,elbow,s,axis,rest,angle:angle+ctrl.angle,hand,open:ctrl.hand?1:spread,
     second:ctrl.hand?1:special&&after?beat(29,39,64,75):t}
  })
+ if(after&&id===5)phoneGesture(arms,state,f)
  return {p,arms,after}
 }
+// Coordinates in the tilted case and in the pointing hand, respectively.
+const screenSpot=[27,-22]
+function fingerPad(extension){return [7+4*extension,-17-28*extension]}
+function localPoint([x,y],degrees){
+ const t=rad*degrees
+ return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)]
+}
+function phoneGesture(arms,state,f){
+ const [holder,hand]=arms
+ if(holder.hand!=='phone')return
+ holder.caseBack=true
+ if(hand.hand!=='point')return
+ const point=ease(27,40,f)-ease(59,73,f)
+ const tap=ease(40,47,f)-ease(50,57,f)
+ const extend=ease(23,39,f)-ease(63,77,f)
+ const [x,y]=localPoint(screenSpot,holder.angle)
+ const target=[holder.wr[0]+x,holder.wr[1]+y]
+ const ctrl=state.arms[1],angle=-69-4*tap
+ const [u,v]=localPoint(fingerPad(extend),angle)
+ // Lead with the eyes and phone. Reach towards the glass, touch, then release.
+ // Manual offsets still move the wrist or rotate the hand independently.
+ const goal=[target[0]-u+20*(1-tap)+ctrl.x,target[1]-v+3*(1-tap)+ctrl.y]
+ const {s,wr}=hand
+ const [dx,dy]=wr.map((p,i)=>mix(p,goal[i],point)-s[i])
+ const r=Math.min(1,186/Math.max(1,Math.hypot(dx,dy)))
+ hand.wr=[s[0]+dx*r,s[1]+dy*r]
+ hand.elbow=guidedElbow(s,hand.wr,hand.elbow)
+ hand.axis=Math.atan2(hand.wr[1]-hand.elbow[1],hand.wr[0]-hand.elbow[0])/rad
+ // Unwrap across the negative x axis before blending into the tap.
+ const relaxed=hand.axis+(hand.axis<0?90:-270)
+ hand.angle=mix(relaxed,angle,extend)+ctrl.angle
+ hand.tap=true;hand.open=extend
+}
+function handset(){
+ // The glass faces the character. Paint the case over the approaching finger.
+ path('M-8 6Q-10 -11 2 -23L28 -20L31 5Q15 17 -8 6Z','skin')
+ function rect(x,y,w,h,r,col){
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()
+ }
+ rect(3,-52,32,70,5,'#171628')
+ rect(6,-51.5,29,69,4.6,'#665558')
+ rect(3,-52,28.5,70,4.7,'#292438')
+ line('M32 -46V10','#a28978',1.25)
+ line('M34 -36V-28','#261a28',1.6)
+ O(10,-44,3.8,3.8,'#695861');O(10,-44,2.4,2.4,'#0c1023')
+ O(9.4,-45,.85,.85,'#dcd3b3')
+ O(17,-24,5.2,5.2,'#deba7c');line('M14 -25l3 3 3 -5','#302034',1.4)
+ path('M-8 -7Q-2 -18 6 -19Q13 -21 15 -14L23 -10Q30 -6 25 -2Q29 5 22 8Q7 14 -7 7Z','skin')
+ line('M24 -2L16 -4M5 -14L13 -12','#ab483a98',1.45)
+}
+function tapHand(open){
+ const [x,y]=fingerPad(open)
+ path('M-9 5Q-16 -5 -13 -14Q-11 -24 -2 -23L8 -21Q15 -20 13 -10L9 5Z','skin')
+ line('M7 -10Q6 -21 '+x+' '+y,'skin',9.4)
+ line('M9 -8Q7 -18 -3 -14','skin',8)
+ line('M9 -13Q5 -17 -3 -14M-12 -10L-6 -9','#ac483b99',1.4)
+}
+
 // Shoe contours in the front-view model sheet crops, measured at 5x.
 const bootMask='M190 559V501L202 497V479L207 475Q206 434 229 411C279 340 267 262 261 117Q261 108 305 105Q349 72 395 105L445 114C436 276 432 344 447 406Q456 446 453 480L463 500V560Q328 568 190 559Z '+
  'M501 559V500L513 493Q506 439 524 372Q533 290 521 114L567 105Q606 72 647 103L701 113Q681 345 735 409Q762 435 761 482L776 501V558Q636 568 501 559Z'
@@ -197,6 +261,7 @@ function bodyDraw(p,after,full=false){
    path('M-67 139Q-14 143 29 129L-14 144L-64 149Z','#56092447')
   }
  }
+ if(p.jacket)jacket({...p,roll:0})
  const neck=P('M-13 22L'+(-16+p.yaw*13)+' -28L'+(15+p.yaw*13)+' -27L12 21Q0 33 -13 22Z')
  path(neck,'skin')
  S();c.clip(neck);S(0,p.nod,p.angle)
@@ -297,6 +362,11 @@ function simpleHand(hand,open,second,rest){
  line('M-11 -7Q-14 -16 -7 -15L2 -11','skin',8)
  line('M-11 -15Q-8 -17 2 -11','#ac483b99',1.45)
 }
+function simpleGrip(){
+ path('M4 11Q29 19 32 6L31 -5L2 -6Z','#23132745')
+ path('M-7 -8Q6 -15 23 -13Q35 -12 31 -2Q35 11 22 12Q6 13 -7 7Z','skin')
+ line('M31 -2L20 -2','#983838a8',1.15)
+}
 function drawHand(a,after){
  const {wr,axis,d,angle,hand,open,second}=a
  const skin=d=>path(d,'skin'),crease=d=>line(d,'#983838a8',1.15)
@@ -304,6 +374,8 @@ function drawHand(a,after){
  skin('M-10 -9Q0 -10 8 -9L10 8Q0 9 -10 9Z')
  if(after)path('M-10 -9L-4 -9L-1 8H-10Z','#8d302b36')
  R()
+ if(a.caseBack){S(...wr,angle);handset();R();return}
+ if(a.tap){S(...wr,angle);tapHand(open);R();return}
  if(hand==='can'||hand==='phone'){
   S(...wr,angle)
   S(0,0,0,-d,1)
@@ -317,9 +389,7 @@ function drawHand(a,after){
   }
   S(0,0,0,-d,1)
   if(after){
-   path('M4 11Q29 19 32 6L31 -5L2 -6Z','#23132745')
-   skin('M-7 -8Q6 -15 23 -13Q35 -12 31 -2Q35 11 22 12Q6 13 -7 7Z')
-   crease('M31 -2L20 -2')
+   simpleGrip()
   }else{
    skin('M-7 -8Q-1 -15 13 -14Q34 -15 31 -6Q37 -2 32 3Q35 11 26 12Q12 16 -7 7Z')
    crease('M31 -6L13 -5M32 3L14 4')
@@ -355,7 +425,11 @@ function drawHand(a,after){
 function drawFigure(ctx,pose,full=false){
  c=ctx
  const {p,arms,after}=pose
+ // On the coat the upper arm goes behind the lapel, and the forearm in front.
+ const fronts=p.jacket?arms.map(a=>jacketArm({armPose:()=>a,bone,options:{}},p,a.d,a.wr,()=>{})):null
  bodyDraw(p,after,full)
- for(const arm of arms)sleeve(arm,p.role==='E',after)
- for(const arm of arms)drawHand(arm,after)
+ if(fronts)for(const draw of fronts)draw()
+ else for(const arm of arms)sleeve(arm,p.role==='E',after)
+ if(arms[1].tap){drawHand(arms[1],after);drawHand(arms[0],after)}
+ else for(const arm of arms)drawHand(arm,after)
 }
