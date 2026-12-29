@@ -40,7 +40,7 @@ for first,last in [(1404,1414),(1633,1796),(1897,1905),(2066,2088)]:
 def envelope(x):
     return [np.linalg.norm(part.astype(float)) for part in np.array_split(x,round(len(x)*24/rate))]
 for key,r in [('05',380),('07',483),('event',570),('likes',1038),('14',1324),
-              ('18',1477),('19',1575),('21',1772),('23',1957),('24',2066)]:
+              ('18',1477),('19',1575),('21',1772),('23',1957),('24',2066),('26',2249),('27',2343)]:
     take=read(here/'roster'/f'emma2-{key}.wav')
     start=sample(r-data['sourceStart'])
     similarity=np.corrcoef(envelope(take),envelope(pcm[start:start+len(take)]))[0,1]
@@ -63,6 +63,21 @@ with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
 hall*=32768*.012/np.sqrt(np.mean(hall**2))
 offset=sample(1950)-2*(len(hall)-2*rate)
 assert np.std(room-hall[offset:offset+len(room)])<3, 'Dubbel röst eller ändrad rumston'
+# Reconstruct the two quiet passages of v4 under the new speech.
+# The room was ducked to 57% here. Any residual voice, including
+# the old lower-gain delivery, would not match the clean recording.
+from frasering import direct
+for n,k,length,level in [(26,2088,73,.093),(27,2182,63,.078)]:
+    line=direct(n,read(here/'roster'/f'emma2-{n}.wav').astype(float))
+    line*=min(.84*32768/max(abs(line)),level*32768/np.sqrt(np.mean(line**2)))
+    start=sample(k+45)+sample(1068)-sample(1113)-shift
+    room=pcm[start:start+sample(length+3)].astype(float)
+    for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:
+        at=round(rate*delay)
+        room[at:at+len(line)]-=line*gain
+    offset=sample(k+45)-2*(len(hall)-2*rate)
+    s=slice(sample(4),sample(length))
+    assert np.std((room-hall[offset:offset+len(room)]*.57)[s])<3, ('Dubbel röst',n)
 # Check the actual gag against the original room sound during the mime.
 start=sample(1384+161-data['sourceStart'])
 effect=read(here/'roster/krak.wav')

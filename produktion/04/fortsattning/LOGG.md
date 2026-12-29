@@ -1,5 +1,17 @@
 # Toalettkön · Fortsättningen
 
+## 4B-11 · Där stod han · K2088–2256
+
+[Hela filmen med Pustervik](Pustervik-Toalettkon-4B-11.mp4) · [Från kön](Burkarna-Toalettkon-4B-11.mp4) · [Från skålen](Toalettkon-4B-11.mp4) · [Där stod han separat](4B-11.mp4) · [Riggstudio](Riggstudio.html)
+
+169 rutor, 7,04 sekunder. Samma tvåbild [1.26, 350, 165] som i slutet av Centralen. Emma ser förbi Ingrid på ”där”. Blicken går ned före hakan. K2161–2181 hakar tummen i den våta mudden och drar upp den medan handen drar sig tillbaka. Ingrid följer rörelsen, avbryter sitt lyft på ”jag” och ser på Emma igen. På ”folk” söker Emma nästan ögonkontakt. Håll tystnaden efter ”inte” till nästa del.
+
+Två nya tagningar med ElevenLabs `emma 2` och `[strong Gothenburg accent, broad göteborgska]`, först `[wistful]`, sedan `[quietly]`. Inspelningar och teckentider finns i `roster/emma2-26` och `roster/emma2-27`. Små tonhöjdsjusteringar i `frasering.py`. I v4 var just dessa två röster mixade till 0,078. Den lägre nivån behövs för att ta bort dem och deras reflexer helt. Originalets andetag, dämpat sorl och tidigare 3 456 338 ljudsampel är bevarade. Bilden fram till K2087 är hämtad från 4B-10-Blick.
+
+**Slutpose K2256** motsvarar ruta 168 separat, 2049 från skålen, 2551 utan intro och 2647 med Pustervik. Fortsätt från `thereHeWas`, `there` och `interrupted`. Emma tittar ned [0.27, 2.25], Ingrid på Emma [−0.97, 0.44]. Båda munnarna är stängda. Handleden är på [263, 275], djup 68, armbågsriktning 0.52, fingerspridning 0.08. Behåll `hook=1` och `cover=16.3`. Tummen håller kvar kanten, fläcken sitter på [−12.92, −5.462] i mudden. Öppna burkar i ytterhänderna på [192, 267, −3.9°] och [446, 246, 0.65°]. Glasögonen raka, mobilen i fickan och kassen på axeln. Nästa replik börjar K2257 i 4B-12.
+
+Granskat i normalfart, halvfart och bild för bild. Korrigerade en glipa bakom mudden, tummens båge, ljudnivån vid röstbytet och höjden på Ingrids avbrutna lyft. 8 200 armposer och 4 100 grepp godkända i 4B. Alla 169 avkodade rutor matchar delprovet i varje längre film. Inga kända kontakt- eller synkfel.
+
 ## 4B-10 · Centralen · K1905–2087
 
 [Hela filmen med Pustervik](Pustervik-Toalettkon-4B-10.mp4) · [Från kön](Burkarna-Toalettkon-4B-10.mp4) · [Från skålen](Toalettkon-4B-10.mp4) · [Centralen separat](4B-10.mp4) · [Riggstudio](Riggstudio.html)

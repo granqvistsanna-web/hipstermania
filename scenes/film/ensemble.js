@@ -554,7 +554,10 @@ const ensemble=(()=>{
    // Cuff ends before the carpus. On a head-on view shorten the weave,
    // leaving the full silhouette at the elbow.
    S(...elbow,yaw/rad-90)
-   const end=back&&!free?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
+   // The cloth slides independently of the carpus. Extend the knit,
+   // keeping the hand, elbow and two bone lengths in their original space.
+   const cover=free?.wool?.cover||0
+   const end=back&&!free?L:Math.max(4,L-6)+cover,rib=Math.min(19,end*.6)
    const press=free?.press||0, width=1-.18*press
    const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L'+17*width+' '+end+'H'+(-17*width)+'Z')
    S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
@@ -569,7 +572,14 @@ const ensemble=(()=>{
     // A palm turning inward can draw the ribbing up over its heel.
     // Paint it behind the raised edge, with the thumb in front.
     const wool=free?.wool
-    if(wool)wool.palm()
+    if(wool){
+     S(0,-cover)
+     // Do not reveal the heel of the hand behind the proximal seam.
+     if(cover)c.clip(P('M-42 '+(cover-10)+'h84v64h-84Z'))
+     wool.palm()
+     wool.under?.()
+     R()
+    }
     S(0,0,0,width,1-.09*press)
     const pull=wool?.pull||0,slide=wool?.slide||0
     // The ribs follow the same quadratic edge as the cuff.
@@ -600,7 +610,7 @@ const ensemble=(()=>{
      R();R()
     }
     R()
-    if(free)free.draw(L,yaw/rad-90)
+    if(free){S(0,-cover);free.draw(L,yaw/rad-90);R()}
     else if(p.insert)p.cuff=yaw
     else if(p.seat){
      p.cuff=yaw

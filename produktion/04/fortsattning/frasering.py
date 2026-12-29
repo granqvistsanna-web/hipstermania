@@ -19,7 +19,13 @@ contours = {
         113,1.7,117,-.7,120,.8,124,1.8,127,-1,130,1.6,133,-.6,137,.7,
         142,-1,147,2.1,150,.7,154,-.9,157,1.5,161,-.8,165,0],
     20:[0,0,2,1.1,4,-1.5,6,-.4,9,2.2,12,-.9,15,0],
-    21:[0,0,4,-.6,6,1.2,9,-.8,12,.5,15,-.7,18,0]
+    21:[0,0,4,-.6,6,1.2,9,-.8,12,.5,15,-.7,18,0],
+    # Keep the rise and fall on klev, tåget, där and säger. Leave
+    # the last syllables of the admission unaccented.
+    26:[0,0,4,.3,7,-.5,10,1.55,13,-.7,17,.4,21,0,24,-.6,27,1.45,31,-.85,
+        35,0,46,0,48,-.4,50,1.2,52,-.55,56,.52,59,-.3,64,.1,67,0],
+    27:[0,0,4,.75,7,-.5,10,1.45,13,-.65,17,.66,20,-.35,23,.5,26,-.46,
+        28,1.06,31,-.65,34,.18,36,1.05,40,-.6,44,.3,47,0,55,0]
 }
 
 def direct(n,x):
@@ -48,7 +54,7 @@ def redirect(source,v4,read,sample):
     # sneeze and the two breaths. Cancel the old dry voice and its echoes
     # sample for sample, including the half-sample rounding at K1068.
     roster=Path(__file__).parent/'roster'
-    for n in (7,14,15,18,19,20,21,23,24):
+    for n in (7,14,15,18,19,20,21,23,24,26,27):
         take=lines[n-1]['reuse'] or f'roster/{n:02}'
         x=read((v4/take).with_suffix('.wav')).astype(float)
         active=np.flatnonzero(abs(x)>max(.004*32768,.012*max(abs(x))))
@@ -56,7 +62,7 @@ def redirect(source,v4,read,sample):
         ramp=np.linspace(0,1,135)
         x[:135]*=ramp
         x[-135:]*=ramp[::-1]
-        x*=min(.85*32768/max(abs(x)),.105*32768/np.sqrt(np.mean(x*x)))
+        x*=min(.85*32768/max(abs(x)),(.078 if n in (26,27) else .105)*32768/np.sqrt(np.mean(x*x)))
         frame=voices[n-1]['f']
         shift=0 if n==7 else sample(1068)-sample(1113)
         if n in (15,20):
@@ -67,7 +73,7 @@ def redirect(source,v4,read,sample):
             y=read(roster/f'emma2-{key}.wav').astype(float)
             if n in contours:
                 y=direct(n,y)
-            y*=min(.84*32768/max(abs(y)),.105*32768/np.sqrt(np.mean(y*y)))
+            y*=min(.84*32768/max(abs(y)),{26:.093,27:.078}.get(n,.105)*32768/np.sqrt(np.mean(y*y)))
             # The first half of 07 is now the separate quote on R483.
             start=sample(492) if n==7 else sample(frame)+shift
         for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:

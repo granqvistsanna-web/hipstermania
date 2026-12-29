@@ -62,7 +62,7 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
-    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
@@ -108,7 +108,7 @@ const assert=require('node:assert/strict')
         }
        }
       }
-      if(contact&&k>=909&&k<=2087){
+      if(contact&&k>=909&&k<=2256){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -175,7 +175,7 @@ const assert=require('node:assert/strict')
         }
         if(k===1904&&(rubFrames!==20||Math.abs(drag-8)>.01||Math.abs(spot.e+15)>.01||Math.abs(spot.f+8)>.01))
          throw Error('Ofullständig rörelse i mudden')
-        if(k>=1905){
+        if(k>=1905&&k<=2087){
          const {gaze:[look,down,listener],mouth:[emma,ingrid],purse}=contact.centralen
          if(fold||Math.hypot(spot.e+15,spot.f+8)>.01||cuff.inverse().transformPoint(pad).y<18)
           throw Error('Nytt grepp eller glidande mudd på K'+k)
@@ -185,6 +185,23 @@ const assert=require('node:assert/strict')
            ((k>=2061||[1915,1927,1995,2038,2052].includes(k))&&emma!==0))
           throw Error('Läppslutning på K'+k)
          station++
+        }
+        if(k>=2088){
+         const {cover,hook,gaze:[look,down,listener],lips:[emma,ingrid],right}=contact.there
+         const thumb=cuff.inverse().transformPoint(pad)
+         if(k>=2167&&Math.hypot(thumb.x-8.7,thumb.y-3)>.02)
+          throw Error('Tummen tappar kanten på K'+k)
+         if(Math.abs(cover-previousCover)>3.4||(k<=2167&&cover!==0)||
+            (k===2178&&cover!==18)||(k>=2182&&cover!==16.3)||
+            Math.hypot(spot.e+15-2.08*hook,spot.f+8-2.538*hook)>.01)
+          throw Error('Mudd eller fläck på K'+k)
+         if(ingrid||((k>=2239||[2219,2220,2225,2226].includes(k))&&emma))
+          throw Error('Mun på K'+k)
+         if((k<=2148&&look<1)||(k>=2162&&k<=2186&&down<2)||
+            (k>=2191&&listener>-.95)||(k>=2190&&k<=2203&&right[1]!==237))
+          throw Error('Blick eller avbrutet lyft på K'+k)
+         previousCover=cover
+         there++
         }
        }
        if(k>=1565&&k<=1646){
@@ -230,7 +247,8 @@ const assert=require('node:assert/strict')
     if(movie.passes&&movie.total>=1698&&(mimeFrames!==5||lipFrames!==38||rubFrames!==20||wipeFrames!==20||phoneFrames!==223||pocketFrames!==67))
      throw Error('Fel antal kontakter till och med 4B-09')
     if(movie.passes&&movie.total>=1881&&station!==183)throw Error('Ofullständig kontroll av Centralen')
-    return {grips,maxSlip,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
+    if(movie.passes&&movie.total>=2050&&there!==169)throw Error('Ofullständig kontroll av Där stod han')
+    return {grips,maxSlip,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}
