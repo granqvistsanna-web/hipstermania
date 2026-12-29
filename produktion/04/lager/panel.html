@@ -1,0 +1,143 @@
+<!doctype html><html lang="sv"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagerstudio · Hipstermania</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1180px,94vw);background:#231b21;color:#ffe9cf;font:16px system-ui}
+header,footer,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.05em;margin:0 auto 0 0}
+b{font-size:12px;letter-spacing:2px;color:#eaa984}
+canvas{width:100%;display:block;aspect-ratio:16/9;background:#392931}
+button,select{background:#47363b;color:inherit;padding:.7em;border:none;border-radius:4px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#60444a}
+button#play{background:#ffd096;color:#2f1e25;font-weight:700;min-width:92px}
+input{accent-color:#ffc481;cursor:pointer}input[type=range]{flex:1;min-width:100px}
+output,footer{font:14px ui-monospace,monospace;color:#e8cdbd}
+footer{justify-content:space-between}label{cursor:pointer}
+#tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+#tools[hidden]{display:none}
+#tools label{display:flex;align-items:center;gap:5px}
+#tools input{width:102px}#tools span{color:#eaa984}
+.drag{touch-action:none;cursor:grab}.drag:active{cursor:grabbing}
+</style>
+<header><b>HIPSTERMANIA</b><h1>Lagerstudio</h1><select aria-label="Klipp" id="clip"></select>
+<label><input type="checkbox" id="wire"> <span id="guide">Visa nät</span></label></header>
+<div id="tools" hidden>
+<select id="mode" aria-label="Rigg"><option value="joint">Lager + mesh</option><option value="rigid">Bara lager</option><option value="parts">Visa delarna</option><option value="mesh">Tidigare mesh</option></select>
+<select id="who" aria-label="Styr figur"><option>Emma</option><option>Ingrid</option></select>
+<label>Huvud <input id="tilt" type="range" min="-12" max="12" value="0"></label>
+<label>Handled <input id="roll" type="range" min="-22" max="22" value="0"></label>
+<button id="reset">Återställ</button><span id="tip">Dra i handen eller burken.</span>
+</div>
+<canvas id="screen"  width="1280" height="720"></canvas>
+<section><button id="play">Spela</button><button id="back" aria-label="Föregående ruta">←</button><button id="next" aria-label="Nästa ruta">→</button>
+<input type="range" id="frame" aria-label="Bildruta"><output id="count">Laddar bilder…</output></section>
+<footer><label>Rörelse <input type="range" min="0" max="100" value="100" id="strength"><output id="percent">100 %</output></label>
+<span id="stats"></span><span>24 bilder/s · Mellanslag för uppspelning · Piltangenter för bildsteg</span></footer>
+<script>
+/* RIG */
+const data=/* DATA */null
+const by=id=>document.getElementById(id)
+const screenCanvas=by('screen'),pick=by('clip'),frame=by('frame'),wire=by('wire')
+window.ready=(async()=>{
+  if(!data)throw Error('Öppna Lagerstudio.html efter att du kört bygg.cjs.')
+  const images=await Promise.all(data.images.map(async src=>{
+    const im=new Image();im.src=src;await im.decode();return im
+  }))
+  if(location.hash==='#export'){screenCanvas.width=1920;screenCanvas.height=1080}
+  const draw=makeDemo(images,data.lines,screenCanvas)
+  window.rig={draw,takes}
+  let playing=false,origin=0,raf
+  const sound=new Audio(data.audio)
+  let offset=0
+  for(const [a,b,name] of takes)pick.add(new Option(name))
+  const mode=by('mode'),tilt=by('tilt'),roll=by('roll')
+  let target=null,drag=null,pose
+  function show(n){
+    frame.value=n
+    const amount=+by('strength').value
+    by('percent').value=amount+' %'
+    const index=pick.selectedIndex,card=index===3,active=['joint','rigid'].includes(mode.value)
+    by('who').hidden=index!==0
+    mode.options[3].hidden=!card
+    if(!card&&mode.value==='mesh')mode.value='joint'
+    by('tools').hidden=false
+    wire.disabled=mode.value==='parts'
+    by('guide').textContent=active||wire.disabled?'Visa leder':'Visa nät'
+    screenCanvas.classList.toggle('drag',active)
+    by('tip').hidden=!active
+    tilt.disabled=roll.disabled=!active
+    pose=draw(n,wire.checked,amount/100,{shot:index,who:by('who').selectedIndex,mode:mode.value,tilt:+tilt.value,roll:+roll.value,target})
+    const status=typeof pose==='number'?pose.toLocaleString('sv-SE')+' trianglar':pose.both?'10 bildlager':'5 bildlager'
+
+    by('count').value='Ruta '+n
+    by('stats').textContent=status+' · '+(n/24).toFixed(2).replace('.',',')+' s i filmen'
+  }
+  function stop(){
+    cancelAnimationFrame(raf);playing=false;sound.pause();by('play').textContent='Spela'
+  }
+  function tick(){
+    if(!playing)return
+    const a=+frame.min,len=+frame.max-a+1,t=Math.floor((performance.now()-origin)*.024)
+    if(t>=len){origin=performance.now();sound.currentTime=offset;void sound.play()}
+    const n=a+(t>=len?0:t)
+    if(n!==+frame.value)show(n)
+    raf=requestAnimationFrame(tick)
+  }
+  function toggle(){
+    if(playing)return stop()
+    target=null
+    if(frame.value===frame.max)show(+frame.min)
+    playing=true;by('play').textContent='Pausa'
+    const dt=(+frame.value-frame.min)/24
+    origin=performance.now()-dt*1000
+    sound.currentTime=offset+dt;void sound.play();tick()
+  }
+  function select(){
+    stop();target=null;tilt.value=roll.value=0
+    if(pick.selectedIndex!==3&&mode.value==='mesh')mode.value='joint'
+    const i=pick.selectedIndex,[a,b]=takes[i]
+    offset=i===3?148/24:0
+    frame.min=a;frame.max=b-1;show(a)
+  }
+  function step(d){stop();show(Math.min(+frame.max,Math.max(+frame.min,+frame.value+d)))}
+  by('who').onchange=()=>{target=null;tilt.value=roll.value=0;show(+frame.value)}
+  mode.onchange=()=>{target=null;show(+frame.value)}
+  tilt.oninput=roll.oninput=()=>show(+frame.value)
+  by('reset').onclick=()=>{target=null;tilt.value=roll.value=0;by('strength').value=100;mode.value='joint';show(+frame.value)}
+  function at(e){
+    const r=screenCanvas.getBoundingClientRect()
+    return {x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*450/r.height}
+  }
+  screenCanvas.onpointerdown=e=>{
+    if(!pose.joints||mode.value==='parts')return
+    if(pose.both){
+      const p=at(e)
+      const dist=r=>Math.hypot(p.x-r.joints[2].x,p.y-r.joints[2].y)
+      const index=dist(pose.both[0])<dist(pose.both[1])?0:1
+      if(index!==by('who').selectedIndex){by('who').selectedIndex=index;by('who').onchange()}
+    }
+    const p=at(e),w=pose.joints[2]
+    if(Math.hypot(w.x-p.x,w.y-p.y)>185)return
+    stop();screenCanvas.setPointerCapture(e.pointerId)
+    drag={x:p.x-w.x,y:p.y-w.y}
+  }
+  screenCanvas.onpointermove=e=>{
+    if(!drag)return
+    const p=at(e)
+    target={x:p.x-drag.x,y:p.y-drag.y}
+    show(+frame.value)
+  }
+  screenCanvas.onlostpointercapture=()=>{drag=null}
+  by('strength').oninput=()=>show(+frame.value)
+  pick.onchange=select;wire.onchange=()=>show(+frame.value);frame.oninput=()=>{stop();show(+frame.value)}
+  by('play').onclick=toggle;by('back').onclick=()=>step(-1);by('next').onclick=()=>step(1)
+  document.onkeydown=e=>{
+    if(e.target!==frame&&e.target.matches('input,select'))return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+    if(e.code==='Space'){e.preventDefault();toggle()}
+  }
+  if(location.hash==='#kort')pick.selectedIndex=3
+  select()
+})()
+ready.catch(e=>by('count').textContent=e.message)
+</script></html>

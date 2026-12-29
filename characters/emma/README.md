@@ -37,3 +37,9 @@ Denna version har en fast trekvartsvinkel. Tilt lutar huvudet i bildplanet.
 ## Bygg om efter ändringar
 
 Kör node build.cjs och sedan node check.cjs i projektmappen med Node 20 eller senare. Inga paket behöver installeras.
+
+## Modell och scenspel
+
+[Emmas modellblad](sheets/01-Modell.png) visar fyra helfigurvyer och tre spelposer. Emma har mörk page, sköldpaddsmönstrade bågar, liten vinklad näsa och svarta Dr. Martens med gul söm. Tygkassen hänger på hennes högra axel.
+
+[Prova lederna med Ingrid](../../produktion/04/lager/Lagerstudio.html) · [Bildprompter](sheets/Prompt.md)

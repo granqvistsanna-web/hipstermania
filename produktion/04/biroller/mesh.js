@@ -152,7 +152,7 @@ function makeScene(images,lines,stage){
   const gl=layer.getContext('webgl2',{alpha:true,preserveDrawingBuffer:true})
   if(!gl)throw Error('WebGL 2 behövs för att visa nätet.')
   const uniform=program(gl)
-  const rigs=Object.fromEntries(Object.keys(actors).map(key=>[key,prepare(key,images)]))
+  const rigs=Object.fromEntries(Object.keys(actors).filter(key=>images[actors[key][0]]).map(key=>[key,prepare(key,images)]))
   return function draw(f,wire=false,strength=1){
     const shot=shots.findIndex(([a,b])=>f>=a&&f<b)
     if(shot<0)throw Error('Okänd bildruta '+f)

@@ -1,0 +1,41 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+ try{
+  const p=await b.newPage({viewport:{width:1080,height:940}})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.addInitScript(()=>{const Audio=window.Audio;window.Audio=class extends Audio{constructor(src){super(src);window.track=this}}})
+  await p.goto(pathToFileURL(path.join(__dirname,'Lagerstudio.html')).href)
+  await p.evaluate(()=>ready)
+  const picture=()=>p.evaluate(()=>document.querySelector('canvas').toDataURL('image/jpeg'))
+  const rect=await p.locator('canvas').boundingBox()
+  for(const [index,n] of [744,744,735,3632].entries()){
+   await p.selectOption('#clip',{index})
+   await p.fill('#frame',String(n))
+   const base=await picture()
+   await p.selectOption('#mode','rigid')
+   assert.notEqual(await picture(),base)
+   await p.selectOption('#mode','parts')
+   assert.notEqual(await picture(),base)
+   if(index===3)await p.selectOption('#mode','mesh')
+   await p.selectOption('#mode','joint')
+   const wrist=await p.evaluate(([shot,f])=>{const w=rig.draw(f,false,1,{shot}).joints[2];return [w.x,w.y]},[index,n])
+   const x=rect.x+wrist[0]*rect.width/800,y=rect.y+wrist[1]*rect.height/450
+   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+37,y-40,{steps:4});await p.mouse.up()
+   assert.notEqual(await picture(),base)
+   await p.click('#reset')
+   await p.check('#wire');await p.uncheck('#wire')
+   await p.fill('#tilt','7');await p.fill('#roll','11')
+   await p.click('#reset')
+   await p.click('#play')
+   await p.waitForFunction(()=>!track.paused&&track.readyState>=2&&+frame.value!==Number(frame.min))
+   await p.click('#play')
+  }
+  assert.deepEqual(errors,[])
+  console.log('Fyra vyer, leder, lager, nät, drag och ljud OK')
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

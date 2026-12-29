@@ -9,7 +9,7 @@ const Cels=(()=>{
  function oval(c,x,y,w,h,fill){
    c.fillStyle=fill;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()
  }
- function make(img,emma){
+ function make(img,emma,parts){
    const head=canvas(),body=canvas(),h=head.getContext('2d'),b=body.getContext('2d')
    const shape=new Path2D(emma?
     'M0 0H1122V594L636 592L581 590L584 567Q527 562 489 528L481 577L0 586Z':
@@ -88,16 +88,25 @@ const Cels=(()=>{
      }
      c.restore()
    }
-   const arm=Arm.make(img,b,emma)
+   const arm=Arm.make(img,b,emma,parts)
+   const neck=emma?[531,549]:[555,651]
+   function drawHead(c,{gaze,blink,down,mouth}){
+     c.drawImage(head,0,0)
+     if(emma){
+       c.save();c.lineWidth=7;c.strokeStyle='#a03b2a';c.lineJoin=c.lineCap='round'
+       c.stroke(new Path2D('M638 405L661 449L640 459'));c.restore()
+     }
+     eyes(c,gaze,blink,down);lips(c,mouth)
+   }
+   if(parts)Object.assign(parts,{body,neck:neck.slice(),drawHead})
    return (c,{lift=0,tilt=0,angle=0,gaze=emma?1:-1,blink=0,down=0,mouth='-',lean=0}={})=>{
      c.save()
      c.translate(550,1300);c.rotate(lean*Math.PI/180);c.translate(-550,-1300)
      c.drawImage(body,0,0)
      arm(c,lift,tilt)
-     const [x,y]=emma?[531,549]:[555,651]
+     const [x,y]=neck
      c.translate(x,y);c.rotate(angle*Math.PI/180);c.translate(-x,-y)
-     c.drawImage(head,0,0)
-     eyes(c,gaze,blink,down);lips(c,mouth)
+     drawHead(c,{gaze,blink,down,mouth})
      c.restore()
    }
  }

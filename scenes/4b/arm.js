@@ -51,10 +51,11 @@ const Arm=(()=>{
    }
    c.restore()
  }
- function make(img,body,isEmma){
+ function make(img,body,isEmma,parts){
    const p=isEmma?emma:ingrid
    const sleeve=mask(img,p.sleeve),hand=mask(img,p.hand),can=mask(img,p.can)
    behind(body,img,isEmma)
+   if(parts)Object.assign(parts,{sleeve,hand,can,elbow:p.elbow.slice(),wrist:p.wrist.slice()})
    function rotate(c,[x,y],a){c.translate(x,y);c.rotate(a*Math.PI/180);c.translate(-x,-y)}
    return function draw(c,lift=0,tilt=0){
      c.save()
