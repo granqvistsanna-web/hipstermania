@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(dir=here) as work:
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{offset/24:.6f}','-i',full,
         '-i',here/'mix.wav','-i',here/'Toalettkon.srt','-map','0:v','-map','1:a','-map','2:s',
         '-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=swe',
-        '-metadata:s:a:0','language=swe','-disposition:s:0','0','-movflags','+faststart',dest],check=True)
+        '-metadata:s:a:0','language=swe','-disposition:s:0','0','-movie_timescale','88200','-movflags','+faststart',dest],check=True)
     full.replace(here/name)
     dest.replace(here/dest.name)
     print(name,offset+part['total'],'rutor')

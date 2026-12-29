@@ -16,9 +16,11 @@
 
 ## Kontinuitet med 4B
 
-[Jämför Ingrids profil före och efter](Ingrid-profil.jpg). Vänster kolumn visar den tidigare klippningen, höger kolumn visar den nya. På rutorna 96, 204 och 406 ser man hur näsryggen följer den inre ögonvrån när Ingrid pratar, sänker blicken mot tröjan och till sist tittar på burken. Samma teckning, slitna jeansjacka och gröna SLOTS Pilsner används i båda versionerna av 4A och i [filmen fram till 4B-06](../fortsattning/Pustervik-Toalettkon-4B-06.mp4).
+[Jämför Ingrids profil före och efter](Ingrid-profil.jpg). Vänster kolumn visar den tidigare klippningen, höger kolumn visar den nya. På rutorna 96, 204 och 406 ser man hur näsryggen följer den inre ögonvrån när Ingrid pratar, sänker blicken mot tröjan och till sist tittar på burken. Samma teckning, slitna jeansjacka och gröna SLOTS Pilsner används i båda versionerna av 4A och i [filmen fram till 4B-07](../fortsattning/Pustervik-Toalettkon-4B-07.mp4).
 
-Följ händerna vid kassens kant på rutorna 70–81 och 321–329. Handen till höger i bild kommer fram sist. När Ingrid tar emot burken sluter hon pekfingret först och lillfingret sist. Emma håller kvar handflatan under botten innan hon vänder pekfingret mot sin egen öppningsring. Munposerna följer de befintliga tagningarna, inklusive skrattet och pausen före ”Det här är en princip”.
+Tjejen i keps har en egen mobil och ritas sist i kölagret framför Emma. Ingrids lediga hand vilar mot jackslaget innan hon för den mot locket. Skuggorna under hakorna följer huvudvridningen och klipps mot halsen.
+
+På rutorna 124–152 följer kameran den svarta kassen. Det vita trycket med knytnäven och kvinnosymbolen följer tyget under den lösa remmen. Följ händerna vid kassens kant på rutorna 70–81 och 321–329. Handen till höger i bild kommer fram sist. När Ingrid tar emot burken sluter hon pekfingret först och lillfingret sist. Emma håller kvar handflatan under botten innan hon vänder pekfingret mot sin egen öppningsring. Munposerna följer de befintliga tagningarna, inklusive skrattet och pausen före ”Det här är en princip”.
 
 ## Arbetsfiler
 

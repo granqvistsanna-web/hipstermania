@@ -20,7 +20,7 @@ subprocess.run([
     '-af',f'atrim=start_sample={sample(start)}:end_sample={sample(end)},asetpts=PTS-STARTPTS',
     '-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata','title='+title,
     '-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe',
-    '-disposition:s:0','0','-movflags','+faststart',temp],
+    '-disposition:s:0','0','-movie_timescale','88200','-movflags','+faststart',temp],
     input=subs.encode(),check=True)
 streams = json.loads(subprocess.check_output([
     'ffprobe','-v','error','-show_streams','-of','json',temp]))['streams']

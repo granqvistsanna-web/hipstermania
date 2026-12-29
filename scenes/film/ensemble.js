@@ -134,6 +134,8 @@ const ensemble=(()=>{
   texture('shade','#4a101d',null,null,.7)
   texture('olive','#43422c',null,null,.8,45)
   texture('tort','#682c14',null,null,1.35)
+  texture('canvasBlack','#26232a',null,null,1.3,96)
+  texture('screenWhite','#f8f2e6',null,null,1.3,36)
  }
  // Non-uniform Hermite interpolation with monotone tangents. Held poses have
  // zero velocity. Passing poses carry velocity through an arc.
@@ -180,12 +182,17 @@ const ensemble=(()=>{
    const w=p.mouth?.[1]??(p.form==='o'?5.4:p.form==='e'?10:8.6)
    // For a quoted line, draw a shallower lower lip with level corners.
    const lower=h+1.6*(1-(p.dry||0))
-   const shape=P('M-'+w+' 0 Q-'+w+' -'+h+' -1 -'+h+' Q'+w+' -'+h+' '+w+' 0 Q'+w+' '+lower+' 0 '+lower+' Q-'+w+' '+h+' -'+w+' 0')
+   // Raised corners on the laugh. The silent gag compresses the
+   // corners down instead, with the tongue right at the lower lip.
+   const corner=(p.retch||0)*h*.64-(p.laugh||0)*h*.7
+   const shape=corner?P('M-'+w+' '+corner+' Q-'+w+' -'+h+' 0 -'+h+
+    ' Q'+w+' -'+h+' '+w+' '+corner+' Q'+(w*.8)+' '+lower+' 0 '+lower+
+    ' Q-'+(w*.92)+' '+lower+' -'+w+' '+corner):P('M-'+w+' 0 Q-'+w+' -'+h+' -1 -'+h+' Q'+w+' -'+h+' '+w+' 0 Q'+w+' '+lower+' 0 '+lower+' Q-'+w+' '+h+' -'+w+' 0')
    path(shape,'ink');c.clip(shape)
    if(p.mouth){
     const [,,teeth,tongue]=p.mouth
     if(teeth)O(0,-h,11,2.4*teeth,'#ffe9c2')
-    if(tongue)O(1,h+1,7,3*tongue,'#cb4c47')
+    if(tongue)O(1,h+1-(p.retch||0)*1.8,7,3*tongue,'#cb4c47')
    }else if(p.form==='e')O(0,-h,11,2.4,'#ffe9c2')
    else if(p.form==='a')O(1,h+1,7,3,'#cb4c47')
   }
@@ -400,6 +407,7 @@ const ensemble=(()=>{
  function body(p){
   const e=p.role==='E'
   S(p.x,p.y,p.roll)
+  if(options.bagInsert&&!e)path('M-74 225H76V262H-74Z','jean')
   path('M-74 238L-76 74 Q-74 20 -53 12L-14 -1 17 -1 53 12 Q76 19 75 84L78 234Z',e?'knit':'jean')
   if(e){
    path('M-41 12 Q-20 66 40 11 L30 4 0 -3Z','shade')
@@ -414,8 +422,22 @@ const ensemble=(()=>{
    for(const d of [-1,1])jacketSide(p,d)
    O(27,48,5.75,5.75,'#25314b');O(26,46,5.8,5.8,'#ec4d42')
   }
-  path('M-13 22L'+(-16+p.yaw*13)+' -28L'+(15+p.yaw*13)+' -27L12 21Q0 33 -13 22','skin')
-  path('M-12 -16L14 -9 12 9Q-4 '+(12-5*(p.swallow||0))+' -12 -2Z','#ad493c')
+  const neck=P('M-13 22L'+(-16+p.yaw*13)+' -28L'+(15+p.yaw*13)+' -27L12 21Q0 33 -13 22Z')
+  path(neck,'skin')
+  if(options.ingridProfile){
+   // Cast the jaw into neck space, independent of the jacket roll.
+   // Preserve the paper grain through the warm, translucent penumbra.
+   S();c.clip(neck)
+   const throat=p.swallow||0
+   S(p.headX+p.yaw*(e?6:11)+3,p.nod-3-4*throat,p.angle)
+   const w=e?40:32
+   const bottom=e?16:14
+   const shadow='M-'+w+' -32H'+w+'V-9Q6 '+(bottom+11)+' -'+w+' -7Z'
+   S(1,2.1);path(shadow,'#7c29301f');R()
+   path(shadow,'#862a2d82')
+   S(-2,-4);path(shadow,'#6e22264a');R()
+   R();R()
+  }else path('M-12 -16L14 -9 12 9Q-4 '+(12-5*(p.swallow||0))+' -12 -2Z','#ad493c')
   S(1*p.yaw+p.headX,-3+p.nod,p.angle)
   if(e)emmaHead(p);else ingridHead(p)
   R();R()
@@ -748,7 +770,7 @@ const ensemble=(()=>{
  }
  function wall(f){
   f=options.clock??f
-  c.drawImage(actors.bg,0,0,640,360)
+  c.drawImage(actors.bg,0,0,640,options.bagInsert?430:360)
   if(options.concert!==false)corridor.stageLight(c,f)
  }
  function transfer(t,reverse){

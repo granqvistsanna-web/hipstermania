@@ -9,7 +9,8 @@ here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
 PASSES = [('4B-01', 'Vadå?', 380, 458), ('4B-02', 'På eventet', 459, 683),
           ('4B-03', 'Ironiskt', 684, 776), ('4B-04', 'Det jättelånga', 777, 908),
-          ('4B-05', 'Han hade en', 909, 1067), ('4B-06', 'Mobilen och Folkpartiet', 1068, 1232)]
+          ('4B-05', 'Han hade en', 909, 1067), ('4B-06', 'Mobilen och Folkpartiet', 1068, 1232),
+          ('4B-07', 'Socialliberal', 1233, 1413)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)

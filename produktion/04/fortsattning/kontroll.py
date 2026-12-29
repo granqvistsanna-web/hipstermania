@@ -26,7 +26,10 @@ original = read(cut/'mix.wav')
 # Unchanged sections still come from the original short mix.
 for k,r,size in [(492,570,192),(777,926,data['total']-(926-data['sourceStart']))]:
     start=sample(r-data['sourceStart'])
-    delta = pcm[start:start+sample(size)].astype(int)-original[sample(k):sample(k)+sample(size)]
+    # At 44.1 kHz each frame lasts 1837.5 samples. Round both endpoints
+    # on the source clock, just as dialogue() does when cutting the take.
+    stop = sample(k+size)
+    delta = pcm[start:start+stop-sample(k)].astype(int)-original[sample(k):stop]
     # The 111 ms reflection of the preceding quote extends into the
     # first 6 ms of the room tone before 'På eventet'.
     echo = max(0,len(read(here/'roster/07.wav'))+round(.111*rate)-sample(570-483)) if k==492 else 0

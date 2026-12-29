@@ -57,29 +57,43 @@ const assert=require('node:assert/strict')
     let separate=0
     const active=new Set()
     const previous=new Map()
-    let poses=0,lipFrames=0,phoneFrames=0,previousPads
+    let poses=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
       out.clearRect(0,0,320,180)
       const k=movie.passes?window.revision.sourceFrame(n):-1
-      const contact=k>=909&&k<=1232?{}:undefined
+      const contact=k>=909&&k<=1413?{}:undefined
       const joints=[]
       if(n<0)pustervik(out,n+96,{active})
       else display(n,false,{active,joints,contact})
       if(contact){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
-       if(k>=1076){
+       if(k>=1076&&k<=1370){
         const {thumb,phone,fingers}=contact
         const local=phone.inverse()
         const pads=[thumb,...fingers].map(p=>local.transformPoint(p))
         if(pads.length!==5||pads.some(p=>!(Math.abs(p.x)<17&&Math.abs(p.y)<31)))
          throw Error('Greppet utanför mobilens kant på K'+k)
-        if(k>1104&&pads.some(({x,y},i)=>Math.hypot(x-previousPads[i].x,y-previousPads[i].y)>.3))
+        // The grip is fixed while reading, then the pads roll towards
+        // the top edge as the case slides behind the pocket welt.
+        const tolerance=k<1335?.3:2.6
+        if(k>1104&&pads.some(({x,y},i)=>Math.hypot(x-previousPads[i].x,y-previousPads[i].y)>tolerance))
          throw Error('Glidande mobilgrepp på K'+k)
         previousPads=pads
         phoneFrames++
+       }
+       if(k>=1346&&k<1413){
+        const {bottomHidden,topHidden}=contact
+        if((k<=1351&&bottomHidden)||(k>=1358&&!bottomHidden)||
+           (k<=1370&&topHidden)||(k>=1382&&!topHidden))
+         throw Error('Mobilen på fel sida om fickans kant på K'+k)
+        if(k>1370&&k<=1375){
+         const tip=contact.phone.inverse().transformPoint(contact.fingers.at(-1))
+         if(Math.abs(tip.x)>17||Math.abs(tip.y)>31)throw Error('Pekfingret släpper för tidigt på K'+k)
+        }
+        pocketFrames++
        }
        const {mouth,can,rim,hand}=contact
        const grip=can.inverse().multiply(hand)
@@ -104,7 +118,7 @@ const assert=require('node:assert/strict')
          throw Error('Armlängd '+id+' på ruta '+n)
         const moving=gesture&&role==='E'&&d===1
         const sip=role==='I'&&d===1&&k>=991&&k<=1031
-        const reach=role==='I'&&d===-1&&gesture&&k>=1046&&k<=1232
+        const reach=role==='I'&&d===-1&&gesture&&k>=1046&&k<=1413
         const [maxWrist,maxElbow]=sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
         if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>maxWrist||distance(elbow,prev.elbow)>maxElbow))
          throw Error('Hopp i '+id+' på ruta '+n)
@@ -118,7 +132,7 @@ const assert=require('node:assert/strict')
       for(let j=0;j<data.length;j+=256)light+=data[j]
       if(light<500)throw Error('Tom bildruta '+n)
     }
-    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,lipFrames,phoneFrames}
+    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,lipFrames,phoneFrames,pocketFrames}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

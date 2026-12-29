@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-06.mp4",
-  "total": 1014,
+  "exportName": "Toalettkon-4B-07.mp4",
+  "total": 1195,
   "sourceStart": 368,
   "retime": [
     [
@@ -118,13 +118,28 @@
       944,
       1013,
       "Han ”gillar satsningar på skolan”."
+    ],
+    [
+      1014,
+      1056,
+      "Exakt så sa han."
+    ],
+    [
+      1056,
+      1091,
+      "Jag satt ju mellan er."
+    ],
+    [
+      1097,
+      1169,
+      "Och sen när han sa ”jag är socialliberal” …"
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      1014
+      1195
     ],
     [
       "4B-01 · Vadå?",
@@ -155,6 +170,11 @@
       "4B-06 · Mobilen och Folkpartiet",
       849,
       1014
+    ],
+    [
+      "4B-07 · Socialliberal",
+      1014,
+      1195
     ]
   ]
 }

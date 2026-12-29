@@ -566,23 +566,37 @@ window.revision=(()=>{
   [1110,-61,34,14],[1115,-61,35,13],[1124,-59,39,9],
   [1130,-58,40,8],[1152,-58,40,8],[1166,-58,42,7],
   [1173,-58,42,7],[1185,-56,44,6],[1212,-56,44,6],
-  [1226,-57,46,8],[1232,-57,46,8]]
+  [1226,-57,46,8],[1232,-57,46,8],[1265,-57,46,8],[1280,-59,43,9],
+  [1296,-58,45,8],[1328,-58,45,8],[1335,-57,46,7],
+  [1343,-52,32,4],[1348,-45,29,4],[1353,-43,36,5],
+  [1360,-43,59,5.5],[1367,-43,86,6],[1373,-43,100,6],
+  [1377,-43,105,6],[1381,-43,104,6]]
  function mobile(k,r,b){
   const {S,R,track,beat,mix,ctx,path,line,O}=r
   const [x,y,a]=track(k,handset)
   const [dx,dy,bend]=track(k,[[1067,-15,2,-56],[1071,-19,1,-50],
    [1076,-25,-1,-39],[1081,-26,0,-36],[1087,-26,2,-36],
-   [1092,-27,6,-44],[1098,-25,17,-52],[1104,-23,23,-54]])
+   [1092,-27,6,-44],[1098,-25,17,-52],[1104,-23,23,-54],
+   [1335,-23,23,-54],[1344,-24,18,-50],[1352,-25,6,-40],
+   [1359,-25,1,-37],[1367,-25,-2,-39],[1374,-22,-5,-45]])
+  const returnGrip=ease(1337,1356,k),letGo=ease(1361,1375,k)
+  const withdraw=ease(1371,1381,k),rest=ease(1390,1412,k)
   const pull=beat(k,1073,1084,1087,1094),part=beat(k,1067,1074,1085,1096)
   const tuck=ease(1070,1078,k),seat=ease(1087,1104,k)
-  b.pocket={pull,part}
+  b.pocket={pull:pull-.43*beat(k,1358,1373,1376,1385),part:part+.92*beat(k,1345,1356,1370,1381)}
   const angle=b.roll+a,rad=Math.PI/180
   const at=new DOMMatrix().translate(b.x,b.y).rotate(b.roll).translate(x,y).rotate(a)
   const target=at.transformPoint({x:dx,y:dy})
   const blend=ease(1067,1072,k)
   const wrist=[mix(b.x-61,target.x,blend),mix(b.y+103,target.y,blend)]
+  // Once the pocket supports the case, the wrist rolls independently.
+  const [outX,outY,turn]=track(k,[[1371,-65,90,-42],[1377,-65,96,-45],
+   [1383,-73,106,-29],[1389,-81,123,24],[1396,-95,152,65],
+   [1403,-97,185,76],[1410,-93,201,93],[1413,-93,201,93]])
+  wrist[0]=mix(wrist[0],b.x+outX,withdraw)
+  wrist[1]=mix(wrist[1],b.y+outY,withdraw)
   let axis
-  const handAngle=mix(-49,angle+bend,blend)
+  const handAngle=mix(mix(-49,angle+bend,blend),turn,withdraw)
   function palm(back){
    const tilt=(axis+90)*rad
    S(wrist[0]-6*Math.cos(tilt),wrist[1]-6*Math.sin(tilt),handAngle)
@@ -590,19 +604,19 @@ window.revision=(()=>{
    const root=w=>[w*Math.cos(theta),w*Math.sin(theta)].join(' ')
    if(back){
     // Thumb slides around the far side of the glass, ahead of the index.
-    const tip=28+9*tuck-4*seat
-    const pad=-21+11*tuck-3*seat
+    const tip=28+9*tuck-4*seat+4*returnGrip-14*letGo
+    const pad=-21+11*tuck-3*seat+3*returnGrip-5*letGo
     if(r.contact)r.contact.thumb=ctx().getTransform().transformPoint({x:tip,y:pad})
     line('M7 -4Q12 -14 '+tip+' '+pad,'skin',8.4)
     line('M16 -10Q20 -12 23 -13','#ac463b',1)
    }else{
     path('M'+root(9)+'Q9 -11 17 -13L26 -10 26 10Q18 14 12 12L'+root(-9)+'Z','skin')
     for(let j=3;j>=0;j--){
-     const close=ease(1070+j,1078+j,k)
-     const grip=ease(1086+j,1099+j,k)
-     const length=[22,18,14,10][j]-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip
+     const close=ease(1070+j,1078+j,k)-ease(1375-j*1.6,1383-j*1.6,k)
+     const grip=ease(1086+j,1099+j,k)-ease(1338+j,1353+j,k)
+     const length=[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
      const fan=mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
-     const curl=[0,1.8,2,1.6][j]+1.6*close
+     const curl=[0,1.8,2,1.6][j]+1.6*close+2*letGo
      S([19,21,20,18][j],-9.5+6.6*j,fan)
      if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
      line('M-3 0L'+length*.58+' 0 '+length+' '+curl,'skin',j===3?6.6:7.3)
@@ -612,7 +626,8 @@ window.revision=(()=>{
    }
    R()
   }
-  b.free={wrist,lift:1,depth:88+5*seat,elbowOut:.58-.08*ease(1075,1094,k),overJacket:true,
+  b.free={wrist,lift:1,depth:88+5*seat-56*rest,
+   elbowOut:.58-.08*ease(1075,1094,k)-.19*rest,overJacket:true,
    draw(len,orientation){axis=orientation}}
   return {
    back(){palm(true)},
@@ -620,7 +635,19 @@ window.revision=(()=>{
     S(b.x,b.y,b.roll)
     // The mask uses the very same curve as the denim welt.
     const seam=ensemble.pocketEdge(b.pocket)
-    if(k<1093)ctx().clip(new Path2D('M-180 -200H150V72L-22 72'+seam+'H-180Z'))
+    if(k<1093||k>=1346){
+     const opening=new Path2D('M-180 -200H150V72L-22 72'+seam+'H-180Z')
+     if(k>=1346&&r.contact){
+      const inPocket=new DOMMatrix().translate(x,y).rotate(a)
+      const visible=(u,v)=>{
+       const pt=ctx().getTransform().multiply(inPocket).transformPoint({x:u,y:v})
+       return ctx().isPointInPath(opening,pt.x,pt.y)
+      }
+      r.contact.bottomHidden=!visible(0,31)
+      r.contact.topHidden=[-13,0,13].every(u=>!visible(u,-31))
+     }
+     ctx().clip(opening)
+    }
     S(x,y,a)
     if(r.contact)r.contact.phone=ctx().getTransform()
     const casing=new Path2D()
@@ -687,6 +714,83 @@ window.revision=(()=>{
   [483,keys('0m 2e 4n 6m 8A 10i 12a 14s 16m 19n 21i 23l 25e 27n 29s 32t 35e 38s 41m 48m 50t 52n 55o 58t 60i 61t 62a 63t 65u 67t 69e 71n 73e 75s 77s 79o 81o 84m')],
   [762,keys('0m 2e 4n 6a 8t 10i 12a 14e 16n 17e 19u 20m 21a 23a 25i 27n 29o 31n 33i 35s 37t 40m 52m 54t 56e 58s 59a 60s 62o 63t 65o 67n 69s 71t 73i 75t 77s 79n 81i 83s 85e 88t 91m')],
   [860,keys('0i 2n 4o 6n 9i 12i 14t 17s 20u 22n 24t 26a 28n 30i 32n 33t 35e 37m 38m 40o 42s 45e 47i 49s 50m 51m 53u 55t 57t 59m')]]
+ // 4B-07. The reply is already forming while Emma finishes "han".
+ // Keep both faces in the same frame through the silent impression.
+ const exact=[...changing.slice(-2),...bodyKeys([
+  [1236,10,.2,3,-2,.8,.93,.12,-2],[1243,14,2.4,4,1.8,.82,.94,.13,-4],
+  [1249,13,.4,3.8,-1.7,.82,.94,.15,-3],[1263,12,.9,3.6,-.8,.8,.93,.14,-2],
+  [1271,12,.3,3.4,-1.4,.8,.93,.15,-1],[1282,12,.3,3.4,-1.4,.8,.93,.15,-1],
+  [1290,9,-.6,2.5,-4.1,.76,.9,.13,2],[1302,8,.1,2.1,-3.6,.75,.9,.15,1],
+  [1308,8,1,2,-2.5,.75,.14,1.1,1],[1315,7,2,1.6,1.4,.62,.17,1.1,0],
+  [1319,7,2,1.6,1.4,.62,.94,.14,-2],[1328,11,.4,3.2,-2.8,.79,.92,.16,-3],
+  [1338,12,1.7,3.1,-.9,.78,.92,.2,-1],[1345,9,-1.8,1.5,-5,.64,.78,.18,2],
+  [1354,8,-1.1,1.2,-4.2,.63,.77,.17,2],[1372,8,-1,1.2,-4.2,.63,.77,.17,2],
+  [1377,8,-1,1.2,-4.1,.63,.96,.29,1],[1385,10,.4,2.6,-2,.78,.95,.31,-2],
+  [1392,10,.5,2.6,-1.9,.78,.94,.44,-2],[1398,8,-1.2,2,-4.4,.75,.94,.3,-1],
+  [1403,6,.2,1.5,-2,.74,.91,.38,-1],[1408,8,3.3,2.7,4.6,.68,.85,.67,0],
+  [1413,10,1.2,3,1,.75,.93,.27,-1]
+ ])]
+ const between=[...mimic.slice(-2),...bodyKeys([
+  [1247,-14,1.7,-1.2,-.4,-.75,-.93,.24,-2],[1257,-14,1.3,-1.2,-.5,-.75,-.93,.21,-2],
+  [1267,-14,1.3,-1.2,-.5,-.75,-.93,.21,-2],[1272,-14,.4,-1.2,1.7,-.75,-.93,.21,-5],
+  [1281,-16,1.9,-1.8,-.4,-.79,-.94,.18,-4],[1292,-15,1.1,-1.6,1,-.78,-.94,.17,-1],
+  [1304,-15,1.3,-1.6,.6,-.78,-.94,.2,-1],[1326,-15,1.4,-1.6,.6,-.78,-.94,.2,-1],
+  [1332,-15,1.4,-1.6,.6,-.78,-.36,1.54,0],[1341,-12,4,.1,-5.7,-.6,-.38,1.54,0],
+  [1350,-11,4.5,.3,-6.2,-.58,-.38,1.54,0],[1356,-11,4.5,.3,-6.2,-.58,-.91,.25,-2],
+  [1366,-14,1,-1.1,-.1,-.74,-.93,.25,-1],[1376,-14,1,-1.1,-.1,-.74,-.93,.25,-1],
+  [1381,-12,-.7,-.2,3.5,-.69,-.87,.18,1],[1385,-13,-.6,-.6,2.1,-.69,-.85,.42,2],
+  [1390,-20,4.8,-4.3,-10,-.62,-.69,1.29,5],[1393,-21,5.2,-4.6,-11,-.62,-.69,1.29,5],
+  [1397,-18,2.3,-3,-5,-.69,-.94,.28,2],[1404,-14,.5,-1.2,1.4,-.77,-.94,.21,-2],
+  [1413,-14,1.2,-1.2,.1,-.76,-.94,.2,-2]
+ ])]
+ const exactly=keys('1233m 1235e 1237t 1239s 1241a 1244A 1246t 1248m 1251s 1253o 1255o 1258s 1260a 1263A 1265a 1266t 1268a 1270n 1273m')
+ const sat=keys('1275m 1277a 1279s 1281a 1283t 1284n 1286u 1287m 1288m 1290e 1292l 1294a 1296n 1298e 1301e 1304t 1307m')
+ const liberal=keys('1316m 1317o 1319s 1322e 1324n 1326e 1329a 1331n 1332s 1335a 1337a 1339m 1344m 1346a 1348n 1350e 1352s 1354o 1357s 1360i 1362a 1364A 1366l 1368i 1370m 1371m 1373e 1375t 1377A 1379a 1382l 1385m')
+ function social(t,r,a,b){
+  const k=t.f-134,{track,pose,beat,blink}=r
+  const quote=beat(k,1339,1346,1376,1385),stifle=beat(k,1384,1394,1398,1403)
+  const gulp=beat(k,1376,1382,1384,1389),gag=beat(k,1384,1390,1393,1401)
+  const shrug=beat(k,1382,1388,1390,1398),release=beat(k,1397,1402,1403,1408)
+  const chuckle=beat(k,1404,1408,1409,1414),start=1-ease(1228,1237,k)
+  const reply=beat(k,1266,1274,1282,1295),stow=beat(k,1332,1349,1362,1381)
+  const left=track(k,[[1232,210,250,-2.1],[1238,211,247,-2.3],[1245,217,241,-.5],
+   [1253,215,244,-1.2],[1276,211,249,-2.2],[1300,208,251,-2.6],[1317,208,251,-2.6],
+   [1335,212,248,-1.9],[1346,209,249,-2.2],[1380,209,249,-2.2],[1399,207,247,-3],
+   [1404,206,251,-3.3],[1409,209,253,-2.5],[1413,210,251,-2.3]])
+  const right=track(k,[[1232,452,252,2.5],[1268,452,252,2.5],[1278,450,249,2],
+   [1297,451,251,2.3],[1333,451,251,2.3],[1355,456,253,3.1],[1374,455,252,3],
+   [1383,457,250,3.4],[1391,461,254,4.2],[1396,460,255,4.1],[1407,455,252,3],[1413,455,252,3]])
+  Object.assign(a,pose(t,'E',exact,[],218,193),{bag:false,mouth:track(k,k<1316?exactly:liberal)})
+  Object.assign(b,pose(t,'I',between,[],458,174),{mouth:track(k,sat)})
+  a.blink=blink(k,1284,1310)+beat(k,1402,1405,1409,1413)
+  b.blink=blink(k,1251,1335)+beat(k,1384,1388,1393,1398)
+  a.smile=4*start+2.6*beat(k,1270,1275,1281,1290)+4*stifle+6*ease(1397,1403,k)
+  a.lipTilt=-5*start-4*stifle-6*release
+  a.laugh=beat(k,1397,1401,1409,1413)
+  a.dry=.93*quote
+  a.squint=.19*start+.18*beat(k,1240,1244,1254,1268)+.22*quote+.48*stifle+.36*release
+  if(k>=1398)a.mouth=track(k,[[1398,0,6,0,0],[1400,2,9,.92,0],[1402,5.8,11,.96,.5],
+   [1405,2.6,10,.89,.1],[1408,5.2,10.6,.98,.46],[1410,3.6,10,.95,.3],[1413,0,6,0,0]])
+  a.nod+=.12*a.mouth[0]+2*chuckle
+  b.smile=-2.5*gulp+3.4*beat(k,1398,1406,1411,1419)
+  b.dry=.48+.48*reply
+  b.lipTilt=-2*reply+5*gag
+  b.squint=.13*reply+.32*gulp
+  b.swallow=gulp-.5*gag
+  b.retch=gag
+  b.nod+=.1*b.mouth[0]-2*gulp+5.4*gag
+  b.headX-=4*gag
+  if(k>=1385)b.mouth=track(k,[[1385,0,6,0,0],[1387,3,6,.1,.4],[1390,7.8,10.8,0,2.2],
+   [1392,7,10,0,2.1],[1395,3.2,6,0,.7],[1397,0,6,0,0]])
+  a.shoulders={'-1':[release,-4*release-2*chuckle],1:[stifle,-2*stifle-5*release-2*chuckle]}
+  b.shoulders={'-1':[-3-2*stow+4*shrug,-1-5*stow-8*shrug],1:[-3*shrug,-reply-8*shrug]}
+  a.seat=b.seat=1
+  a.pressure=.22+.51*stifle+.25*chuckle
+  a.littleFinger=.35*beat(k,1240,1246,1249,1261)+.46*release
+  b.pressure=.15+.32*stow+.78*shrug
+  b.littleFinger=.52*gag
+  return {left,right,phone:k<1413?mobile(k,r,b):null}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -722,7 +826,7 @@ window.revision=(()=>{
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
   const camera=k>=475&&k<634?[1.445,230,103]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:politics
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:social
   if((frame>=380&&frame<570)||(frame>=762&&frame<926))action=revisedAct(frame,action)
   opening.display(film(k),{...options,camera},action)
  }
@@ -731,7 +835,9 @@ window.revision=(()=>{
    ['Bara ironiskt',684,714],['Ironi funkar inte på Facebook',714,777],
    ['Båda dina',777,812],['Sidoblicken',804,844],['Emmas reaktion',829,869],['Intersektionell analys',867,909],
    ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',987,1032],['Jag kan ta bort den',1032,1068],
-   ['Fickan och mobilgreppet',1066,1110],['Folkpartiet',1091,1163],['Satsningar på skolan',1163,1233]])
+   ['Fickan och mobilgreppet',1066,1110],['Folkpartiet',1091,1163],['Satsningar på skolan',1163,1233],
+   ['Exakt så sa han',1233,1275],['Jag satt ju mellan er',1266,1316],
+   ['Mobilen ner i fickan',1326,1385],['Kväljningen och skrattet',1375,1414]])
   clips.push([name,local(first),local(end)])
  return {display,sourceFrame,beats:[368,475,634,714,796,904,1163].map(k=>({f:local(k)})),clips}
 })()

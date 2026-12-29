@@ -1,6 +1,16 @@
 # Toalettkön · Fortsättningen
 
-[Från Pustervik till slutet av 4B-06](Pustervik-Toalettkon-4B-06.mp4) · [Mobilen och Folkpartiet](4B-06.mp4) · [Från skålen](Toalettkon-4B-06.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[Från Pustervik till slutet av 4B-07](Pustervik-Toalettkon-4B-07.mp4) · [Socialliberal](4B-07.mp4) · [Från skålen](Toalettkon-4B-07.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+
+## 4B-07 · Socialliberal · K1233–1413
+
+[Visningsprov](4B-07.mp4) med 181 rutor. Ingrid höjer ögonbrynen redan på ”han”. Hon tittar ner mot fickan, vinklar in skalet och ser på Emma igen innan hon har släppt. Tummen släpper först och pekfingret följer överkanten. Kväljningen börjar i halsen och axlarna. Emma försöker hålla masken och brister i skratt. Samma rumsljud, tagningar och text som i kortversionen. Inga nya ljudeffekter.
+
+K1413 motsvarar delprovruta 180, sekvensruta 1194 och filmruta 1792 med Pustervik. Fortsätt på K1414 från **exact**, **between** och **social** i tvåbilden [1.32, 392, 151]. Emma håller kvar ett leende med stängd mun och möter Ingrids blick. De öppna burkarna är i de yttre händerna med locken på [210, 251, −2.3°] och [455, 252, 3°]. Mobilen ligger helt bakom fickkanten på [−43, 104, 6°] i jackans koordinater. Båda inre händerna är nere, Emmas mudd är torr, glasögonen raka och den svarta kassen hänger kvar på axeln.
+
+Granskat i normal och halv hastighet, med handkontakter, munformer och skarven från 4B-06 kontrollerade bild för bild. Riggprovet följde alla fem fingrarna till K1370, pekfingret till K1375 och fickans mask till K1412. Inga kända kontakt- eller synkfel i provet.
+
+[Föregående film till 4B-06](Pustervik-Toalettkon-4B-06.mp4) · [Föregående sekvens från skålen](Toalettkon-4B-06.mp4)
 
 ## 4B-06 · Mobilen och Folkpartiet · K1068–1232
 
@@ -12,7 +22,7 @@ Granskad i normalfart, halvfart och bild för bild. Riggprovet följde alla fem 
 
 ## Reviderad dialog och bild
 
-I [den sammanhängande filmen](Pustervik-Toalettkon-4B-06.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
+I [den sammanhängande filmen](Pustervik-Toalettkon-4B-07.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
 
 Fem nya tagningar med Emma 1 och Ingrid 1 från ElevenLabs ligger i roster/05–09 med teckentider. Den nya öppningen i 4B börjar med ”Asså, var du tvungen att gilla hans svar på min kommentar?” och ”Vadå?”. Ingrid förklarar ironin. Emma svarar ”Ironi funkar inte på Facebook.” [Manuset](manus.txt) bygger på kortversionen. En senare vaktreplik om Mariestads återstår utanför det här avsnittet.
 
@@ -71,4 +81,4 @@ python3 produktion/04/fortsattning/kontroll.py
 python3 produktion/04/fortsattning/delprov.py
 ```
 
-Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Fickan och mobilgreppet** för att granska handen, **Satsningar på skolan** för imitationen eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.
+Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Mobilen ner i fickan** för att granska greppet, **Kväljningen och skrattet** för reaktionen eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.

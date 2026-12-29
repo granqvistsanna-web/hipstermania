@@ -289,7 +289,7 @@ const corridor=(()=>{
   oval(c,-6,-20,2,2,'#090d1c');oval(c,-1,-20,1,1,'#e4bc88')
   for(let j=0;j<3;j++)stroke(c,13,1+6*j,4+j*2,2+6*j,5,'#fc9680')
   stroke(c,-14,5,-12,-6-7*check,5,'#fc9680')
-  c.restore();extra(c,f,34,65,.96)
+  c.restore();if(!phone)extra(c,f,34,65,.96)
  }
  return {prep,front,behind,panorama,insert,cleanPlate,stageLight,extra,widePlate,waiting}
 })()
