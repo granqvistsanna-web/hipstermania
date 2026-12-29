@@ -1,5 +1,15 @@
 # Toalettkön · Fortsättningen
 
+## 29 december 2026 · Hela Toalettkön · Manus 5 · Animationspass
+
+[Film med Pustervik](polish/Hipstermania-Toalettkon.mp4) · [Före och efter i halvfart](polish/Fore-efter-halvfart.mp4) · [Riggstudio för hela filmen](polish/Riggstudio.html) · [Bildrutor och byggbeskrivning](polish/README.md)
+
+5 030 rutor, 1920 × 1080, 24 b/s. Utgå från [manus 5](../v5/README.md) för den här versionen. Första rutan på gatan är 0. Den separata arbetsklippningen till och med 4C-01 nedan har en annan bildklocka och finns kvar med sin egen studio.
+
+Emma får söka med blicken före kroppen. Ingrid reagerar senare och håller kvar sin min. Nytt arbete med ansikten, tyg, grepp, burköppning, skål, mobil, dörr, kort och vakt. Klunken slutar före Ingrids replik. Läpprörelserna följer de 46 ljudklippen. Ljud och undertexter är identiska med v5. Inga nya scener.
+
+Öppningarna ligger på 583 och 596, skålen på 642. Prova särskilt **Två grepp**, **Knackningarna** och **Kort och öl** i studion. Alla rutor har genomgått tekniska tester. Visuell stegning och lyssning har koncentrerats till valda partier. Se granskningsanteckningarna för omgrepp som ligger utanför bild.
+
 ## 4C-01 · Hjärtat · K2718–2784
 
 [Hjärtat separat](4C-01.mp4) · [Med Pustervik](Pustervik-Toalettkon-4C-01.mp4) · [Utan intro](Burkarna-Toalettkon-4C-01.mp4) · [Från skålen](Toalettkon-4C-01.mp4) · [Riggstudio](Riggstudio.html)

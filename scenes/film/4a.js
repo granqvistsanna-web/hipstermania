@@ -98,16 +98,16 @@ window.revision=(()=>{
  }
  // The foreground reader has her own depth pass. Keep the cap, face and
  // hoop on the same head pivot; let the dangling hoop lag the nod.
- function reader(f,r,wide,advance){
+ function reader(f,r,wide,advance,card){
   const {S,R,path,line,O,layer,beat,blink}=r
   const page=f%147,scroll=beat(page,11,17,19,29),scan=beat(page,16,19,37,43)
   const dip=beat(page,18,26,34,48)
   const [dx,dy,lean,lift]=advance===undefined?[0,0,0,0]:r.track(advance,[
    [0,0,0,0,0],[2,1,1,1,0],[6,19,-5,3,-5],[9,39,4,1,-4],
    [14,46,-1,-1,-1],[19,45,0,0,0]])
-  const tilt=lift+23+3*dip+.7*Math.sin(f/26)
+  const tilt=card?card.tilt:lift+23+3*dip+.7*Math.sin(f/26)
   layer('queue')
-  S((wide?78:-22)+dx,(wide?252:221)+dy+Math.sin(f/19)*1.3,lean,wide?.86:1)
+  S(card?.x??(wide?78:-22)+dx,card?.y??(wide?252:221)+dy+Math.sin(f/19)*1.3,lean,wide?.86:1)
   path('M-93 156L-82 20Q-73 -55 0 -43L21 82 65 134 54 174Z','bob')
   path('M-30 20L13 17 10 69 -34 70Z','skin')
   path('M-20 23L13 22 11 53Z','#b94d42')
@@ -128,12 +128,14 @@ window.revision=(()=>{
   const shut=blink(page,31,104)
   for(const [x,y,w] of [[22,-23,23],[52,-28,13]]){
    S(x,y+3*scan,-9)
-   if(shut<.99)O(w*(.19-.11*scan),3.7*(1-shut),1.95,3.8*(1-shut),'ink')
+   if(shut<.99)O(w*(card?.31:.19-.11*scan),3.7*(1-shut),1.95,3.8*(1-shut),'ink')
    line('M-'+w/2+' 0H'+w/2,'ink',2.2);R()
   }
   path('M48 -18L57 -7 48 -6Z','#e87965')
-  line('M45 18l7 -1','ink',2.35)
+  if(card&&card.mouth[0]>1.24)O(47,17,card.mouth[1],card.mouth[0]+.5,'ink')
+  else line('M45 18l7 -1','ink',2.35)
   R()
+  if(card){R();return}
   // Scroll with the thumb behind the glass. The other pads stay on
   // the near side of the case as the wrist rocks.
   const x=86-2*scroll,y=85-3*scroll
@@ -205,7 +207,7 @@ window.revision=(()=>{
   const camera=insert?[shot.cam[0],shot.cam[1],shot.cam[2]+26*ease(145,154,f)]:shot.cam
   const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,advance:options.advance,heart:options.heart,establishing:f<41||options.advance!==undefined}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
-  ensemble.direct(out,t,{...options,clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
+  ensemble.direct(out,t,{...options,clock:options.polish?options.clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
  }
  function act(t,r,continuation){
   const {f}=t
@@ -312,7 +314,9 @@ window.revision=(()=>{
   const roll=a.roll*Math.PI/180, theta=rot*Math.PI/180
   const sx=a.x-42*Math.cos(roll)-10*Math.sin(roll)+a.shoulders[-1][0],sy=a.y-42*Math.sin(roll)+10*Math.cos(roll)+a.shoulders[-1][1]
   const tx=bx-64*Math.cos(theta)-6*Math.sin(theta),ty=by-64*Math.sin(theta)+6*Math.cos(theta)
-  const sag=6+5*beat(f,348,368,377,399)
+  const polish=r.options?.polish
+  const recoil=polish?beat(f,361,378,380,396)-.45*beat(f,388,401,409,424):0
+  const sag=6+5*beat(f,348,368,377,399)+4*recoil
   const band='M'+(sx-12)+' '+(sy+8)+' C'+(sx+1)+' '+(sy-4)+' '+(sx+14)+' '+(sy-1)+' '+(sx+12)+' '+(sy+22)+
    ' C'+(sx+10)+' '+(sy+48)+' '+(tx+sag)+' '+(ty-32)+' '+tx+' '+ty
   pass('bag')
@@ -361,7 +365,7 @@ window.revision=(()=>{
      const pad=beat(f,373+j,382+j,387+j,393+j)
      S(3,-19+6.4*j+1.1*pad,mix((-6+4*j)*(1-unroll)+(18-9*j)*unroll,1-j,turn))
      const w=[24,27,26,21][j]+6*unroll-fold*[0,6,9,10][j]
-     const bend=1-unroll+fold*[5,4,3,2][j]+pad*(2-j*.38)
+     const bend=(polish?1.2*beat(f,388+j,392+j,394+j,399+j):0)+1-unroll+fold*[5,4,3,2][j]+pad*(2-j*.38)
      line('M0 0L-'+(w-7)+' 0q-4 0 -7 '+bend,'skin',7.9)
      if(j<3)line('M-6 3.1L-'+(w-7)+' 3.6q-3 0 -6 '+bend,'#a44138',1.18)
      R()
@@ -418,22 +422,20 @@ window.revision=(()=>{
   path(lip+'L'+(96+6*tension)+' 156H-'+(99+5*tension)+'Z','canvasBlack')
   // Off-white screen print, drawn in the cloth's local coordinates.
   // The ink is below the folds, the stitching and the loose handle.
-  S(0,51+dip*.20,0,.98+.04*tension,.99-.05*spread)
-  const ink='screenWhite'
-  const ring=new Path2D()
-  ring.arc(0,0,26,0,Math.PI*2);line(ring,ink,9)
-  path('M-5 11H5V45H23V55H5V70H-5V55H-23V45H-5Z',ink)
-  path('M-16 -9Q-17 -12 -12 -12Q-10 -12 -10 -4Q-9 3 -13 1Q-16 0 -16 -9Z',ink)
-  path('M-9 -12Q-9 -17 -4 -17Q-1 -17 -3 -5C-4 0 -9 -1 -9 -12Z',ink)
-  path('M-1 -16Q0 -19 5 -16Q9 -14 5 -5C2 -1 -2 -3 -1 -16Z',ink)
-  path('M8 -14Q9 -17 13 -12Q16 -9 11 -3Q6 -2 8 -14Z',ink)
-  path('M-1 -2Q3 0 11 -1C23 -2 15 13 4 17Q-15 19 -13 8Q-12 1 -3 4Q5 8 7 4Q7 3 4 4Q-3 4 -1 -2Z',ink)
-  R()
+  print(r,dip,tension,spread)
+  if(polish){
+   for(const d of [-1,1]){
+    S(d*(72+9*spread),dip*.18,0,-d,1)
+    path('M-3 2L5 2 22 '+(24+15*tension)+' 5 10 1 43Z','#100d1c65')
+    line('M-2 2l5 8 6 19','#988e892e',1)
+    R()
+   }
+  }
   line(lip,'#46424b',5)
   S(0,4);line(lip,'#17151e',1.45);R()
   path('M-69 7L-55 82 -37 '+(88+30*tension)+' -44 51Z','#0a061650')
   path('M64 14L43 '+(89+24*tension)+' 76 48Z','#63555d40')
-  const swing=rot*.56+13*beat(f,354,372,378,390)-5*beat(f,382,391,392,409)
+  const swing=rot*.56+5*recoil+13*beat(f,354,372,378,390)-5*beat(f,382,391,392,409)
   const loop='M-64 9 C-67 120 '+(57+swing)+' 125 62 10'
   S(1,3);line(loop,'#0b061694',10);R()
   line(loop,'#49414a',10);line(loop,'canvasBlack',8)
@@ -457,7 +459,13 @@ window.revision=(()=>{
      const release=rise((d<0?320:321)+j*.82,(d<0?325:326)+.7*j)
      const curl=clamp(pinch*1.35-j*.11,0,1)*(1-release)
      const tip=-5+curl*[15,18,16,12][j]
-     line('M'+(j*6)+' -6q3 0 3 4l0 '+(tip*.64+1)+'l'+(.9*curl)+' '+(tip*.36+1),'skin',6.9)
+     if(polish){
+      const pad=(j-1.6)*.52+1.3*spread
+      S(j*6,-6)
+      line('M0 0q3 -1 3 4l'+pad+' '+(tip*.55+1)+'l'+(1.1*curl-pad*.68)+' '+(tip*.45+1),'skin',6.9)
+      if(curl>.75)line('M'+(2+pad)+' '+(tip*.55+4)+'l2 -.35','#b6524655',.8)
+      R()
+     }else line('M'+(j*6)+' -6q3 0 3 4l0 '+(tip*.64+1)+'l'+(.9*curl)+' '+(tip*.36+1),'skin',6.9)
      if(j<3&&tip>0)line('M'+(j*6+5.9)+' -2v'+(tip+1.8),'#a14439',1.04)
     }
     R()
@@ -522,6 +530,10 @@ window.revision=(()=>{
   }
   // Opposing thumb. Its pad flattens against the bead of the lid.
   const pad=hy+3.4-.7*stress
+  if(r.options?.polish){
+   line('M'+local(m-2,n-2)+'l1 -4 -1 -3','#a4433b96',.92)
+   line('M'+local(g-2,h-7)+'l2 -1','#ba564489',.8)
+  }
   path('M4 3L'+local(m+2,n-6)+'L'+local(hx+4+.7*stress,hy-2)+'Q'+local(hx+3,pad+1)+local(hx-2-.7*stress,pad)+
    'Q'+local(hx-4,pad-.4)+local(hx-3.7,hy-3)+'L'+local(hx-3,hy-8)+'Z','skin')
   line('M'+local(m-1.6,n-6)+'l2 5 -1.35 2.4','#a74238',1.05,'butt')
@@ -619,5 +631,18 @@ window.revision=(()=>{
    R()
   }
  }
- return {display,beats,clips}
+ function print({S,R,path,line},dip,tension,spread){
+  S(0,51+dip*.20,0,.98+.04*tension,.99-.05*spread)
+  const ink='screenWhite'
+  const ring=new Path2D()
+  ring.arc(0,0,26,0,Math.PI*2);line(ring,ink,9)
+  path('M-5 11H5V45H23V55H5V70H-5V55H-23V45H-5Z',ink)
+  path('M-16 -9Q-17 -12 -12 -12Q-10 -12 -10 -4Q-9 3 -13 1Q-16 0 -16 -9Z',ink)
+  path('M-9 -12Q-9 -17 -4 -17Q-1 -17 -3 -5C-4 0 -9 -1 -9 -12Z',ink)
+  path('M-1 -16Q0 -19 5 -16Q9 -14 5 -5C2 -1 -2 -3 -1 -16Z',ink)
+  path('M8 -14Q9 -17 13 -12Q16 -9 11 -3Q6 -2 8 -14Z',ink)
+  path('M-1 -2Q3 0 11 -1C23 -2 15 13 4 17Q-15 19 -13 8Q-12 1 -3 4Q5 8 7 4Q7 3 4 4Q-3 4 -1 -2Z',ink)
+  R()
+ }
+ return {display,beats,clips,print,reader}
 })()

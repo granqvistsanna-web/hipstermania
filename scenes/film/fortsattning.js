@@ -601,7 +601,8 @@ window.revision=(()=>{
      const curl=[0,1.8,2,1.6][j]+1.6*close+2*letGo
      S([19,21,20,18][j],-9.5+6.6*j,fan)
      if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
-     const joint=length*.58,knuckle=fold*(j?-2.5:-1.35)-.85*close
+     const flex=r.options?.polish?beat(k-j*.7,1069,1077,1084,1095)+beat(k-j,1339,1353,1359,1374):0
+     const joint=length*(.58-.08*flex),knuckle=fold*(j?-2.5:-1.35)-.85*close-1.4*flex
      line('M-3 0L'+joint+' '+knuckle+'Q'+(joint+2)+' '+knuckle+' '+length+' '+curl,'skin',j===3?6.6:7.3)
      if(!j&&fold){
       S(length-2,curl-1,-9,fold,fold)
@@ -1079,11 +1080,13 @@ window.revision=(()=>{
    [1852,284,231,-115,.3],[1863,286,233,-112,.17],[1875,278,233,-119,.12],
    [1883,277,231,-117,.14],[1894,274,239,-114,.2],[1904,274,239,-114,.2]])
   const up=r.beat(k,1797,1839,1880,1903)
-  a.free={wrist:[x,y],depth:37+48*(1-ease(1678,1697,k))+37*ease(1695,1716,k)+16*up,
-   elbowOut:.31+.19*ease(1695,1714,k)-.22*up,overJacket:true,wet:1}
+  // No spill in manuscript 5. Let the fingers settle in from below frame.
+  const rest=r.options?.polish?1-ease(1696,1720,k):0
+  a.free={wrist:[x+(319-x)*rest,y+(391-y)*rest],depth:37+48*(1-ease(1678,1697,k))+37*ease(1695,1716,k)+16*up,
+   elbowOut:.31+.19*ease(1695,1714,k)-.22*up,overJacket:true,wet:r.options?.polish?0:1}
   const {elbow}=r.armPose(a,1,a.free.wrist,true)
-  const axis=Math.atan2(y-elbow[1],x-elbow[0])*180/Math.PI
-  a.free.draw=curledHand(r,r.mix(angle,axis,ease(1818,1825,k)),spread,4)
+  const axis=Math.atan2(a.free.wrist[1]-elbow[1],a.free.wrist[0]-elbow[0])*180/Math.PI
+  a.free.draw=curledHand(r,r.mix(angle,axis,rest+ease(1818,1825,k)),spread,4)
   if(k>=1825)rub(k,r,a.free,spread)
  }
  function together(t,r,a,b){
@@ -1200,7 +1203,7 @@ window.revision=(()=>{
    [1946,271,281,.23,67,.53],[1956,269,280,.19,67,.53],
    [1982,269,280,.19,67,.53],[2011,270,279,.2,67,.53],
    [2051,268,282,.17,66,.53],[2087,268,282,.17,66,.53]])
-  a.free={wrist:[x,y],depth,elbowOut:pole,overJacket:true,wet:1}
+  a.free={wrist:[x,y],depth,elbowOut:pole,overJacket:true,wet:r.options?.polish?0:1}
   rub(k,r,a.free,spread)
   const hears=ease(2010,2024,k),mm=beat(k,2066,2070,2074,2079)
   b.blink=blink(k,1953,2015)
@@ -1289,7 +1292,7 @@ window.revision=(()=>{
    [2195,262,273,.08,68,.52],[2214,263,275,.08,68,.52],[2256,263,275,.08,68,.52]])
   const hook=ease(2160,2167,k)
   const cover=K(k,[2167,0,2171,6,2176,17.4,2178,18,2182,16.3,2256,16.3])
-  a.free={wrist:[x,y],depth,elbowOut:pole,overJacket:true,wet:1}
+  a.free={wrist:[x,y],depth,elbowOut:pole,overJacket:true,wet:r.options?.polish?0:1}
   rub(k,r,a.free,spread,hook?{cover,hook}:null)
   // Ingrid starts to lift her beer during the pause. The hand stops
   // on "jag". Only then do the eyes bring the head back to Emma.
@@ -1416,7 +1419,7 @@ window.revision=(()=>{
   speaker.jaw=.19*speaker.mouth[0]+.084*track(rel-1,line)[0]
   const [x,y]=track(k,[[2256,263,275],[2294,263,275],[2312,265,270],[2331,265,270],
    [2351,264,273],[2379,264,273],[2423,264,273],[2442,262,270],[2454,262,270],[2477,264,275],[2481,264,275]])
-  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:1}
+  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:r.options?.polish?0:1}
   rub(k,r,a.free,.08,{cover:16.3,hook:1})
   a.seat=b.seat=1
   a.pressure=.15+.12*defend+.11*insist
@@ -1525,7 +1528,7 @@ window.revision=(()=>{
   }
   const [x,y]=track(k,[[2481,264,275],[2511,264,275],[2542,262,272],
    [2556,262,272],[2576,263,275],[2602,263,275],[2655,265,280],[2665,265,280]])
-  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:1}
+  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:r.options?.polish?0:1}
   rub(k,r,a.free,.08,{cover:16.3,hook:1})
   a.seat=b.seat=1
   a.pressure=.15+.09*shy-.04*lift
@@ -1600,7 +1603,7 @@ window.revision=(()=>{
   const tuck=beat(u,7,17,21,34)
   const wrist=track(u,[[0,265,280],[8,265,279],[14,272,269],[20,294,276],
    [28,319,293],[36,317,290],[43,318,292],[51,318,292]])
-  a.free={wrist,depth:68+15*tuck,elbowOut:.52-.32*tuck,overJacket:true,wet:1}
+  a.free={wrist,depth:68+15*tuck,elbowOut:.52-.32*tuck,overJacket:true,wet:r.options?.polish?0:1}
   rub(k,r,a.free,.08,{cover:16.3,hook:1})
   // Balance each open can through the dip, absorbing the second
   // vertical accent at the elbow, then let the wrist settle.
@@ -1679,7 +1682,7 @@ window.revision=(()=>{
   a.pressure=.11+.23*ease(34,54,u)
   b.pressure=.15+.22*lift
   const wrist=track(u,[[0,318,292],[15,318,292],[25,322,290],[43,321,293],[70,319,298],[88,319,297]])
-  a.free={wrist,depth:68,elbowOut:.52,overJacket:true,wet:1}
+  a.free={wrist,depth:68,elbowOut:.52,overJacket:true,wet:r.options?.polish?0:1}
   rub(2718+u,r,a.free,.08,{cover:16.3,hook:1})
   const left=track(u,[[0,247,267,-1.5],[15,247,267,-1.5],[26,249,269,-.8],[45,248,273,-1.3],[68,246,277,-1.8],[88,246,276,-1.7]])
   const right=track(u,[[0,500,250,1.17],[28,499,249,1.15],[58,497,251,1.24],[70,500,254,.43],[82,494,258,1.26],[88,493,257,1.38]])

@@ -52,8 +52,8 @@ const clips=window.revision?.clips|| (window.revision?[
 const preRoll=movie.opening?96:0
 if(preRoll)clips.push(['Pustervik',-96,0],['Med intro',-96,movie.total])
 const names={E:'Emma',I:'Ingrid',V:'Vakten',prop:'Delad rekvisita',queue:'Kön',bg:'Bakgrund',concert:'Publik och scenljus'}
-if(movie.opening){
- delete names.V
+if(movie.opening||movie.polish){
+ if(!movie.polish)delete names.V
  Object.assign(names,{bag:'Tygkasse',door:'Entrédörr',guests:'Vid entrén',smokers:'Förgrund',smoke:'Rök',doorLight:'Ljus från dörren',paper:'Papperskorn',contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
 }
 if(movie.passes){
@@ -80,13 +80,14 @@ function paint(frame){
  else display(f,false,{...flags,active})
  if(f>=0&&active.has('bg')&&flags.bg!==false)active.add('concert')
  if(flags.bg===false)active.delete('depth')
- for(const [id,box] of Object.entries(boxes)){box.disabled=!active.has(id);if(preRoll||movie.passes)box.parentElement.style.display=box.disabled?'none':''}
+ for(const [id,box] of Object.entries(boxes)){box.disabled=!active.has(id);if(preRoll||movie.passes||movie.polish)box.parentElement.style.display=box.disabled?'none':''}
  $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
  $('time').textContent=preRoll?(f<0?'Intro '+(f+96):'Ruta '+f)+' · '+stamp(f<0?f+96:f):stamp(f)
  if(movie.passes){
   const k=Math.round(window.revision.sourceFrame(f))
   $('time').textContent=(k<380?'4A · '+(k+134):'K'+k)+' · '+(k>=2718?'Ruta '+(f-start)+' · ':'')+stamp(f)
  }
+ if(movie.polish)$('time').textContent='Ruta '+f+' · '+stamp(f)
  $('seek').value=f
  $('line').textContent=movie.subs.find(([a,b])=>a<=f&&f<b)?.[2]||''
 }
@@ -140,7 +141,11 @@ window.inspectorReady=(async()=>{
  }))
  actors.emma=Cels.make(actors.emmaImg,true)
  actors.ingrid=Cels.make(actors.ingridImg,false)
- if(movie.opening){document.querySelector('h1').textContent='Burkarna';document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen 4A';$('clip').value=0}
+ if(movie.polish){
+  document.querySelector('h1').textContent='Toalettkön'
+  document.querySelector('small').textContent='Hipstermania   /   Manus 5   /   Riggstudio'
+  $('clip').value=0
+ }else if(movie.opening){document.querySelector('h1').textContent='Burkarna';document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen 4A';$('clip').value=0}
  else if(movie.passes){
   document.querySelector('h1').textContent=movie.passes.at(-1)[0].split(' · ')[1]
   document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen '+movie.passes.at(-1)[0].slice(0,2)
@@ -148,6 +153,6 @@ window.inspectorReady=(async()=>{
  }
  else if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus '+(movie.shortEdit?'4 · Kort version':window.revision.clips?'4':'2')
  corridor.prep();preparePuppets()
- readyForPlayback=true;$('play').disabled=false;choose();paint(movie.passes?0:movie.opening?19:window.revision?.clips?end-17:320)
+ readyForPlayback=true;$('play').disabled=false;choose();paint(movie.polish?0:movie.passes?0:movie.opening?19:window.revision?.clips?end-17:320)
 })().catch(err=>{$('info').textContent=err.message;throw err})
 </script></body></html>

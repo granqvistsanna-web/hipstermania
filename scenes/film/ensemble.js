@@ -91,7 +91,9 @@ const ensemble=(()=>{
  // Mirror the small fabric swatches at their boundaries. Grain stays in local
  // space as the arm rotates, including the cuff and the folded return.
  function materials(g){
-  if(mat.skin)return
+  const proof=!!options?.polish
+  if(mat.skin&&mat.proof===proof)return
+  mat={proof}
   let seed=1234567
   function noise(){seed=(seed*16807)%2147483647;return seed/2147483647}
   function texture(k,color,src,rect,contrast=1,wear=0){
@@ -106,7 +108,13 @@ const ensemble=(()=>{
     const val=contrast*((noise()+noise()+noise()-1.5)*20)
     for(let u=0;u<3;u++)p[j+u]+=val
    }
+   // Tint the sampled paper, preserving the fibres in local cel space.
+   const tint=proof&&({skin:[252,132,114,.24],gold:[192,130,54,.22],
+    bob:[56,22,32,.19],knit:[137,29,44,.27],jean:[83,110,138,.42],
+    seam:[177,164,143,.28],navy:[26,34,72,.25],tort:[137,59,16,.22]})[k]
+   if(tint)for(let j=0;j<p.length;j+=4)for(let u=0;u<3;u++)p[j+u]=mix(p[j+u],tint[u],tint[3])
    b.putImageData(pix,0,0)
+   if(proof)b.globalAlpha=k==='knit'?.36:.61
    if(wear)for(let i=0;i<wear;i++){
     let x=noise()*256,y=noise()*256,w=1+noise()*3
     if(k==='jean'){
@@ -264,20 +272,27 @@ const ensemble=(()=>{
    line('M-18 0H18','ink',3.1)
    if(k>.01)O(clamp(13.7*p.look-sn*1.6,-14,14),3.7*k,2.7/Math.sqrt(sx),4.15*k,'ink')
    R()
-   O(-11,-15,6,1.9,'#ffecbe37',-32);R()
+   if(!options.polish)O(-11,-15,6,1.9,'#ffecbe37',-32);R()
    line(ring,'tort',6)
    for(let j=0;j<16;j++){
     const a=(j+rnd(j+d)*.35)*2*pi/16
     O(Math.cos(a)*26,Math.sin(a)*26,2.72,1.6+j%3,'#39140dbb',a/rad)
    }
    const shine=new Path2D();shine.arc(0,0,28.2,pi*1.12,pi*1.56)
-   line(shine,'#e397565d',1.25)
+   line(shine,options.polish?'#db90433b':'#e397565d',1.25)
+   if(options.polish){
+    for(let i=0;i<6;i++){
+     const a=i*1.04+.39*d,patch=new Path2D()
+     patch.arc(0,0,26,a,a+.23+.07*rnd(i))
+     line(patch,i%2?'#401a135c':'#bf692952',5.5,'butt')
+    }
+   }
    R()
   }
   // The nose stays on the facial plane under the bridge. Only the
   // tip crosses the centre line as she turns through the frontal pose.
   const tip=11*sn,base=4.8*cs
-  S(-2*sn,28,2*y)
+  S(-2*sn,28,2*y,options.polish?.82:1)
   path('M-1 -11L'+(tip-5)+' 1Q'+(tip-4)+' 3 '+(tip+1)+' 3L'+base+' 1Z','#c84d414e')
   path('M-1 -11L'+(tip-4)+' 0L'+(tip+3)+' 1L2 -6Z','#ff9d81')
   line('M'+(tip-3.8)+' .5L'+(tip+2.6)+' 1.5','#b8493d',1.45,'butt')
@@ -291,7 +306,11 @@ const ensemble=(()=>{
   S(-y*6,p.drag*.36,-p.drag*.46)
   path('M-79 -6 Q-103 -31 -79 -67 L-50 -106 Q-19 -146 22 -132 Q50 -125 69 -91 L90 -55 Q103 -21 81 -6 L77 -6 78 -22 68 -5 Q-12 0 -71 -6 L-75 -18 -74 -6Z','bob')
   R()
-  S(cx,-1,0,1-.12*b,1)
+  if(options.polish){
+   path('M-80 -14Q-93 -37 -69 -64Q-90 -35 -80 -14M68 -6L74 -30 72 -6Z','#86333341')
+   path('M-60 -90Q-31 -140 7 -131Q-32 -137 -60 -90','#df826432')
+  }
+  S(cx,-1,0,1-(options.polish?.085:.12)*b,1)
   // Only the chin and lower lip travel with the jaw. Keep the nose,
   // bridge and lenses on the skull through a sustained vowel.
   const jaw=p.jaw||0
@@ -382,10 +401,12 @@ const ensemble=(()=>{
    if(b>.38)line('M-28 -61L'+(nx+12)+' -34','#ffe2b7',.76)
   }
   O(33+6*b,-42,13.4,16,'skin',26)
-  for(let j=0;j<(dir===1?2:1);j++){
+  if(options.polish)path('M'+(33+6*b)+' -49q11 -4 6 10q2 -10 -6 -10','#c24e443b')
+  for(let j=0;j<(options.polish||dir===1?2:1);j++){
    const h=new Path2D()
-   h.ellipse(32+6*b+j*8,-25-j*3,3.8,7.3,(-8+2*sway)*rad,-1.1,3.86)
-   line(h,'#ffe9bd',2.45)
+   const lag=options.polish?clamp(sway*(1+.36*j)-p.angle*.23,-6,6):0
+   h.ellipse(32+6*b+j*8-lag*.24,-25-j*3,options.polish?3.22:3.8,7.3,(-8+2*sway+lag)*rad,-1.1,3.86)
+   line(h,'#ffe9bd',options.polish?2:2.45)
   }
   for(const d of [-1,1]){
    const w=d===-1?farWidth:30
@@ -460,6 +481,11 @@ const ensemble=(()=>{
   path('M24 72L59 68 55 102 26 109Z','#334d693b')
   line('M24 71L27 108 54 102 58 69M41 105L38 211','seam',3.05,'butt')
   O(31,63-2*lift,3.55,3.55,'bone');O(53,61-2*lift,3.55,3.55,'bone')
+  if(options.polish){
+   path('M22 37L43 34 31 39 29 43Z','#1b304683')
+   line('M22 6L37 29M25 54l31 -3M30 79l1 20M42 110l-2 23','#eace964f',1,'butt')
+   line('M30 76l22 -3','#23324a73',1.6)
+  }
   if(lift)path('M25 95L42 '+(95-lift*19)+' 29 103Z','#19344c62')
   S(0,0,0,-1,1)
   const welt='M-22 72'+pocketEdge(pocket)
@@ -469,6 +495,7 @@ const ensemble=(()=>{
  }
  function body(p){
   const e=p.role==='E'
+  options.polish?.perform(p)
   S(p.x,p.y,p.roll)
   if(options.bagInsert&&!e)path('M-74 225H76V262H-74Z','jean')
   path('M-74 238L-76 74 Q-74 20 -53 12L-14 -1 17 -1 53 12 Q76 19 75 84L78 234Z',e?'knit':'jean')
@@ -479,7 +506,14 @@ const ensemble=(()=>{
     line('M'+(40*Math.sin(a))+' '+(8+28*Math.cos(a))+'l'+(6*Math.sin(a))+' '+(11*Math.cos(a)),'shade',2.2,'butt')
    }
    for(const d of [-1,1])path('M'+(59*d)+' 63l'+(d*8)+' 54L'+(55*d)+' 156Z','shade')
-   if(p.bag)line('M-51 12C-22 8 -45 154 -68 249','bone',10)
+   if(options.polish){
+    line('M-38 15Q-7 61 39 15','#52132573',1.35)
+    path('M-58 70Q-48 103 -52 143L-49 90ZM45 89L56 61 51 84Z','#50132865')
+   }
+   if(p.bag&&options.polish){
+    const strap='M-53 14C-24 2 -45 156 '+(-68+p.drag*2)+' 249'
+    line(strap,'#735863',11);line(strap,'canvasBlack',9)
+   }else if(p.bag)line('M-51 12C-22 8 -45 154 -68 249','bone',10)
   }else{
    path('M-15 -3Q-3 6 18 2L10 195 -9 238Z','ink')
    for(const d of [-1,1])jacketSide(p,d)
@@ -617,7 +651,7 @@ const ensemble=(()=>{
      p.cuff=yaw
      // Retract the round cap behind the cuff as the wrist turns in.
      const inset=10*p.seat
-     line('M0 '+inset+'V10','skin',17)
+     if(!p.exchange)line('M0 '+inset+'V10','skin',17)
     }else line('M0 0V10','skin',17)
     R()
    }
@@ -627,7 +661,7 @@ const ensemble=(()=>{
   else forearm()
  }
  function sleeve(p,d,wr,bend,back=false){
-  if(options.rigid)return fittedSleeve(p,d,wr,back)
+  if(options.rigid&&p.role!=='V')return fittedSleeve(p,d,wr,back)
   const e=p.role==='E',v=p.role==='V',fab=e?'knit':v?'navy':'jean',under=e?'shade':v?'#111932':'#2b3d59'
   const w=v?35:24
   const angle=p.roll*rad
@@ -798,6 +832,24 @@ const ensemble=(()=>{
    // An undefined tip silently truncates the canvas path at the ring finger.
    if(options.contact&&!Number.isFinite(last))throw Error('Ogiltigt lillfinger '+p.role+' på ruta '+options.clock)
    const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
+   if(p.exchange){
+    // When the palm turns back on the cuff the usual heel winds inside
+    // out. Join the wrist to the metacarpals before drawing the pads.
+    const ball=(x,y,r)=>O(x,y,r,r,'skin')
+    const cx=-7*u,cy=-7*v
+    line('M'+cx+' '+cy+'Q-1 0 11 -1','skin',17)
+    ball(3,0,9)
+    path('M-3 -5Q0 -13 12 -16L18 -12 18 12 10 15Q0 14 -3 5Z','skin')
+    for(let j=3;j>=0;j--){
+     const release=p.spread,fan=release*[-13,-3,6,14][j]
+     const tip=[q,m,g,last][j]-10+release*(2-j)
+     S(10,-11.6+7.7*j,fan)
+     line('M-1 0Q8 -.6 '+(tip-5)+' 0l5 '+(.5+release),'skin',8.4)
+     if(j<3)line('M4 3.5Q11 3.1 '+tip+' '+(3.9+release),'#a3423a',1)
+     R()
+    }
+    R();return
+   }
    if(p.spread>0){
     // Keep four separate, jointed fingers through the catch. Their
     // pads arrive index first, with a delayed flex at the last joint.
@@ -841,6 +893,10 @@ const ensemble=(()=>{
   R()
  }
  function hold(p,d,o,dir,order='both'){
+  if(options.polish?.late&&!p.insert){
+   p.seat=1;p.littleFinger??=.28;p.pressure??=.23
+   p.spread=1-o[3]
+  }
   if(options.rigid)return grip(p,d,o,dir,order)
   const [x,y,a,k]=o,wr=wrist(o,dir)
   if(order!=='front'){
@@ -988,7 +1044,10 @@ const politicsI=[
   S(-b*5,-1,0,1+b*.14,1)
   path('M-46 -10L-46 -52Q-42 -86 -8 -88L-18 -81 1 -84 -17 -76 7 -80 -12 -70 4 -73 -19 -63 -13 -64 -24 -54 -27 -22L-39 -10Z','ink')
   R()
-  if(b<.6){
+  if(b<.6&&options.polish){
+   const k=1-ease(.26,.6,b)
+   S(48,0,0,k,1);path('M-27 -85Q1 -75 3 -46L3 -15 -6 -16 -8 -55Z','ink');O(0,-24,8,12,'skin');R()
+  }else if(b<.6){
    S(18*b,1,0,-1+b*.7,1)
    path('M-45 -8L-43 -54Q-36 -79 -12 -85L-26 -63 -22 -64 -32 -51 -33 -14Z','ink')
    R()
@@ -1009,10 +1068,15 @@ const politicsI=[
    R()
   }
   R()
-  lips(p,front-3,-8,1.34,1*b)
+  if(options.polish){
+   path('M'+(front+1)+' -33l'+(6+10*b)+' 12h-14Z','#aa423729')
+   line('M'+(front-4)+' -19l'+(7+5*b)+' 0','#9e343355',1)
+  }
+  lips(p,front-3,-8,options.polish?1.12:1.34,1*b)
   R()
  }
  function guard(p,point,step){
+  options.polish?.perform(p)
   const yaw=p.body,x=p.x,y=p.y
   S(x,y,p.roll)
   const width=1-.12*Math.abs(yaw)
@@ -1045,8 +1109,16 @@ const politicsI=[
    sleeve(p,-1,wr,1)
    S(...wr,-38-12*point,1.24)
    path('M-8 -16L7 -22Q24 -22 29 -15L33 13Q26 26 6 22L-7 19Z','skin')
-   for(let j=0;j<4;j++)line('M20 '+(j*9-13)+'h'+(15-Math.abs(j-1)*3),'skin',12)
-   line('M9 -12Q25 -32 38 -30','skin',11)
+   if(options.polish){
+    path('M6 -13L12 -28 26 -41Q32 -46 35 -40Q36 -36 28 -28L25 -17Z','skin')
+    for(let j=3;j>=0;j--){
+     const y=j*9-13
+     line('M17 '+y+'q12 -1 '+(19-j*1.5)+' 2','skin',10.7)
+     if(j<3)line('M18 '+(y+4)+'l'+(18-j)+' 2','#a33933',1.15)
+    }
+    line('M11 -16l13 -2','#b65545',1.3)
+   }else for(let j=0;j<4;j++)line('M20 '+(j*9-13)+'h'+(15-Math.abs(j-1)*3),'skin',12)
+   if(!options.polish)line('M9 -12Q25 -32 38 -30','skin',11)
    R()
   }
  }
@@ -1078,6 +1150,27 @@ const politicsI=[
     const turn=beat(f,4290+5*i,4304+5*i,4328,4341)
     move(c,i?537:145,362,(i?-1:1)*turn*4)
     c.translate(0,-5);c.scale(1,1.045)
+    if(options.polish){
+     // Emma left the tote on the floor. No strap on the reverse angle.
+     c.clip(backs[i])
+     path('M0 0H640V360H0Z',i?'jean':'knit')
+     if(i)path('M400 0H620V160L455 188 420 150Z','gold')
+     if(i){
+      path('M488 167L530 170 539 212 501 248 479 221Z','skin')
+      path('M463 107L497 88 521 164 494 220 475 212Z','skin')
+      O(520,125,55,65,'gold')
+      O(519,39,32,31,'gold')
+      path('M519 68Q465 57 446 106Q469 72 516 73Q568 62 589 115Q581 66 532 62Z','gold')
+      line('M507 66L534 64','#8f5731',2)
+      line('M430 315Q481 252 594 272M440 327Q491 263 604 282','seam',4)
+      line('M497 227L534 210 590 239','seam',4)
+     }else{
+      path('M20 253V60H245V252L221 251 217 239 212 254Z','bob')
+      for(let j=0;j<10;j++)line('M'+(95+j*10)+' 253l-6 14','shade',2)
+      path('M66 281L83 355 78 290Z','shade')
+     }
+     R();continue
+    }
     c.clip(backs[i]);c.drawImage(frames[32],0,0)
     if(i){O(522,39,30,30,'gold');O(514,124,52,60,'gold')
      path('M519 68Q465 57 446 106Q469 72 516 73Q568 62 589 115Q581 66 532 62Z','gold')
@@ -1125,6 +1218,11 @@ const politicsI=[
 
   const aKnock=f>=1855&&f<1923||f>=2123&&f<2196
   const bKnock=f>=2309&&f<2371
+  if(options.polish){
+   p.bag=false
+   options.polish.door(t,p,r,{options,ctx:()=>c,layer,body,back,drink,sleeve,gesture,hand,S,R,path,line,O,track,K,beat})
+   return
+  }
   layer("I");if(!bKnock)back(r,1)
   body(r)
   drink(r,-1,[r.x-40,280+shout*44+lean*72,-3,1],1)
@@ -1244,7 +1342,10 @@ const politicsI=[
   gesture(p,1,[x,y,a,l])
  }
  function plastic(x,y,a){
+  const world=c.getTransform()
   S(x,y,a);const card=new Path2D()
+  if(options.polish&&options.contact)
+   options.contact.corner=world.inverse().multiply(c.getTransform()).transformPoint({x:32,y:-19})
   const flex=options.flex||0
   if(flex){
    card.moveTo(-32,-19);card.quadraticCurveTo(0,-19-20*flex,32,-19);card.lineTo(32,19)
@@ -1356,7 +1457,7 @@ const politicsI=[
   layer('bg')
   if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false,opt.heart)
   else wall(t.f)
-  act({layer,armPose,noseTip,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
+  act({options,layer,doorAction,armPose,noseTip,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}
   layer(null);R()
  }

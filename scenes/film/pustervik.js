@@ -302,14 +302,16 @@ const pustervik=(()=>{
   pen('M7 -11H'+(dist-4),'#dca58540',1.2)
   R()
  }
- function smokers(f,fx){
+ function smokers(f,fx,polish){
   const bend=ease(1,14,f)-ease(26,46,f),cup=ease(0,12,f)-ease(25,41,f)
   const spark=ease(10,13,f)-ease(21,24,f)
   const drag=ease(12,21,f)-ease(25,34,f)
   const breath=ease(23,32,f)-ease(47,59,f),drop=ease(14,32,f)
   const turn=ease(53,78,f)
   const skin='#eb7657',cheek='#b74439'
-  const lx=151+12*bend,ly=378+6*bend
+  const brace=polish?ease(0,4,f)-ease(4,10,f):0
+  const settle=polish?ease(29,35,f)-ease(35,45,f):0
+  const lx=151+12*bend-2*brace,ly=378+6*bend+1.6*settle
   if(fx){
    smoke(f,764,350,-1,25,48,143,64,.165)
    smoke(f,272,372,1,37,53,53,109,.08)
@@ -348,6 +350,10 @@ const pustervik=(()=>{
   S(tx,ty)
   box(-4,12,8,17,'#bc3b2b');box(-4,9,8,5,'#d7ad77')
   pen('M-8 22L5 18M-9 26L4 23M-8 30L3 28',skin,5)
+  if(polish){
+   pen('M-7 29q4 6 10 2',skin,4.4)
+   pen('M-6 28l7 -1',cheek,.85)
+  }
   const strike=ease(7,11,f)-ease(21,27,f)
   oval(-2,10,2.4,2,'#483042')
   pen('M-5 24L-8 15 -2 '+(7+5*strike),skin,5.6)
@@ -373,6 +379,10 @@ const pustervik=(()=>{
    const curl=ease(1+i,9+i,f)-ease(24+i,37+i,f)
    pen('M'+(5-i*4)+' -9l-1 '+(-2-[4,6,5][i]*curl),cheek,.95)
   }
+  if(polish){
+   pen('M-10 0Q-16 -5 -12 -9L-8 -12',skin,6)
+   pen('M-11 -3l3 -4',cheek,.85)
+  }
   pen('M-15 0L6 10','#98533e',8)
   R()
   if(spark>0){S();c.globalAlpha=spark;glow(tx,ty+3,28,21,'#ff912b82');R()}
@@ -391,13 +401,13 @@ const pustervik=(()=>{
   oval(-8,-28,20,20,hair);oval(5,-16,7,9,skin)
   pen('M3 -12q-6 14 2 14q6 -1 2 -12','#f9b35f',1.9)
   pen('M17 -28L41 -27',ink,2.6)
-  if(f<28||f>31)oval(35-5*turn,-25,2.2,3.6,ink)
+  if(f<28||f>31)oval(35-5*(polish?ease(47,52,f):turn),-25,2.2,3.6,ink)
   if(breath>.42)oval(41,-9,3,2.7,ink)
   else pen('M35 -8h7',ink,2.2)
   R()
   shape('M-34 2L19 7 22 17 -16 28 -39 13Z','#bd7337')
   pen('M-29 12L19 12','#753338',2)
-  const x=57-2*drop+13*Math.sin(drop*pi),y=-12+59*drop
+  const x=57-2*drop+13*Math.sin(drop*pi),y=-12+59*drop+3*settle
   sleeve(-30,38,x-12,y+17,62,69,'#89394a',27)
   S(x,y,-.55*drop+.075*Math.sin(pi*ease(21,37,f)))
   pen('M-23 13L-4 23','#562336',7)
@@ -428,8 +438,8 @@ const pustervik=(()=>{
    glow(110+f*10,497-f*.59,216,34,'#ffc77f41')
   }
   entrance(f,on)
-  if(on('smokers'))smokers(f,false)
-  if(on('smoke'))smokers(f,true)
+  if(on('smokers'))smokers(f,false,options.polish)
+  if(on('smoke'))smokers(f,true,options.polish)
   if(on('paper')){
    S();c.globalCompositeOperation='source-atop';c.drawImage(paper,0,0,960,540);R()
   }
