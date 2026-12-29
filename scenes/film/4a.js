@@ -97,6 +97,11 @@ window.revision=(()=>{
   // A continuation can play the same two-shot with the same prop layers.
   const next=continuation?.(t,r,a,b)
   pass('I');back(b,-1);body(b)
+  if(next?.phone){
+   next.phone.back()
+   pass('prop');next.phone.draw()
+   pass('I');next.phone.front()
+  }
   pass('E');if(f>=451)back(a,1);body(a)
   const [bx,by,rot]=track(f,[[0,190,331,-5],[41,191,329,-3],[66,190,317,-4],[81,207,288,5],[109,213,284,2],[125,218,263,-2],[132,218,266,-1],[145,220,264,1],[155,211,290,5],[197,200,301,3],[222,198,302,1],[257,194,303,1],[302,199,292,2],[327,205,296,1],[348,211,284,0],[359,205,303,1],[374,173,354,-7],[403,166,382,-11],[475,161,386,-9]])
   // Both ends stay in the local coordinates of the bag. The inner

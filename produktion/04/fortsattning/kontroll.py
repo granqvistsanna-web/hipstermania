@@ -23,8 +23,14 @@ subs = extract('-map','0:s:0','-f','srt').decode().strip()
 assert subs == (here/'Toalettkon.srt').read_text().strip()
 pcm = read(here/'mix.wav')
 original = read(cut/'mix.wav')
-start = sample(data['sourceStart'])
-assert np.array_equal(pcm[sample(12):], original[start+sample(12):start+len(pcm)])
+# Unchanged sections still come from the original short mix.
+for k,r,size in [(492,570,192),(777,926,data['total']-(926-data['sourceStart']))]:
+    start=sample(r-data['sourceStart'])
+    delta = pcm[start:start+sample(size)].astype(int)-original[sample(k):sample(k)+sample(size)]
+    # The 111 ms reflection of the preceding quote extends into the
+    # first 6 ms of the room tone before 'På eventet'.
+    echo = max(0,len(read(here/'roster/07.wav'))+round(.111*rate)-sample(570-483)) if k==492 else 0
+    assert np.all(np.abs(delta[:echo])<=1) and not delta[echo:].any()
 decoded = np.frombuffer(extract('-map','0:a:0','-ar',str(rate),'-f','f32le'),'<f4')
 for first,end in [(0,13)]+[(a,b) for a,b,_ in data['subs']]:
     s = slice(sample(first),sample(end))

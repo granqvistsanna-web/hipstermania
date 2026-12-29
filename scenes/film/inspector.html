@@ -84,7 +84,7 @@ function paint(frame){
  $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
  $('time').textContent=preRoll?(f<0?'Intro '+(f+96):'Ruta '+f)+' · '+stamp(f<0?f+96:f):stamp(f)
  if(movie.passes){
-  const k=movie.sourceStart+f
+  const k=Math.round(window.revision.sourceFrame(f))
   $('time').textContent=(k<380?'4A · '+(k+134):'K'+k)+' · '+stamp(f)
  }
  $('seek').value=f

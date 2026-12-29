@@ -500,17 +500,239 @@ window.revision=(()=>{
   if(k>=1046)b.free=findPocket(k,r,b)
   return {left:track(k,countGrip),right:sipLid(k,r,b)}
  }
- function display(f,options){
-  const k=movie.sourceStart+f
-  const camera=k>=475&&k<634?[1.445,230,103]:k>=904?[1.12,291,188]:
-   k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  opening.display(film(k),{...options,camera,ingridProfile:true},k<459?vems:k<684?event:k<777?quote:k<909?longPost:oneLike)
+ // 4B-06. Stay on the short-cut clock at the missing line. The audience
+ // sees the decision to get the phone before hearing the new question.
+ const changing=[...counting.slice(-3),...bodyKeys([
+  [1074,6,2.4,1.7,.1,.72,.76,1.21,0],[1081,5,2.8,1.4,1.8,.66,.76,1.26,1],
+  [1085,5,2.8,1.4,1.8,.66,.76,1.24,1],[1088,5,2.2,1.4,1.2,.67,.95,.1,-3],
+  [1093,8,-.4,2.4,-3.3,.77,.94,.13,-4],[1099,9,1,2.8,-1.7,.79,.92,.16,-2],
+  [1106,8,1.4,2.5,-1.2,.76,.93,.14,-1],[1112,8,1.2,2.5,-1.4,.76,.93,.14,-1],
+  [1116,10,-.3,3.3,-4.1,.81,.94,.11,-5],[1121,11,1,3.6,-2.7,.82,.95,.13,-3],
+  [1128,11,1.2,3.6,-2.4,.82,.94,.16,-3],[1135,9,.4,2.9,-3.3,.78,.92,.15,-4],
+  [1140,9,.8,2.9,-3.1,.78,.92,.16,-4],[1148,12,-.9,3.7,-5.7,.83,.94,.08,-6],
+  [1156,12,.2,3.8,-4.7,.84,.95,.1,-5],[1167,12,.2,3.8,-4.7,.84,.95,.1,-5],
+  [1176,11,.8,3.6,-4.1,.82,.94,.13,-4],[1184,8,-.4,2.5,-2.1,.76,.93,.11,-2],
+  [1190,8,.5,2.4,-1.6,.76,.93,.14,-2],[1206,8,.5,2.4,-1.6,.76,.93,.14,-2],
+  [1214,8,.4,2.4,-1.9,.76,.92,.15,-2],[1222,10,1.6,3,-.6,.79,.92,.15,1],
+  [1228,10,1.8,3,-.3,.79,.92,.16,1],[1232,10,.6,3,-1.4,.8,.93,.12,-1]
+ ])]
+ const mimic=[...stalling.slice(-3),...bodyKeys([
+  [1074,-9,6.6,.4,-7.7,-.45,-.4,1.68,0],[1078,-9,7,.4,-8,-.46,-.4,1.65,0],
+  [1084,-8,4,1,-6,-.46,-.51,1.55,0],[1091,-5,1.4,1.9,-3.4,-.48,-.62,1.36,-1],
+  [1097,-5,1.8,1.8,-3.9,-.49,-.63,1.36,-1],[1106,-6,2.4,1.5,-4.8,-.5,-.6,1.37,0],
+  [1113,-6,2.5,1.5,-4.9,-.5,-.6,1.38,0],[1116,-6,2.4,1.5,-4.8,-.51,-.94,.18,-2],
+  [1121,-7,2,1,-3.2,-.54,-.94,.21,-2],[1129,-10,1,.1,.5,-.66,-.91,.25,-3],
+  [1136,-11,1.4,-.2,.1,-.69,-.91,.27,-2],[1147,-11,1.4,-.2,.1,-.69,-.91,.27,-2],
+  [1154,-12,1.8,-.5,-.5,-.71,-.92,.26,-1],[1160,-12,1.9,-.5,-.5,-.71,-.92,.26,-1],
+  [1166,-12,.2,-.6,1,-.72,-.92,.25,-2],[1171,-13,1.6,-1,-.3,-.74,-.91,.26,-1],
+  [1175,-13,1.6,-1,-.3,-.74,-.91,.26,-1],[1181,-10,-1.8,.4,4.2,-.64,-.84,.39,1],
+  [1188,-9,-1.1,.8,3.7,-.62,-.86,.39,1],[1207,-9,-1.1,.8,3.7,-.62,-.86,.39,1],
+  [1215,-9,-1,.8,3.6,-.62,-.86,.39,1],[1220,-11,.2,.1,1.9,-.68,-.93,.26,0],
+  [1226,-14,2,-1.2,-.7,-.75,-.93,.23,-2],[1232,-14,1.7,-1.2,-.4,-.75,-.93,.24,-2]
+ ])]
+ const folkpartiet=[
+  [1090,0,6,0,0],[1092,2.7,6,0,0],[1094,5.2,5.8,0,.2],[1096,2.2,7,.45,0],
+  [1097,3.7,8.5,.57,.2],[1099,1.8,7.3,.42,0],[1101,4,5.2,0,0],[1102,1.55,7,.83,0],
+  [1104,3.8,5.7,.08,.2],[1106,4.2,9,.74,.1],[1108,1.7,8,.98,0],[1110,2.6,8.2,.62,0],
+  [1112,1.8,7.5,.68,0],[1114,5.3,8.6,.08,.69],[1115,1.69,7.7,.9,0],[1117,3.7,5.7,0,0],
+  [1119,4.85,8.5,.05,.6],[1121,2.4,7.8,.6,0],[1123,4.5,5.7,0,.2],
+  [1125,1.64,8,.93,0],[1126,1.8,8,.79,0],[1128,4.2,8.3,.12,.58],[1130,0,6,0,0],
+  [1132,3.7,5.6,0,0],[1134,1.6,7.6,.84,0],[1136,5,5.5,0,.2],[1138,2.6,7.1,.4,.32],
+  [1139,0,6,0,0],[1141,0,6,0,0],[1143,4.6,8,0,.6],[1145,2,7.9,.68,0],
+  [1147,3.5,9.7,.96,0],[1149,3.9,9.6,.92,0],[1152,4,9,.66,.13],[1154,2.3,8,.59,0],
+  [1156,1.7,7,.77,0],[1158,0,6,0,0]]
+ // The first vowel is audible well before the character time for "Han".
+ // Close both lips for "på" and leave the silence after "skolan" intact.
+ const investments=[
+  [1165,0,6,0,0],[1167,3.5,8,.09,.43],[1169,4.8,8.3,.05,.7],[1172,3,7.8,.46,.2],
+  [1174,1.7,7,.48,0],[1176,0,6,0,0],[1178,1.65,7.8,.5,0],[1181,3.2,9.3,.9,0],
+  [1184,3.7,9.7,.95,0],[1187,2.4,8.3,.32,.49],[1190,4.8,8.6,.12,.65],[1193,2.8,7.5,.26,.23],
+  [1195,1.6,8.6,.97,0],[1198,4.5,8.3,.07,.63],[1200,2.1,7.8,.59,0],[1202,1.7,8.1,.94,0],
+  [1204,2.2,7.7,.58,0],[1206,3.3,9,.8,0],[1207,2.6,7.7,.57,0],[1209,4.2,8,.04,.5],
+  [1211,0,6,0,0],[1212,0,6,0,0],[1214,4.1,5.7,0,.18],[1216,1.6,8.2,.96,0],
+  [1218,2.15,7,.42,0],[1220,4.65,5.5,.04,.15],[1222,2.55,7,.23,.41],
+  [1224,4.25,8.3,.13,.61],[1226,3.1,8,.34,.3],[1228,1.78,7.4,.69,0],[1231,0,6,0,0]]
+ const askGrip=[...countGrip.slice(-2),[1083,205,253,-2.7],[1096,209,249,-1.8],
+  [1108,208,250,-2],[1118,211,247,-1.4],[1133,210,248,-1.7],[1150,213,246,-.9],
+  [1169,213,247,-1.1],[1187,208,250,-2.1],[1210,208,250,-2.1],[1228,210,251,-2.2],[1232,210,250,-2.1]]
+ const listeningGrip=[...drinkGrip.slice(-2),[1077,456,253,3],[1092,461,248,3.6],
+  [1104,460,250,3.3],[1117,460,250,3.3],[1132,454,252,2.8],[1160,454,252,2.8],
+  [1172,453,252,2.6],[1184,457,249,3],[1214,457,249,3],[1228,452,252,2.5],[1232,452,252,2.5]]
+ // Position of the case in the jacket frame. Lift before turning it
+ // out to read. The lining catches, follows the case and springs back.
+ const handset=[
+  [1067,-43,104,6],[1072,-43,102,6],[1076,-43,99,6],
+  [1080,-43,88,5.6],[1085,-44,61,5],[1090,-46,36,3],
+  [1094,-51,28,5],[1099,-58,30,10],[1105,-61,34,14],
+  [1110,-61,34,14],[1115,-61,35,13],[1124,-59,39,9],
+  [1130,-58,40,8],[1152,-58,40,8],[1166,-58,42,7],
+  [1173,-58,42,7],[1185,-56,44,6],[1212,-56,44,6],
+  [1226,-57,46,8],[1232,-57,46,8]]
+ function mobile(k,r,b){
+  const {S,R,track,beat,mix,ctx,path,line,O}=r
+  const [x,y,a]=track(k,handset)
+  const [dx,dy,bend]=track(k,[[1067,-15,2,-56],[1071,-19,1,-50],
+   [1076,-25,-1,-39],[1081,-26,0,-36],[1087,-26,2,-36],
+   [1092,-27,6,-44],[1098,-25,17,-52],[1104,-23,23,-54]])
+  const pull=beat(k,1073,1084,1087,1094),part=beat(k,1067,1074,1085,1096)
+  const tuck=ease(1070,1078,k),seat=ease(1087,1104,k)
+  b.pocket={pull,part}
+  const angle=b.roll+a,rad=Math.PI/180
+  const at=new DOMMatrix().translate(b.x,b.y).rotate(b.roll).translate(x,y).rotate(a)
+  const target=at.transformPoint({x:dx,y:dy})
+  const blend=ease(1067,1072,k)
+  const wrist=[mix(b.x-61,target.x,blend),mix(b.y+103,target.y,blend)]
+  let axis
+  const handAngle=mix(-49,angle+bend,blend)
+  function palm(back){
+   const tilt=(axis+90)*rad
+   S(wrist[0]-6*Math.cos(tilt),wrist[1]-6*Math.sin(tilt),handAngle)
+   const theta=(axis-handAngle)*rad
+   const root=w=>[w*Math.cos(theta),w*Math.sin(theta)].join(' ')
+   if(back){
+    // Thumb slides around the far side of the glass, ahead of the index.
+    const tip=28+9*tuck-4*seat
+    const pad=-21+11*tuck-3*seat
+    if(r.contact)r.contact.thumb=ctx().getTransform().transformPoint({x:tip,y:pad})
+    line('M7 -4Q12 -14 '+tip+' '+pad,'skin',8.4)
+    line('M16 -10Q20 -12 23 -13','#ac463b',1)
+   }else{
+    path('M'+root(9)+'Q9 -11 17 -13L26 -10 26 10Q18 14 12 12L'+root(-9)+'Z','skin')
+    for(let j=3;j>=0;j--){
+     const close=ease(1070+j,1078+j,k)
+     const grip=ease(1086+j,1099+j,k)
+     const length=[22,18,14,10][j]-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip
+     const fan=mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
+     const curl=[0,1.8,2,1.6][j]+1.6*close
+     S([19,21,20,18][j],-9.5+6.6*j,fan)
+     if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
+     line('M-3 0L'+length*.58+' 0 '+length+' '+curl,'skin',j===3?6.6:7.3)
+     if(j<3)line('M-1 3.2L'+length*.58+' 3.3 '+length*.9+' '+(3.2+.65*curl),'#b54f40',.71+.28*close)
+     R()
+    }
+   }
+   R()
+  }
+  b.free={wrist,lift:1,depth:88+5*seat,elbowOut:.58-.08*ease(1075,1094,k),overJacket:true,
+   draw(len,orientation){axis=orientation}}
+  return {
+   back(){palm(true)},
+   draw(){
+    S(b.x,b.y,b.roll)
+    // The mask uses the very same curve as the denim welt.
+    const seam=ensemble.pocketEdge(b.pocket)
+    if(k<1093)ctx().clip(new Path2D('M-180 -200H150V72L-22 72'+seam+'H-180Z'))
+    S(x,y,a)
+    if(r.contact)r.contact.phone=ctx().getTransform()
+    const casing=new Path2D()
+    casing.roundRect(-17,-31,34,62,4.6)
+    path(casing,'ink');line(casing,'#b59d89',1.6)
+    line('M-16 -23V24','#765754',1)
+    O(-10,-24,3,3,'#635461');O(-10,-24,1.6,1.6,'ink')
+    O(-10.6,-24.6,.6,.6,'#e1c4a4')
+    O(0,-2,5.8,5.8,'#edc77a');line('M-3 -3l3 3 4 -5','ink',1.45)
+    R();R()
+   },
+   front(){palm(false)}
+  }
  }
- const clips=[...movie.passes,['Du',12,28],['Varför gillade du hans svar?',28,68],['Vems?',68,91]]
+ function politics(t,r,a,b){
+  const k=t.f-134,{track,pose,beat}=r
+  Object.assign(a,pose(t,'E',changing,[],218,193),{bag:false,mouth:track(k,folkpartiet)})
+  Object.assign(b,pose(t,'I',mimic,[],458,174),{mouth:track(k,investments)})
+  const reach=beat(k,1069,1089,1097,1123),focus=beat(k,1104,1116,1121,1132)
+  const imitation=beat(k,1174,1182,1216,1228),smirk=beat(k,1208,1225,1228,1237)
+  const ask=beat(k,1136,1147,1151,1165)
+  a.blink=beat(k,1085,1087,1088,1091)+beat(k,1174,1176,1177,1180)
+  a.smile=1.2*(1-ease(1084,1092,k))+2.7*beat(k,1154,1162,1171,1183)+4*smirk
+  a.lipTilt=-5*smirk
+  a.squint=.16*ask+.19*smirk
+  a.nod+=.15*a.mouth[0]
+  b.blink=beat(k,1080,1082,1083,1086)+beat(k,1157,1159,1160,1164)
+  b.smile=-1.3*beat(k,1074,1086,1106,1119)+.9*beat(k,1133,1145,1153,1166)
+  b.squint=.14*focus+.21*imitation
+  b.dry=.48+.51*imitation
+  b.lipTilt=-3*imitation
+  b.nod+=b.mouth[0]*(.14-.11*imitation)
+  a.shoulders={'-1':[ask,-1.7*ask],1:[focus,-1.6*focus]}
+  b.shoulders={1:[reach,2-2*ease(1073,1097,k)-imitation],'-1':[-3-4*reach,-4-4*reach+3*ease(1100,1130,k)-imitation]}
+  a.seat=b.seat=1
+  a.pressure=.22+.4*ask+.25*focus
+  a.littleFinger=.38*beat(k,1111,1118,1122,1134)
+  b.pressure=.15+.41*reach+.28*imitation
+  b.littleFinger=.34*beat(k,1077,1086,1096,1102)
+  return {left:track(k,askGrip),right:track(k,listeningGrip),phone:mobile(k,r,b)}
+ }
+ // Map the revised recordings onto the original choreography. Subtitles,
+ // sound and the additional facial poses below use the new clock R.
+ function remap(n,from){
+  const to=1-from,rows=movie.retime
+  if(n<rows[0][from])return n
+  for(let i=1;i<rows.length;i++){
+   const a=rows[i-1],b=rows[i]
+   if(n<b[from])return a[to]+(n-a[from])*(b[to]-a[to])/(b[from]-a[from])
+  }
+  return n+rows.at(-1)[to]-rows.at(-1)[from]
+ }
+ const sourceFrame=f=>remap(f+movie.sourceStart,0)
+ const local=k=>Math.round(remap(k,1))-movie.sourceStart
+ // Hand-selected shapes at the audible vowels and closures of each take.
+ const visemes={
+  a:[5.3,8.5,.05,.69],A:[6.1,9,.12,.8],i:[3.35,9.3,.91,0],e:[4,8.5,.62,.19],
+  o:[4.7,5.5,.04,.16],u:[3.9,5.1,0,0],s:[1.65,8.2,.96,0],t:[2,7.4,.51,0],
+  l:[2.6,7.6,.27,.54],m:[0,6,0,0],n:[2.4,7.5,.4,.11]}
+ const keys=words=>words.split(' ').map(item=>[+item.slice(0,-1),...visemes[item.at(-1)]])
+ const pickup=[
+  [380,keys('0m 2a 4s 6o 8m 10s 11a 13t 14u 16t 18s 21A 24n 26e 28n 30a 32t 34n 35i 37l 39a 41t 43a 45n 47s 49s 51a 53t 55m 57o 59m 60i 61n 63o 64m 65m 66e 68t 70A 73a 76n 79m')],
+  [464,keys('0m 3s 4a 6t 8o 10o 12n 14m')],
+  [483,keys('0m 2e 4n 6m 8A 10i 12a 14s 16m 19n 21i 23l 25e 27n 29s 32t 35e 38s 41m 48m 50t 52n 55o 58t 60i 61t 62a 63t 65u 67t 69e 71n 73e 75s 77s 79o 81o 84m')],
+  [762,keys('0m 2e 4n 6a 8t 10i 12a 14e 16n 17e 19u 20m 21a 23a 25i 27n 29o 31n 33i 35s 37t 40m 52m 54t 56e 58s 59a 60s 62o 63t 65o 67n 69s 71t 73i 75t 77s 79n 81i 83s 85e 88t 91m')],
+  [860,keys('0i 2n 4o 6n 9i 12i 14t 17s 20u 22n 24t 26a 28n 30i 32n 33t 35e 37m 38m 40o 42s 45e 47i 49s 50m 51m 53u 55t 57t 59m')]]
+ function revisedAct(frame,action){
+  return (t,r,a,b)=>{
+   const props=action(t,r,a,b)
+   const {track,beat}=r
+   const [start,shapes]=pickup.findLast(([n])=>frame>=n)
+   const voice=start===464||start===762?b:a
+   a.mouth=b.mouth=[0,6,0,0]
+   voice.mouth=track(frame-start,shapes)
+   if(start===380){
+    a.brow-=3*beat(frame,394,402,405,416)
+    a.squint=.16*beat(frame,431,441,451,460)
+   }
+   if(start===483){
+    a.dry=beat(frame,522,532,561,570)
+    b.blink=beat(frame,518,520,521,524)
+   }
+   if(start===762){
+    b.blink=beat(frame,803,805,806,810)
+    b.lipTilt=-5*beat(frame,784,793,801,809)
+    a.blink=beat(frame,816,818,819,822)
+    a.squint=.23*beat(frame,803,817,851,861)
+    b.angle+=2.6*beat(frame,820,830,836,852)
+   }
+   if(start===860)a.dry=.94
+   return props
+  }
+ }
+ function display(f,options){
+  if(movie.lead&&f<movie.lead){
+   opening.display(f,{...options,ingridProfile:f>=451},f>=492?vems:undefined)
+   return
+  }
+  const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
+  const camera=k>=475&&k<634?[1.445,230,103]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
+   k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:politics
+  if((frame>=380&&frame<570)||(frame>=762&&frame<926))action=revisedAct(frame,action)
+  opening.display(film(k),{...options,camera,ingridProfile:true},action)
+ }
+ const clips=[...movie.passes,['Asså, var du tvungen?',12,96],['Vadå?',96,115],['När Majas kille skrev',115,202]]
  for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684],
-   ['Ditt också',684,714],['Pausen före citatet',708,744],['Tråkigt att du känner så',734,777],
+   ['Bara ironiskt',684,714],['Ironi funkar inte på Facebook',714,777],
    ['Båda dina',777,812],['Sidoblicken',804,844],['Emmas reaktion',829,869],['Intersektionell analys',867,909],
-   ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',987,1032],['Jag kan ta bort den',1032,1068]])
-  clips.push([name,first-movie.sourceStart,end-movie.sourceStart])
- return {display,beats:[0,475-movie.sourceStart,634-movie.sourceStart,714-movie.sourceStart,796-movie.sourceStart,904-movie.sourceStart].map(f=>({f})),clips}
+   ['Åttiosex likes',909,963],['Han hade en',963,991],['Klunken',987,1032],['Jag kan ta bort den',1032,1068],
+   ['Fickan och mobilgreppet',1066,1110],['Folkpartiet',1091,1163],['Satsningar på skolan',1163,1233]])
+  clips.push([name,local(first),local(end)])
+ return {display,sourceFrame,beats:[368,475,634,714,796,904,1163].map(k=>({f:local(k)})),clips}
 })()

@@ -15,9 +15,11 @@ const target=path.resolve(__dirname,'../../produktion/04')
   const plate=process.argv.includes("--loop")
   const version=process.argv.includes('--4b')?'fortsattning':process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
   const second=!!version
-  const intro=version==='4a'&&process.argv.includes('--intro')&&!plate
+  // helhet.py supplies a temporary combined clock, PCM track and subtitles.
+  const combined=version==='fortsattning'&&process.argv.includes('--helhet')
+  const intro=combined||version==='4a'&&process.argv.includes('--intro')&&!plate
   const offset=intro?96:0
-  const folder=path.join(target,version,process.argv.includes('--short')?'kort':'')
+  const folder=combined?path.resolve(process.argv[process.argv.indexOf('--helhet')+1]):path.join(target,version,process.argv.includes('--short')?'kort':'')
   if(second){
    await p.evaluate(()=>window.ready)
    await p.evaluate(data=>Object.assign(movie,data),JSON.parse(fs.readFileSync(folder+'/tider.json')))
@@ -35,7 +37,7 @@ const target=path.resolve(__dirname,'../../produktion/04')
    })
   const dest=plate?path.join(target,'Konsert-loop.mp4'):version==='fortsattning'?path.join(folder,await p.evaluate(()=>movie.exportName)):second?path.join(folder,intro?'Burkarna-Pustervik.mp4':version==='4a'?'Burkarna.mp4':'Toalettkon-'+version+'.mp4'):process.argv[2]||path.join(target,'Toalettkon-2D.mp4')
   // Each performance starts on a keyframe for independent, lossless cuts.
-  const markers=version==='fortsattning'?await p.evaluate(()=>'expr:'+movie.passes.slice(1).map(row=>'eq(n,'+row[1]+')').join('+')):''
+  const markers=version==='fortsattning'?await p.evaluate(()=>'expr:'+movie.passes.slice(movie.lead?0:1).map(row=>'eq(n,'+(row[1]+(movie.lead?movie.lead+96:0))+')').join('+')):''
   const tmp=dest+'.tmp.mp4'
   const child=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','pipe:0',
    ...(plate?['-an']:['-i',intro?'mix-pustervik.wav':second?'mix.wav':'storyboard/mix.wav','-i',intro?'Pustervik.srt':second?'Toalettkon.srt':'storyboard/Toalettkon.srt','-map','0:v','-map','1:a','-map','2:s']),'-c:v','libx264','-preset','fast',...(markers?['-force_key_frames',markers]:[]),

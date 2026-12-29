@@ -1,8 +1,26 @@
 # Toalettkön · Fortsättningen
 
-[Han hade en](4B-05.mp4) · [Från skålen till slutet av 4B-05](Toalettkon-4B-05.mp4) · [Riggstudio](Riggstudio.html) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[Från Pustervik till slutet av 4B-06](Pustervik-Toalettkon-4B-06.mp4) · [Mobilen och Folkpartiet](4B-06.mp4) · [Från skålen](Toalettkon-4B-06.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
-[Det jättelånga](4B-04.mp4) · [Tidigare sekvens till 4B-04](Toalettkon-4B-04.mp4) · [Tråkigt att du känner så](4B-03.mp4) · [Tidigare sekvens till 4B-03](Toalettkon-4B-03.mp4) · [På eventet](4B-02.mp4) · [Tidigare sekvens till 4B-02](Toalettkon-4B-02.mp4) · [Tidigare prov av Vems?](Toalettkon-4B.mp4)
+## 4B-06 · Mobilen och Folkpartiet · K1068–1232
+
+[Visningsprov](4B-06.mp4) med 165 rutor. Ingrids tumme går bakom mobilen. Tyget följer med och släpper när skalet går fritt. Emma byter ämne medan Ingrid fortfarande flyttar greppet. Ingrid tittar upp före huvudvridningen. Vid K1163 går vi tätare inför imitationen. Emma börjar le först på ”skolan”.
+
+K1232 är delprovruta 164, sekvensruta 1013 och ruta 1611 med Pustervik. Båda har stängt munnen och möter blicken. Mobilen är uppe i Ingrids hand till vänster i bild, med kameran mot oss och skärmen mot henne. Mobilens mitt ligger lokalt på [−57, 46, 8°]. Utgå från handset, mobile, changing, mimic, askGrip och listeningGrip i tvåbilden [1.32, 392, 151]. De öppna SLOTS-burkarna är kvar i de yttre händerna med locken på [210, 250, −2.1°] och [452, 252, 2.5°]. Emmas fria hand vilar, glasögonen är raka, kassen sitter kvar och mudden är torr. Nästa källruta är K1233.
+
+Granskad i normalfart, halvfart och bild för bild. Riggprovet följde alla fem fingertopparna från K1076 genom K1232 och kontrollerade att greppet ligger stilla efter K1104. De avkodade bilderna är identiska i alla tre exporterna där klippen överlappar. Inga kända kontakt- eller synkfel i provet.
+
+## Reviderad dialog och bild
+
+I [den sammanhängande filmen](Pustervik-Toalettkon-4B-06.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. Den uppdaterade näsprofilen gäller från skålbilden i 4A. Äldre exporter är orörda.
+
+Fem nya tagningar med Emma 1 och Ingrid 1 från ElevenLabs ligger i roster/05–09 med teckentider. Den nya öppningen i 4B börjar med ”Asså, var du tvungen att gilla hans svar på min kommentar?” och ”Vadå?”. Ingrid förklarar ironin. Emma svarar ”Ironi funkar inte på Facebook.” [Manuset](manus.txt) bygger på kortversionen. En senare vaktreplik om Mariestads återstår utanför det här avsnittet.
+
+K följer animationsplanen. R är den nya dialogens bildklocka. dialog.py och tider.json anger växlingen mellan dem. Från K777 är R = K + 149. Sekvensrutan i 4B är R − 368. Filmrutan med Pustervik är R + 230. Detaljer om repliker, tider och burkar i loggen nedan gäller de äldre proverna.
+
+## Tidigare versioner
+
+[Han hade en](4B-05.mp4) · [Tidigare sekvens till 4B-05](Toalettkon-4B-05.mp4) · [Det jättelånga](4B-04.mp4) · [Tidigare sekvens till 4B-04](Toalettkon-4B-04.mp4) · [Tråkigt att du känner så](4B-03.mp4) · [Tidigare sekvens till 4B-03](Toalettkon-4B-03.mp4) · [På eventet](4B-02.mp4) · [Tidigare sekvens till 4B-02](Toalettkon-4B-02.mp4) · [Tidigare prov av Vems?](Toalettkon-4B.mp4)
 
 ## 4B-01 · Vems? · K380–458
 
@@ -38,7 +56,7 @@ K1067 är delprovruta 158, sekvensruta 699 och filmruta 1201 utan intro. Båda h
 
 ## Skarven
 
-Provrutorna 0–11 är 4A-rutorna 502–513 utan sluttoning, med fortsatt leende, Ingrids blick mot locket och ny handledsteckning. Provruta 12 är K380. För slutklippningen ska dessa tolv rutor ersätta motsvarande slut i 4A. Vid rendering från lager kan greppet fasas in redan under returen från skålen från 4A-ruta 492. Lägg inte till tolv extra rutor. Sista halva sekunden av 4A-mixen övergår till korridorljud. Från K380 är ljudet hämtat direkt ur kortversionens mix. Nästa pass läggs till före AAC-kodning för obruten rumston.
+Provrutorna 0–11 är 4A-rutorna 502–513 utan sluttoning, med fortsatt leende, Ingrids blick mot locket och ny handledsteckning. Provruta 12 är K380. För slutklippningen ska dessa tolv rutor ersätta motsvarande slut i 4A. Vid rendering från lager kan greppet fasas in redan under returen från skålen från 4A-ruta 492. Lägg inte till tolv extra rutor. Sista halva sekunden av 4A-mixen övergår till korridorljud. Efter skarven växlar dialog.py mellan de nya tagningarna och kortversionens mix. Nästa pass läggs till före AAC-kodning för obruten rumston.
 
 ## Bygg om
 
@@ -46,11 +64,11 @@ Kör från projektroten med Python 3, NumPy, FFmpeg, ffprobe, Node och Playwrigh
 
 ```sh
 python3 produktion/04/fortsattning/klipp.py
-node scenes/film/render.cjs --4b
+python3 produktion/04/fortsattning/helhet.py
 node scenes/film/package.cjs --4b
 node scenes/film/check-studio.cjs --4b --full
 python3 produktion/04/fortsattning/kontroll.py
 python3 produktion/04/fortsattning/delprov.py
 ```
 
-Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Klunken** för att granska greppet, **Jag kan ta bort den** för handen vid fickan eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.
+Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Fickan och mobilgreppet** för att granska handen, **Satsningar på skolan** för imitationen eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.

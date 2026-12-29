@@ -1,51 +1,67 @@
 1
-00:00:00,500 --> 00:00:02,667
-Du, varför gillade du hans svar?
+00:00:00,500 --> 00:00:03,958
+Asså, var du tvungen att gilla hans svar på min kommentar?
 
 2
-00:00:02,833 --> 00:00:03,667
-Vems?
+00:00:04,000 --> 00:00:04,625
+Vadå?
 
 3
-00:00:03,792 --> 00:00:06,792
-Majas killes. På eventet.
+00:00:04,792 --> 00:00:08,292
+När Majas kille skrev ”Tråkigt att du känner så”.
 
 4
-00:00:06,792 --> 00:00:10,125
-När jag skrev att det var problematiskt att dom hade bokat
+00:00:08,500 --> 00:00:10,042
+På eventet.
 
 5
-00:00:10,125 --> 00:00:13,083
-fyra indieband och inte en enda tjej.
+00:00:10,042 --> 00:00:13,375
+När jag skrev att det var problematiskt att dom hade bokat
 
 6
-00:00:13,167 --> 00:00:14,333
-Jag gillade ju ditt också.
+00:00:13,375 --> 00:00:16,333
+fyra indieband och inte en enda tjej.
 
 7
-00:00:14,417 --> 00:00:16,875
-Du gillade ”Tråkigt att du känner så”.
+00:00:16,417 --> 00:00:18,500
+Men jag gillade det ju bara ironiskt.
 
 8
-00:00:17,042 --> 00:00:18,500
-Jag gillade båda dina.
+00:00:18,500 --> 00:00:20,333
+Det var så konstigt skrivet.
 
 9
-00:00:18,500 --> 00:00:20,792
-Även det jättelånga om att du saknade
+00:00:20,500 --> 00:00:23,042
+Ironi funkar inte på Facebook.
 
 10
-00:00:20,792 --> 00:00:22,333
-en intersektionell analys.
+00:00:23,250 --> 00:00:24,708
+Jag gillade båda dina.
 
 11
-00:00:22,542 --> 00:00:24,792
-Ja, men jag hade åttiosex likes.
+00:00:24,708 --> 00:00:27,000
+Även det jättelånga om att du saknade
 
 12
-00:00:24,792 --> 00:00:25,958
-Han hade en.
+00:00:27,000 --> 00:00:28,542
+en intersektionell analys.
 
 13
-00:00:27,667 --> 00:00:29,125
+00:00:28,750 --> 00:00:31,000
+Ja, men jag hade åttiosex likes.
+
+14
+00:00:31,000 --> 00:00:32,167
+Han hade en.
+
+15
+00:00:33,875 --> 00:00:35,333
 Jag kan ta bort den.
+
+16
+00:00:36,333 --> 00:00:39,292
+Hörde du förresten varför han röstar på Folkpartiet?
+
+17
+00:00:39,333 --> 00:00:42,208
+Han ”gillar satsningar på skolan”.

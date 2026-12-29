@@ -1,105 +1,160 @@
 {
-  "exportName": "Toalettkon-4B-05.mp4",
-  "total": 700,
+  "exportName": "Toalettkon-4B-06.mp4",
+  "total": 1014,
   "sourceStart": 368,
+  "retime": [
+    [
+      380,
+      380
+    ],
+    [
+      464,
+      436
+    ],
+    [
+      483,
+      459
+    ],
+    [
+      570,
+      492
+    ],
+    [
+      762,
+      684
+    ],
+    [
+      860,
+      714
+    ],
+    [
+      926,
+      777
+    ]
+  ],
   "voices": [],
   "subs": [
     [
       12,
-      64,
-      "Du, varför gillade du hans svar?"
+      95,
+      "Asså, var du tvungen att gilla hans svar på min kommentar?"
     ],
     [
-      68,
-      88,
-      "Vems?"
+      96,
+      111,
+      "Vadå?"
     ],
     [
-      91,
-      163,
-      "Majas killes. På eventet."
+      115,
+      199,
+      "När Majas kille skrev ”Tråkigt att du känner så”."
     ],
     [
-      163,
-      243,
+      204,
+      241,
+      "På eventet."
+    ],
+    [
+      241,
+      321,
       "När jag skrev att det var problematiskt att dom hade bokat"
     ],
     [
-      243,
-      314,
+      321,
+      392,
       "fyra indieband och inte en enda tjej."
     ],
     [
-      316,
-      344,
-      "Jag gillade ju ditt också."
-    ],
-    [
-      346,
-      405,
-      "Du gillade ”Tråkigt att du känner så”."
-    ],
-    [
-      409,
+      394,
       444,
+      "Men jag gillade det ju bara ironiskt."
+    ],
+    [
+      444,
+      488,
+      "Det var så konstigt skrivet."
+    ],
+    [
+      492,
+      553,
+      "Ironi funkar inte på Facebook."
+    ],
+    [
+      558,
+      593,
       "Jag gillade båda dina."
     ],
     [
-      444,
-      499,
+      593,
+      648,
       "Även det jättelånga om att du saknade"
     ],
     [
-      499,
-      536,
+      648,
+      685,
       "en intersektionell analys."
     ],
     [
-      541,
-      595,
+      690,
+      744,
       "Ja, men jag hade åttiosex likes."
     ],
     [
-      595,
-      623,
+      744,
+      772,
       "Han hade en."
     ],
     [
-      664,
-      699,
+      813,
+      848,
       "Jag kan ta bort den."
+    ],
+    [
+      872,
+      943,
+      "Hörde du förresten varför han röstar på Folkpartiet?"
+    ],
+    [
+      944,
+      1013,
+      "Han ”gillar satsningar på skolan”."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      700
+      1014
     ],
     [
-      "4B-01 · Vems?",
+      "4B-01 · Vadå?",
       12,
-      91
+      115
     ],
     [
       "4B-02 · På eventet",
-      91,
-      316
+      115,
+      394
     ],
     [
-      "4B-03 · Tråkigt att du känner så",
-      316,
-      409
+      "4B-03 · Ironiskt",
+      394,
+      558
     ],
     [
       "4B-04 · Det jättelånga",
-      409,
-      541
+      558,
+      690
     ],
     [
       "4B-05 · Han hade en",
-      541,
-      700
+      690,
+      849
+    ],
+    [
+      "4B-06 · Mobilen och Folkpartiet",
+      849,
+      1014
     ]
   ]
 }

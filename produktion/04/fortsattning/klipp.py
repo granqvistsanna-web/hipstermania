@@ -3,12 +3,13 @@ from pathlib import Path
 import json
 import wave
 import numpy as np
+from dialog import MAP, dialogue, revised
 
 here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
-PASSES = [('4B-01', 'Vems?', 380, 458), ('4B-02', 'På eventet', 459, 683),
-          ('4B-03', 'Tråkigt att du känner så', 684, 776), ('4B-04', 'Det jättelånga', 777, 908),
-          ('4B-05', 'Han hade en', 909, 1067)]
+PASSES = [('4B-01', 'Vadå?', 380, 458), ('4B-02', 'På eventet', 459, 683),
+          ('4B-03', 'Ironiskt', 684, 776), ('4B-04', 'Det jättelånga', 777, 908),
+          ('4B-05', 'Han hade en', 909, 1067), ('4B-06', 'Mobilen och Folkpartiet', 1068, 1232)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)
@@ -29,7 +30,7 @@ def assemble(passes):
     # Carry the last half second of the toast under the blend. The old
     # opening's can effects run to K379.44. Use clean hall sound instead.
     lead = read(here.parent/'4a/mix.wav')[sample(502):sample(514)]
-    voice = read(cut/'mix.wav')[sample(first):sample(end)]
+    voice, cues = dialogue(end,read,sample)
     with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
         assert w.getframerate() == 48000 and w.getnchannels() == 2
         room = np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).mean(axis=1)
@@ -39,16 +40,15 @@ def assemble(passes):
     angle = np.clip((t-.18)/.5,0,1)*np.pi/2
     tail = np.cos(angle)*lead + np.sin(angle)*room[sample(start):sample(first)]
     mix = np.concatenate([np.rint(tail).astype('<i2'), voice])
-    assert len(mix) == sample(end-start)
+    assert len(mix) == sample(revised(end)-start)
     with wave.open(str(here/'mix.wav'),'wb') as w:
         w.setparams((1,2,rate,0,'NONE','NONE'))
         w.writeframes(mix.tobytes())
-    cues = json.loads((cut/'tider.json').read_text())['subs']
-    subs = [[a-start,b-start,text] for a,b,text in cues if first<=a<end]
-    assert all(0<=a<b<=end-start for a,b,_ in subs)
-    clips = [['Med skarven från skålen',0,end-start]]+[
-        [ident+' · '+name,a-start,b+1-start] for ident,name,a,b in passes]
-    data = dict(exportName='Toalettkon-'+passes[-1][0]+'.mp4', total=end-start, sourceStart=start, voices=[], subs=subs, passes=clips)
+    subs = [[a-start,b-start,text] for a,b,text in cues]
+    assert all(0<=a<b<=revised(end)-start for a,b,_ in subs)
+    clips = [['Med skarven från skålen',0,revised(end)-start]]+[
+        [ident+' · '+name,revised(a)-start,revised(b+1)-start] for ident,name,a,b in passes]
+    data = dict(exportName='Toalettkon-'+passes[-1][0]+'.mp4', total=revised(end)-start, sourceStart=start, retime=MAP, voices=[], subs=subs, passes=clips)
     (here/'tider.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     (here/'Toalettkon.srt').write_text('\n'.join(
         f'{i}\n{stamp(a)} --> {stamp(b)}\n{text}\n' for i,(a,b,text) in enumerate(subs,1)))

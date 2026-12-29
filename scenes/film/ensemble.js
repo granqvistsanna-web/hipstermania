@@ -108,6 +108,11 @@ const ensemble=(()=>{
    b.putImageData(pix,0,0)
    if(wear)for(let i=0;i<wear;i++){
     let x=noise()*256,y=noise()*256,w=1+noise()*3
+    if(k==='jean'){
+     // Distressed patches follow the grain in the arm's own frame.
+     x=(Math.floor(x/64)*64+18+noise()*17+.1*y)%256
+     b.fillStyle='#f8c78530';b.fillRect(x,y,1+noise(),2+noise()*4)
+    }
     for(let j=0;j<w*3;j++){
      b.fillStyle=j%3?'#ffeac248':'#ffce8b66'
      b.fillRect(x+noise()*w,y+noise()*w*1.6,noise()*2,noise()*3)
@@ -116,7 +121,7 @@ const ensemble=(()=>{
    mat[k]=g.createPattern(el,'repeat');mat[k].setTransform(new DOMMatrix().scale(.47))
   }
   texture('knit','#841e2c',actors.emmaImg,[582,827,130,126],.78,44)
-  texture('jean','#455f80',null,null,1.35,410)
+  texture('jean','#435775',null,null,1.5,340)
   texture('bob','#2b1220',actors.emmaImg,[296,313,90,116],.52,10)
   texture('skin','#fa8976',actors.emmaImg,[518,467,105,34],.67)
   texture('gold','#cf9042',actors.ingridImg,[585,85,110,93],.65,27)
@@ -125,7 +130,7 @@ const ensemble=(()=>{
   texture('bone','#f7ddb3',null,null,1.15,128)
   texture('scarlet','#c33128',null,null,.93,90)
   texture('metal','#af9581',null,null,1.35,40)
-  texture('seam','#8995a0',null,null,1.18,135)
+  texture('seam','#978f87',null,null,1.32,220)
   texture('shade','#4a101d',null,null,.7)
   texture('olive','#43422c',null,null,.8,45)
   texture('tort','#682c14',null,null,1.35)
@@ -368,6 +373,30 @@ const ensemble=(()=>{
  }
  // Painted shoulders are attached to the rib cage. The sleeve follows the
  // angle of each bone and maintains its thickness when it foreshortens.
+ // The welt faces camera left. Trace the same opening, including
+ // the small snag in the fabric, for the case and the topstitching.
+ function pocketEdge({pull=0,part=0}={}){
+  return 'Q-44 '+(69.5+10*part-17*pull)+' -67 67'
+ }
+ function jacketSide(p,d){
+  const pocket=d===-1?p.pocket:undefined
+  const lift=pocket?.pull||0
+  // Local x increases towards the outside shoulder.
+  S(0,0,0,d,1)
+  path('M7 1L20 -6 47 37 26 38 35 48 10 119Z','#1b2b42')
+  path('M12 0L20 -6 45 34 22 35 32 47 12 99Z','jean')
+  line('M19 -4L44 34 21 35 32 47 10 106','seam',3.65,'butt')
+  line('M20 56L67 51M22 72L18 237','seam',3.15,'butt')
+  path('M24 72L59 68 55 102 26 109Z','#334d693b')
+  line('M24 71L27 108 54 102 58 69M41 105L38 211','seam',3.05,'butt')
+  O(31,63-2*lift,3.55,3.55,'bone');O(53,61-2*lift,3.55,3.55,'bone')
+  if(lift)path('M25 95L42 '+(95-lift*19)+' 29 103Z','#19344c62')
+  S(0,0,0,-1,1)
+  const welt='M-22 72'+pocketEdge(pocket)
+  if(pocket?.part)line(welt,'#18273c',3.2+pocket.part*4)
+  line(welt,'seam',3.4,'butt')
+  R();R()
+ }
  function body(p){
   const e=p.role==='E'
   S(p.x,p.y,p.roll)
@@ -381,15 +410,8 @@ const ensemble=(()=>{
    for(const d of [-1,1])path('M'+(59*d)+' 63l'+(d*8)+' 54L'+(55*d)+' 156Z','shade')
    if(p.bag)line('M-51 12C-22 8 -45 154 -68 249','bone',10)
   }else{
-   path('M-14 -3Q-3 6 18 2L8 195 -6 238Z','ink')
-   for(const d of [-1,1]){
-    S(0,0,0,d,1)
-    path('M12 0L21 -6 46 36 22 36 33 49 9 107Z','#31435e')
-    line('M19 -4L43 34 19 35 33 48 10 105M21 57L67 51M22 72L67 67M24 71L27 108 54 100 58 69','seam',3.2,'butt')
-    O(31,64,3.5,3.4,'bone');O(53,61,3.5,3.4,'bone')
-    line('M21 72L17 237','seam',2.4)
-    R()
-   }
+   path('M-15 -3Q-3 6 18 2L10 195 -9 238Z','ink')
+   for(const d of [-1,1])jacketSide(p,d)
    O(27,48,5.75,5.75,'#25314b');O(26,46,5.8,5.8,'#ec4d42')
   }
   path('M-13 22L'+(-16+p.yaw*13)+' -28L'+(15+p.yaw*13)+' -27L12 21Q0 33 -13 22','skin')
@@ -433,7 +455,7 @@ const ensemble=(()=>{
    S(0,0,0,d,1)
    path('M-21 17L-13 '+(len*.68)+' -21 '+len+'Z',fold)
    if(e)for(let j=-2;j<=2;j++)line('M'+j*7.5+' 21l0 12','shade',1.8,'butt')
-   else line('M15 0L17 '+(len-9)+'M-21 25Q0 28 21 25','seam',2.4,'butt')
+   else line('M15 0L17 '+(len-9)+'M-21 29L21 27','seam',2.95,'butt')
    line('M20 -2Q25 6 22 21',e?'#c462454d':'#edc69855',1.35)
    R()
   })
@@ -449,7 +471,7 @@ const ensemble=(()=>{
    path(edge,cloth)
    S();c.clip(edge)
    path('M-22 -8L-11 0 -18 '+(end*.54)+' -13 '+(end*.29)+' -22 '+end+'Z',fold)
-   if(!e)line('M12 -19L11 '+end,'seam',2)
+   if(!e)line('M12 -19L11 '+end,'seam',2.7)
    R()
    if(!back||free){
     S(0,end)
@@ -1169,9 +1191,9 @@ const politicsI=[
   layer('bg')
   if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false)
   else wall(t.f)
-  act({layer,ctx:()=>c,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
+  act({layer,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}
   layer(null);R()
  }
- return {draw,direct}
+ return {draw,direct,pocketEdge}
 })()
