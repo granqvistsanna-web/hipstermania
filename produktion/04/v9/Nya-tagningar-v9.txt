@@ -1,0 +1,37 @@
+TOALETTKÖN · MANUS 9 MED NEDRÄKNING
+Kopiera en replik i taget till respektive röst i ElevenLabs.
+
+NYA REPLIKER
+
+ORDNINGSVAKTEN · Efter Ingrids ”Vad konstigt.”
+[tired, matter-of-fact] Vems är dom?
+
+EMMA 1 · Svarar direkt för att ta på sig skulden.
+[quickly, quietly, taking the blame] Mina.
+
+Klipp sedan in Ingrids befintliga ”Våra.” från repliker/57-Ingrid.wav.
+Låt Emma hinna vända blicken mot Ingrid innan vakten fortsätter.
+
+TJEJ I BASKER · Direkt efter ”Då får du vara på standby här.”
+[a little too excited, eager to help] Okej!
+
+
+OMTAG FÖR ATT FÖLJA MANUS 9 ORDAGRANT
+
+TJEJ I KÖN · Räcker fram sitt ICA-kort.
+[helpful, a little unsure] Funkar det med ett sånt här?
+
+ORDNINGSVAKTEN · Avbryter direkt efter ”Två…”
+[interrupting, calm and weary] Den är ur funktion. Låset hakade upp sig för en timme sen.
+
+ORDNINGSVAKTEN · Efter ”Våra.”
+[firm, routine] Ni får följa med mig.
+
+ORDNINGSVAKTEN · Bara om burkarna i bild ändras till Mariestads. Nuvarande SLOTS-replik matchar bilden.
+[dry, stating the obvious] Vi säljer inte Mariestads på burk.
+
+
+VALFRITT OMTAG MED INGRIDS VANLIGA RÖST
+En nedräkning finns redan i arbetskopian. Spela hela i samma tagning om rösten ska bytas. Vakten avbryter före tre.
+
+[low, determined] Okej. Vi sparkar in den. På tre. [pause] Ett… [pause] Två…
