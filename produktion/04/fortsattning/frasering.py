@@ -48,7 +48,7 @@ def redirect(source,v4,read,sample):
     # sneeze and the two breaths. Cancel the old dry voice and its echoes
     # sample for sample, including the half-sample rounding at K1068.
     roster=Path(__file__).parent/'roster'
-    for n in (7,14,15,18,19,20,21,23):
+    for n in (7,14,15,18,19,20,21,23,24):
         take=lines[n-1]['reuse'] or f'roster/{n:02}'
         x=read((v4/take).with_suffix('.wav')).astype(float)
         active=np.flatnonzero(abs(x)>max(.004*32768,.012*max(abs(x))))

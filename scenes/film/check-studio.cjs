@@ -18,6 +18,9 @@ const assert=require('node:assert/strict')
    const pixels=()=>out.getImageData(0,0,stage.width,stage.height).data.reduce((s,x,i)=>s+(i%4===3&&x>0?1:0),0)
    let counts={}
    if(movie.opening)paint(390)
+   // A close-up of Emma excludes Ingrid and almost both cans.
+   // Check isolated layers where both characters are in the frame.
+   if(movie.passes){$('clip').value=0;choose();paint(12)}
    for(const box of Object.values(boxes))if(!box.disabled&&box.checked)box.click()
    counts.empty=pixels()
    for(const key of ['E','I','prop','bg']){
@@ -59,7 +62,7 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
-    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
@@ -105,7 +108,7 @@ const assert=require('node:assert/strict')
         }
        }
       }
-      if(contact&&k>=909&&k<=1904){
+      if(contact&&k>=909&&k<=2087){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -172,6 +175,17 @@ const assert=require('node:assert/strict')
         }
         if(k===1904&&(rubFrames!==20||Math.abs(drag-8)>.01||Math.abs(spot.e+15)>.01||Math.abs(spot.f+8)>.01))
          throw Error('Ofullständig rörelse i mudden')
+        if(k>=1905){
+         const {gaze:[look,down,listener],mouth:[emma,ingrid],purse}=contact.centralen
+         if(fold||Math.hypot(spot.e+15,spot.f+8)>.01||cuff.inverse().transformPoint(pad).y<18)
+          throw Error('Nytt grepp eller glidande mudd på K'+k)
+         if(listener>-.88||(k>=1935&&(look<1||down>-.5)))
+          throw Error('Blicklinje på K'+k)
+         if(ingrid!==0||(k>=2068&&k<2078&&purse<=0)||
+           ((k>=2061||[1915,1927,1995,2038,2052].includes(k))&&emma!==0))
+          throw Error('Läppslutning på K'+k)
+         station++
+        }
        }
        if(k>=1565&&k<=1646){
         const {x,y}=can.inverse().transformPoint(contact.nose)
@@ -199,7 +213,7 @@ const assert=require('node:assert/strict')
         const recoil=role==='I'&&d===-1&&k>=1631&&k<=1645
         const offer=moving&&k>=1646&&k<=1689
         const mime=reach&&k>=1377&&k<=1412
-        const [maxWrist,maxElbow]=mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
+        const [maxWrist,maxElbow]=k>=1905?[2.1,2.1]:mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
         if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>maxWrist||distance(elbow,prev.elbow)>maxElbow))
          throw Error('Hopp i '+id+' på ruta '+n+' K'+k+' '+distance(wr,prev.wr)+' '+distance(elbow,prev.elbow))
         previous.set(id,{wr,elbow});poses++
@@ -213,9 +227,10 @@ const assert=require('node:assert/strict')
       if(light<500)throw Error('Tom bildruta '+n)
     }
     if(movie.opening&&(shared!==6||tabs!==12||clinks!==1))throw Error('Ofullständig kontaktkontroll')
-    if(movie.passes&&movie.total===1698&&(mimeFrames!==5||lipFrames!==38||rubFrames!==20||wipeFrames!==20))
-     throw Error('Fel antal kontakter i 4B-09')
-    return {grips,maxSlip,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames}
+    if(movie.passes&&movie.total>=1698&&(mimeFrames!==5||lipFrames!==38||rubFrames!==20||wipeFrames!==20||phoneFrames!==223||pocketFrames!==67))
+     throw Error('Fel antal kontakter till och med 4B-09')
+    if(movie.passes&&movie.total>=1881&&station!==183)throw Error('Ofullständig kontroll av Centralen')
+    return {grips,maxSlip,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

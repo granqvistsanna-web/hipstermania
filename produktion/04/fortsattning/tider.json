@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-09.mp4",
-  "total": 1698,
+  "exportName": "Toalettkon-4B-10.mp4",
+  "total": 1881,
   "sourceStart": 368,
   "retime": [
     [
@@ -205,13 +205,28 @@
       1647,
       1687,
       "Det är det som är så sjukt."
+    ],
+    [
+      1698,
+      1766,
+      "Han hämtade henne på Centralen i söndags."
+    ],
+    [
+      1766,
+      1855,
+      "Hon hade sagt typ tre gånger att han inte behövde komma."
+    ],
+    [
+      1861,
+      1871,
+      "Mm."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      1698
+      1881
     ],
     [
       "4B-01 · Vadå?",
@@ -257,6 +272,11 @@
       "4B-09 · Hur ligger dom ens?",
       1489,
       1698
+    ],
+    [
+      "4B-10 · Centralen",
+      1698,
+      1881
     ]
   ]
 }

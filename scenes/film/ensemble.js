@@ -185,7 +185,8 @@ const ensemble=(()=>{
  function lips(p,x,y,s,a=0){
   S(x,y,a+(p.lipTilt||0),s)
   const h=p.mouth?.[0]??p.amt*(p.form==='o'?8:p.form==='e'?4:7)
-  if(h<1.25)line('M-6 0 Q0 '+(p.smile||0)+' 6 0','ink',3.3)
+  const width=6-(p.purse||0)
+  if(h<1.25)line('M-'+width+' 0 Q0 '+(p.smile||0)+' '+width+' 0','ink',3.3)
   else{
    const w=p.mouth?.[1]??(p.form==='o'?5.4:p.form==='e'?10:8.6)
    // For a quoted line, draw a shallower lower lip with level corners.
@@ -290,12 +291,15 @@ const ensemble=(()=>{
   path('M-79 -6 Q-103 -31 -79 -67 L-50 -106 Q-19 -146 22 -132 Q50 -125 69 -91 L90 -55 Q103 -21 81 -6 L77 -6 78 -22 68 -5 Q-12 0 -71 -6 L-75 -18 -74 -6Z','bob')
   R()
   S(cx,-1,0,1-.12*b,1)
-  path('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 7 -6 0 Q-38 -4 -48 -61Z','skin')
+  // Only the chin and lower lip travel with the jaw. Keep the nose,
+  // bridge and lenses on the skull through a sustained vowel.
+  const jaw=p.jaw||0
+  path('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 '+(7+jaw)+' -6 '+jaw+' Q-38 -4 -48 -61Z','skin')
   S(-y*10,-1,options.rigid?-p.drag*.31:0,options.rigid?1:side,1)
   path('M-64 -72 Q-54 -128 -4 -128 Q40 -129 53 -88 L38 -91 32 -88 18 -105 20 -86 9 -84 4 -74 -3 -83 -21 -80 -24 -94 -28 -78 -40 -75 -45 -61 -52 -35Z','bob')
   R()
   if(p.dust)for(let j=0;j<22;j++)O(-23+(j%8)-4,-22-(j%8)*.6+rnd(j)*4,3,.8,'#5d34436e',-35)
-  lips(p,7*y,-14,1.04,-6*y)
+  lips(p,7*y,-14+.36*jaw,1.04,-6*y)
   R()
   if(options.rigid){glassesTurn(p);return}
   S(cx-y*1,-61-(p.slip||0)*6,-4*y+(p.slip||0)*13)
@@ -487,7 +491,7 @@ const ensemble=(()=>{
    // Preserve the paper grain through the warm, translucent penumbra.
    S();c.clip(neck)
    const throat=p.swallow||0
-   S(p.headX+p.yaw*(e?6:11)+3,p.nod-3-4*throat,p.angle)
+   S(p.headX+p.yaw*(e?6:11)+3,p.nod-3-4*throat+(p.jaw||0),p.angle)
    const w=e?40:32
    const bottom=e?16:14
    const shadow='M-'+w+' -32H'+w+'V-9Q6 '+(bottom+11)+' -'+w+' -7Z'
@@ -851,11 +855,11 @@ const ensemble=(()=>{
  }
  // Body keys: time, root x/y, spine inclination, skull pitch, yaw,
  // fixation, vertical gaze and lid tension. The delayed sample drives loose hair.
- function pose(t,role,keys,blinks,baseX,baseY){
+ function pose(t,role,keys,blinks,baseX,baseY,breathing){
   const f=t.f,p=expression(t,role)
   let [x,y,roll,angle,yaw,look,down,brow]=track(f,keys)
   const prev=track(f-3,keys)
-  const breath=Math.sin((f+(role==='E'?47:1))*.076)
+  const breath=breathing??Math.sin((f+(role==='E'?47:1))*.076)
   const stress=t.v?.who===role?.64:.23
   const mx=clamp((x-prev[0])*.13,-2,2)
   return {...p,x:baseX+x,y:baseY+y+breath*1.09,role,roll:roll+breath*.29,angle:angle+p.angle*stress,

@@ -983,7 +983,8 @@ window.revision=(()=>{
     const bend=beat(k,1840+j,1851+j,1875+j,1885+j)
     const pressure=beat(k,1846+j,1855+j,1870+j,1883+j)
     const follow=slide*pressure*[.21,.32,.49,.59][j]
-    const span=mix(fingerSpan(spread,j),spread*(1-.09*j),roll)
+    const relax=ease(1914+j,1931+j,k)-.5*ease(1936+j,1954+j,k)
+    const span=mix(fingerSpan(spread,j),spread*(1-.09*j),roll)+relax*[.32,.22,.07,-.04][j]
     const x=[17,19,18,15][j],y=-9.4+6.6*j
     const len=[19,20,17,13][j]*(.47+.53*span),curl=(1-span)*4
     const joint=mix(len*.6,5-j*.35,bend),tip=mix(len,[-3,-5,-4,-1][j]+slide*.31,bend)
@@ -1082,6 +1083,99 @@ window.revision=(()=>{
   dampHand(k,r,a)
   return {left:track(k,redBeer),right:track(k,blueBeer)}
  }
+ // 4B-10. The sleeve loses her attention before she raises her chin.
+ // She finds Ingrid briefly. On "Centralen" she is looking past her.
+ const platform=[...notice.slice(-2),...bodyKeys([
+  [1910,2,3.5,.8,4.7,.46,.12,1.87,-.4],
+  [1920,4.4,1.8,1.3,1,.62,.12,1.87,-1.7],
+  [1926,5,1.6,1.4,.75,.66,.12,1.87,-1.2],
+  [1934,5,1.6,1.4,.75,.66,.12,1.87,-.4],
+  [1946,3,.6,.35,-2.8,.74,.12,1.87,.45],
+  [1954,2.4,.8,.2,-2.25,.74,.12,1.87,.5],
+  [1966,2.4,.8,.2,-2.25,.74,.12,1.87,.5],
+  [1987,1.3,1.4,-.4,-1.4,.72,.12,1.87,-.7],
+  [1997,1.3,1.4,-.4,-1.4,.72,.12,1.87,-.7],
+  [2007,2.6,.9,.15,-2.4,.73,.12,1.87,-1.7],
+  [2017,2.6,.9,.15,-2.4,.73,.12,1.87,-1.15],
+  [2041,1.2,1.7,-.5,-1.65,.71,.12,1.87,.3],
+  [2055,1.2,1.7,-.5,-1.65,.71,.12,1.87,.3],
+  [2066,1,1.9,-.6,-1.35,.71,.12,1.87,.45],
+  [2087,1,1.9,-.6,-1.35,.71,.12,1.87,.45]
+ ])]
+ const attend=[...resume.slice(-2),...bodyKeys([
+  [1924,-16,1.5,-2,-1.8,-.78,-.95,.26,1],
+  [1943,-14,1.2,-1.4,-.7,-.76,-.94,.18,.4],
+  [1975,-14,1.2,-1.4,-.7,-.76,-.94,.18,.4],
+  [1998,-13,.8,-1.2,-.4,-.75,-.91,.27,.25],
+  [2009,-13,.8,-1.2,-.4,-.75,-.91,.27,.25],
+  [2013,-13,.8,-1.2,-.4,-.75,-.98,-.19,1.7],
+  [2026,-16.2,1.4,-2.2,-2.85,-.8,-.98,-.19,1.4],
+  [2033,-16.6,1.5,-2.3,-2.45,-.79,-.96,.14,1.1],
+  [2065,-16.6,1.5,-2.3,-2.45,-.79,-.96,.14,1.1],
+  [2073,-17,1.8,-2.35,-3.35,-.79,-.96,.14,1.65],
+  [2081,-17,1.8,-2.35,-3,-.79,-.96,.14,1.35],
+  [2087,-17,1.8,-2.35,-3,-.79,-.96,.14,1.35]
+ ])]
+ // Relative to the Emma 2 take. Hold the sibilant at the end of
+ // söndags. Release the p in typ into the small gap before tre.
+ const stationLine=keys('0m 2m 4a 6n 8e 10m 11m 13t 14a 16e 18n 20e 21m 22m 24o 25s 26s 28e 29n 30t 31l 33A 34a 35l 36e 37n 39i 41s 42s 44o 46n 48t 49a 51t 52s 56s 59m 67m 69u 71n 73a 75e 77s 78s 80a 82t 86t 88u 90m 94m 96t 98l 100e 104e 106t 108o 110o 112n 115e 117a 119t 121t 123n 125a 127i 129n 130t 131e 132m 133m 134e 136o 138s 140e 142t 144u 145u 146m 149m 151a 153t 156m')
+ const jawLine=stationLine.flatMap(([n,h])=>[n,h])
+ const settleRed=[redBeer.at(-1),[1914,197,259,-2.5],[1936,200,257.5,-2],
+  [1961,197,261,-2.6],[1981,196,261,-2.6],[2013,197,260,-2.4],[2049,195.5,262,-2.9],[2087,195.5,262,-2.9]]
+ const settleBlue=[blueBeer.at(-1),[1931,451,252,1.8],[1962,454,255,2.5],
+  [1982,454,255,2.5],[2006,449,249,1.4],[2013,448.5,248.5,1.3],
+  [2025,449,251,1.6],[2046,450,253,1.9],[2087,450,253,1.9]]
+ function centralen(t,r,a,b){
+  const k=t.f-134,{track,beat,K,pose,blink}=r
+  // Inherit the previous breath for three frames. The new phrase takes
+  // one small breath between sentences, then runs out of air on komma.
+  const air=K(k,[1904,.982,1907,1,1916,-.34,1959,.79,1973,-.82,1996,-.25,2037,.48,2065,.95,2087,.74])
+  const listen=K(k,[1904,-.855,1911,-1,1941,.45,1985,.32,2008,-.6,2031,.03,2055,.03,2066,-.28,2079,.36,2087,.36])
+  Object.assign(a,pose(t,'E',platform,[],218,193,air),{bag:false})
+  Object.assign(b,pose(t,'I',attend,[],458,174,listen))
+  const lift=ease(1907,1913,k),far=ease(1930,1935,k)
+  a.look+=.1+.52*lift+.4*far-.025*ease(1943,1947,k)
+  a.down+=.74-2.14*lift-2.07*far+.19*ease(1953,1958,k)
+  a.blink=beat(k,1964,1966,1967,1971)
+  const three=beat(k,1996,2005,2010,2024),soft=ease(2014,2058,k)
+  a.squint=.11*beat(k,1911,1919,1925,1934)+.09*three+.07*soft
+  a.dry=.81-.33*far+.16*three
+  a.smile=.65*three-.24*soft
+  a.lipTilt=-2.6*three+1.15*soft
+  a.mouth=track(k-1905,stationLine)
+  a.mouth[0]*=.83+.06*three-.1*soft
+  a.jaw=.19*a.mouth[0]+.1*K(k-1906,jawLine)
+  a.nod+=.5*soft-1.2*far
+  a.angle-=1.75*ease(1935,1948,k)
+  a.shoulders={'-1':[0,2-.75*lift+.6*air-.6],1:[-.9*far,2+1.2*far-.5*three]}
+  // The thumb is already clear. Let the wrist fall on an arc, then
+  // relax the tips in sequence, without moving the ribbing up the palm.
+  const [x,y,spread,depth,pole]=track(k,[
+   [1904,274,239,.2,74,.5],[1909,274.5,239.7,.21,74,.5],
+   [1920,281,253,.28,72,.5],[1935,278,275,.31,68,.52],
+   [1946,271,281,.23,67,.53],[1956,269,280,.19,67,.53],
+   [1982,269,280,.19,67,.53],[2011,270,279,.2,67,.53],
+   [2051,268,282,.17,66,.53],[2087,268,282,.17,66,.53]])
+  a.free={wrist:[x,y],depth,elbowOut:pole,overJacket:true,wet:1}
+  rub(k,r,a.free,spread)
+  const hears=ease(2010,2024,k),mm=beat(k,2066,2070,2074,2079)
+  b.blink=blink(k,1953,2015)
+  b.squint=.11*beat(k,1976,1988,2006,2013)+.09*mm
+  b.shoulders={'-1':[-3,-1+hears],1:[0,-1.2*beat(k,1987,2005,2011,2029)]}
+  b.mouth=[0,6,0,0]
+  b.purse=1.6*mm
+  b.lipTilt=2.2*mm
+  b.smile=.95*mm+.38*hears
+  b.nod+=.92*beat(k,2068,2074,2075,2082)
+  b.swallow=.26*mm
+  a.seat=b.seat=1
+  a.littleFinger=.12*three
+  b.littleFinger=.16*beat(k,1989,2009,2012,2028)
+  a.pressure=.22+.06*three-.07*soft
+  b.pressure=.15+.11*beat(k,1990,2007,2014,2035)
+  if(r.contact)r.contact.centralen={gaze:[a.look,a.down,b.look,b.down],mouth:[a.mouth[0],b.mouth[0]],purse:b.purse}
+  return {left:track(k,settleRed),right:track(k,settleBlue)}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -1158,9 +1252,9 @@ window.revision=(()=>{
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
-  const camera=k>=475&&k<634?[1.445,230,103]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
+  const camera=k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:together
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:centralen
   if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
   opening.display(film(k),{...options,camera},action)
  }
@@ -1173,8 +1267,10 @@ window.revision=(()=>{
    ['Blicken före citatet',1305,1346],
    ['Mobilen ner i fickan',1326,1385],['Kräkgesten',1377,1406],['Kväljningen och skrattet',1375,1414],
    ['1 · Skägget',1414,1553],['2 · Om vadå och klunken',1553,1631],['3 · Ölen och ärmen',1631,1696],
-   ['Fi och frågan',1696,1796],['Blicken på mudden',1796,1846],['Ett tag i ärmen',1846,1905],['Tumme och veck',1843,1887]])
+   ['Fi och frågan',1696,1796],['Blicken på mudden',1796,1846],['Ett tag i ärmen',1846,1905],['Tumme och veck',1843,1887],
+   ['Centralen i söndags',1905,1973],['Hon hade sagt typ tre gånger',1973,2062],
+   ['Ingrid lyssnar · Mm',1999,2088],['Från mudden till Centralen',1880,1936]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
- return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846].map(k=>({f:local(k)})),clips}
+ return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999].map(k=>({f:local(k)})),clips}
 })()
