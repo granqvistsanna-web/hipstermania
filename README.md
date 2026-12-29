@@ -10,6 +10,10 @@ Båda filmerna har 1920 × 1080 pixlar, 24 bilder per sekund och valbar svensk t
 
 Helfilmerna har kvar den tidigare öppningen. Vid nästa helfilmsklippning behöver även vaktens replik och de senare burkarna byta från Mariestads till Slotts.
 
+## Fortsätt efter 4A
+
+[Välj en del och kopiera prompten](produktion/04/plan/Prompter.html) · [Läs animationsplanen](produktion/04/plan/ANIMATIONSPLAN.md)
+
 ## Hela filmen · Arbetskopior av manus 4
 
 [Kortare klippning, 3 min 43 s](produktion/04/v4/kort/Toalettkon-v4.mp4) · [Manus för den kortare klippningen](produktion/04/v4/kort/manus.txt) · [Tidigare klippning med Åsa, 4 min 9 s](produktion/04/v4/Toalettkon-v4.mp4)

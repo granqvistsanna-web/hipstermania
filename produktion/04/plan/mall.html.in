@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toalettkön · Animationsplan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8efdf;color:#331e26;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1190px,93%);margin:32px auto}header,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding:0 0 20px;margin-bottom:24px}h1,h2{font:700 clamp(29px,4vw,48px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:6px 0}
+h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}small,h3{font:bold 12px/1.6 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#922d38}
+h3{margin:0 0 6px}a{color:#7a252f;text-underline-offset:3px}p{margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:282px 1fr;gap:35px}nav{max-height:76vh;overflow-y:auto;padding-right:10px;position:sticky;top:15px;align-self:start}
+button,select{cursor:pointer;padding:11px 15px;color:inherit;background:transparent;border:1px solid #aa9383;border-radius:6px;font:600 14px system-ui}
+button:hover{background:#ebdcc6}button:disabled{opacity:.42;cursor:default}
+nav button{display:grid;width:100%;grid-template-columns:54px auto 15px;gap:5px;text-align:left;border:0;border-bottom:1px solid #ddceb9;border-radius:0;padding:11px 6px;font-weight:500;line-height:1.35}
+nav button span{font-size:12px;font-weight:bold;letter-spacing:.05em;padding-top:1px}nav button.active,#copy{background:#8c2734;color:#fff4e0;border-color:#8c2734}
+#copy:hover{background:#621d28}nav h3{margin-top:20px}nav h3:first-child{margin-top:0}
+#select{display:none}article{min-width:0}.scene{display:grid;grid-template-columns:1fr minmax(240px,43%);gap:22px}
+figure{margin:0}img{width:100%;display:block;border-radius:3px}figcaption,#meta,#status,footer{font-size:13px;font-weight:500;color:#745855;margin-top:7px}
+#meta{margin:0 0 16px;font-variant-numeric:tabular-nums}#lines{font:italic 19px/1.42 Georgia;white-space:pre-line}
+#review{border-left:3px solid #b66b36;margin:10px 0 22px;padding:2px 0 2px 14px}
+textarea{width:100%;resize:vertical;min-height:180px;height:24vh;border:1px solid #caba9e;border-radius:5px;padding:15px;background:#fff9ed;font:14px/1.5 system-ui;color:inherit}
+input{accent-color:#8c2734;width:19px;height:19px;vertical-align:middle}label{cursor:pointer;font-size:14px;font-weight:600}
+footer{padding-top:15px;border-top:1px solid #caba9e;margin-top:18px}#status{min-height:21px}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:14px}nav{display:none}#select{display:block;width:100%}main{margin:20px auto}}
+@media(max-width:640px){.scene{display:flex;flex-direction:column-reverse;gap:12px}figure{max-width:440px}header{margin-bottom:14px}.row button{flex-grow:1}}
+</style>
+<main>
+<header><div><small>Hipstermania &nbsp; / &nbsp; 04 &nbsp; / &nbsp; Manus 4 kort</small><h1>Toalettkön</h1></div>
+<div><strong id="progress"></strong><br><a href="ANIMATIONSPLAN.md">Läs hela planen</a> · <a href="../4a/Burkarna.mp4">Se 4A</a></div></header>
+<div class="grid"><nav aria-label="Arbetsordning"></nav><select id="select" aria-label="Välj del"></select>
+<article>
+<small id="id"></small><h2 id="name"></h2><p id="meta"></p>
+<div class="scene"><div><h3>Regi</h3><p id="acting"></p><p id="lines"></p></div>
+<figure><img id="image" alt=""><figcaption><a id="source" href="" target="_blank" rel="noopener"></a></figcaption></figure></div>
+<div id="review"></div>
+<div class="row"><label for="prompt">Klistra in prompten i en ny projektsession</label><button id="copy">Kopiera prompt</button></div>
+<div role="status" id="status"></div>
+<textarea id="prompt" readonly spellcheck="false"></textarea>
+<footer><button id="prev">← Föregående</button><label><input id="done" type="checkbox"> Granskad</label><button id="next">Nästa del →</button></footer>
+</article></div></main>
+<script>
+const shots=/*LIST*/
+const $=id=>document.getElementById(id),nav=document.querySelector('nav')
+const sections={'4B':'Folkpartiet','4C':'Dörren','4F':'Ölen',Sl:'Leverans'}
+const key='hipstermania.04.plan.v1'
+let progress={},idx=0
+try{progress=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const time=n=>[Math.floor(n/1440),Math.floor(n/24)%60,n%24].map(v=>String(v).padStart(2,'0')).join(' · ')
+let section=''
+const entries=shots.map((s,i)=>{
+ const group=s.id.slice(0,2)
+ if(section!==group){
+  const h=document.createElement('h3')
+  h.textContent=(group==='Sl'?'':group+' / ')+sections[group];nav.append(h);section=group
+ }
+ const button=document.createElement('button')
+ const num=document.createElement('span'),check=document.createElement('span')
+ num.textContent=s.id
+ button.append(num,document.createTextNode(s.name),check)
+ button.onclick=()=>show(i,true);nav.append(button)
+ $('select').add(new Option(s.id+'  ·  '+s.name,i))
+ return {button,check}
+})
+function mark(){
+ entries.forEach(({check},i)=>check.textContent=progress[shots[i].id]?'✓':'')
+ $('progress').textContent=shots.slice(0,-1).filter(s=>progress[s.id]).length+' av 32 delar granskade'
+}
+function show(i,scroll=false){
+ idx=i
+ const s=shots[i],group=s.id.slice(0,2)
+ if(location.hash!=='#'+s.id)location.hash=s.id
+ $('id').textContent=s.id+'   /   '+sections[group]
+ for(const key of ['name','acting'])$(key).textContent=s[key]
+ $('review').textContent=s.check
+ $('meta').textContent=s.image?'K'+s.first+'–'+s.last+'   /   '+((s.last-s.first+1)/24).toFixed(2).replace('.',',')+' s   /   '+time(s.first)+'  (min · sek · ruta)':'Två ljudsatta versioner i 1080p vid 24 fps'
+ $('lines').textContent=s.cues.map(t=>t.split('   ')[1]).join('\n')
+ $('prompt').value=s.prompt;$('prompt').scrollTop=0
+ $('select').value=i;$('done').checked=!!progress[s.id]
+ $('prev').disabled=i===0;$('next').disabled=i===shots.length-1
+ $('status').textContent=''
+ document.querySelector('figure').hidden=!s.image
+ if(s.image){
+  $('image').src=s.image;$('image').alt='Tidigare arbetskopia, ruta '+s.still
+  $('source').textContent='Se tidigare klippning från K'+s.first+' ↗'
+  $('source').href='../v4/kort/Toalettkon-v4.mp4#t='+(s.first/24).toFixed(4)+','+((s.last+1)/24).toFixed(4)
+ }
+ entries.forEach(({button},n)=>button.classList.toggle('active',n===i))
+ const el=entries[i].button
+ if(el.offsetTop<nav.scrollTop||el.offsetTop+el.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=el.offsetTop-65
+ if(scroll)window.scrollTo(0,0)
+}
+$('prev').onclick=()=>show(idx-1,true);$('next').onclick=()=>show(idx+1,true)
+$('select').onchange=()=>show(+$('select').value,true)
+$('done').onchange=()=>{
+ progress[shots[idx].id]=$('done').checked;mark()
+ try{localStorage.setItem(key,JSON.stringify(progress))}catch{$('status').textContent='Markeringen sparas bara i den öppna fliken.'}
+}
+$('copy').onclick=async()=>{
+ const p=$('prompt')
+ let ok=false
+ try{await navigator.clipboard.writeText(p.value);ok=true}catch{
+  p.focus();p.select()
+  try{ok=document.execCommand('copy')}catch{}
+ }
+ $('status').textContent=ok?'Prompten är kopierad.':'Texten är markerad. Kopiera med ⌘C eller Ctrl+C.'
+}
+function openHash(){const i=shots.findIndex(s=>s.id===location.hash.slice(1));show(i<0?0:i)}
+window.onhashchange=()=>{if(shots[idx].id!==location.hash.slice(1))openHash()}
+mark();openHash()
+</script></html>
