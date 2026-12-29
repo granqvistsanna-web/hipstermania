@@ -357,7 +357,9 @@ const ensemble=(()=>{
    lid({...p,look:dir*p.look},d,w,true);R()
    if(far)R()
   }
-  S(-b*8,-14,0,dir,1);lips(p,0,0,.92,3*y);R()
+  S(-b*8,-14,0,dir,1)
+  if(options.contact)options.contact.mouth=c.getTransform()
+  lips(p,0,0,.92,3*y);R()
   R()
   S(2-b*23,-99,sway*dir)
   path('M-5 -6 Q-74 26 -68 83 Q-53 24 0 2 L38 39 53 34 Q40 -3 -5 -6Z','gold')
@@ -391,10 +393,11 @@ const ensemble=(()=>{
    O(27,48,5.75,5.75,'#25314b');O(26,46,5.8,5.8,'#ec4d42')
   }
   path('M-13 22L'+(-16+p.yaw*13)+' -28L'+(15+p.yaw*13)+' -27L12 21Q0 33 -13 22','skin')
-  path('M-12 -16L14 -9 12 9Q-4 12 -12 -2Z','#ad493c')
+  path('M-12 -16L14 -9 12 9Q-4 '+(12-5*(p.swallow||0))+' -12 -2Z','#ad493c')
   S(1*p.yaw+p.headX,-3+p.nod,p.angle)
   if(e)emmaHead(p);else ingridHead(p)
   R();R()
+  p.free?.forearm?.()
  }
  function bone(a,b,w1,w2,color,fn){
   const dx=b[0]-a[0],dy=b[1]-a[1],h=Math.hypot(dx,dy)
@@ -412,11 +415,11 @@ const ensemble=(()=>{
   const upper=96,lower=91
   const dx=wr[0]-s[0],dy=wr[1]-s[1],r=Math.hypot(dx,dy)
   const free=back&&p.free
-  const z=(back?37+23*(free?.lift||0):80)*Math.sqrt(Math.max(0,1-(r/(upper+lower))**2))
+  const z=(back?free?.depth??37+23*(free?.lift||0):80)*Math.sqrt(Math.max(0,1-(r/(upper+lower))**2))
   const length=Math.hypot(r,z),u=[dx/length,dy/length,z/length]
   const along=(length*length+upper*upper-lower*lower)/(2*length)
-  const outside=e?(d===1?.64-.58*(p.underhand||0):.62+.68*(p.atBag||0)):.57
-  const pole=[d*(back?.31-.11*(free?.lift||0):outside),1,-.38]
+  const outside=e?(d===1?.64-.58*(p.underhand||0):.62+.68*(p.atBag||0)):.57+1.01*(p.sip||0)
+  const pole=[d*(back?free?.elbowOut??.31-.11*(free?.lift||0):outside),1,-.38]
   const dot=pole.reduce((n,x,i)=>n+x*u[i],0)
   const v=pole.map((x,i)=>x-dot*u[i])
   const h=Math.sqrt(Math.max(0,upper*upper-along*along))/Math.hypot(...v)
@@ -434,35 +437,41 @@ const ensemble=(()=>{
    line('M20 -2Q25 6 22 21',e?'#c462454d':'#edc69855',1.35)
    R()
   })
-  // Cuff ends before the carpus. On a head-on view shorten the weave,
-  // leaving the full silhouette at the elbow.
-  S(...elbow,yaw/rad-90)
-  const end=back&&!free?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
-  const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L17 '+end+'H-17Z')
-  S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
-  path(edge,cloth)
-  S();c.clip(edge)
-  path('M-22 -8L-11 0 -18 '+(end*.54)+' -13 '+(end*.29)+' -22 '+end+'Z',fold)
-  if(!e)line('M12 -19L11 '+end,'seam',2)
-  R()
-  if(!back||free){
-   S(0,end)
-   path('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z',e?'knit':'seam')
-   line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
-   if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
-   else O(11,2-rib/2,2.4,2.4,'bone')
-   O(0,1,17.8,3.8,fold)
-   if(free)free.draw(L)
-   else if(p.insert)p.cuff=yaw
-   else if(p.seat){
-    p.cuff=yaw
-    // Retract the round cap behind the cuff as the wrist turns in.
-    const inset=10*p.seat
-    line('M0 '+inset+'V10','skin',17)
-   }else line('M0 0V10','skin',17)
+  // A reaching sleeve crosses the jacket while the upper arm remains
+  // behind it. Defer just the forearm until the torso has been drawn.
+  const forearm=()=>{
+   // Cuff ends before the carpus. On a head-on view shorten the weave,
+   // leaving the full silhouette at the elbow.
+   S(...elbow,yaw/rad-90)
+   const end=back&&!free?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
+   const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L17 '+end+'H-17Z')
+   S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
+   path(edge,cloth)
+   S();c.clip(edge)
+   path('M-22 -8L-11 0 -18 '+(end*.54)+' -13 '+(end*.29)+' -22 '+end+'Z',fold)
+   if(!e)line('M12 -19L11 '+end,'seam',2)
+   R()
+   if(!back||free){
+    S(0,end)
+    path('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z',e?'knit':'seam')
+    line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
+    if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
+    else O(11,2-rib/2,2.4,2.4,'bone')
+    O(0,1,17.8,3.8,fold)
+    if(free)free.draw(L,yaw/rad-90)
+    else if(p.insert)p.cuff=yaw
+    else if(p.seat){
+     p.cuff=yaw
+     // Retract the round cap behind the cuff as the wrist turns in.
+     const inset=10*p.seat
+     line('M0 '+inset+'V10','skin',17)
+    }else line('M0 0V10','skin',17)
+    R()
+   }
    R()
   }
-  R()
+  if(free?.overJacket)free.forearm=forearm
+  else forearm()
  }
  function sleeve(p,d,wr,bend,back=false){
   if(options.rigid)return fittedSleeve(p,d,wr,back)
@@ -503,7 +512,7 @@ const ensemble=(()=>{
   })
  }
 
- function can(x,y,a=0,open=true,facing=1){
+ function can(x,y,a=0,open=true,facing=1,lidScale=1){
   // Origin at the centre of the top rim so a sip can rotate about the lips.
   S(x,y,a)
   const shape=P(options.rigid?'M-16 0L-19 13V72 Q-19 80 0 80 Q19 80 19 72V13L16 0Z':'M-16 0L-19 9V72 Q-19 80 0 80 Q19 80 19 72V9L16 0Z')
@@ -517,6 +526,9 @@ const ensemble=(()=>{
   path('M-21 6 Q-9 10 20 6V-2H-20Z','metal')
   path('M-20 1V75L-14 80V2Z','#77422e23')
   line('M-18 74Q0 81 18 74','#b6a08b',2.2);R()
+  if(options.contact&&facing===-1)options.contact.can=c.getTransform()
+  c.scale(1,lidScale)
+  if(options.contact&&facing===-1)options.contact.rim=c.getTransform()
   O(0,0,16.9,4.7,'#ebdbbe');O(0,0,15,3.54,'metal')
   if(!facing){R();return}
   c.scale(facing,1)
@@ -566,6 +578,7 @@ const ensemble=(()=>{
   }
   if(order==='back')return
   S(...wr,a,dir,1)
+  if(options.contact&&p.role==='I')options.contact.hand=c.getTransform()
   // Close-up replacement. One continuous silhouette like the painted
   // knuckles in 04-vakten. Compression starts at the index.
   if(p.insert){

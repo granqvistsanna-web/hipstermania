@@ -184,7 +184,7 @@ window.revision=(()=>{
    if(f<409)support(false)
   }
   pass('prop')
-  can(lx,ly,la,f>=420);can(x,y,angle,f>=433,-1)
+  can(lx,ly,la,f>=420);can(x,y,angle,f>=433,-1,b.lidScale)
   if(f>=340){
    pass('E');hold(a,-1,mine,1,'front')
    if(f<409)support(true)

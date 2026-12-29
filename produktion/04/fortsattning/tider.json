@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-04.mp4",
-  "total": 541,
+  "exportName": "Toalettkon-4B-05.mp4",
+  "total": 700,
   "sourceStart": 368,
   "voices": [],
   "subs": [
@@ -53,13 +53,28 @@
       499,
       536,
       "en intersektionell analys."
+    ],
+    [
+      541,
+      595,
+      "Ja, men jag hade åttiosex likes."
+    ],
+    [
+      595,
+      623,
+      "Han hade en."
+    ],
+    [
+      664,
+      699,
+      "Jag kan ta bort den."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      541
+      700
     ],
     [
       "4B-01 · Vems?",
@@ -80,6 +95,11 @@
       "4B-04 · Det jättelånga",
       409,
       541
+    ],
+    [
+      "4B-05 · Han hade en",
+      541,
+      700
     ]
   ]
 }
