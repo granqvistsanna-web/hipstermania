@@ -1,5 +1,11 @@
 # Hipstermania
 
+## Toalettkön · Aktuellt manus 5
+
+[Öppna i Word](produktion/04/Toalettkon-manus-v5.docx) · [Läs som text](produktion/04/v5/manus.txt)
+
+De 46 replikerna är fördelade på 4A Burkarna, 4B Folkpartiet, 4C Dörren och 4F Ölen. I 4B börjar Emma och Ingrid med att prata om likes på Facebook innan de kommer in på Folkpartiet. I manus 5 tar Emma fram två Mariestads i 4A och vakten känner igen märket i 4F. Den animerade öppningen visar fortfarande SLOTS. Filmerna, rösterna och tidsangivelserna nedan hör till tidigare manus.
+
 ## Burkarna · Scen 4A
 
 [Med Pustervik, 25,4 sekunder](produktion/04/4a/Burkarna-Pustervik.mp4) · [Utan intro, 21,4 sekunder](produktion/04/4a/Burkarna.mp4) · [Föregående klippning](produktion/04/4a/Burkarna-original.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
@@ -8,9 +14,7 @@ Båda filmerna har 1920 × 1080 pixlar, 24 bilder per sekund och valbar svensk t
 
 [Arbetsfiler och kontrollpunkter](produktion/04/4a/README.md) · [Pustervik i kvällsljus](referenser/Pustervik-kvall.png) · [Tidigare glasögonprov i halv fart](produktion/04/4a/Fore-efter.mp4)
 
-Helfilmerna har kvar den tidigare öppningen. Vid nästa helfilmsklippning behöver även vaktens replik och de senare burkarna byta från Mariestads till Slotts.
-
-## Fortsätt efter 4A
+## Fortsättning efter 4A · Manus 4 kort
 
 [Välj en del och kopiera prompten](produktion/04/plan/Prompter.html) · [Läs animationsplanen](produktion/04/plan/ANIMATIONSPLAN.md)
 

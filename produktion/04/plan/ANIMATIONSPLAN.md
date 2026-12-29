@@ -1,5 +1,7 @@
 # Hipstermania · Resten av Toalettkön
 
+Den här planen gäller kortversionen av manus 4. [Manus 5](../v5/manus.txt) har ny dialog och andra spelmoment. Källrutorna och prompterna nedan hör till den äldre klippningen.
+
 [Öppna arbetsplanen och kopiera en prompt](Prompter.html) · [Senaste 4A](../4a/Burkarna.mp4) · [Kort arbetskopia](../v4/kort/Toalettkon-v4.mp4) · [Manus](../v4/kort/manus.txt)
 
 Börja med **4B-01** och gör en del per session. Varje rad är ett spelmoment som kan innehålla flera befintliga kameraklipp. Välj **Kopiera prompt** i arbetsplanen. Den hämtar replikerna för just den delen och tar med regi, kontinuitet, arbetsfiler och kontrollpunkter. Bocka av efter granskning. Markeringar sparas lokalt i webbläsaren där det går. Skriv alltid utgångsposen i projektet så att nästa session kan fortsätta där den förra slutade.
