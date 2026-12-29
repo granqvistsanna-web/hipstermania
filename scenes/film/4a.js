@@ -49,7 +49,7 @@ window.revision=(()=>{
   const shot=beats.findLast(s=>s.f<=f)
   const t={f,cam:options.camera||shot.cam,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,establishing:f<41}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
-  ensemble.direct(out,t,{...options,clock:f,label:"Slotts",finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
+  ensemble.direct(out,t,{...options,clock:f,label:"SLOTS",finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
  }
  function act(t,r,continuation){
   const {f}=t

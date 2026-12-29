@@ -512,20 +512,54 @@ const ensemble=(()=>{
   })
  }
 
+ // Printed in cylinder space. Keep the seal and type above the grip,
+ // and the brass medals below it, even in the opening insert.
+ function slots(){
+  path('M-21 -2H21V81H-21Z','#104734')
+  path('M-14 -1L-16 13V75L-13 80H11L14 74V12L12 0Z','#1d644c')
+  path('M-6 2L-10 13V78H-3L-2 2Z','#a8ca921c')
+  path('M-19 0H19V3Q0 8 -19 3Z','#abb6b3')
+  for(const y of [6,69]){
+   line('M-19 '+y+'q19 5 38 0','#d3ac69',.93)
+   line('M-19 '+(y+1.6)+'q19 5 38 0','#aa3833',.78)
+  }
+  const arch='M-15 29Q-15 12 0 12Q15 12 15 29V49Q15 66 0 67Q-15 66 -15 49Z'
+  line(arch,'#f8eaca',1.14)
+  path(arch,'#d7b87e')
+  path('M-11.6 29Q-11 17 0 17Q12 17 11.6 29V49Q11 61 0 61Q-11 61 -11.6 49Z','#186448')
+  O(0,15,7,7,'#c93631');O(0,15,5.1,5.2,'#792629')
+  path('M-4 18V15L-1 14V12L0 10 1.3 12V14L4 15V18Z','#e35837')
+  line('M0 13V18M-4 16H4','#56242a',.6)
+  S(0,32,0,.79,1.22)
+  c.textAlign='center';c.font='900 11px Georgia, serif'
+  c.fillStyle='#203528';c.fillText('SLOTS',.45,.65,37)
+  c.fillStyle='#fff0ce';c.fillText('SLOTS',0,0,37);R()
+  c.textAlign='center';c.font='bold 5px Georgia, serif';c.fillStyle='#f9e8c1';c.fillText('PILSNER',0,38,22)
+  for(const j of [-1,1])O(j*5,54,2.7,2.8,'#edd9a9')
+  O(0,54,4.2,4.2,'#dbbb82');O(0,54,3.5,3.5,'#352623')
+  line('M-1.6 54H1.5','#e9c384',1)
+  path('M-20 1V75L-14 80V2ZM14 2V80L20 74V1Z','#20132732')
+  path('M-20 72Q0 77 20 72V81H-20Z','#a4a8a6')
+  line('M-18 74Q0 80 18 74','#e5dac6',1.24)
+ }
  function can(x,y,a=0,open=true,facing=1,lidScale=1){
   // Origin at the centre of the top rim so a sip can rotate about the lips.
   S(x,y,a)
   const shape=P(options.rigid?'M-16 0L-19 13V72 Q-19 80 0 80 Q19 80 19 72V13L16 0Z':'M-16 0L-19 9V72 Q-19 80 0 80 Q19 80 19 72V9L16 0Z')
   path(shape,'bone')
   S();c.clip(shape)
-  path('M-22 35L23 10V36L-22 61Z','scarlet')
-  if(options.clock!==undefined){
-   S(-.5,35,-29)
-   c.textAlign='center';c.font=options.label?'bold 9px Georgia':'bold 6px Georgia';c.fillStyle='#ffebba';c.fillText(options.label||'Mariestads',0,-2,34);R()
+  if(options.label==='SLOTS')slots()
+  else{
+   path('M-22 35L23 10V36L-22 61Z','scarlet')
+   if(options.clock!==undefined){
+    S(-.5,35,-29)
+    c.textAlign='center';c.font=options.label?'bold 9px Georgia':'bold 6px Georgia';c.fillStyle='#ffebba';c.fillText(options.label||'Mariestads',0,-2,34);R()
+   }
+   path('M-21 6 Q-9 10 20 6V-2H-20Z','metal')
+   path('M-20 1V75L-14 80V2Z','#77422e23')
+   line('M-18 74Q0 81 18 74','#b6a08b',2.2)
   }
-  path('M-21 6 Q-9 10 20 6V-2H-20Z','metal')
-  path('M-20 1V75L-14 80V2Z','#77422e23')
-  line('M-18 74Q0 81 18 74','#b6a08b',2.2);R()
+  R()
   if(options.contact&&facing===-1)options.contact.can=c.getTransform()
   c.scale(1,lidScale)
   if(options.contact&&facing===-1)options.contact.rim=c.getTransform()
