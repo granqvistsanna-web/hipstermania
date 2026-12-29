@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path')
 const {chromium}=require('playwright')
 const {spawn}=require('node:child_process'),{once}=require('node:events')
-const root=path.resolve(__dirname,'../../../..'),work=path.join(root,'renders/helfilm10')
+const root=path.resolve(__dirname,'../../../..'),work=path.join(root,'renders/helfilm10',process.env.TAJT==='1'?'tajt':'')
 const [mode,...args]=process.argv.slice(2)
 process.argv=[process.execPath,__filename,mode==='small'?'mini':mode,'--balans','--wide']
 const {setup}=require('./studio.cjs')

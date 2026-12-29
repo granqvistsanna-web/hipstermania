@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Röstlista · Toalettkön och Sejdeln</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:3vw 5vw 12vh;background:#19161c;color:#fff4e4;font:17px/1.5 system-ui}
+a,small,em,time,i,.serie{color:#fac598}a{text-underline-offset:4px}h1,h2{letter-spacing:-.04em;line-height:1.04;margin:16px 0}
+h1{font-size:clamp(36px,6vw,66px)}h2{font-size:36px}em{font:18px monospace}nav{display:flex;flex-wrap:wrap;gap:12px 24px;position:sticky;top:0;padding:14px 0;background:#19161c;z-index:2;border-bottom:1px solid #55434b}
+section{scroll-margin-top:106px;margin-top:55px}audio{display:block;width:100%;margin:12px 0 23px}button{display:grid;grid-template-columns:24px 60px 1fr;width:100%;padding:14px 6px;border:0;border-bottom:1px solid #3c333b;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;align-items:baseline}
+button:hover,button[aria-pressed=true]{background:#352a34}time,.serie{font:14px monospace}i{font-size:13px;font-style:normal}small{display:block;margin-bottom:3px}.note{color:#f9a0a0}
+</style>
+<body><p class="serie">HIPSTERMANIA &nbsp; / &nbsp; 04 &nbsp; / &nbsp; V10</p>
+<h1>Toalettkön och Sejdeln</h1>
+<p>Välj en replik eller lyssna på en hel roll med spelaren. Tiderna visar var replikerna börjar i filmen. Bakgrundsljudet är kvar.</p>
+<nav><a href="#g1">Emma</a><a href="#g2">Ingrid</a><a href="#g3">Övriga</a><a href="Repliker.txt">Textlista</a><a href="Toalettkon-v10-tajt-9x16.mp4">Hela filmen</a></nav>
+<!--ROLLER-->
+<script>
+let current=null,clip=null,frame=0
+function reset(){
+ cancelAnimationFrame(frame)
+ if(clip){clip.setAttribute('aria-pressed','false');clip.querySelector('i').textContent='▶'}
+ clip=null
+}
+function watch(){
+ if(!clip)return
+ if(current.currentTime>=Number(clip.dataset.out)){current.pause();reset()}
+ else frame=requestAnimationFrame(watch)
+}
+for(const section of document.querySelectorAll('section')){
+ const player=section.querySelector('audio')
+ player.addEventListener('play',()=>{
+  if(current!==player){current?.pause();reset();current=player}
+ })
+ player.addEventListener('pause',()=>{if(current===player&&player.paused)reset()})
+ for(const button of section.querySelectorAll('button')){
+  button.onclick=()=>{
+   const same=clip===button
+   current?.pause();reset()
+   if(same)return
+   current=player;clip=button
+   button.setAttribute('aria-pressed','true');button.querySelector('i').textContent='Ⅱ'
+   player.currentTime=Number(button.dataset.in)
+   player.play().then(watch).catch(reset)
+  }
+ }
+}
+</script></body></html>

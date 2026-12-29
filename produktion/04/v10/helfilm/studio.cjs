@@ -14,7 +14,7 @@ function edit(before,after){
  if(!html.includes(before))throw Error('Stående kamera saknar '+before)
  html=html.replace(before,()=>after)
 }
-const captions=require(root+'/renders/helfilm10/text.json')
+const captions=require(path.join(root,'renders/helfilm10',process.env.TAJT==='1'?'tajt':'','text.json'))
 const wide=false
 // Injicera den stående kameran före bakgrundspasset, efter ordinarie zoom.
 // Ändringarna gäller bara för den här renderingen.

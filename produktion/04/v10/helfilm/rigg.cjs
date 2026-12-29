@@ -7,7 +7,9 @@ function studio(html,root){
   s=s.replace(a,()=>b)
  }
  // Tre väntande personer. Behåll läsaren som erbjuder sitt plastkort.
- set("   ['B',386,327,.462,562,561,2,60,416,564,34],",'')
+ const beret=s.match(/^ +\['B',386,327,[^\n]+\],/m)
+ if(!beret)throw Error('Saknar baskern i kön')
+ set(beret[0],'')
  set(' function beret(c,f,inFrame,offer,shut,m){',' function beret(c,f,inFrame,offer,shut,m){return;')
  set('if(e&&!p.carryByHand){','if(e&&!p.carryByHand&&!window.inPub){')
  set('  finspel(p,window.regi)','  if(!window.inPub)finspel(p,window.regi)')
