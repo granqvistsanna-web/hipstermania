@@ -6,7 +6,8 @@ import numpy as np
 
 here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
-PASSES = [('4B-01', 'Vems?', 380, 458), ('4B-02', 'På eventet', 459, 683)]
+PASSES = [('4B-01', 'Vems?', 380, 458), ('4B-02', 'På eventet', 459, 683),
+          ('4B-03', 'Tråkigt att du känner så', 684, 776)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)

@@ -209,13 +209,90 @@ window.revision=(()=>{
   if(k>=584&&k<=665)a.free=four(k,r,a)
   return {left:track(k,heldE),right:track(k,heldI)}
  }
+ // 4B-03. Ingrid offers a quick correction. Emma waits, then changes
+ // register for the quote. The look back, not a head bob, ends the line.
+ const takingIn=[...explaining.slice(-3),...bodyKeys([
+  [690,12,.9,4,-1.6,.83,.94,.12,-5],[697,11,.8,3.8,-1.2,.82,.93,.14,-4],
+  [701,10,.5,3.3,-1.2,.81,.92,.16,-3],[708,6,-.6,1.7,-2.8,.74,.92,.14,0],
+  [713,6,-.5,1.7,-2.8,.74,.92,.14,0],[718,7,.6,2.1,-1.3,.76,.93,.18,-2],
+  [725,11,-.9,3.7,-3.3,.81,.96,.08,-6],[730,11,.1,3.6,-2.5,.81,.95,.1,-5],
+  [733,10,.6,3,-1.8,.77,.14,.67,-1],[737,9,.9,2.6,-1.4,.69,-.32,1.1,0],
+  [741,9,.9,2.6,-1.4,.68,-.34,1.14,0],[757,9,.9,2.6,-1.4,.68,-.34,1.14,0],
+  [760,9,.9,2.6,-1.4,.68,-.28,1.1,0],[763,9,.9,2.6,-1.4,.68,.96,.14,-2],
+  [768,9,1,2.6,-1.4,.7,.94,.13,-3],[776,9,1,2.6,-1.4,.7,.94,.13,-3]
+ ])]
+ const defending=[...listening.slice(-3),...bodyKeys([
+  [686,-11,-1,.3,1.1,-.74,-.9,.26,-3],[690,-14,1,-1,.2,-.78,-.91,.28,-1],
+  [693,-15,.6,-1.2,1.3,-.78,-.91,.27,-2],[697,-19,-1.5,-2.5,4,-.81,-.94,.18,-6],
+  [701,-19,-.4,-2.6,3.3,-.81,-.93,.21,-5],[708,-17,1.2,-1.9,1.5,-.79,-.92,.25,-3],
+  [714,-16,1.4,-1.6,1.5,-.78,-.91,.25,-3],[723,-16,1.4,-1.6,1.5,-.78,-.91,.25,-3],
+  [731,-15,1.5,-1.2,.7,-.76,-.89,.32,-2],[740,-15,1.6,-1.2,.7,-.76,-.89,.32,-2],
+  [744,-15,1.6,-1.2,.7,-.76,-.89,.32,-2],[748,-14,1.4,-1,.4,-.74,-.49,1.17,0],
+  [755,-10,2.1,.4,-2,-.63,-.44,1.44,1],[761,-10,2,.4,-1.8,-.62,-.44,1.43,1],
+  [766,-10,1.9,.4,-1.6,-.62,-.45,1.31,1],[770,-10,1.5,.2,-.5,-.66,-.89,.32,-1],
+  [776,-12,-.2,-.2,1.2,-.74,-.91,.26,-3]
+ ])]
+ // Speech is keyed to the short mix in K. The reduced "jag" runs
+ // straight into "gillade". Reserve the broadest vowel for "ditt".
+ const defence=[
+  [684,0,6,0,0],[685,2.6,7.3,.1,.4],[687,3.7,9.3,.87,0],
+  [688,2.3,8.5,.68,0],[690,5.1,8.4,.1,.82],[691,2.8,8.1,.59,0],
+  [693,3.4,6.3,.29,0],[694,4,5.6,.08,0],[695,1.9,7,.5,0],
+  [697,4.2,10.3,.96,0],[699,1.8,8,.75,0],[700,1.3,6,.45,0],
+  [702,4.4,6.1,0,.2],[704,1.6,7.4,.94,0],[705,1.6,7.4,.86,0],
+  [707,3.4,5.9,0,0],[709,2.2,5.5,0,0],[711,0,6,0,0]]
+ const quotation=[
+  [714,0,6,0,0],[715,1.8,6.5,.4,0],[717,5.4,5.2,.08,0],
+  [719,3,6,.2,0],[721,4.1,9.6,.92,0],[723,2.3,8.4,.45,0],
+  [725,6,8.9,0,.83],[727,3.9,8,.2,.3],[728,2,7.8,.55,0],
+  [730,3.9,9.5,.8,0],[732,2.8,8,.42,0],[734,0,6,0,0],
+  [736,0,6,0,0],[738,1.7,7,.54,0],[740,4,5.8,0,.06],
+  [742,3.8,5.9,0,0],[744,1.75,6.6,.35,0],[746,2.6,8.1,.64,0],
+  [747,1.6,7,.6,0],[748,3.5,7.6,0,.42],[750,1.6,6.9,.48,0],
+  [752,3.2,5.1,0,0],[753,2.7,5.3,0,0],[755,1.8,7.7,.76,0],
+  [757,3.4,8.8,.31,.14],[759,2.4,8,.39,0],[761,3,8.2,.5,0],
+  [763,1.9,7,.72,0],[765,1.55,7,.84,0],[767,3.65,5.4,0,0],
+  [769,2.1,5.5,0,0],[771,0,6,0,0]]
+ const stillE=[...heldE.slice(-2),[697,212,250,-1.6],[710,208,248,-2.5],
+  [717,208,248,-2.5],[728,211,247,-1.8],[739,210,249,-2.1],[776,210,249,-2.1]]
+ const stillI=[...heldI.slice(-2),[687,408,249,2],[694,403,246,1.1],
+  [699,400,243,.6],[707,402,246,1.2],[718,403,247,1.5],[738,403,247,1.5],
+  [751,405,250,2],[761,409,252,2.4],[768,409,252,2.4],[776,408,250,2.1]]
+ function quote(t,r,a,b){
+  const k=t.f-134,{track,pose,beat}=r
+  Object.assign(a,pose(t,'E',takingIn,[],218,193),{bag:false,mouth:track(k,quotation)})
+  Object.assign(b,pose(t,'I',defending,[],458,174),{mouth:track(k,defence)})
+  const offer=beat(k,686,696,701,711),doubt=beat(k,741,751,761,775)
+  const breath=beat(k,702,711,713,721),accent=beat(k,718,725,729,739)
+  a.seat=b.seat=1
+  a.pressure=.22+.45*accent
+  a.littleFinger=.48*beat(k,722,729,734,744)
+  b.pressure=.15+.58*offer+.55*doubt
+  b.littleFinger=.5*beat(k,690,698,703,715)+.43*beat(k,746,755,762,774)
+  a.shoulders={'-1':[accent,-1.3*breath],1:[0,-1.6*breath]}
+  b.shoulders={1:[-2.2*offer,-2.3*offer+1.1*doubt],'-1':[-1.2*offer,-offer]}
+  a.smile=-1.4*beat(k,675,681,685,693)-2*beat(k,694,704,714,718)
+  b.smile=1.9*beat(k,706,712,719,727)-.85*doubt
+  // The promise of a smile goes first. Keep one corner compressed while
+  // she checks the can. Emma delivers the quote through level lips.
+  b.lipTilt=-5*beat(k,707,713,719,728)+5*doubt
+  b.squint=beat(k,716,726,741,750)*.22
+  a.squint=.25*beat(k,694,702,708,716)+.12*beat(k,736,741,759,765)
+  a.dry=ease(731,737,k)
+  a.blink=beat(k,731,733,734,737)
+  b.blink=beat(k,744,746,747,751)
+  a.nod+=a.mouth[0]*(.21-.15*ease(730,737,k))
+  b.nod+=.21*b.mouth[0]
+  return {left:track(k,stillE),right:track(k,stillI)}
+ }
  function display(f,options){
   const k=movie.sourceStart+f
-  const camera=k>=475&&k<634?[1.445,230,103]:undefined
-  opening.display(film(k),{...options,camera},k<459?vems:event)
+  const camera=k>=475&&k<634?[1.445,230,103]:k>=714?[1.61,307,98]:undefined
+  opening.display(film(k),{...options,camera},k<459?vems:k<684?event:quote)
  }
  const clips=[...movie.passes,['Du',12,28],['Varför gillade du hans svar?',28,68],['Vems?',68,91]]
- for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684]])
+ for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684],
+   ['Ditt också',684,714],['Pausen före citatet',708,744],['Tråkigt att du känner så',734,777]])
   clips.push([name,first-movie.sourceStart,end-movie.sourceStart])
- return {display,beats:[0,475-movie.sourceStart,634-movie.sourceStart].map(f=>({f})),clips}
+ return {display,beats:[0,475-movie.sourceStart,634-movie.sourceStart,714-movie.sourceStart].map(f=>({f})),clips}
 })()

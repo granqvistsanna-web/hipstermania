@@ -168,12 +168,14 @@ const ensemble=(()=>{
   return p
  }
  function lips(p,x,y,s,a=0){
-  S(x,y,a,s)
+  S(x,y,a+(p.lipTilt||0),s)
   const h=p.mouth?.[0]??p.amt*(p.form==='o'?8:p.form==='e'?4:7)
   if(h<1.25)line('M-6 0 Q0 '+(p.smile||0)+' 6 0','ink',3.3)
   else{
    const w=p.mouth?.[1]??(p.form==='o'?5.4:p.form==='e'?10:8.6)
-   const shape=P('M-'+w+' 0 Q-'+w+' -'+h+' -1 -'+h+' Q'+w+' -'+h+' '+w+' 0 Q'+w+' '+(h+1.6)+' 0 '+(h+1.6)+' Q-'+w+' '+h+' -'+w+' 0')
+   // For a quoted line, draw a shallower lower lip with level corners.
+   const lower=h+1.6*(1-(p.dry||0))
+   const shape=P('M-'+w+' 0 Q-'+w+' -'+h+' -1 -'+h+' Q'+w+' -'+h+' '+w+' 0 Q'+w+' '+lower+' 0 '+lower+' Q-'+w+' '+h+' -'+w+' 0')
    path(shape,'ink');c.clip(shape)
    if(p.mouth){
     const [,,teeth,tongue]=p.mouth
@@ -185,7 +187,7 @@ const ensemble=(()=>{
   R()
  }
  function lid(p,d,w,white=false){
-  const k=1-p.blink
+  const k=(1-p.blink)*(1-(p.squint||0)*(d<0?1:.6))
   S(0,(p.down||0)*3+p.blink*4,d*(p.brow||0),w/40,1)
   if(white&&k>.02)path('M-19 0Q-16 '+(17*k)+' 10 '+(10*k)+'L19 0','bone')
   if(k>.01)O(15*p.look,(white?2.9:4.2)*k,white?3.5:2.55,k*4.25,'ink')
@@ -235,7 +237,7 @@ const ensemble=(()=>{
    ring.arc(0,0,26,0,2*pi)
    S();c.clip(ring)
    O(0,0,26.5,26.5,'skin')
-   const k=1-p.blink
+   const k=(1-p.blink)*(1-(p.squint||0)*(d<0?.55:1))
    S(-sn*2.2,(p.down||0)*2.65+p.blink*3,d*(p.brow||0)*.62)
    line('M-18 0H18','ink',3.1)
    if(k>.01)O(clamp(13.7*p.look-sn*1.6,-14,14),3.7*k,2.7/Math.sqrt(sx),4.15*k,'ink')

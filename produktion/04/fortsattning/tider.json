@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-02.mp4",
-  "total": 316,
+  "exportName": "Toalettkon-4B-03.mp4",
+  "total": 409,
   "sourceStart": 368,
   "voices": [],
   "subs": [
@@ -28,13 +28,23 @@
       243,
       314,
       "fyra indieband och inte en enda tjej."
+    ],
+    [
+      316,
+      344,
+      "Jag gillade ju ditt också."
+    ],
+    [
+      346,
+      405,
+      "Du gillade ”Tråkigt att du känner så”."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      316
+      409
     ],
     [
       "4B-01 · Vems?",
@@ -45,6 +55,11 @@
       "4B-02 · På eventet",
       91,
       316
+    ],
+    [
+      "4B-03 · Tråkigt att du känner så",
+      316,
+      409
     ]
   ]
 }
