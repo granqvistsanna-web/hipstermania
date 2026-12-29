@@ -25,7 +25,14 @@ contours = {
     26:[0,0,4,.3,7,-.5,10,1.55,13,-.7,17,.4,21,0,24,-.6,27,1.45,31,-.85,
         35,0,46,0,48,-.4,50,1.2,52,-.55,56,.52,59,-.3,64,.1,67,0],
     27:[0,0,4,.75,7,-.5,10,1.45,13,-.65,17,.66,20,-.35,23,.5,26,-.46,
-        28,1.06,31,-.65,34,.18,36,1.05,40,-.6,44,.3,47,0,55,0]
+        28,1.06,31,-.65,34,.18,36,1.05,40,-.6,44,.3,47,0,55,0],
+    # Pick up speed on "ändå", lean on the second vowel of Nordstan.
+    # Let the pitch fall back on "med" rather than finish on a question.
+    29:[0,0,3,.6,6,-.6,10,1.1,13,-.6,16,.7,19,-.4,22,1.25,25,-.6,
+        28,.4,31,-.5,33,1.2,36,-.75,40,1.15,43,-.2,46,0,49,.7,
+        54,-.2,57,.8,60,-.55,63,.7,67,0],
+    31:[0,0,4,.85,7,-.5,10,0,12,-.64,15,1.35,18,.48,21,-.74,
+        24,.16,29,0,34,.5,37,-.7,40,.8,42,-.3,44,.4,47,-.6,51,0]
 }
 
 def direct(n,x):
@@ -54,7 +61,7 @@ def redirect(source,v4,read,sample):
     # sneeze and the two breaths. Cancel the old dry voice and its echoes
     # sample for sample, including the half-sample rounding at K1068.
     roster=Path(__file__).parent/'roster'
-    for n in (7,14,15,18,19,20,21,23,24,26,27):
+    for n in (7,14,15,18,19,20,21,23,24,26,27,29,31):
         take=lines[n-1]['reuse'] or f'roster/{n:02}'
         x=read((v4/take).with_suffix('.wav')).astype(float)
         active=np.flatnonzero(abs(x)>max(.004*32768,.012*max(abs(x))))
@@ -73,7 +80,7 @@ def redirect(source,v4,read,sample):
             y=read(roster/f'emma2-{key}.wav').astype(float)
             if n in contours:
                 y=direct(n,y)
-            y*=min(.84*32768/max(abs(y)),{26:.093,27:.078}.get(n,.105)*32768/np.sqrt(np.mean(y*y)))
+            y*=min(.84*32768/max(abs(y)),{26:.093,27:.078,29:.099,31:.092}.get(n,.105)*32768/np.sqrt(np.mean(y*y)))
             # The first half of 07 is now the separate quote on R483.
             start=sample(492) if n==7 else sample(frame)+shift
         for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:

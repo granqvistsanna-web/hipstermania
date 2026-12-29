@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-11.mp4",
-  "total": 2050,
+  "exportName": "Toalettkon-4B-12.mp4",
+  "total": 2275,
   "sourceStart": 368,
   "retime": [
     [
@@ -230,13 +230,33 @@
       1975,
       2038,
       "När jag säger så till folk så kommer dom ju inte."
+    ],
+    [
+      2050,
+      2096,
+      "Jag hämtade ju dig i augusti."
+    ],
+    [
+      2100,
+      2170,
+      "Men du skulle ju ändå till Nordstan och köpa en bh."
+    ],
+    [
+      2202,
+      2219,
+      "Nej."
+    ],
+    [
+      2220,
+      2272,
+      "Jo, på Lindex. Jag var ju med."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      2050
+      2275
     ],
     [
       "4B-01 · Vadå?",
@@ -292,6 +312,11 @@
       "4B-11 · Där stod han",
       1881,
       2050
+    ],
+    [
+      "4B-12 · I augusti",
+      2050,
+      2275
     ]
   ]
 }

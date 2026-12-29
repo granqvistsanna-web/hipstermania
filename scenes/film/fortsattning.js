@@ -1315,6 +1315,123 @@ window.revision=(()=>{
   if(r.contact)r.contact.there={cover,hook,gaze:[a.look,a.down,b.look,b.down],lips:[a.mouth[0],b.mouth[0]],right}
   return {left,right}
  }
+ // 4B-12. Emma's eyes find Ingrid on "dig". Only the shoulders
+ // retreat. Her second attempt at eye contact runs out on "Lindex".
+ const excuse=[...there.slice(-2),...bodyKeys([
+  [2269,.54,2.6,-.76,2.55,.48,.27,2.25,.72],
+  [2274,.54,2.6,-.76,2.55,.48,.93,-.02,-.58],
+  [2281,.8,2.2,-.6,1.3,.54,.93,-.02,-1.23],
+  [2290,2.3,1.1,.12,-1.75,.71,.96,-.24,-1.55],
+  [2297,2.4,1.1,.12,-1.9,.71,.96,-.24,-1.55],
+  [2303,1.1,.4,-.23,-1.4,.69,.96,-.24,-.1],
+  [2310,-1.6,.9,-1.36,-.45,.64,.91,.01,1.4],
+  [2315,-1.8,1.1,-1.42,-.45,.64,.91,.01,1.4],
+  [2327,-.4,.5,-.88,-2.36,.71,.94,-.32,-1],
+  [2331,-.4,.5,-.88,-2.36,.71,.94,-.32,-1],
+  [2335,-.4,.5,-.88,-2.36,.71,-.21,-.94,-1.42],
+  [2343,-2.3,1.35,-1.65,-.66,.47,-.21,-.94,-1.42],
+  [2348,-2.9,1.67,-1.78,-.31,.45,-.21,-.94,-1.42],
+  [2352,-2.9,1.67,-1.78,-.31,.45,.95,.12,-.32],
+  [2364,.45,.6,-.12,-2.95,.74,.95,.12,-.9],
+  [2373,1.73,1.45,.37,-1.91,.76,.95,.12,.17],
+  [2380,1.64,1.3,.34,-2.18,.76,.95,.12,.17],
+  [2396,1.64,1.3,.34,-2.18,.76,.95,.12,.17],
+  [2401,1.64,1.3,.34,-2.18,.76,.85,.67,.48],
+  [2407,1.64,1.3,.34,-2.18,.76,.85,.67,.48],
+  [2411,1.64,1.3,.34,-2.18,.76,.97,-.12,.18],
+  [2416,1.64,1.3,.34,-2.18,.76,.97,-.12,.18],
+  [2424,-.58,1.75,-.53,-.42,.68,.97,-.12,-1.3],
+  [2431,-.18,.81,-.36,-1.62,.72,.97,-.12,-.57],
+  [2437,-.18,.81,-.36,-1.62,.72,.97,-.12,-.57],
+  [2445,1.45,1.61,.3,.16,.74,.96,.16,.26],
+  [2460,1.45,1.61,.3,.16,.74,.96,.16,.26],
+  [2464,1.45,1.61,.3,.16,.74,.43,1.64,.6],
+  [2471,.31,2.53,-.35,1.96,.6,.43,1.64,.6],
+  [2478,-.65,2.87,-.93,2.65,.53,.27,2.03,.82],
+  [2481,-.65,2.87,-.93,2.65,.53,.27,2.03,.82]
+ ])]
+ const countMe=[...interrupted.slice(-2),...bodyKeys([
+  [2263,-15.86,.92,-2.05,-2.69,-.82,-.97,.44,-.58],
+  [2273,-16.24,1.24,-2.23,-2.12,-.82,-.97,.44,-.34],
+  [2279,-16.24,1.24,-2.23,-2.12,-.82,-.97,.06,-.34],
+  [2286,-16.4,.64,-2.46,-3.22,-.83,-.97,.06,-.97],
+  [2296,-16.47,1.49,-2.51,-2.38,-.83,-.97,.06,-.01],
+  [2304,-16.47,1.49,-2.51,-2.38,-.83,-.97,.06,-.01],
+  [2322,-15.48,1.6,-2.14,-1.18,-.78,-.96,.12,.79],
+  [2348,-15.48,1.6,-2.14,-1.18,-.78,-.96,.12,.79],
+  [2353,-15.48,1.6,-2.14,-1.18,-.78,-.86,.85,.83],
+  [2364,-15.48,1.6,-2.14,-1.18,-.78,-.86,.85,.83],
+  [2369,-15.48,1.6,-2.14,-1.18,-.78,-.97,.11,.08],
+  [2380,-15.97,1.72,-2.18,-1.96,-.81,-.97,.11,.08],
+  [2436,-15.97,1.72,-2.18,-1.96,-.81,-.97,.11,.08],
+  [2453,-15.48,1.67,-2.03,-1.23,-.8,-.97,.11,.21],
+  [2462,-15.48,1.67,-2.03,-1.23,-.8,-.97,.52,.21],
+  [2476,-16.4,1.36,-2.38,-2.29,-.82,-.97,.52,.5],
+  [2481,-16.4,1.36,-2.38,-2.29,-.82,-.97,.52,.5]
+ ])]
+ // Visemes relative to the four takes. Anticipate p and b, keep
+ // Nordstan's long s and let the s in Lindex finish before breathing.
+ const augustLine=keys('0m 1i 2a 3e 4e 6m 8m 9t 10a 12e 14u 15t 18i 20t 22i 24i 26a 28u 29t 31u 33s 35s 36t 38i 40i 42m')
+ const nordstan=keys('0m 2m 3e 5n 6m 7m 9t 10u 11s 12s 13t 14u 16l 17e 19u 21e 22a 24n 26t 27o 28t 29i 30l 31n 33o 35o 36t 37s 39s 40t 41A 42a 44n 45o 47s 49o 50m 51m 52a 53e 54n 55m 56m 58e 60i 61n 63o 64o 66t 68m')
+ const refusal=[[0,0,6,0,0],[21,0,6,0,0],[23,2,6,.22,0],[26,2.55,6,.24,.1],
+  [28,4.35,7,.28,.14],[30,3.8,7.3,.3,.08],[32,3.1,7.7,.34,0],[34,2,6.6,.15,0],[37,0,6,0,0]]
+ const lindex=keys('0m 1i 3u 5u 7o 8m 10m 11o 12l 14i 16n 18t 20e 22t 23s 27s 29m 33m 34i 35a 37s 38a 40u 41m 43m 44e 46i 47t 49m')
+ function august(t,r,a,b){
+  const k=t.f-134,{track,beat,K,pose}=r
+  const air=K(k,[2256,.92,2272,.95,2290,.06,2297,.06,2306,-.84,2323,-.55,2358,.49,2378,.78,2394,.78,2409,.28,2419,.28,2427,-.48,2451,.06,2458,-.19,2477,.79,2481,.79])
+  const listen=K(k,[2256,.45,2263,-.31,2299,.71,2317,.68,2343,-.46,2379,.44,2436,.44,2458,.78,2481,-.42])
+  Object.assign(a,pose(t,'E',excuse,[],218,193,air),{bag:false})
+  Object.assign(b,pose(t,'I',countMe,[],458,174,listen))
+  const defend=beat(k,2296,2309,2316,2348),place=beat(k,2333,2343,2349,2359)
+  const wait=beat(k,2362,2378,2396,2413),catchUp=beat(k,2416,2424,2426,2436)
+  const insist=beat(k,2429,2440,2460,2471),lower=ease(2462,2478,k)
+  a.blink=beat(k,2298,2300,2301,2305)+beat(k,2417,2419,2420,2424)
+  a.nod+=1.85-2.45*ease(2276,2292,k)+1.2*place+1.18*insist+2.32*lower
+  a.dry=.61+.23*defend+.16*wait-.15*lower
+  a.smile=-.45+.89*wait+.64*insist
+  a.purse=1.05*catchUp
+  a.lipTilt=.35-2.04*place-1.6*insist+1.3*lower
+  a.squint=.17-.15*ease(2270,2275,k)+.18*defend+.07*place+.14*lower
+  a.shoulders={'-1':[0,.65+.6*air-1.85*defend],1:[-.9-1.28*insist,3.2-4.1*defend-2.8*insist]}
+  const self=beat(k,2256,2264,2268,2283),month=beat(k,2279,2289,2294,2304)
+  b.nod+=-1.42*self+.95*month
+  b.blink=beat(k,2310,2312,2313,2317)+beat(k,2447,2450,2451,2455)
+  b.shoulders={'-1':[-3,-1.9*self],1:[0,-1.2*self]}
+  b.smile=-.16+.54*month
+  b.squint=.11*beat(k,2320,2337,2346,2367)
+  b.lipTilt=-.83+.83*ease(2355,2378,k)
+  // Suspend even the procedural head drift during Ingrid's pause and
+  // reply. The late n is 23 frames into the take. No nod or head shake.
+  b.angle=r.mix(b.angle,-1.96,beat(k,2372,2382,2436,2447))
+  const line=k<2307?augustLine:k<2386?nordstan:k<2427?refusal:lindex
+  const rel=k-(k<2307?2257:k<2386?2307:k<2427?2386:2427)
+  const speaker=line===augustLine||line===refusal?b:a
+  a.mouth=[0,6,0,0]
+  b.mouth=[0,6,0,0]
+  speaker.mouth=track(rel,line)
+  speaker.mouth[0]*=line===refusal?.7:line===lindex?.81-.14*lower:line===nordstan?.88:.81
+  // The quiet s and v are narrow openings, not white flashes.
+  if(speaker===a) a.mouth[2]*=.48+.34*ease(1.7,3.4,a.mouth[0])
+  if(line===refusal)b.dry=.94
+  speaker.jaw=.19*speaker.mouth[0]+.084*track(rel-1,line)[0]
+  const [x,y]=track(k,[[2256,263,275],[2294,263,275],[2312,265,270],[2331,265,270],
+   [2351,264,273],[2379,264,273],[2423,264,273],[2442,262,270],[2454,262,270],[2477,264,275],[2481,264,275]])
+  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:1}
+  rub(k,r,a.free,.08,{cover:16.3,hook:1})
+  a.seat=b.seat=1
+  a.pressure=.15+.12*defend+.11*insist
+  b.pressure=.15+.09*self
+  a.littleFinger=.12*defend+.16*insist
+  b.littleFinger=.1*self
+  const left=track(k,[[2256,192,267,-3.9],[2295,192,267,-3.9],[2313,188,262,-4.4],
+   [2335,188,262,-4.4],[2368,194,264,-2.9],[2386,193,266,-3.4],[2423,193,266,-3.4],
+   [2443,195,264,-3.1],[2455,195,264,-3.1],[2479,193,267,-3.7],[2481,193,267,-3.7]])
+  const right=track(k,[[2256,446,246,.65],[2266,440,241,.12],[2271,440,241,.12],[2299,445,247,.7],
+   [2314,445,247,.7],[2377,448,250,1.2],[2440,448,250,1.2],[2477,446,248,.94],[2481,446,248,.94]])
+  if(r.contact)r.contact.august={lips:[a.mouth[0],b.mouth[0]],eyes:[a.look,a.down,b.look],
+   hold:[b.x,b.y,b.roll,b.angle,b.yaw,b.nod,b.blink,b.drag,b.down,b.brow,...right]}
+  return {left,right}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -1393,7 +1510,7 @@ window.revision=(()=>{
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
   const camera=k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:thereHeWas
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:august
   if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
   opening.display(film(k),{...options,camera},action)
  }
@@ -1410,7 +1527,9 @@ window.revision=(()=>{
    ['Centralen i söndags',1905,1973],['Hon hade sagt typ tre gånger',1973,2062],
    ['Ingrid lyssnar · Mm',1999,2088],['Från mudden till Centralen',1880,1936],
    ['Från Centralen till perrongen',2066,2112],['Där stod han',2088,2161],
-   ['Mudden över knogarna',2150,2188],['När jag säger så till folk',2182,2257]])
+   ['Mudden över knogarna',2150,2188],['När jag säger så till folk',2182,2257],
+   ['Från mudden till augusti',2232,2307],['Bortförklaringen',2307,2377],
+   ['Pausen och Nej',2377,2427],['Jo, på Lindex',2427,2482]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
  return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999].map(k=>({f:local(k)})),clips}

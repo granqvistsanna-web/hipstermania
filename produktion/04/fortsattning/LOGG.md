@@ -1,5 +1,17 @@
 # Toalettkön · Fortsättningen
 
+## 4B-12 · I augusti · K2257–2481
+
+[Med Pustervik](Pustervik-Toalettkon-4B-12.mp4) · [Utan intro](Burkarna-Toalettkon-4B-12.mp4) · [Från skålen](Toalettkon-4B-12.mp4) · [I augusti separat](4B-12.mp4) · [Riggstudio](Riggstudio.html)
+
+225 rutor, 9,375 sekunder. Vi ligger kvar i tvåbilden [1.26, 350, 165]. På ”dig” lyfter Emma blicken före hakan. Axlarna går i försvar före ”Men”. När hon söker efter Nordstan tappar hon ögonkontakten och hittar tillbaka till Ingrid före ”bh”. Ingrid håller sig helt stilla genom pausen och ”Nej”. Bara munnen rör sig. Emma håller kvar blicken genom ”Lindex” och tappar den på ”Jag var ju med”.
+
+Nya inspelningar med ElevenLabs `emma 2` och `[strong Gothenburg accent, broad göteborgska]`. Replik 29 använder `[defensive]` och replik 31 `[quietly insistent]`. Tidsanpassade tagningar och teckentider finns i `roster/emma2-29` och `roster/emma2-31`. Fraserna har fått små tonhöjdsjusteringar i `frasering.py`. Ingrids båda inspelningar, andetaget och pauserna är kvar. Hennes ”Nej” har 23 rutors upptakt. Texten börjar på K2409 med n-ljudet och slutar som tidigare före K2426. Bilderna fram till K2256 kommer från 4B-11 och de första 3 766 875 ljudsamplen från skålen är oförändrade.
+
+**Slutpose K2481** motsvarar ruta 224 separat, 2274 från skålen, 2776 utan intro och 2872 med Pustervik. Fortsätt med `august`, `excuse` och `countMe`. Båda har stängt munnen. Emma ser ned [0.27, 2.03], Ingrid på Emma [−0.97, 0.52]. Handleden vilar på [264, 275], djup 68, armbågsriktning 0.52, fingerspridning 0.08. Behåll `hook=1`, `cover=16.3` och fläcken på [−12.92, −5.462] i mudden. Öppna burkar i ytterhänderna på [193, 267, −3.7°] och [446, 248, 0.94°]. Kasse på axeln, mobil i fickan, raka glasögon, Ingrids fria arm nere. Börja 4B-13 på K2482 och vänta med Emmas blick upp tills Ingrid talat färdigt vid K2546.
+
+Granskat med ljud i normalfart och halvfart, inklusive skarven från 4B-11. Stegat genom alla 225 rutor. Efter första provet justerades munformen på ”Nej”, s-ljuden, Ingrids lilla lyft och längden på ögonkontakten efter ”Lindex”. Alla 225 rutor matchar i de tre längre filmerna. 9 100 armposer och 4 550 grepp godkända i 4B. Inga kända kontakt- eller synkfel.
+
 ## 4B-11 · Där stod han · K2088–2256
 
 [Hela filmen med Pustervik](Pustervik-Toalettkon-4B-11.mp4) · [Från kön](Burkarna-Toalettkon-4B-11.mp4) · [Från skålen](Toalettkon-4B-11.mp4) · [Där stod han separat](4B-11.mp4) · [Riggstudio](Riggstudio.html)

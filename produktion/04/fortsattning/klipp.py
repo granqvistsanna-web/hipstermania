@@ -12,7 +12,7 @@ PASSES = [('4B-01', 'Vadå?', 380, 458), ('4B-02', 'På eventet', 459, 683),
           ('4B-05', 'Han hade en', 909, 1067), ('4B-06', 'Mobilen och Folkpartiet', 1068, 1232),
           ('4B-07', 'Socialliberal', 1233, 1413), ('4B-08', 'Skolan och ärmen', 1414, 1695),
           ('4B-09', 'Hur ligger dom ens?', 1696, 1904), ('4B-10', 'Centralen', 1905, 2087),
-          ('4B-11', 'Där stod han', 2088, 2256)]
+          ('4B-11', 'Där stod han', 2088, 2256), ('4B-12', 'I augusti', 2257, 2481)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)
@@ -47,7 +47,10 @@ def assemble(passes):
     with wave.open(str(here/'mix.wav'),'wb') as w:
         w.setparams((1,2,rate,0,'NONE','NONE'))
         w.writeframes(mix.tobytes())
-    subs = [[a-start,b-start,text] for a,b,text in cues]
+    # The original take contains a silent lead-in. Do not reveal
+    # Ingrid's reply before the audible n at K2409.
+    subs = [[(revised(2409) if a==revised(2386) and text=='Nej.' else a)-start,
+             b-start,text] for a,b,text in cues]
     assert all(0<=a<b<=revised(end)-start for a,b,_ in subs)
     clips = [['Med skarven från skålen',0,revised(end)-start]]+[
         [ident+' · '+name,revised(a)-start,revised(b+1)-start] for ident,name,a,b in passes]
