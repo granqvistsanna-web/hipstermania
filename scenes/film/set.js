@@ -258,7 +258,15 @@ const corridor=(()=>{
   wash(c,f,195,true);c.restore()
  }
  function stageLight(c,f){c.save();c.translate(30,0);gig(c,f,164,148,37);c.restore();wash(c,f,195)}
- function widePlate(c,f,lights){
+ // Near axis between the two heads. The red slider, scratched
+ // heart and lever stay on one original cel through both lenses.
+ function heartPlate(c){
+  c.drawImage(actors.door,-104,0,576,360)
+  const {width:w,height:h}=actors.wide
+  c.drawImage(actors.wide,403*w/640,24*h/360,112*w/640,285*h/360,472,0,169,360)
+ }
+ function widePlate(c,f,lights,heart){
+  if(heart)return heartPlate(c)
   c.drawImage(wide,0,0)
   if(lights){
    c.save();c.translate(9,0);gig(c,f,125,115,41,297);c.restore()

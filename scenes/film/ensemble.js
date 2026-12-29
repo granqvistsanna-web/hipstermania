@@ -22,7 +22,8 @@ const ensemble=(()=>{
   if(id==='bg'){
    if(options.depth!==false){
     // Take the edge off the tile grid, keeping the grain in the paint.
-    const b=scratch('distance',Math.round(w*.52),Math.round(h*.52))
+    const focus=options.heart?.86:.52
+    const b=scratch('distance',Math.round(w*focus),Math.round(h*focus))
     b.drawImage(src,0,0,b.canvas.width,b.canvas.height)
     output.drawImage(b.canvas,0,0,w,h)
     const wash=output.createLinearGradient(0,0,w,0)
@@ -1353,7 +1354,7 @@ const politicsI=[
   const [zoom,x,y]=t.cam
   c.translate(x*(1-zoom),y*(1-zoom));c.scale(zoom,zoom)
   layer('bg')
-  if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false)
+  if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false,opt.heart)
   else wall(t.f)
   act({layer,armPose,noseTip,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}

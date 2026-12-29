@@ -102,6 +102,15 @@ if data['total'] >= 2511:
     assert np.argmax(peaks)==0 and peaks[0]>2000
     assert all(peaks[i]>max(peaks[i-1],peaks[i+1]) for i in (8,17))
     effects.append((first,end))
+if data['total'] >= 2600:
+    # Entire v5 excerpt including the hesitation and room after the
+    # last syllable. No previous take, Ingrid or knock may be mixed in.
+    audio=read(here.parent/'v5/mix.wav')
+    stop=sample(2446)
+    section=pcm[sample(2511)+400:sample(2600)]
+    assert np.array_equal(section,audio[stop-len(section):stop])
+    assert [2526,2584,'Har det varit låst där hela tiden?'] in data['subs']
+    effects.append((2511,2600))
 for first,end in [(0,13),(1177,1193)]+effects+[(a,b) for a,b,_ in data['subs']]:
     s = slice(sample(first),sample(end))
     similarity = np.corrcoef(pcm[s],decoded[s])[0,1]

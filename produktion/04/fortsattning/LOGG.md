@@ -1,5 +1,15 @@
 # Toalettkön · Fortsättningen
 
+## 4C-01 · Hjärtat · K2718–2784
+
+[Hjärtat separat](4C-01.mp4) · [Med Pustervik](Pustervik-Toalettkon-4C-01.mp4) · [Utan intro](Burkarna-Toalettkon-4C-01.mp4) · [Från skålen](Toalettkon-4C-01.mp4) · [Riggstudio](Riggstudio.html)
+
+89 rutor, 3,71 s. K är planens gamla referens. Spela R2879–2967 i 24 b/s, motsvarande v5-rutorna 2357–2445. Emma 2, tagning 17 ur `Emma-140511` (69,39–71,80 s). Mun och text följer ”Har det varit låst där hela tiden?” inklusive tvekan före frågan i ljudet. Emmas ögon lyfter på delruta 4–7, klipp in på 9. Hakan följer och leendet försvinner. Ingrid läser Emma och hittar låset på 35–37. Vidare på 62. Handen stannar i luften. Inget slag. Fortsätt ljudet från v5-ruta 2446, fem rutor före första slaget. Ingrids nya tagning 18 ur `Ingrid-140802` börjar vid 2462.
+
+**Slutpose** på delruta 88, ruta 2599 från skålen, 3101 utan intro, 3197 med Pustervik. Fortsätt från `heart`, `noticeLock`, `readLook` och `heartPlate`. Kamera [1,320,180], figurlager [18,13], skala 0,925, sidoförskjutning −26 för Emma och +24 för Ingrid inklusive rekvisita. Lås [370,87], hjärta [365,130], handtagets axel [377,251]. Rötter [273,194.33] och [485,175.48], blickar [1.08,−1.5] och [−0.99,0.43]. Båda munnarna stängda. Emmas fria handled [319,297], våt mudd med `cover=16.3` och `hook=1`. Kasse [216,386,−9°], glasögonen raka. Ingrids högra handled [394,209], vinkel 234°, `curl=1`, djup 105, armbågsriktning −0,52. Mobil i fickan. Öppna SLOTS i ytterhänderna på [246,276,−1.7°] och [493,257,1.38°].
+
+Granskat skarven med ljud i normalfart och halvfart och gått igenom alla 89 rutor. Ökat avståndet mellan armarna, böjt fingrarna i följd och jämnat ut armbågens båge. Inga kända kontakt- eller synkfel. Samma 89 rutor i alla fyra filmerna. 4B-14:s mix oförändrad fram till skarven. I studion visar **Steget och låset** skarven och **Handen före slagen** slutgesten.
+
 ## 4B-14 · Kön tar ett steg · K2666–2717
 
 [Med Pustervik](Pustervik-Toalettkon-4B-14.mp4) · [Utan intro](Burkarna-Toalettkon-4B-14.mp4) · [Från skålen](Toalettkon-4B-14.mp4) · [Kön tar ett steg separat](4B-14.mp4) · [Riggstudio](Riggstudio.html)

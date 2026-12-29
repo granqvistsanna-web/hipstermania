@@ -169,23 +169,32 @@ window.revision=(()=>{
   const lift=ease(396,411,f)
   return {wrist:[b.x+x,b.y+y],depth:86,elbowOut:.22+.32*lift,
    overJacket:true,draw(len,axis){
-    S(0,0,angle-axis)
-    const phi=(axis-angle)*Math.PI/180
+    const turn=this.angle??angle
+    S(0,0,turn-axis)
+    const phi=(axis-turn)*Math.PI/180
     const base=w=>[w*Math.cos(phi),w*Math.sin(phi)]+' '
     // Anchor the heel to the actual denim seam as the palm turns.
-    const width=.73+.27*lift
+    const curl=this.curl||0
+    const width=.73+.27*lift+.23*curl
     path('M'+base(9)+'Q9 -10 18 -10L23 -7 21 9Q14 12 '+base(-9)+'Z','skin')
     S(0,0,0,1,width)
-    line('M6 -5Q15 -15 24 -13','skin',8)
+    line('M6 -5Q15 -15 24 '+(-13+6*curl),'skin',8)
     line('M13 -9l7 -1','#b84b3e',1)
     for(let i=3;i>=0;i--){
      const open=ease(398+i,409+i,f)
      S([17,19,18,16][i],-9+6.2*i,[-3,0,4,9][i]+open*2)
-     const length=[18,18,14,10][i]+open*i
-     const tip=mix(-3-i*.55,1.8,open)
+     const fold=ease(.08*(3-i),1-.06*i,curl)
+     const length=[18,18,14,10][i]+open*i-fold*[7,8,7,5][i]
+     const tip=mix(mix(-3-i*.55,1.8,open),3.7,fold)
      line('M-3 0L'+(length-6)+' 0l6 '+tip,'skin',7.4)
      if(i<3)line('M-3 3.1L'+(length-6)+' 3.2l5 '+tip,'#b04b40',.95)
      R()
+    }
+    if(curl>0){
+     // The thumb comes around the radial edge as the pads tuck in.
+     const reach=9*curl
+     line('M9 -7Q13 -16 21 '+(-14+reach),'skin',8.4)
+     line('M11 -7Q14 -11 18 '+(-10+reach*.87),'#b84b3e',1)
     }
     R();R()
    }}
@@ -194,7 +203,7 @@ window.revision=(()=>{
   const shot=beats.findLast(s=>s.f<=f)
   const insert=f>=124&&f<153
   const camera=insert?[shot.cam[0],shot.cam[1],shot.cam[2]+26*ease(145,154,f)]:shot.cam
-  const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,advance:options.advance,establishing:f<41||options.advance!==undefined}
+  const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,advance:options.advance,heart:options.heart,establishing:f<41||options.advance!==undefined}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
   ensemble.direct(out,t,{...options,clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
  }
@@ -222,15 +231,19 @@ window.revision=(()=>{
   acting(f,r,a,b)
   b.smile+=4.5*beat(f,465,473,489,509)
   const step=t.advance!==undefined
+  // Parallax on the nearer axis. Each can and its carrier must
+  // use the same offset, including the hidden half of the grip.
+  const parallax=id=>id==='I'?24:-26
   const pass=id=>{
    layer(id)
    if(t.establishing){
-    const size=step?.73:.69
-    c().translate(step?104:117,step?61:73)
+    const size=t.heart?.925:step?.73:.69
+    c().translate(t.heart?18:step?104:117,t.heart?13:step?61:73)
     c().scale(size,size)
+    if(t.heart&&id!=='prop')c().translate(parallax(id),0)
    }
   }
-  if(t.establishing){
+  if(t.establishing&&!t.heart){
    layer('queue')
    c().save()
    let rear
@@ -284,6 +297,7 @@ window.revision=(()=>{
    b.free.wrist=[b.x+K(t.advance,[0,-93,9,-85,18,-66,23,-71,34,-72,42,-83,51,-81]),b.y+200]
    b.free.depth=37
    b.free.elbowOut=.31
+   if(next?.prepare)Object.assign(b.free,next.prepare)
   }
   pass('I');back(b,-1);body(b)
   if(next?.phone){
@@ -390,7 +404,10 @@ window.revision=(()=>{
    if(f<409)support(false)
   }
   pass('prop')
-  can(lx,ly,la,f>=420);can(x,y,angle,f>=433,-1,b.lidScale)
+  if(t.heart)c().translate(parallax('E'),0)
+  can(lx,ly,la,f>=420)
+  if(t.heart)c().translate(parallax('I')-parallax('E'),0)
+  can(x,y,angle,f>=433,-1,b.lidScale)
   if(f>=340){
    pass('E');hold(a,-1,mine,1,'front')
    if(f<409)support(true)
@@ -447,7 +464,7 @@ window.revision=(()=>{
    }
    R()
   }
-  reader(f,r,t.establishing,t.advance)
+  reader(f,r,t.establishing&&!t.heart,t.heart?undefined:t.advance)
  }
  // Local frames relative to the sound. Wrist, cuff angle, index knuckle,
  // thumb pad, first index joint and loose tip. The fingertips stay in

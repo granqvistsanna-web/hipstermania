@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-14.mp4",
-  "total": 2511,
+  "exportName": "Toalettkon-4C-01.mp4",
+  "total": 2600,
   "sourceStart": 368,
   "retime": [
     [
@@ -62,6 +62,14 @@
     [
       1466,
       1305
+    ],
+    [
+      2879,
+      2718
+    ],
+    [
+      2968,
+      2785
     ]
   ],
   "voices": [],
@@ -265,13 +273,18 @@
       2400,
       2458,
       "Ja, vad skulle jag göra? Du följde ju med in."
+    ],
+    [
+      2526,
+      2584,
+      "Har det varit låst där hela tiden?"
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      2511
+      2600
     ],
     [
       "4B-01 · Vadå?",
@@ -342,6 +355,11 @@
       "4B-14 · Kön tar ett steg",
       2459,
       2511
+    ],
+    [
+      "4C-01 · Hjärtat",
+      2511,
+      2600
     ]
   ]
 }

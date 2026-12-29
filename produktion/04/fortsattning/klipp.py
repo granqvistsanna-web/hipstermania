@@ -14,7 +14,7 @@ PASSES = [('4B-01', 'Vadå?', 380, 458), ('4B-02', 'På eventet', 459, 683),
           ('4B-09', 'Hur ligger dom ens?', 1696, 1904), ('4B-10', 'Centralen', 1905, 2087),
           ('4B-11', 'Där stod han', 2088, 2256), ('4B-12', 'I augusti', 2257, 2481),
           ('4B-13', 'Du följde ju med in', 2482, 2665),
-          ('4B-14', 'Kön tar ett steg', 2666, 2717)]
+          ('4B-14', 'Kön tar ett steg', 2666, 2717), ('4C-01', 'Hjärtat', 2718, 2784)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)
@@ -35,7 +35,7 @@ def assemble(passes):
     # Carry the last half second of the toast under the blend. The old
     # opening's can effects run to K379.44. Use clean hall sound instead.
     lead = read(here.parent/'4a/mix.wav')[sample(502):sample(514)]
-    voice, cues = dialogue(end,read,sample)
+    voice, cues = dialogue(min(end,2718),read,sample)
     with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
         assert w.getframerate() == 48000 and w.getnchannels() == 2
         room = np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).mean(axis=1)
@@ -45,7 +45,25 @@ def assemble(passes):
     angle = np.clip((t-.18)/.5,0,1)*np.pi/2
     tail = np.cos(angle)*lead + np.sin(angle)*room[sample(start):sample(first)]
     mix = np.concatenate([np.rint(tail).astype('<i2'), voice])
-    assert len(mix) == sample(revised(end)-start)
+    # The 52-frame step uses the first 52 of v5's 67 pause frames.
+    # Preserve the whole hesitation, then cut five frames before knock one.
+    clock = list(MAP)
+    def position(k):
+        return revised(k)-start if k<=2718 else revised(2718)-start+round((k-2718)*89/67)
+    if end>2718:
+        assert end==2785
+        v5=here.parent/'v5'
+        before,line,reply=json.loads((v5/'tider.json').read_text())['lines'][15:18]
+        a,b=before['end']+52,reply['f']-11-5
+        assert (a,line['f'],line['end'],b)==(2357,2372,2430,2446)
+        clock.extend([(position(k)+start,k) for k in (2718,end)])
+        offset=position(2718)+start-a
+        cues.append([line['f']+offset,line['end']+offset,line['text']])
+        audio=read(v5/'mix.wav')[sample(b)-(sample(position(end))-len(mix)):sample(b)].copy()
+        # The old room fades over 400 samples at the short edit.
+        audio[:400]=np.rint(audio[:400]*np.linspace(0,1,400))
+        mix=np.concatenate([mix,audio])
+    assert len(mix) == sample(position(end))
     with wave.open(str(here/'mix.wav'),'wb') as w:
         w.setparams((1,2,rate,0,'NONE','NONE'))
         w.writeframes(mix.tobytes())
@@ -53,10 +71,10 @@ def assemble(passes):
     # Ingrid's reply before the audible n at K2409.
     subs = [[(revised(2409) if a==revised(2386) and text=='Nej.' else a)-start,
              b-start,text] for a,b,text in cues]
-    assert all(0<=a<b<=revised(end)-start for a,b,_ in subs)
-    clips = [['Med skarven från skålen',0,revised(end)-start]]+[
-        [ident+' · '+name,revised(a)-start,revised(b+1)-start] for ident,name,a,b in passes]
-    data = dict(exportName='Toalettkon-'+passes[-1][0]+'.mp4', total=revised(end)-start, sourceStart=start, retime=MAP, voices=[], subs=subs, passes=clips)
+    assert all(0<=a<b<=position(end) for a,b,_ in subs)
+    clips = [['Med skarven från skålen',0,position(end)]]+[
+        [ident+' · '+name,position(a),position(b+1)] for ident,name,a,b in passes]
+    data = dict(exportName='Toalettkon-'+passes[-1][0]+'.mp4', total=position(end), sourceStart=start, retime=clock, voices=[], subs=subs, passes=clips)
     (here/'tider.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     (here/'Toalettkon.srt').write_text('\n'.join(
         f'{i}\n{stamp(a)} --> {stamp(b)}\n{text}\n' for i,(a,b,text) in enumerate(subs,1)))

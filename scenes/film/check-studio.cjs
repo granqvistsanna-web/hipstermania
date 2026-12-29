@@ -62,7 +62,7 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
-    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,followed=0,steps=0,heldPose
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,followed=0,steps=0,heart=0,heldPose
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
@@ -108,7 +108,7 @@ const assert=require('node:assert/strict')
         }
        }
       }
-      if(contact&&k>=909&&k<=2717){
+      if(contact&&k>=909&&k<2785){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -241,7 +241,7 @@ const assert=require('node:assert/strict')
           throw Error('Mun eller läppslutning på K'+k)
          followed++
         }
-        if(k>=2666){
+        if(k>=2666&&k<2718){
          const {x:[e,i],bag,eyes:[emma,ingrid],lips}=contact.step
          const tip=cuff.inverse().transformPoint(pad)
          if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02)
@@ -254,6 +254,21 @@ const assert=require('node:assert/strict')
             (k===2717&&(emma>.3||ingrid>.1||Math.abs(e-271)+Math.abs(i-495)+Math.abs(bag[0]-214)>.1)))
           throw Error('Turordning eller kassens pendel på K'+k)
          steps++
+        }
+        if(k>=2718){
+         const {u,eyes:[emma,ingrid],lips:[question,reply],prepare}=contact.heart
+         const tip=cuff.inverse().transformPoint(pad)
+         if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02||
+            [redCan,can].some(m=>Math.abs(Math.atan2(m.b,m.a))>.04))
+          throw Error('Grepp eller mudd vid låset '+u)
+         if(u!==heart||reply||((u<17||u>=68)&&question>=1.25)||
+            ([21,39,41,48,60].includes(u)&&question<3))
+          throw Error('Läppsynk vid låset '+u)
+         if((u===7&&(emma>-3||ingrid<0))||(u===34&&ingrid<-1)||
+            (u===37&&ingrid>-2)||(u<=65&&prepare.wrist[1]<374)||
+            (u===88&&(prepare.curl!==1||prepare.wrist[1]!==209)))
+          throw Error('Blick eller hand vid låset '+u)
+         heart++
         }
        }
        if(k>=1565&&k<=1646){
@@ -284,7 +299,8 @@ const assert=require('node:assert/strict')
         const mime=reach&&k>=1377&&k<=1412
         // During the step measure limb speed relative to its moving shoulder.
         const walking=k>=2666&&k<=2717
-        const [maxWrist,maxElbow]=walking?[6,7]:k>=1905?[2.1,2.1]:mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
+        const lift=role==='I'&&d===-1&&contact?.heart?.u>=68
+        const [maxWrist,maxElbow]=lift?[14,6]:walking?[6,7]:k>=1905?[2.1,2.1]:mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
         const travel=(a,b)=>walking?Math.hypot(a[0]-b[0]-s[0]+prev.s[0],a[1]-b[1]-s[1]+prev.s[1]):distance(a,b)
         if(prev&&(movie.passes||!cuts.has(n))&&(travel(wr,prev.wr)>maxWrist||travel(elbow,prev.elbow)>maxElbow||
            walking&&distance(s,prev.s)>7))
@@ -307,7 +323,8 @@ const assert=require('node:assert/strict')
     if(movie.passes&&movie.total>=2275&&august!==225)throw Error('Ofullständig kontroll av I augusti')
     if(movie.passes&&movie.total>=2459&&followed!==184)throw Error('Ofullständig kontroll av Du följde ju med in')
     if(movie.passes&&movie.total>=2511&&steps!==52)throw Error('Ofullständig kontroll av steget')
-    return {grips,maxSlip,steps,followed,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
+    if(movie.passes&&movie.total>=2600&&heart!==89)throw Error('Ofullständig kontroll av Hjärtat')
+    return {grips,maxSlip,heart,steps,followed,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

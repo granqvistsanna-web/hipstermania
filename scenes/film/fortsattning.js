@@ -1613,6 +1613,86 @@ window.revision=(()=>{
   if(r.contact)r.contact.step={x:[a.x,b.x],bag,eyes:[a.down,b.down],lips:[a.mouth[0],b.mouth[0]]}
   return {left,right,bag}
  }
+ // 4C-01. Use the actual 24 Hz playback clock from the splice onwards.
+ // Keep the last three samples of the step for the hair and earrings.
+ const heartKeys=(tail,rows)=>[...tail.slice(-2),...rows.map(([u,...p])=>[film(2718+u),...p])]
+ const noticeLock=heartKeys(advanceE,[
+  [8,53,2.1,-.5,.18,.66,.94,.26,-.08],
+  [11,53,2.1,-.5,1.3,.65,.94,.26,-.08],
+  [17,52,1.5,-.4,-7.2,.92,.94,.26,2.2],
+  [23,55,2.7,1.6,-5.7,.9,.94,.26,3.8],
+  [30,57,3.5,2.4,-5.9,.9,.94,.26,3.1],
+  [39,56,1.1,1.8,-8.2,.94,.94,.26,-2.8],
+  [46,56,1.8,1.6,-6.7,.93,.94,.26,-2.4],
+  [57,55,2,1,-6.1,.92,.94,.26,-2.2],
+  [66,55,.6,.7,-8.1,.91,.94,.26,-4.7],
+  [75,55,1.4,.85,-7.4,.92,.94,.26,-4.2],
+  [88,55,1.6,.9,-7.3,.92,.94,.26,-3.9]
+ ])
+ const readLook=heartKeys(advanceI,[
+  [14,37,2,-1.55,-1.24,-.78,-.97,.07,.03],
+  [23,36,1.6,-1.7,-3.6,-.81,-.97,.07,2.9],
+  [33,36,1.8,-1.7,-3.4,-.81,-.97,.07,3.1],
+  [39,36,1.8,-1.7,-3.4,-.81,-.97,.07,1.9],
+  [47,36,.4,-1.6,6.2,-.91,-.97,.07,-1.4],
+  [54,35,1.3,-1.9,4.7,-.89,-.97,.07,-1.6],
+  [64,35,1.7,-1.8,4.8,-.89,-.97,.07,-1.9],
+  [70,37,3,-.6,3.7,-.86,-.97,.07,-1.8],
+  [80,29,1,-3.3,1.4,-.93,-.97,.07,-.6],
+  [88,27,1.9,-3.6,1.9,-.92,-.97,.07,-.7]
+ ])
+ // Emma-140511, 69.39–71.80. The first long vowel is the hesitation.
+ // The compressed "har det vart" is over by sample frame 22.
+ const lockQuestion=[
+  [1,0,6,0,0],[3,2.7,6.5,.09,.13],[6,4.1,7.3,.15,.25],[11,3.3,7,.13,.2],
+  [14,3.7,5.7,.03,.19],[16,1.5,5.7,.05,0],
+  ...keys('17a 18t 19u 20s 21a 22t 23l 24o 27o 29s 30s 31t 33a 35e 36t 38e 39e 40l 41a 43t 45i 46i 47t 49e 51n 53m')
+ ]
+ function heart(t,r,a,b){
+  const u=t.f-film(2718),{K,track,pose,beat}=r
+  const lift=ease(63,87,u),load=beat(u,63,69,70,76)
+  const air=K(u,[0,-.14,9,-.2,17,-.91,30,-.46,57,.67,73,.93,88,-.25])
+  Object.assign(a,pose(t,'E',noticeLock,[],218,193,air),{bag:false})
+  Object.assign(b,pose(t,'I',readLook,[],458,174,K(u,[0,.59,24,-.57,41,.12,63,.7,78,-.65,88,-.39])))
+  // Emma is already looking right. Snap up inside the frames, then
+  // lift her chin. Ingrid checks Emma's eyes before following them.
+  a.look=K(u,[0,.94,4,.94,7,1.16,15,1.12,19,.97,54,.97,57,1.08])
+  a.down=K(u,[0,.26,4,.26,7,-3.6,11,-3.6,19,-1.24,34,-1.24,37,-1.65,49,-1.53,88,-1.5])
+  a.smile=K(u,[0,1.16,8,1.12,10,.95,16,-.45,68,-.68,78,-1.35])
+  a.squint=K(u,[0,.11,4,.11,7,-.16,18,.05,24,.25,31,.21,39,-.07,71,-.06,82,.08])
+  a.blink=beat(u,26,28,28,31)
+  a.mouth=track(u-15,lockQuestion)
+  a.jaw=.32*a.mouth[0]
+  a.nod+=.15+.09*a.mouth[0]-1.9*beat(u,12,17,17,24)
+  a.lipTilt=-.74-2.6*ease(32,43,u)
+  a.dry=.46
+  b.smile=K(u,[0,1.84,16,1.8,27,.56,36,.43,47,-.28,64,-.42,86,-.71])
+  b.mouth=[0,6,0,0]
+  b.look=K(u,[0,-.97,16,-.97,19,-.62,34,-.62,37,-1,48,-.88,62,-.88,65,-.99])
+  b.down=K(u,[0,.07,16,.07,19,-.38,34,-.38,37,-2.97,41,-2.97,48,-.97,62,-.97,65,.93,76,.49,88,.43])
+  b.blink=beat(u,53,55,56,59)
+  b.squint=.16*beat(u,18,24,31,37)+.08*ease(50,66,u)
+  a.shoulders={'-1':[0,-.26+.6*air],1:[-.9+1.4*ease(16,26,u),1.5-2.9*beat(u,14,21,26,43)]}
+  b.shoulders={'-1':[-3-5*lift,1.6*load-6*lift],1:[0,1.3*lift]}
+  a.seat=b.seat=1
+  a.littleFinger=b.littleFinger=0
+  a.pressure=.11+.23*ease(34,54,u)
+  b.pressure=.15+.22*lift
+  const wrist=track(u,[[0,318,292],[15,318,292],[25,322,290],[43,321,293],[70,319,298],[88,319,297]])
+  a.free={wrist,depth:68,elbowOut:.52,overJacket:true,wet:1}
+  rub(2718+u,r,a.free,.08,{cover:16.3,hook:1})
+  const left=track(u,[[0,247,267,-1.5],[15,247,267,-1.5],[26,249,269,-.8],[45,248,273,-1.3],[68,246,277,-1.8],[88,246,276,-1.7]])
+  const right=track(u,[[0,500,250,1.17],[28,499,249,1.15],[58,497,251,1.24],[70,500,254,.43],[82,494,258,1.26],[88,493,257,1.38]])
+  const bag=track(u,[[0,214,386,-9],[17,214,386,-9],[31,219,387,-10.4],[45,215,386,-8.4],[62,216,386,-9.2],[88,216,386,-9]])
+  // Roll the wrist away from the jacket and gather the little finger
+  // first. Leave air between the knuckles and the door.
+  const [x,y,angle]=track(u,[[0,414,376.643,83],[40,413,376,83],[62,412,376,83],
+   [68,410,377,88],[73,401,357,102],[79,401,304,148],[82,408,266,196],[85,405,230,220],[88,394,209,234]])
+  const prepare={wrist:[x,y],angle,curl:ease(68,88,u),depth:K(u,[68,37,73,58,78,80,82,102,88,105]),
+   elbowOut:K(u,[68,.31,73,.15,81,-.46,88,-.52])}
+  if(r.contact)r.contact.heart={u,eyes:[a.down,b.down],lips:[a.mouth[0],b.mouth[0]],prepare}
+  return {left,right,bag,prepare}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -1689,6 +1769,14 @@ window.revision=(()=>{
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
+  // K is the old cut reference. Play lighting, poses and lips on
+  // whole frames even when the new line spans more frames than K.
+  if(k>=2718){
+   const u=pos-local(2718)
+   const camera=u<9||u>=62?[1,320,180]:[1.54,449,103]
+   opening.display(film(2718+u),{...options,camera,advance:52+u,heart:u>=9},heart)
+   return
+  }
   const camera=k>=2666?[1,320,180]:k>=2546&&k<2604?[2.76,176,129]:k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
   let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:k<2482?august:k<2666?followed:queueStep
@@ -1717,5 +1805,14 @@ window.revision=(()=>{
    ['Smällen och steget',2654,2718],['Kassen och blicken tillbaka',2680,2718]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
- return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999,2546,2604,2666].map(k=>({f:local(k)})),clips}
+ const beats=[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999,2546,2604,2666].map(k=>({f:local(k)}))
+ const section=movie.passes.find(([name])=>name.startsWith('4C-01'))
+ if(section){
+  const [,start,end]=section
+  beats.push({f:start+9},{f:start+62})
+  clips.push(
+  ['Steget och låset',start-12,start+25],['Blicken före hakan',start,start+25],
+  ['Frågan och Ingrids blick',start+15,start+73],['Handen före slagen',start+62,end])
+ }
+ return {display,sourceFrame,beats,clips}
 })()
