@@ -7,12 +7,67 @@ const ensemble=(()=>{
  // another between two hand passes without becoming part of either costume.
  let output,options,pass
  const buffers={}
+ // Light comes through the open concert entrance on camera left. Work
+ // from the exposed silhouette so moving joints keep the same light.
+ function scratch(name,w,h){
+  let canvas=buffers[name]
+  if(!canvas||canvas.width!==w||canvas.height!==h)canvas=buffers[name]=surface(w,h)
+  const g=canvas.getContext('2d')
+  g.globalCompositeOperation='source-over';g.globalAlpha=1
+  g.clearRect(0,0,w,h)
+  return g
+ }
+ function finish(src,id){
+  const w=src.width,h=src.height,U=w/640
+  if(id==='bg'){
+   if(options.depth!==false){
+    // Take the edge off the tile grid, keeping the grain in the paint.
+    const b=scratch('distance',Math.round(w*.52),Math.round(h*.52))
+    b.drawImage(src,0,0,b.canvas.width,b.canvas.height)
+    output.drawImage(b.canvas,0,0,w,h)
+    const wash=output.createLinearGradient(0,0,w,0)
+    wash.addColorStop(0,'#2e172431');wash.addColorStop(.31,'#4d383544')
+    wash.addColorStop(.64,'#3d413442');wash.addColorStop(1,'#192e3439')
+    output.fillStyle=wash;output.fillRect(0,0,w,h)
+   }else output.drawImage(src,0,0)
+   return
+  }
+  if(id==='queue'){output.drawImage(src,0,0);return}
+  const isEmma=id==='E',ink=isEmma?'#421524':id==='I'?'#192a42':'#522625'
+  const scale=U*(id==='prop'?.65:1)*(options.establishing?.77:1)
+  const mat=scratch('inkPass',w,h)
+  mat.drawImage(src,0,0);mat.globalCompositeOperation='source-in';mat.fillStyle=ink;mat.fillRect(0,0,w,h)
+  const silhouette=mat.canvas
+  if(options.contour!==false){
+   output.globalAlpha=.22;output.drawImage(silhouette,3.8*scale,3.1*scale)
+   output.globalAlpha=.78
+   for(const [x,y] of [[1.45,.7],[.3,1.52],[-.98,.62],[-.54,-1],[.94,-.83]])output.drawImage(silhouette,x*scale,y*scale)
+   output.globalAlpha=1
+  }
+  output.drawImage(src,0,0)
+  if(options.rim===false)return
+  // Subtract a shifted copy to reveal the lit side. The narrow, inward
+  // band leaves the background transparent on an exported cel.
+  const rim=scratch('rimPass',w,h)
+  rim.drawImage(src,0,0);rim.globalCompositeOperation='destination-out'
+  rim.drawImage(src,2.25*scale,1.8*scale)
+  rim.globalCompositeOperation='source-in'
+  const light=rim.createLinearGradient(0,0,w*.45,h)
+  light.addColorStop(0,isEmma?'#ffb473d9':'#ffe6a1e8')
+  light.addColorStop(.5,isEmma?'#ff8368ad':'#ffce87bd')
+  light.addColorStop(1,isEmma?'#ff72585e':'#ffb66c73')
+  rim.fillStyle=light;rim.fillRect(0,0,w,h)
+  rim.clearRect(0,0,w,2*scale);rim.clearRect(0,0,2.5*scale,h)
+  output.drawImage(rim.canvas,0,0)
+ }
  function layer(id){
   if(pass){
    c.restore()
    if(options[pass]!==false){
     output.save();output.resetTransform()
-    output.drawImage(c.canvas,0,0);output.restore()
+    if(options.finish)finish(c.canvas,pass)
+    else output.drawImage(c.canvas,0,0)
+    output.restore()
    }
   }
   pass=id
@@ -145,6 +200,53 @@ const ensemble=(()=>{
   }
   R()
  }
+ // Project one bent frame around a single nose bridge. The temples run
+ // back to the same point on the skull on both sides. No sign flip.
+ function glassesTurn(p){
+  const y=p.yaw,theta=.87*y
+  const sn=Math.sin(theta),cs=Math.cos(theta)
+  const slip=p.slip||0
+  S(47*sn,-61-slip*6,-3*y+slip*13)
+  const gap=4.4*cs
+  const sides=[-1,1].map(d=>{
+   const sx=cs-.21*d*sn,sy=1-.036*d*sn
+   const center=d*(gap+26*sx)
+   const hinge=d*(gap+51.5*sx)
+   const temple=hinge+d*(6*cs-37*d*sn)
+   return {d,sx,sy,center,hinge,temple}
+  })
+  for(const {d,hinge,temple} of sides){
+   const u=clamp(.65-d*sn*3,0,1)
+   if(u<=0)continue
+   S();c.globalAlpha=u
+   const yi=-2.2+sn*d*5-11*slip
+   line('M'+hinge+' -1 L'+temple+' '+yi,'tort',5.3,'butt')
+   line('M'+hinge+' -2 L'+temple+' '+(yi-1.6),'#b465324e',1,'butt');R()
+  }
+  line('M'+(-gap-1)+' 0Q0 -2 '+(gap+1)+' 0','tort',5.6)
+  for(const {d,sx,sy,center} of sides){
+   S(center,0,0,sx,sy)
+   const ring=new Path2D()
+   ring.arc(0,0,26,0,2*pi)
+   S();c.clip(ring)
+   O(0,0,26.5,26.5,'skin')
+   const k=1-p.blink
+   S(-sn*2.2,(p.down||0)*2.65+p.blink*3,d*(p.brow||0)*.62)
+   line('M-18 0H18','ink',3.1)
+   if(k>.01)O(clamp(13.7*p.look-sn*1.6,-14,14),3.7*k,2.7/Math.sqrt(sx),4.15*k,'ink')
+   R()
+   O(-11,-15,6,1.9,'#ffecbe37',-32);R()
+   line(ring,'tort',6)
+   for(let j=0;j<16;j++){
+    const a=(j+rnd(j+d)*.35)*2*pi/16
+    O(Math.cos(a)*26,Math.sin(a)*26,2.72,1.6+j%3,'#39140dbb',a/rad)
+   }
+   const shine=new Path2D();shine.arc(0,0,28.2,pi*1.12,pi*1.56)
+   line(shine,'#e397565d',1.25)
+   R()
+  }
+  R()
+ }
  function emmaHead(p){
   const y=p.yaw,b=Math.abs(y),cx=y*25
   const side=Math.sign(y)||1
@@ -154,12 +256,13 @@ const ensemble=(()=>{
   R()
   S(cx,-1,0,1-.12*b,1)
   path('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 7 -6 0 Q-38 -4 -48 -61Z','skin')
-  S(-y*10,-1,0,side,1)
+  S(-y*10,-1,0,options.rigid?1:side,1)
   path('M-64 -72 Q-54 -128 -4 -128 Q40 -129 53 -88 L38 -91 32 -88 18 -105 20 -86 9 -84 4 -74 -3 -83 -21 -80 -24 -94 -28 -78 -40 -75 -45 -61 -52 -35Z','bob')
   R()
   if(p.dust)for(let j=0;j<22;j++)O(-23+(j%8)-4,-22-(j%8)*.6+rnd(j)*4,3,.8,'#5d34436e',-35)
   lips(p,7*y,-14,1.04,-6*y)
   R()
+  if(options.rigid){glassesTurn(p);return}
   S(cx-y*1,-61-(p.slip||0)*6,-4*y+(p.slip||0)*13)
   line('M-4 0H5','tort',6)
   const d1=y>0?-1:1
@@ -393,7 +496,7 @@ const ensemble=(()=>{
   let ge=1-ease(73,80,k),gi=ease(62,71,k)
   let eo=[x-Math.max(0,k-76)*9,y+ease(76,88,k)*30,r,ge]
   let io=[x+Math.max(0,63-k)*1.18,y+47*(1-ease(52,68,k)),r,gi]
-  if(k<64){const j=ease(51,64,k);io=[mix(337,io[0],j),mix(300+3*Math.sin(f/18),io[1],j),mix(-11,r,j),gi]}
+  if(k<64){const j=ease(51,64,k);io=[mix(337,io[0],j),mix((options.v4&&!reverse?253:300)+3*Math.sin(f/18),io[1],j),mix(-11,r,j),gi]}
   eo[1]+=14*ease(52,65,k)
   io[1]-=15*(1-ease(77,88,k))
   layer("I");back(b,1);body(b);layer("E");body(a)
@@ -727,9 +830,14 @@ const politicsI=[
   gesture(p,1,[x,y,a,l])
  }
  function plastic(x,y,a){
-  S(x,y,a);const card=new Path2D();card.roundRect(-32,-19,64,38,3)
+  S(x,y,a);const card=new Path2D()
+  const flex=options.flex||0
+  if(flex){
+   card.moveTo(-32,-19);card.quadraticCurveTo(0,-19-20*flex,32,-19);card.lineTo(32,19)
+   card.quadraticCurveTo(0,19-20*flex,-32,19);card.closePath()
+  }else card.roundRect(-32,-19,64,38,3)
   path(card,'scarlet');line(card,'#e5ad8f',.78)
-  line('M-28 -8H28','#7c2022',4)
+  line('M-28 -8Q0 '+(-8-flex*18)+' 28 -8','#7c2022',4)
   if(options.clock!==undefined){c.font='bold 11px Arial';c.fillStyle='#f9dfb1';c.fillText('ICA',-14,6)}
   line('M-17 19L-8 -8 3 -18M-23 8L24 13','#e69772',.57);R()
  }
@@ -831,7 +939,9 @@ const politicsI=[
   output=c=g;options=opt;pass=null;materials(g);S(0,0,0,c.canvas.width/W,c.canvas.height/H)
   const [zoom,x,y]=t.cam
   c.translate(x*(1-zoom),y*(1-zoom));c.scale(zoom,zoom)
-  layer('bg');wall(t.f)
+  layer('bg')
+  if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false)
+  else wall(t.f)
   act({layer,ctx:()=>c,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}
   layer(null);R()

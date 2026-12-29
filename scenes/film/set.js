@@ -258,7 +258,23 @@ const corridor=(()=>{
   wash(c,f,195,true);c.restore()
  }
  function stageLight(c,f){c.save();c.translate(30,0);gig(c,f,164,148,37);c.restore();wash(c,f,195)}
- return {prep,front,behind,panorama,insert,cleanPlate,stageLight,extra}
+ function widePlate(c,f,lights){
+  c.drawImage(wide,0,0)
+  if(lights){
+   c.save();c.translate(9,0);gig(c,f,125,115,41,297);c.restore()
+   wash(c,f,137)
+  }
+ }
+ function waiting(c,f){
+  c.save();c.translate(-277+1.3*Math.sin(f/31),41+Math.sin(f/16)*2)
+  c.scale(.69,.9);c.drawImage(boys,0,0)
+  const blink=ease(0,2,f%73)-ease(3,5,f%73)
+  for(const [x,y] of [[590,112],[616,111]]){
+   inkSkin(c,x,y,8,7);eye(c,[x,y-1,15,-3,-.6],blink,.14*Math.sin(f/12))
+  }
+  c.restore();extra(c,f,39,43,.96)
+ }
+ return {prep,front,behind,panorama,insert,cleanPlate,stageLight,extra,widePlate,waiting}
 })()
 
 // An insert between the first pry and the guard's arrival. Emma moves about

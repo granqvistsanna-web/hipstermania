@@ -29,9 +29,10 @@ aside p,footer{font-size:13px;color:#684e4b}aside .row{margin-top:16px}footer{ma
 <p id="info" role="status">Läser in bildlagren …</p></aside></div>
 <footer>24 bilder per sekund &nbsp; · &nbsp; Mellanslag spelar eller pausar. Piltangenterna stegar en bildruta i taget. Valda avsnitt upprepas.</footer></main>
 <!--RIG-->
-<script>
+<script>if(!window.studio)location.replace('../../produktion/04/4a/Riggstudio.html')</script>
+<script type="application/x-rig-ui">
 const $=id=>document.getElementById(id)
-const clips=window.revision?[
+const clips=window.revision?.clips|| (window.revision?[
  ['Hela filmen',0,movie.total],['Ingrid skymmer kassen',38,122],['Burken byter hand',248,337],
  ['Jag satt ju mellan er',381,599],['Socialliberal',599,725],['Skolan och tröjärmen',882,994],
  ['Centralen',1221,1452],['Jag vill bli hämtad',1452,1611],['Nordstan och Lindex',1611,1968],
@@ -47,8 +48,12 @@ const clips=window.revision?[
  ['Ingrid bankar',2267,2473],['Viskningen',2473,2836],['Pannan mot dörren',2836,2979],
  ['Nyckeln',3404,3492],['Kortet byter hand',3554,3624],['Emma tar båda burkarna',3624,3689],
  ['Örat mot dörren',3798,3899],['Kortet i springan',3899,3949],['Vaktens besked',3966,4135],
- ['Vakten vänder sig',4196,4376],['Blicken på burkarna',4376,4420],['Emma stoppar Ingrid',4512,4569],['Jackorna också',4802,4943]]
+ ['Vakten vänder sig',4196,4376],['Blicken på burkarna',4376,4420],['Emma stoppar Ingrid',4512,4569],['Jackorna också',4802,4943]])
 const names={E:'Emma',I:'Ingrid',V:'Vakten',prop:'Delad rekvisita',queue:'Kön',bg:'Bakgrund',concert:'Publik och scenljus'}
+if(movie.opening){
+ delete names.V
+ Object.assign(names,{contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
+}
 const flags={},boxes={}
 let start=0,end=movie.total,f=0,raf=0,readyForPlayback=false
 const stamp=n=>[Math.floor(n/1440),Math.floor(n/24)%60,n%24].map(i=>String(i).padStart(2,'0')).join(':')
@@ -67,6 +72,7 @@ function paint(frame){
  const active=new Set()
  display(f,false,{...flags,active})
  if(active.has('bg')&&flags.bg!==false)active.add('concert')
+ if(flags.bg===false)active.delete('depth')
  for(const [id,box] of Object.entries(boxes))box.disabled=!active.has(id)
  $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
  $('time').textContent=stamp(f)
@@ -123,8 +129,9 @@ window.inspectorReady=(async()=>{
  }))
  actors.emma=Cels.make(actors.emmaImg,true)
  actors.ingrid=Cels.make(actors.ingridImg,false)
- if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus 2'
+ if(movie.opening){document.querySelector('h1').textContent='Burkarna';document.querySelector('small').textContent='Hipstermania   /   Toalettkön   /   Scen 4A';$('clip').value=0}
+ else if(window.revision)document.querySelector('small').textContent='Hipstermania   /   Riggstudio   /   Manus '+(movie.shortEdit?'4 · Kort version':window.revision.clips?'4':'2')
  corridor.prep();preparePuppets()
- readyForPlayback=true;$('play').disabled=false;choose();paint(320)
+ readyForPlayback=true;$('play').disabled=false;choose();paint(movie.opening?19:window.revision?.clips?end-17:320)
 })().catch(err=>{$('info').textContent=err.message;throw err})
 </script></body></html>

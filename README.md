@@ -1,5 +1,17 @@
 # Hipstermania
 
+## Aktuellt rörelseprov · 4A
+
+[Burkarna, 20 sekunder](produktion/04/4a/Burkarna.mp4) · [Före och efter i halv fart](produktion/04/4a/Fore-efter.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
+
+Öppningen har en egen klippning i 1080p. Välj **Dubbelkollen** för att följa Emmas glasögon när hon vänder sig. I **Två burkar** kan du följa överlämningen. Slå av och på **Tonad kontur**, **Varmt kantljus** och **Dämpad bakgrund** för att jämföra på samma ruta.
+
+## Hela filmen · Arbetskopior av manus 4
+
+[Kortare klippning, 3 min 43 s](produktion/04/v4/kort/Toalettkon-v4.mp4) · [Manus för den kortare klippningen](produktion/04/v4/kort/manus.txt) · [Tidigare klippning med Åsa, 4 min 9 s](produktion/04/v4/Toalettkon-v4.mp4)
+
+Båda helfilmerna innehåller den tidigare öppningen. De använder var sin sparad version av samma manus. Den kortare klippningen återanvänder Emmas tidigare tagningar om att någon kan ha svimmat och om ångesten under förbandet. [Export och källor](produktion/04/v4/README.md)
+
 ## Toalettkön · Manus 2
 
 [Se filmen](produktion/04/v2/Toalettkon-v2.mp4) · [Replikprov, 44 sekunder](produktion/04/v2/Replikprov-v2.mp4) · [Riggstudio](produktion/04/v2/Riggstudio.html) · [Bildmanus](produktion/04/v2/Bildmanus-v2.pdf) · [Regi och ljud](produktion/04/v2/README.md)

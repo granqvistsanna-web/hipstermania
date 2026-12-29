@@ -1,0 +1,555 @@
+[
+  {
+    "n": 1,
+    "scene": "4A",
+    "role": "Ingrid 1",
+    "text": "Vi kan väl bara köpa en?",
+    "reuse": "../storyboard/roster/5"
+  },
+  {
+    "n": 2,
+    "scene": "4A",
+    "role": "Emma 1",
+    "text": "Sextiofyra kronor, Ingrid.",
+    "reuse": "../storyboard/roster/7"
+  },
+  {
+    "n": 3,
+    "scene": "4A",
+    "role": "Ingrid 1",
+    "text": "Du la niohundra på den där tröjan i torsdags.",
+    "reuse": null
+  },
+  {
+    "n": 4,
+    "scene": "4A",
+    "role": "Emma 1",
+    "text": "Det var en investering. Det här är en princip.",
+    "reuse": "../storyboard/roster/11"
+  },
+  {
+    "n": 5,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Du, varför gillade du hans svar?",
+    "reuse": null
+  },
+  {
+    "n": 6,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Vems?",
+    "reuse": null
+  },
+  {
+    "n": 7,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Majas killes. På eventet. När jag skrev att det var problematiskt att dom hade bokat fyra indieband och inte en enda tjej.",
+    "reuse": null
+  },
+  {
+    "n": 8,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag gillade ju ditt också.",
+    "reuse": null
+  },
+  {
+    "n": 9,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Du gillade ”Tråkigt att du känner så”.",
+    "reuse": null
+  },
+  {
+    "n": 10,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag gillade båda dina. Även det jättelånga om att du saknade en intersektionell analys.",
+    "reuse": null
+  },
+  {
+    "n": 11,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Ja, men jag hade åttiosex likes. Han hade en.",
+    "reuse": null
+  },
+  {
+    "n": 12,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag kan ta bort den.",
+    "reuse": null
+  },
+  {
+    "n": 13,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Det sa du i tisdags också.",
+    "reuse": null
+  },
+  {
+    "n": 14,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Hörde du förresten varför han röstar på Folkpartiet?",
+    "reuse": null
+  },
+  {
+    "n": 15,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Han ”gillar satsningar på skolan”.",
+    "reuse": null
+  },
+  {
+    "n": 16,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Exakt så sa han.",
+    "reuse": null
+  },
+  {
+    "n": 17,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag satt ju mellan er.",
+    "reuse": "../v2/roster/08"
+  },
+  {
+    "n": 18,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Och sen när han sa ”jag är socialliberal” …",
+    "reuse": null
+  },
+  {
+    "n": 19,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Men raka av dig hipsterskägget då, för fan. Jag hann ju sitta där och hålla med honom i en halvtimme.",
+    "reuse": null
+  },
+  {
+    "n": 20,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Om vadå?",
+    "reuse": "../v2/roster/11"
+  },
+  {
+    "n": 21,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Skolan.",
+    "reuse": "../v2/roster/12"
+  },
+  {
+    "n": 22,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Maja röstade ju på Fi i EU-valet. Hur ligger dom ens med varann?",
+    "reuse": null
+  },
+  {
+    "n": 23,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Dom ligger säkert jättebra med varann. Det är det som är så sjukt.",
+    "reuse": "../v2/roster/14"
+  },
+  {
+    "n": 24,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Han hämtade henne på Centralen i söndags. Hon hade sagt typ tre gånger att han inte behövde komma.",
+    "reuse": null
+  },
+  {
+    "n": 25,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Mm.",
+    "reuse": "../v2/roster/16"
+  },
+  {
+    "n": 26,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Och så klev hon av tåget och där stod han.",
+    "reuse": null
+  },
+  {
+    "n": 27,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "När jag säger så till folk så kommer dom ju inte.",
+    "reuse": null
+  },
+  {
+    "n": 28,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag hämtade ju dig i augusti.",
+    "reuse": "../v2/roster/18"
+  },
+  {
+    "n": 29,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Men du skulle ju ändå till Nordstan och köpa en bh.",
+    "reuse": null
+  },
+  {
+    "n": 30,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Nej.",
+    "reuse": "../v2/roster/20"
+  },
+  {
+    "n": 31,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Jo, på Lindex. Jag var ju med.",
+    "reuse": "../v2/roster/21"
+  },
+  {
+    "n": 32,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Jag sa ju bara det för att du skulle låta mig hämta dig.",
+    "reuse": null
+  },
+  {
+    "n": 33,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Men du köpte ju en bh.",
+    "reuse": "../v2/roster/23"
+  },
+  {
+    "n": 34,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Ja, vad skulle jag göra? Du följde ju med in.",
+    "reuse": "../v2/roster/24"
+  },
+  {
+    "n": 35,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Alltså, jag vill ju också kunna komma till jobbet på måndag och säga att nån stod där och väntade på mig.",
+    "reuse": null
+  },
+  {
+    "n": 36,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Vad sa du till dom då?",
+    "reuse": null
+  },
+  {
+    "n": 37,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "När då?",
+    "reuse": null
+  },
+  {
+    "n": 38,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "I augusti.",
+    "reuse": null
+  },
+  {
+    "n": 39,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Jag sa att jag hade blivit hämtad. Och så frågade Åsa om han hade bil.",
+    "reuse": null
+  },
+  {
+    "n": 40,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Det var alltså Åsa som sa ”han”.",
+    "reuse": null
+  },
+  {
+    "n": 41,
+    "scene": "4B",
+    "role": "Ingrid 1",
+    "text": "Och vad sa du?",
+    "reuse": null
+  },
+  {
+    "n": 42,
+    "scene": "4B",
+    "role": "Emma 1",
+    "text": "Att du inte har körkort.",
+    "reuse": null
+  },
+  {
+    "n": 43,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Har den där varit låst hela tiden?",
+    "reuse": "../storyboard/roster/43"
+  },
+  {
+    "n": 44,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hallå? Det är kö.",
+    "reuse": "../storyboard/roster/45"
+  },
+  {
+    "n": 45,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hur lång tid tar det att dra en lina?",
+    "reuse": "../storyboard/roster/48"
+  },
+  {
+    "n": 46,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Du. Hör du nåt där inne?",
+    "reuse": null
+  },
+  {
+    "n": 47,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Tänk om hon har svimmat?",
+    "reuse": "../v2/roster/32"
+  },
+  {
+    "n": 48,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hen.",
+    "reuse": null
+  },
+  {
+    "n": 49,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Ja. Förlåt.",
+    "reuse": null
+  },
+  {
+    "n": 50,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Förlåt.",
+    "reuse": null
+  },
+  {
+    "n": 51,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Hej. Vi är inte arga. Vi vill bara veta att du lever.",
+    "reuse": "../storyboard/roster/61"
+  },
+  {
+    "n": 52,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "Vad händer?",
+    "reuse": "../storyboard/roster/64"
+  },
+  {
+    "n": 53,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Hen svarar inte. Hörde du nåt där inifrån?",
+    "reuse": null
+  },
+  {
+    "n": 54,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "Det dunkade till i väggen. Var inte det ni?",
+    "reuse": null
+  },
+  {
+    "n": 55,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Vi knackade.",
+    "reuse": null
+  },
+  {
+    "n": 56,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "Nej, innan ni knackade.",
+    "reuse": null
+  },
+  {
+    "n": 57,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Om du hör mig, kan du knacka en gång då?",
+    "reuse": "../v2/roster/38"
+  },
+  {
+    "n": 58,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Bara en gång.",
+    "reuse": "../v2/roster/39"
+  },
+  {
+    "n": 59,
+    "scene": "4C",
+    "role": "Basker",
+    "text": "VAKT! Vi behöver en vakt här inne!",
+    "reuse": "../v2/roster/40"
+  },
+  {
+    "n": 60,
+    "scene": "4C",
+    "role": "Keps",
+    "text": "Här. Prova med mitt.",
+    "reuse": null
+  },
+  {
+    "n": 61,
+    "scene": "4C",
+    "role": "Kille 1",
+    "text": "Mer uppåt.",
+    "reuse": "../v2/roster/42"
+  },
+  {
+    "n": 62,
+    "scene": "4C",
+    "role": "Kille 1",
+    "text": "Nej, andra hållet.",
+    "reuse": "../v2/roster/43"
+  },
+  {
+    "n": 63,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Hörrni. Det är ingen där inne. Låset har hakat upp sig.",
+    "reuse": null
+  },
+  {
+    "n": 64,
+    "scene": "4C",
+    "role": "Ingrid 1",
+    "text": "Är du säker?",
+    "reuse": "../v2/roster/45"
+  },
+  {
+    "n": 65,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Ja, jag stängde dörren för en timme sen. Sen dess har den inte gått att öppna.",
+    "reuse": null
+  },
+  {
+    "n": 66,
+    "scene": "4C",
+    "role": "Emma 1",
+    "text": "Vi trodde att nån hade svimmat.",
+    "reuse": "../v2/roster/47"
+  },
+  {
+    "n": 67,
+    "scene": "4C",
+    "role": "Vakten 1",
+    "text": "Det var bra att ni sa till.",
+    "reuse": "../v2/roster/48"
+  },
+  {
+    "n": 68,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Var fick ni ölen ifrån?",
+    "reuse": null
+  },
+  {
+    "n": 69,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Baren?",
+    "reuse": "../storyboard/roster/97"
+  },
+  {
+    "n": 70,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Vi säljer inte Mariestads på burk.",
+    "reuse": "../storyboard/roster/99"
+  },
+  {
+    "n": 71,
+    "scene": "4F",
+    "role": "Ingrid 1",
+    "text": "Vad konstigt.",
+    "reuse": "../v2/roster/52"
+  },
+  {
+    "n": 72,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Du med glasögonen. Du får följa med mig.",
+    "reuse": "../v2/roster/53"
+  },
+  {
+    "n": 73,
+    "scene": "4F",
+    "role": "Ingrid 1",
+    "text": "Den här är min.",
+    "reuse": "../v2/roster/54"
+  },
+  {
+    "n": 74,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Men vi försökte ju hjälpa nån.",
+    "reuse": null
+  },
+  {
+    "n": 75,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Mm.",
+    "reuse": "../storyboard/roster/109"
+  },
+  {
+    "n": 76,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Det kunde ju faktiskt ha legat en död människa där inne.",
+    "reuse": null
+  },
+  {
+    "n": 77,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Mm.",
+    "reuse": "../storyboard/roster/113"
+  },
+  {
+    "n": 78,
+    "scene": "4F",
+    "role": "Emma 1",
+    "text": "Och då hade vi varit dom enda som gjorde nånting.",
+    "reuse": "../v2/roster/59"
+  },
+  {
+    "n": 79,
+    "scene": "4F",
+    "role": "Vakten 1",
+    "text": "Jackorna också.",
+    "reuse": "../storyboard/roster/117"
+  }
+]

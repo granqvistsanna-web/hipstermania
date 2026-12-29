@@ -9,13 +9,15 @@ const assert=require('node:assert/strict')
   const p=await b.newPage({viewport:{width:1180,height:790}})
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
-  const second=process.argv.includes('--v2')
-  await p.goto(pathToFileURL(path.resolve(__dirname,'../../produktion/04/'+(second?'v2/':'')+'Riggstudio.html')).href)
+  const version=process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
+  const second=!!version
+  await p.goto(pathToFileURL(path.resolve(__dirname,'../../produktion/04/'+(second?version+'/':'')+(process.argv.includes('--short')?'kort/':'')+'Riggstudio.html')).href)
   await p.evaluate(()=>window.inspectorReady)
   if(process.argv[2]?.endsWith('.png'))await p.screenshot({path:process.argv[2]})
   const result=await p.evaluate(()=>{
    const pixels=()=>out.getImageData(0,0,stage.width,stage.height).data.reduce((s,x,i)=>s+(i%4===3&&x>0?1:0),0)
    let counts={}
+   if(movie.opening)paint(390)
    for(const box of Object.values(boxes))if(!box.disabled&&box.checked)box.click()
    counts.empty=pixels()
    for(const key of ['E','I','prop','bg']){
@@ -28,9 +30,9 @@ const assert=require('node:assert/strict')
     const [,a,b]=clips[i];checkpoints.add(a);checkpoints.add(b-1);checkpoints.add(Math.floor((a+b)/2))
    }
    for(const frame of checkpoints)paint(frame)
-   $('clip').value=18;choose();paint(window.revision?3860:4320)
-   counts.V=boxes.V.disabled
-   $('clip').value=2;choose()
+   if(!movie.opening){$('clip').value=movie.shortEdit?16:18;choose();paint(window.revision?.clips?start+6:window.revision?3860:4320)}
+   counts.V=movie.opening?false:boxes.V.disabled
+   $('clip').value=movie.opening?5:2;choose()
    return {counts,samples:checkpoints.size}
   })
   console.log(result)
@@ -38,7 +40,7 @@ const assert=require('node:assert/strict')
   assert.equal(result.counts.V,false)
   for(const key of ['E','I','prop','bg'])assert.ok(result.counts[key]>500)
   await p.click('#play')
-  await p.waitForFunction(()=>f>253,null,{timeout:5000})
+  await p.waitForFunction(()=>f>start+5,null,{timeout:5000})
   await p.click('#play')
   const download=p.waitForEvent('download',{timeout:5000});await p.click('#save')
   console.log((await download).suggestedFilename(),errors)
