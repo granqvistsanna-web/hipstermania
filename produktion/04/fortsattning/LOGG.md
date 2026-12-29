@@ -12,7 +12,7 @@ Granskad i normalfart, halvfart och bild för bild. Riggprovet följde alla fem 
 
 ## Reviderad dialog och bild
 
-I [den sammanhängande filmen](Pustervik-Toalettkon-4B-06.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. Den uppdaterade näsprofilen gäller från skålbilden i 4A. Äldre exporter är orörda.
+I [den sammanhängande filmen](Pustervik-Toalettkon-4B-06.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
 
 Fem nya tagningar med Emma 1 och Ingrid 1 från ElevenLabs ligger i roster/05–09 med teckentider. Den nya öppningen i 4B börjar med ”Asså, var du tvungen att gilla hans svar på min kommentar?” och ”Vadå?”. Ingrid förklarar ironin. Emma svarar ”Ironi funkar inte på Facebook.” [Manuset](manus.txt) bygger på kortversionen. En senare vaktreplik om Mariestads återstår utanför det här avsnittet.
 

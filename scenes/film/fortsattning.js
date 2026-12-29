@@ -54,8 +54,7 @@ window.revision=(()=>{
   a.smile+=2.9*r.beat(k,368,378,385,397)
   // Let Ingrid check her lid while Emma still has eye contact.
   // Change the grip pressure, never the cylinder's attachment point.
-  const seat=ease(358,368,k)
-  a.seat=b.seat=seat
+  a.seat=b.seat=1
   a.pressure=.22+.78*r.beat(k,391,403,411,428)
   b.pressure=.15+.72*r.beat(k,375,388,393,411)
   a.littleFinger=r.beat(k,395,406,414,430)
@@ -717,7 +716,7 @@ window.revision=(()=>{
  }
  function display(f,options){
   if(movie.lead&&f<movie.lead){
-   opening.display(f,{...options,ingridProfile:f>=451},f>=492?vems:undefined)
+   opening.display(f,options)
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
@@ -725,7 +724,7 @@ window.revision=(()=>{
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
   let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:politics
   if((frame>=380&&frame<570)||(frame>=762&&frame<926))action=revisedAct(frame,action)
-  opening.display(film(k),{...options,camera,ingridProfile:true},action)
+  opening.display(film(k),{...options,camera},action)
  }
  const clips=[...movie.passes,['Asså, var du tvungen?',12,96],['Vadå?',96,115],['När Majas kille skrev',115,202]]
  for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684],

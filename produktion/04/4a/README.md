@@ -14,6 +14,12 @@
 | Ingrid öppnar | 433 | 529 |
 | Burkarnas kanter möts | 479 | 575 |
 
+## Kontinuitet med 4B
+
+[Jämför Ingrids profil före och efter](Ingrid-profil.jpg). Vänster kolumn visar den tidigare klippningen, höger kolumn visar den nya. På rutorna 96, 204 och 406 ser man hur näsryggen följer den inre ögonvrån när Ingrid pratar, sänker blicken mot tröjan och till sist tittar på burken. Samma teckning, slitna jeansjacka och gröna SLOTS Pilsner används i båda versionerna av 4A och i [filmen fram till 4B-06](../fortsattning/Pustervik-Toalettkon-4B-06.mp4).
+
+Följ händerna vid kassens kant på rutorna 70–81 och 321–329. Handen till höger i bild kommer fram sist. När Ingrid tar emot burken sluter hon pekfingret först och lillfingret sist. Emma håller kvar handflatan under botten innan hon vänder pekfingret mot sin egen öppningsring. Munposerna följer de befintliga tagningarna, inklusive skrattet och pausen före ”Det här är en princip”.
+
 ## Arbetsfiler
 
 [Scenens rörelser](../../../scenes/film/4a.js) följer lockens mittpunkter, med greppen ritade i respektive burks koordinatsystem. I [armriggen](../../../scenes/film/ensemble.js) betyder −1 axeln till vänster i bild och +1 axeln till höger. Djupet förkortar den synliga armen. Överarm och underarm har längderna 96 och 91 i scenens koordinater. I **Två knäpp** har öppningshänderna 21 nyckelposer med egna banor för handled, tumstöd, knoge och fingertopp. Emma söker efter ringens kant. Ingrid sätter tummen tidigare och drar undan pekfingret snabbare. På ruta 420 respektive 433 går förseglingen upp. [Jämför händerna i halv fart](Hander-fore-efter.mp4).

@@ -662,6 +662,21 @@ const ensemble=(()=>{
    const [q,m,g,l]=[33,35,32,27].map((x,i)=>x-load*[.75,1,1.55,.5][i])
    const last=l-2.2*p.littleFinger
    const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
+   if(p.spread>0){
+    // At full reach the pads fan in front of the cylinder. Bring each
+    // fingertip to its closed position before joining the silhouette.
+    const fan=p.spread
+    path('M'+root(-8.5)+'Q2 -12 12 -15L21 -13 21 13 12 15Q6 12 '+root(8.5)+'Q'+hinge(0)+root(-8.5)+'Z','skin')
+    for(let j=3;j>=0;j--){
+     const open=1-ease(.07*j,.76+.07*j,1-fan)
+     const w=[q,m,g,last][j]-9+open*[2,3,3,3][j]
+     S(10,-11.8+7.8*j,open*[-14,-5,4,15][j])
+     line('M-1 0L'+(w-6)+' 0l6 '+(open*1.6-.35),'skin',8.2)
+     if(j<3)line('M5 3.8L'+(w-.8)+' 3.6','#a3423a',1.01)
+     R()
+    }
+    R();return
+   }
    const y=-15.6-load*.7
    path('M'+root(-8.5)+'Q2 -11 10 '+y+'L'+(q-.3)+' '+(y-.7)+
     'Q'+(q+7)+' -14 '+(q+1.6)+' -8Q'+(m+7)+' -4 '+(m+1.2)+' .1'+
