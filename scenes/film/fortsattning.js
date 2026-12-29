@@ -1118,7 +1118,7 @@ window.revision=(()=>{
  ])]
  // Relative to the Emma 2 take. Hold the sibilant at the end of
  // söndags. Release the p in typ into the small gap before tre.
- const stationLine=keys('0m 2m 4a 6n 8e 10m 11m 13t 14a 16e 18n 20e 21m 22m 24o 25s 26s 28e 29n 30t 31l 33A 34a 35l 36e 37n 39i 41s 42s 44o 46n 48t 49a 51t 52s 56s 59m 67m 69u 71n 73a 75e 77s 78s 80a 82t 86t 88u 90m 94m 96t 98l 100e 104e 106t 108o 110o 112n 115e 117a 119t 121t 123n 125a 127i 129n 130t 131e 132m 133m 134e 136o 138s 140e 142t 144u 145u 146m 149m 151a 153t 156m')
+ const stationLine=keys('0m 2m 4a 6n 8e 9m 11m 13t 14a 16e 18n 20e 21m 22m 24o 25s 26s 28e 29n 30t 31l 33A 34a 35l 36e 37n 39i 41s 42s 44o 46n 48t 49a 51t 52s 56s 59m 67m 69u 71n 73a 75e 77s 78s 80a 82t 86t 88u 90m 94m 96t 98l 100e 104e 106t 108o 110o 112n 115e 117a 119t 121t 123n 125a 127i 129n 130t 131e 132m 133m 134e 136o 137s 139t 140e 142t 144u 145u 146m 149m 151a 153t 156m')
  const jawLine=stationLine.flatMap(([n,h])=>[n,h])
  const settleRed=[redBeer.at(-1),[1914,197,259,-2.5],[1936,200,257.5,-2],
   [1961,197,261,-2.6],[1981,196,261,-2.6],[2013,197,260,-2.4],[2049,195.5,262,-2.9],[2087,195.5,262,-2.9]]
@@ -1136,7 +1136,12 @@ window.revision=(()=>{
   const lift=ease(1907,1913,k),far=ease(1930,1935,k)
   a.look+=.1+.52*lift+.4*far-.025*ease(1943,1947,k)
   a.down+=.74-2.14*lift-2.07*far+.19*ease(1953,1958,k)
-  a.blink=beat(k,1964,1966,1967,1971)
+  // Catch a breath between sentences. Let the eyes open a touch
+  // later than the final m, still focused beyond Ingrid's shoulder.
+  a.blink=beat(k,1964,1966,1967,1971)+beat(k,2058,2061,2062,2067)
+  const release=ease(2061,2068,k)
+  a.look-=.018*release
+  a.down+=.1*release
   const three=beat(k,1996,2005,2010,2024),soft=ease(2014,2058,k)
   a.squint=.11*beat(k,1911,1919,1925,1934)+.09*three+.07*soft
   a.dry=.81-.33*far+.16*three

@@ -784,6 +784,8 @@ const ensemble=(()=>{
    const load=p.pressure*p.seat
    const [q,m,g,l]=[33,35,32,27].map((x,i)=>x-load*[.75,1,1.55,.5][i])
    const last=l-2.2*p.littleFinger
+   // An undefined tip silently truncates the canvas path at the ring finger.
+   if(options.contact&&!Number.isFinite(last))throw Error('Ogiltigt lillfinger '+p.role+' på ruta '+options.clock)
    const hinge=w=>[mix(-6,-8*u-w*v,p.seat),mix(w,-8*v+w*u,p.seat)]+' '
    if(p.spread>0){
     // Keep four separate, jointed fingers through the catch. Their
