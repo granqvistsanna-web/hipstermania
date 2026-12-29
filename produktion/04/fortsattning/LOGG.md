@@ -1,5 +1,17 @@
 # Toalettkön · Fortsättningen
 
+## 4B-10 · Centralen · K1905–2087
+
+[Hela filmen med Pustervik](Pustervik-Toalettkon-4B-10.mp4) · [Från kön](Burkarna-Toalettkon-4B-10.mp4) · [Från skålen](Toalettkon-4B-10.mp4) · [Centralen separat](4B-10.mp4) · [Riggstudio](Riggstudio.html)
+
+183 rutor, 7,625 sekunder. Emma lämnar mudden med blicken före hakan. På ”Centralen” ser hon förbi Ingrid. På K1999, i läppslutningen efter ”typ”, klipper vi från närbilden [2.38, 128, 178] till tvåbilden [1.26, 350, 165]. Ingrid hejdar burken, lyssnar på resten av meningen och svarar med slutna läppar. Studion har separata prov för första meningen, ”Hon hade sagt typ tre gånger”, ”Ingrid lyssnar · Mm” och skarven från mudden.
+
+Utgångspunkt är 4B-09 i `aba4995` med handpass, ny röst och kräkljud. Kortversionens replik 24 hade Emma 1. Ny tagning med ElevenLabs `emma 2` och samma göteborgska instruktion ligger i `roster/emma2-24.wav` med tidsanpassad teckenfil. Första meningen har text K1905–1972, andra K1973–2061. Sex rutor till Ingrids befintliga ”Mm” K2068–2077 och tio efter. Ljudprovet tar bort den nya rösten och dess fyra tidiga reflexer i en kontrollkopia och jämför det som blir kvar med korridorinspelningen. Den tidigare 4B-mixens första 3 120 075 sampel är oförändrade.
+
+**Slutpose K2087** är ruta 182 i delprovet, 1880 från skålen, 2382 utan intro och 2478 med Pustervik. Fortsätt från `platform`, `attend`, `settleRed`, `settleBlue` och `centralen` i fortsattning.js. Båda har stängt munnen. Emma ser ännu förbi Ingrid, som har blicken kvar på henne. Emmas fria handled vilar på [268, 282], djup 66 och armbågsriktning 0.53. Fingrarna är lätt böjda, tummen fri. Ingen ny gnuggning. Fläcken är kvar på [−15, −8] i mudden, vars kant ännu inte dragits över knogarna. De öppna SLOTS-burkarna är i ytterhänderna på [195.5, 262, −2.9°] och [450, 253, 1.9°]. Glasögonen sitter rakt, kassen på axeln och mobilen i fickan. Ingrids fria arm är nere.
+
+Efter första granskningen korrigerades lillfingrarna vid båda burkarna, den fria handens silhuett, blickhöjden och tvåbildens utsnitt. Granskat med 4B-09 i normalfart och i halvfart från skarven utan tappade rutor. Stegat över K1904–1905. Båda fullständiga riggproven godkända, inklusive 7 524 armposer i 4B. I tvåbilden ligger fläcken mörkt mot den röda stickningen och burkarnas nederkanter utanför bild. Inga kända kontakt- eller synkfel. Alla 183 avkodade rutor matchar delprovet i de tre längre filmerna. Tidigare exporter ligger kvar.
+
 [Från Pustervik till slutet av 4B-09](Pustervik-Toalettkon-4B-09.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-09.mp4) · [Hur ligger dom ens?](4B-09.mp4) · [Från skålen](Toalettkon-4B-09.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
 ## Emma 2 och Ingrids vilopos

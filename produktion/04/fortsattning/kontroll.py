@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import subprocess
+import wave
 import numpy as np
 from klipp import here, cut, read, sample, rate
 
@@ -29,7 +30,7 @@ for k,r,size in [(777,906,132),(991,1224,96)]:
     size=sample(k+size)-sample(k)
     assert np.array_equal(pcm[start:start+size],original[sample(k):sample(k)+size])
 shift=sample(991)-sample(1224-data['sourceStart'])+sample(1305)-sample(1233)
-for first,last in [(1404,1414),(1633,1796),(1897,1905)]:
+for first,last in [(1404,1414),(1633,1796),(1897,1905),(2066,2088)]:
     lo,hi=[sample(k+161-data['sourceStart']) for k in (first,last)]
     hi=min(hi,len(pcm)-1)
     assert np.array_equal(pcm[lo:hi],original[lo+shift:hi+shift])
@@ -38,11 +39,29 @@ for first,last in [(1404,1414),(1633,1796),(1897,1905)]:
 def envelope(x):
     return [np.linalg.norm(part.astype(float)) for part in np.array_split(x,round(len(x)*24/rate))]
 for key,r in [('05',380),('07',483),('event',570),('likes',1038),('14',1324),
-              ('18',1477),('19',1575),('21',1772),('23',1957)]:
+              ('18',1477),('19',1575),('21',1772),('23',1957),('24',2066)]:
     take=read(here/'roster'/f'emma2-{key}.wav')
     start=sample(r-data['sourceStart'])
     similarity=np.corrcoef(envelope(take),envelope(pcm[start:start+len(take)]))[0,1]
     assert similarity>.98, (key,similarity)
+# Check the room sound, the take and every reflection on the same
+# sample clock. An extra copy of Emma 1 would survive an envelope test.
+dry=read(here/'roster/emma2-24.wav').astype(float)
+dry*=min(.84*32768/max(abs(dry)),.105*32768/np.sqrt(np.mean(dry*dry)))
+# K1905 is frame 1950 in the uncut v4 recording, during the
+# third pass through the corridor loop, outside its crossfades.
+start=sample(2066-data['sourceStart'])
+room=pcm[start:sample(1859)].astype(float)
+for delay,gain in [(0,1),(.031,.055),(.055,.032),(.077,.021),(.111,.012)]:
+    at=round(rate*delay)
+    room[at:at+len(dry)]-=dry*gain
+
+with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
+    hall=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).mean(axis=1)
+    hall=np.interp(np.arange(0,len(hall),w.getframerate()/rate),np.arange(len(hall)),hall)
+hall*=32768*.012/np.sqrt(np.mean(hall**2))
+offset=sample(1950)-2*(len(hall)-2*rate)
+assert np.std(room-hall[offset:offset+len(room)])<3, 'Dubbel röst eller ändrad rumston'
 # Check the actual gag against the original room sound during the mime.
 start=sample(1384+161-data['sourceStart'])
 effect=read(here/'roster/krak.wav')
