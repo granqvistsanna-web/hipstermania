@@ -1,0 +1,21 @@
+  // Keep the skull on one pivot. Ears, brow and eyes travel at different depths.
+  at(c,xHead,yHead,pitch,.66)
+  c.translate(-1194,-849)
+  const delta=39*yaw,b=Math.abs(yaw)
+  c.save()
+  c.transform(1,0,.082*yaw,1,-.082*yaw*735,0)
+  piece(c,'V',1097,648,200,205,'M1097 648H1297V822L1272 838L1231 848H1163L1115 838L1116 822H1097Z')
+  c.restore()
+  at(c,1197+delta,741-8*b)
+  c.scale(1-.41*b,1)
+  c.fillStyle='#211c28';c.fillRect(-51,-6,102,11)
+  const aim=entry?.82:glance*(1-b)+.76*yaw
+  eye(c,-27,13,23,0,blink,aim,down,true)
+  eye(c,28,13,22,0,blink,aim,down,true)
+  c.restore()
+  at(c,1199+delta*1.14,784-10*b)
+  c.strokeStyle='#742d23';c.lineWidth=5
+  c.beginPath();c.moveTo(-2,-13);c.lineTo(13*Math.tanh(5*yaw+.55),0);c.lineTo(-2,12);c.stroke()
+  c.restore()
+  mouth(c,p.mouth,1198+delta,816-10*b)
+  c.restore()

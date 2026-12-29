@@ -1,5 +1,9 @@
 # Hipstermania
 
+## Toalettkön · Polerad animation, Regi 9
+
+[Se helfilmen i 16:9](produktion/04/v9/polering/Toalettkon-polerad.mp4) · [Jämför sju scener i halvfart](produktion/04/v9/polering/Fore-efter.mp4) · [Tidskoder och arbetsfiler](produktion/04/v9/polering/README.md)
+
 ## Toalettkön · Manus 6 · Dörren
 
 [Se filmen med enklare händer i 16:9](produktion/04/v6/Toalettkon-v6-enkla.mp4) · [Jämför tolv gester i halvfart](produktion/04/v6/Hander-enkla-jamforelse.mp4)

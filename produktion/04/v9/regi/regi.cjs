@@ -63,8 +63,8 @@ exports.studio=html=>{
   if(f>=4003`)
  return done()
 }
-exports.door=()=>{
- const {set,done}=edits(read('../arbetskopia/dorren.js'))
+exports.door=(source=read('../arbetskopia/dorren.js'))=>{
+ const {set,done}=edits(source)
  set('const cam=wide?',`const cam=window.regi>=4868&&window.regi<4924?[1.59,411,136]:wide?`)
  set('const dip=phase(423,433,436,448),lift=phase(443,456,610,630)',`const dip=phase(419,431,434,447),lift=phase(438,452,610,630)`)
  set('const stride=ease(436,450,n)','const stride=ease(434,449,n)')
