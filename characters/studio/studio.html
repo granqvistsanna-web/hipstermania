@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaktärsstudio · Hipstermania</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap row">
+ <div class="brand"><svg viewBox="0 0 56 26" width="46" height="24" fill="none" stroke="#a53730"><g stroke-width="3.5"><circle cx="14" cy="13" r="11"/><circle cx="42" cy="13" r="11"/><path d="M25 12q3-3 6 0"/></g><path d="M6 12h16m12 0h16" stroke-width="2"/><path d="M18 13v2m28-2v2" stroke-width="3.7" stroke-linecap="round"/></svg>HIPSTERMANIA</div>
+ <h1>Karaktärsstudio</h1>
+ <button id="load" data-icon="folder">Öppna pose</button><input id="file" type="file" accept=".json" hidden>
+ <button id="save" class="dark" data-icon="save">Spara pose</button>
+</div></header>
+<main class="wrap">
+ <section class="work" aria-label="Figur och poser">
+  <div class="row tools">
+   <div id="actors" class="row" role="group" aria-label="Karaktär">
+    <button data-role="E"><canvas width="86" height="86"></canvas>Emma</button>
+    <button data-role="I"><canvas width="86" height="86"></canvas>Ingrid</button>
+   </div>
+   <label class="framing"><input type="checkbox" id="full">Helfigur</label>
+   <div class="segments" role="group" aria-label="Vy" id="views">
+    <button data-view="before">Före</button><button data-view="both" data-icon="split">Jämför</button><button data-view="after">Efter</button>
+    <button data-view="pair">Tillsammans</button>
+   </div>
+  </div>
+  <div id="stage">
+   <div class="pane" id="before"><strong>Före</strong><canvas aria-label="Befintlig rigg"></canvas></div>
+   <div class="pane" id="after"><strong>Efter</strong><canvas aria-label="Förbättrad rigg"></canvas></div>
+   <output id="message" aria-live="polite">Läser in karaktärerna…</output>
+  </div>
+  <div class="row transport">
+   <button id="play" class="round" title="Spela eller pausa (mellanslag)" aria-label="Spela" data-icon="play"></button>
+   <button id="prev" title="Föregående bildruta" aria-label="Föregående bildruta" data-icon="prev"></button>
+   <input id="time" type="range" min="0" max="96" step="1" value="48" aria-label="Bildruta">
+   <button id="next" title="Nästa bildruta" aria-label="Nästa bildruta" data-icon="next"></button>
+   <output id="counter" for="time"></output>
+   <select id="speed" aria-label="Hastighet"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
+   <button id="rig" data-icon="joints" aria-pressed="false">Visa rigg</button>
+  </div>
+  <div class="row library"><h2>Poser</h2><span id="current"></span></div>
+  <div id="poses" role="group" aria-label="Grundposer"></div>
+ </section>
+ <aside>
+  <div class="row heading"><h2>Justera pose</h2><button id="reset" data-icon="reset">Återställ</button></div>
+  <div class="row tabs" role="group" aria-label="Reglage"><button data-tab="arms">Armar</button><button data-tab="face">Ansikte</button><button data-tab="body">Kropp</button></div>
+  <div id="panel"></div>
+  <div class="row bottom"><button id="undo" data-icon="undo">Ångra</button><button id="redo" data-icon="redo">Gör om</button><button id="png" data-icon="image">Spara bild</button></div>
+ </aside>
+</main>
+<script>/* SCRIPT */</script>
+</body></html>
