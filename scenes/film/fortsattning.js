@@ -1432,6 +1432,114 @@ window.revision=(()=>{
    hold:[b.x,b.y,b.roll,b.angle,b.yaw,b.nod,b.blink,b.drag,b.down,b.brow,...right]}
   return {left,right}
  }
+ // 4B-13. Stay with the cuff until the end of "dig". The eyes find
+ // Ingrid first, the chin follows, and the shoulders take another breath.
+ const dawning=[...excuse.slice(-2),...bodyKeys([
+  [2503,-1.1,3.04,-1.08,3.3,.51,.27,2.03,.82],
+  [2520,-1.1,3.04,-1.08,3.3,.51,.27,2.03,.82],
+  [2531,-1.1,3.04,-1.08,3.3,.51,.19,2.22,.64],
+  [2546,-1.1,3.04,-1.08,3.3,.51,.19,2.22,.64],
+  [2549,-1.1,3.04,-1.08,3.3,.51,.94,-.44,-.13],
+  [2553,-.74,2.6,-.87,1.43,.57,.97,-.51,-1.48],
+  [2559,.39,1.43,-.33,-2.36,.71,.94,-.22,-1.34],
+  [2564,.45,1.39,-.31,-2.08,.72,.94,-.22,-.41],
+  [2571,.45,1.39,-.31,-2.08,.72,.94,-.22,-.41],
+  [2576,1.54,.9,.13,-3.3,.76,.98,-.28,-1.63],
+  [2582,1.21,1.26,.06,-2.84,.75,.98,-.28,-1],
+  [2589,1.21,1.26,.06,-2.84,.75,.98,-.28,-1],
+  [2599,1.7,1.63,.32,-1.09,.77,.94,.06,.52],
+  [2606,1.7,1.63,.32,-1.09,.77,.94,.06,.52],
+  [2618,1.36,1.78,.07,-.24,.75,.94,.06,.14],
+  [2633,1.36,1.78,.07,-.24,.75,.94,.06,.14],
+  [2637,1.36,1.78,.07,-.24,.75,.86,.54,.33],
+  [2646,1.11,1.72,-.18,.34,.73,.96,.08,.2],
+  [2652,1.11,1.72,-.18,.34,.73,.96,.08,.2],
+  [2665,.7,2.1,-.38,1.37,.68,.96,.08,-.14]
+ ])]
+ const explainRide=[...countMe.slice(-2),...bodyKeys([
+  [2494,-16.97,1.51,-2.56,-2.64,-.83,-.97,.52,.11],
+  [2507,-16.16,1.23,-2.04,-1.09,-.8,-.97,.52,.36],
+  [2513,-16.16,1.23,-2.04,-1.09,-.8,-.97,.52,.36],
+  [2518,-16.16,1.23,-2.04,-1.09,-.8,-.74,1.47,.72],
+  [2527,-15.08,2.03,-1.71,.96,-.73,-.74,1.47,.72],
+  [2532,-15.08,2.03,-1.71,.96,-.73,-.96,.5,.18],
+  [2542,-16.44,1.65,-2.24,-1.86,-.82,-.96,.5,-.4],
+  [2552,-16.44,1.65,-2.24,-1.86,-.82,-.96,.5,-.4],
+  [2556,-16.44,1.65,-2.24,-1.86,-.82,-.96,.1,-.4],
+  [2575,-15.34,1.73,-1.98,-1.12,-.78,-.96,.1,-.14],
+  [2596,-15.34,1.73,-1.98,-1.12,-.78,-.96,.1,-.14],
+  [2605,-14.9,1.25,-1.74,-.77,-.77,-.96,.1,.79],
+  [2611,-14.9,1.25,-1.74,-.77,-.77,-.96,.1,.79],
+  [2615,-14.34,1.14,-1.46,-.71,-.76,-.38,1.27,1.16],
+  [2624,-11.27,.54,-.22,2.26,-.59,-.38,1.27,1.45],
+  [2636,-11.33,1.74,-.41,2.53,-.59,-.38,1.27,1.38],
+  [2641,-11.33,1.74,-.41,2.53,-.59,-.92,.17,.46],
+  [2649,-14.42,1.46,-1.61,-1.85,-.75,-.95,.07,-.46],
+  [2653,-15.32,1.79,-2.01,-1.23,-.78,-.95,.07,.29],
+  [2665,-15.32,1.79,-2.01,-1.23,-.78,-.95,.07,.29]
+ ])]
+ // The original Ingrid takes run faster than their text alignment.
+ // Key the two closures in "mig hämta" to the recorded consonants.
+ const ride=keys('0m 2a 3s 6s 8a 10i 11u 13m 14m 16a 18a 19t 20e 22s 23o 25s 27a 29t 31u 32s 34t 35u 36l 37e 38l 40o 42t 44a 45m 46m 48i 50e 52m 54m 55t 57a 59t 61i 63n 65m')
+ const bought=keys('0m 2m 3e 4n 5u 7s 8s 10o 11m 13m 15t 16e 17i 18u 20e 21n 22m 23m 25e 27i 29t 31o 33o 35m')
+ const cameIn=keys('0m 1i 3a 5s 6a 7s 9t 10u 11l 12e 14a 16t 18o 20o 22l 24a 26t 29m 32m 33t 34u 36s 38o 39l 40i 42e 43u 44m 45m 46e 48t 50i 52i 54n 57m')
+ function followed(t,r,a,b){
+  const k=t.f-134,{track,beat,K,pose}=r
+  const air=K(k,[2481,.79,2501,-.34,2527,.78,2549,.78,2562,-.68,2578,-.08,2601,.68,2612,.68,2630,-.17,2644,-.17,2665,.45])
+  const speak=K(k,[2481,-.42,2487,-.64,2510,.01,2543,.84,2554,.84,2581,-.19,2596,.31,2608,-.52,2635,.52,2644,-.1,2665,.67])
+  Object.assign(a,pose(t,'E',dawning,[],218,193,air),{bag:false})
+  Object.assign(b,pose(t,'I',explainRide,[],458,174,speak))
+  const lift=ease(2550,2560,k),boughtIt=beat(k,2570,2575,2577,2584)
+  const takeIn=beat(k,2547,2553,2558,2566),warm=ease(2650,2665,k)
+  a.blink=beat(k,2504,2507,2508,2513)+beat(k,2630,2632,2633,2637)
+  a.nod+=1.72-2.43*lift-.72*boughtIt+.86*warm
+  a.squint=.16*(1-lift)*(1-.86*takeIn)+.09*boughtIt+.11*warm
+  a.dry=.46-.16*takeIn+.21*boughtIt
+  // Let the held breath escape into a tiny parting of the lips,
+  // then seal them again before the m. The smile waits for "in".
+  const catchBreath=beat(k,2551,2555,2559,2564)
+  a.smile=-.45+.53*lift+2.42*warm
+  a.purse=.63*catchBreath
+  a.lipTilt=1.65-1.42*lift-1.9*boughtIt-3.07*warm
+  a.shoulders={'-1':[0,.65+.6*air-.91*lift],1:[-.9,3.2-1.7*ease(2555,2568,k)]}
+  const shy=beat(k,2515,2525,2531,2543),shrug=beat(k,2611,2622,2626,2638)
+  const answer=beat(k,2637,2645,2651,2664)
+  b.blink=beat(k,2515,2517,2518,2522)+beat(k,2586,2588,2589,2594)+beat(k,2614,2616,2617,2620)
+  b.squint=.08*shy+.13*shrug
+  b.nod+=.8*shy-.52*shrug+.82*answer
+  b.smile=-.16+.54*shrug+1.63*ease(2646,2662,k)
+  b.lipTilt=1.1*shy-1.64*shrug+.8*answer
+  b.shoulders={'-1':[-3+1.1*shrug,-2.14*shrug],1:[1.4*shrug,-6.8*shrug]}
+  const line=k<2565?ride:k<2607?bought:cameIn
+  const now=k-(k<2565?2482:k<2607?2565:2607)
+  const voice=line===bought?a:b
+  a.mouth=[0,6,0,0]
+  b.mouth=[0,6,0,0]
+  voice.mouth=track(now,line)
+  voice.mouth[0]*=line===ride?.78:line===bought?.73+.12*boughtIt:.82-.1*answer
+  voice.mouth[2]*=(line===bought?.31:.48)+.31*ease(1.7,3.6,voice.mouth[0])
+  voice.jaw=.18*voice.mouth[0]+.076*track(now-1,line)[0]
+  if(catchBreath){
+   a.mouth=[1.54*catchBreath,5.55,0,0]
+   a.jaw=.36*catchBreath
+  }
+  const [x,y]=track(k,[[2481,264,275],[2511,264,275],[2542,262,272],
+   [2556,262,272],[2576,263,275],[2602,263,275],[2655,265,280],[2665,265,280]])
+  a.free={wrist:[x,y],depth:68,elbowOut:.52,overJacket:true,wet:1}
+  rub(k,r,a.free,.08,{cover:16.3,hook:1})
+  a.seat=b.seat=1
+  a.pressure=.15+.09*shy-.04*lift
+  b.pressure=.15+.08*shy+.16*shrug
+  a.littleFinger=.1*shy
+  b.littleFinger=.2*shrug
+  const left=track(k,[[2481,193,267,-3.7],[2535,193,267,-3.7],[2569,194,264,-3.2],
+   [2590,194,264,-3.2],[2619,195,267,-3.6],[2665,195,267,-3.6]])
+  const right=track(k,[[2481,446,248,.94],[2513,447,248,1.16],[2528,450,251,1.69],
+   [2547,447,250,1.31],[2608,447,250,1.31],[2622,455,242,2.62],[2626,455,242,2.62],
+   [2644,448,249,1.28],[2658,447,250,1.14],[2665,447,250,1.14]])
+  if(r.contact)r.contact.followed={eyes:[a.look,a.down,b.look,b.down],lips:[a.mouth[0],b.mouth[0]],yaw:a.yaw}
+  return {left,right}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -1508,9 +1616,9 @@ window.revision=(()=>{
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
-  const camera=k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
+  const camera=k>=2546&&k<2604?[2.76,176,129]:k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:august
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:k<2482?august:followed
   if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
   opening.display(film(k),{...options,camera},action)
  }
@@ -1529,8 +1637,10 @@ window.revision=(()=>{
    ['Från Centralen till perrongen',2066,2112],['Där stod han',2088,2161],
    ['Mudden över knogarna',2150,2188],['När jag säger så till folk',2182,2257],
    ['Från mudden till augusti',2232,2307],['Bortförklaringen',2307,2377],
-   ['Pausen och Nej',2377,2427],['Jo, på Lindex',2427,2482]])
+   ['Pausen och Nej',2377,2427],['Jo, på Lindex',2427,2482],
+   ['Låta mig hämta dig',2482,2546],['Blicken upp',2537,2566],
+   ['Men du köpte ju en bh',2565,2607],['Du följde ju med in',2607,2666]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
- return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999].map(k=>({f:local(k)})),clips}
+ return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999,2546,2604].map(k=>({f:local(k)})),clips}
 })()

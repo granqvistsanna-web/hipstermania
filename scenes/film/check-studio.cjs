@@ -62,7 +62,7 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
-    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,heldPose
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,followed=0,heldPose
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
@@ -108,7 +108,7 @@ const assert=require('node:assert/strict')
         }
        }
       }
-      if(contact&&k>=909&&k<=2481){
+      if(contact&&k>=909&&k<=2665){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -203,7 +203,7 @@ const assert=require('node:assert/strict')
          previousCover=cover
          there++
         }
-        if(k>=2257){
+        if(k>=2257&&k<=2481){
          const {lips:[emma,ingrid],eyes:[look,down,listener],hold}=contact.august
          const tip=cuff.inverse().transformPoint(pad)
          if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02)
@@ -222,6 +222,24 @@ const assert=require('node:assert/strict')
          if(k>=2441&&k<=2460&&look<.92||k>=2478&&down<2)
           throw Error('Blick efter Lindex på K'+k)
          august++
+        }
+        if(k>=2482){
+         const {lips:[emma,ingrid],eyes:[look,down,listener],yaw}=contact.followed
+         const tip=cuff.inverse().transformPoint(pad)
+         if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02)
+          throw Error('Tummen eller fläcken på K'+k)
+         // The eyes lead the chin. Keep the question out of the pause.
+         if((k<=2546&&(down<2||look>.3))||
+            (k===2549&&(yaw>.52||look<.9))||
+            (k>=2559&&k<=2564&&(yaw<.7||look<.9))||
+            (k===2634&&listener<-.5)||(k>=2646&&listener>-.9))
+          throw Error('Blick eller huvudvridning på K'+k)
+         if((k<2552||k>=2564&&k<=2567||k>=2600)&&emma!==0||
+            (k>=2547&&k<=2607||k>=2664)&&ingrid!==0||
+            [2576,2578,2587,2588].includes(k)&&emma!==0||
+            [2495,2496,2527,2528,2534,2536,2651,2652].includes(k)&&ingrid!==0)
+          throw Error('Mun eller läppslutning på K'+k)
+         followed++
         }
        }
        if(k>=1565&&k<=1646){
@@ -269,7 +287,8 @@ const assert=require('node:assert/strict')
     if(movie.passes&&movie.total>=1881&&station!==183)throw Error('Ofullständig kontroll av Centralen')
     if(movie.passes&&movie.total>=2050&&there!==169)throw Error('Ofullständig kontroll av Där stod han')
     if(movie.passes&&movie.total>=2275&&august!==225)throw Error('Ofullständig kontroll av I augusti')
-    return {grips,maxSlip,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
+    if(movie.passes&&movie.total>=2459&&followed!==184)throw Error('Ofullständig kontroll av Du följde ju med in')
+    return {grips,maxSlip,followed,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

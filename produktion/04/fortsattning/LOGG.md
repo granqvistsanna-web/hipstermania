@@ -1,5 +1,17 @@
 # Toalettkön · Fortsättningen
 
+## 4B-13 · Du följde ju med in · K2482–2665
+
+[Med Pustervik](Pustervik-Toalettkon-4B-13.mp4) · [Utan intro](Burkarna-Toalettkon-4B-13.mp4) · [Från skålen](Toalettkon-4B-13.mp4) · [Du följde ju med in separat](4B-13.mp4) · [Riggstudio](Riggstudio.html)
+
+184 rutor, 7,67 sekunder. Vi ligger kvar i tvåbilden [1.26, 350, 165] tills Ingrid sagt ”hämta dig”. På K2546 går vi nära Emma [2.76, 176, 129]. Hon tittar fortfarande på mudden. Under de 19 tysta rutorna söker ögonen upp Ingrid före hakan. Läpparna gläntar och sluts igen inför m-ljudet. Tillbaka till båda K2604, tre rutor före svaret. Ingrid höjer ena axeln, viker undan med blicken och hittar tillbaka till Emma på slutet.
+
+Tre tagningar med ElevenLabs `emma 2` för ”Men du köpte ju en bh.” Valde den mjukt förvånade med `[strong Gothenburg accent, broad göteborgska] [surprised, softly]`. Ljud och teckentider i `roster/emma2-33`, små tonhöjdsjusteringar i `frasering.py`. Ingrids båda inspelningar och pauserna är kvar. Bilderna till och med K2481 kommer från 4B-12. De första 4 180 312 ljudsamplen från skålen är oförändrade.
+
+**Slutpose K2665** motsvarar ruta 183 separat, 2458 från skålen, 2960 utan intro och 3056 med Pustervik. Fortsätt från `followed`, `dawning` och `explainRide` i tvåbild. Båda har stängt munnen. Blickar [0.96, 0.08] och [−0.95, 0.07], leenden 2.5 och 1.47. Emmas fria handled [265, 280], djup 68, armbågsriktning 0.52, fingerspridning 0.08. Behåll `hook=1`, `cover=16.3` och fläcken på [−12.92, −5.462] i mudden. Öppna burkar i ytterhänderna på [195, 267, −3.6°] och [447, 250, 1.14°]. Kasse på axeln, mobil i fickan, raka glasögon, Ingrids fria arm nere. Dörrsmällen hör till 4B-14, K2666. Ingen reaktion före smällen.
+
+Granskat med ljud i normalfart och halvfart från slutet av 4B-12 och stegat genom alla 184 rutor. I andra passet stramades närbilden åt för att få bort Ingrids hår i högerkant och tandljuset på ”köpte” tonades ned. Alla 184 rutor matchar i de tre längre filmerna. Riggkontrollen godkände 9 836 armposer och 4 918 grepp i 4B.
+
 ## 4B-12 · I augusti · K2257–2481
 
 [Med Pustervik](Pustervik-Toalettkon-4B-12.mp4) · [Utan intro](Burkarna-Toalettkon-4B-12.mp4) · [Från skålen](Toalettkon-4B-12.mp4) · [I augusti separat](4B-12.mp4) · [Riggstudio](Riggstudio.html)

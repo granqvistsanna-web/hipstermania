@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-12.mp4",
-  "total": 2275,
+  "exportName": "Toalettkon-4B-13.mp4",
+  "total": 2459,
   "sourceStart": 368,
   "retime": [
     [
@@ -250,13 +250,28 @@
       2220,
       2272,
       "Jo, på Lindex. Jag var ju med."
+    ],
+    [
+      2275,
+      2339,
+      "Jag sa ju bara det för att du skulle låta mig hämta dig."
+    ],
+    [
+      2358,
+      2396,
+      "Men du köpte ju en bh."
+    ],
+    [
+      2400,
+      2458,
+      "Ja, vad skulle jag göra? Du följde ju med in."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      2275
+      2459
     ],
     [
       "4B-01 · Vadå?",
@@ -317,6 +332,11 @@
       "4B-12 · I augusti",
       2050,
       2275
+    ],
+    [
+      "4B-13 · Du följde ju med in",
+      2275,
+      2459
     ]
   ]
 }

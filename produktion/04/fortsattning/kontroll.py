@@ -31,7 +31,8 @@ for k,r,size in [(777,906,132),(991,1224,96)]:
     size=sample(k+size)-sample(k)
     assert np.array_equal(pcm[start:start+size],original[sample(k):sample(k)+size])
 shift=sample(991)-sample(1224-data['sourceStart'])+sample(1305)-sample(1233)
-for first,last in [(1404,1414),(1633,1796),(1897,1905),(2066,2088),(2257,2306),(2386,2426)]:
+for first,last in [(1404,1414),(1633,1796),(1897,1905),(2066,2088),(2257,2306),(2386,2426),
+                   (2482,2565),(2607,2666)]:
     lo,hi=[sample(k+161-data['sourceStart']) for k in (first,last)]
     hi=min(hi,len(pcm)-1)
     assert np.array_equal(pcm[lo:hi],original[lo+shift:hi+shift])
@@ -41,7 +42,7 @@ def envelope(x):
     return [np.linalg.norm(part.astype(float)) for part in np.array_split(x,round(len(x)*24/rate))]
 for key,r in [('05',380),('07',483),('event',570),('likes',1038),('14',1324),
               ('18',1477),('19',1575),('21',1772),('23',1957),('24',2066),('26',2249),('27',2343),
-              ('29',2468),('31',2588)]:
+              ('29',2468),('31',2588),('33',2726)]:
     take=read(here/'roster'/f'emma2-{key}.wav')
     start=sample(r-data['sourceStart'])
     similarity=np.corrcoef(envelope(take),envelope(pcm[start:start+len(take)]))[0,1]
@@ -71,7 +72,7 @@ assert [2409-207,2426-207,'Nej.'] in data['subs']
 # and a breath, so check the residual level instead of a fixed waveform.
 from frasering import direct
 for n,k,length,level in [(26,2088,73,.093),(27,2182,63,.078),
-                         (29,2307,70,.099),(31,2427,52,.092)]:
+                         (29,2307,70,.099),(31,2427,52,.092),(33,2565,38,.083)]:
     line=direct(n,read(here/'roster'/f'emma2-{n}.wav').astype(float))
     line*=min(.84*32768/max(abs(line)),level*32768/np.sqrt(np.mean(line**2)))
     start=sample(k+45)+sample(1068)-sample(1113)-shift
