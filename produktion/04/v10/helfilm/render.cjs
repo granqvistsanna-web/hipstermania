@@ -5,9 +5,11 @@ const root=path.resolve(__dirname,'../../../..'),work=path.join(root,'renders/he
 const [mode,...args]=process.argv.slice(2)
 process.argv=[process.execPath,__filename,mode==='small'?'mini':mode,'--balans','--wide']
 const {setup}=require('./studio.cjs')
-const rig=require('./rigg.cjs')
+const continuity=process.env.KONTINUITET==='1'
+const rig=continuity?require('./kontinuitet/rigg.cjs'):require('./rigg.cjs')
 const timeline=require(work+'/tid.json')
-fs.mkdirSync(work,{recursive:true})
+const target=continuity?path.join(work,'kontinuitet'):work
+fs.mkdirSync(target,{recursive:true})
 const input=name=>JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(__dirname+'/underlag/'+name+'.json.gz')))
 const poses=input('kurvor')
 const old=input('regi')
@@ -16,6 +18,10 @@ if(poses.length!==6147)throw Error('Fel antal rutor')
 const custom={
  studio:html=>rig.studio(html,root),
  async install(page){
+  if(continuity){
+   page.on('pageerror',err=>{throw err})
+   await page.addScriptTag({path:__dirname+'/kontinuitet/kamera.js'})
+  }
   await page.addScriptTag({content:rig.door()})
   await page.evaluate(([rows,poses,time])=>{
    const original=pic
@@ -40,7 +46,7 @@ const custom={
   if(mode==='test'||mode==='small'){
    for(const f of args.map(Number)){
     const jpg=await p.evaluate(f=>takeFrame(f),f)
-    fs.writeFileSync(work+'/t'+f+'.jpg',Buffer.from(jpg,'base64'))
+    fs.writeFileSync(target+'/t'+f+'.jpg',Buffer.from(jpg,'base64'))
    }
    return
   }
@@ -51,7 +57,7 @@ const custom={
   while(pages.length<Number(process.env.PAGES||3))pages.push(await setup(b,custom))
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','-',
    '-vf',rig.filter,
-   '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','4','-preset','veryfast','-crf','15','-g','48',work+'/film-'+a+'-'+end+'.mp4'],{stdio:['pipe','ignore','inherit']})
+   '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','4','-preset','veryfast','-crf','15','-g','48',target+'/film-'+a+'-'+end+'.mp4'],{stdio:['pipe','ignore','inherit']})
   const done=once(ff,'exit'),t=Date.now()
   try{
    for(let f=a;f<end;f+=pages.length*3){

@@ -1,5 +1,7 @@
 # Toalettkön och Sejdeln · V10
 
+[Se V10 med justerad bildkontinuitet](kontinuitet/Toalettkon-v10-kontinuitet.mp4) · [Granska 38 scener](kontinuitet/Scenbilder.html) · [Ändringar och tidskoder](kontinuitet/README.md)
+
 [Stående film med svensk text](Toalettkon-v10-9x16.mp4) · [Alla repliker i en MP3](Alla-repliker-v10.mp3) · [Scenbilder](Scenbilder.html) · [Svensk text separat](Toalettkon-v10.srt)
 
 Filmen har 6 219 bildrutor vid 24 bilder per sekund och är 4 min 19,125 s lång. Den stående kameran komponerar varje scen i 1080 × 1920. Filmen har ett stereospår på svenska. Texten är inbränd i bilden.

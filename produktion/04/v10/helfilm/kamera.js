@@ -46,6 +46,9 @@ window.mobil=(()=>{
   [165,310,451,398],[235,568,157,369],[336,568,157,369],
   [360,364,379,386],[397,270,432,423],[478,328,214,328],[581,324,440,360],[611,297,472,425]]
  function framing(f,u){
+  return window.kontinuitet?.bild(f,u) || ordinarie(f,u)
+ }
+ function ordinarie(f,u){
   const n=window.regi
   const shotName=window.dub?.cam
   if(n>=1966&&n<1997)return [8100,299,244,385]
@@ -80,7 +83,7 @@ window.mobil=(()=>{
   const k=c.canvas.width/w
   c.setTransform(k,0,0,k,c.canvas.width/2-k*x,c.canvas.height-k*bottom)
  }
- function wall(c,f){
+ function wall(c,f,reverse=false){
   // Fortsättning ovanför den målade fonden. Överkarmen döljer skarven.
   c.save()
   function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -115,9 +118,14 @@ window.mobil=(()=>{
   rect(120,-310,490,320,lamp)
   // Bakbelyst emaljskylt, kedjor och skruvar.
   const top=c.getTransform().inverse().transformPoint({x:0,y:0}).y
-  const signY=top<=-106?Math.min(-53,Math.max(-86,top+65)):-86
-  if((window.regi>=1966&&window.regi<1997)||(window.regi>=5670&&window.regi<5707)||top>-148||f>=3614&&f<3657||f>=4253&&f<4397||f>=4644&&f<4681||f>=3787&&f<=3874||f>=4148&&f<4178){c.restore();texture(c);return}
-  c.translate(f<137||f>=2305&&f<2360?365:352,signY);c.rotate(-.021)
+  if(window.kontinuitet){
+   if(reverse||top>-150){c.restore();texture(c);return}
+   c.translate(352,-118);c.rotate(-.021);c.scale(.875,.875)
+  }else{
+   const signY=top<=-106?Math.min(-53,Math.max(-86,top+65)):-86
+   if((window.regi>=1966&&window.regi<1997)||(window.regi>=5670&&window.regi<5707)||top>-148||f>=3614&&f<3657||f>=4253&&f<4397||f>=4644&&f<4681||f>=3787&&f<=3874||f>=4148&&f<4178){c.restore();texture(c);return}
+   c.translate(f<137||f>=2305&&f<2360?365:352,signY);c.rotate(-.021)
+  }
   for(const x of [-60,60])rect(x,-220,2.7,208,'#17121d')
   function plaque(w,h,r,color){
    c.fillStyle=color;c.beginPath();c.roundRect(-w/2,-h/2,w,h,r);c.fill()
@@ -183,7 +191,7 @@ window.mobil=(()=>{
   if([8104,8105,8110].includes(cut))y=517
   if(cut===8100)y=1735
   if(cut===8104)y=1465
-  text(c,str,y)
+  text(c,str,window.kontinuitet?.textrad(cut)??y)
  }
- return {rig,wall,text,caption,texture}
+ return {rig,wall,text,caption,texture,framing}
 })()
