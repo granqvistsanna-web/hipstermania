@@ -384,16 +384,17 @@ const ensemble=(()=>{
   const s=[p.x+56*d*Math.cos(t)-31*Math.sin(t)+lead[0],p.y+31*Math.cos(t)+56*d*Math.sin(t)+lead[1]]
   const upper=96,lower=91
   const dx=wr[0]-s[0],dy=wr[1]-s[1],r=Math.hypot(dx,dy)
-  const z=(back?37:80)*Math.sqrt(Math.max(0,1-(r/(upper+lower))**2))
+  const free=back&&p.free
+  const z=(back?37+23*(free?.lift||0):80)*Math.sqrt(Math.max(0,1-(r/(upper+lower))**2))
   const length=Math.hypot(r,z),u=[dx/length,dy/length,z/length]
   const along=(length*length+upper*upper-lower*lower)/(2*length)
   const outside=e?(d===1?.64-.58*(p.underhand||0):.62+.68*(p.atBag||0)):.57
-  const pole=[d*(back?.31:outside),1,-.38]
+  const pole=[d*(back?.31-.11*(free?.lift||0):outside),1,-.38]
   const dot=pole.reduce((n,x,i)=>n+x*u[i],0)
   const v=pole.map((x,i)=>x-dot*u[i])
   const h=Math.sqrt(Math.max(0,upper*upper-along*along))/Math.hypot(...v)
   const elbow=s.map((x,i)=>x+u[i]*along+v[i]*h)
-  options.joints?.push({role:p.role,d,s,elbow,wr,z,ez:u[2]*along+v[2]*h})
+  options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:!!free,ez:u[2]*along+v[2]*h})
   const yaw=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])
   const L=Math.hypot(wr[0]-elbow[0],wr[1]-elbow[1])
   // A cut edge on the inside of the upper arm separates it from the chest.
@@ -409,7 +410,7 @@ const ensemble=(()=>{
   // Cuff ends before the carpus. On a head-on view shorten the weave,
   // leaving the full silhouette at the elbow.
   S(...elbow,yaw/rad-90)
-  const end=back?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
+  const end=back&&!free?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
   const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L17 '+end+'H-17Z')
   S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
   path(edge,cloth)
@@ -417,14 +418,15 @@ const ensemble=(()=>{
   path('M-22 -8L-11 0 -18 '+(end*.54)+' -13 '+(end*.29)+' -22 '+end+'Z',fold)
   if(!e)line('M12 -19L11 '+end,'seam',2)
   R()
-  if(!back){
+  if(!back||free){
    S(0,end)
    path('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z',e?'knit':'seam')
    line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
    if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
    else O(11,2-rib/2,2.4,2.4,'bone')
    O(0,1,17.8,3.8,fold)
-   if(p.insert)p.cuff=yaw
+   if(free)free.draw(L)
+   else if(p.insert)p.cuff=yaw
    else if(p.seat){
     p.cuff=yaw
     // Retract the round cap behind the cuff as the wrist turns in.
@@ -629,7 +631,7 @@ const ensemble=(()=>{
    drag:clamp((prev[3]-angle)*.42+(prev[0]-x)*.21,-7,7),
    bag:role==='E'&&f<3331,blink:blink(f,...blinks)}
  }
- function back(p,d){sleeve(p,d,[p.x+d*93,p.y+201],-d,true)}
+ function back(p,d){sleeve(p,d,p.free?.wrist||[p.x+d*93,p.y+201],-d,true)}
  function passive(p,d){
   const w=[p.x+d*72,p.y+204];sleeve(p,d,w,-d,true)
  }

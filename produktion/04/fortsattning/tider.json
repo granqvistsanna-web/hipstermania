@@ -1,5 +1,6 @@
 {
-  "total": 91,
+  "exportName": "Toalettkon-4B-02.mp4",
+  "total": 316,
   "sourceStart": 368,
   "voices": [],
   "subs": [
@@ -12,18 +13,38 @@
       68,
       88,
       "Vems?"
+    ],
+    [
+      91,
+      163,
+      "Majas killes. På eventet."
+    ],
+    [
+      163,
+      243,
+      "När jag skrev att det var problematiskt att dom hade bokat"
+    ],
+    [
+      243,
+      314,
+      "fyra indieband och inte en enda tjej."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      91
+      316
     ],
     [
       "4B-01 · Vems?",
       12,
       91
+    ],
+    [
+      "4B-02 · På eventet",
+      91,
+      316
     ]
   ]
 }

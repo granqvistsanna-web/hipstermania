@@ -1,12 +1,18 @@
 # Toalettkön · Fortsättningen
 
-[Visningsprov med ljud](Toalettkon-4B.mp4) · [Riggstudio](Riggstudio.html) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[På eventet](4B-02.mp4) · [Från skålen till slutet av 4B-02](Toalettkon-4B-02.mp4) · [Tidigare prov av Vems?](Toalettkon-4B.mp4) · [Riggstudio](Riggstudio.html) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
 ## 4B-01 · Vems? · K380–458
 
 Granskad i normalfart, halvfart och bild för bild. Emma fångar Ingrids blick igen, väntar på svaret och tappar det sista av leendet. Ingrid har slutat tala. Båda har en öppen Slotts i den yttre handen, Emma till vänster och Ingrid till höger i bild. De inre armarna vilar, kassen sitter på Emmas axel och glasögonen är raka. Inga kända kontaktfel i provet.
 
 K458 motsvarar provruta 90 och filmruta 592 utan intro. Behåll tvåbilden, kameran [1.14, 311, 146] och burkarnas lock i fältkoordinater [205, 249.5, −2°] respektive [407, 250, 2.1°]. Fortsätt från K459 i nästa pass. Sampla de föregående tre rutorna för hårets eftersläpning.
+
+## 4B-02 · På eventet · K459–683
+
+[Visningsprov](4B-02.mp4) med 225 nya rutor. Emma tittar ner på ”På eventet” och samlar sig i pausen. Hennes fria vänsterhand visar fyra fingrar med tummen vikt över handflatan. Handen sjunker undan när Ingrid känner igen diskussionen och tittar bort. Granskad i normalfart, halvfart och bild för bild, inklusive klippen K475 och K634. Inga kända kontaktfel i provet.
+
+K683 är provruta 315 i det längre provet, ruta 224 i delprovet och filmruta 817 utan intro. Blickarna möts. Emma lutar sig en aning framåt, munnen stängd. Ingrid drar efter andan inför sitt svar. De inre armarna vilar och båda öppna burkarna är kvar i de yttre händerna. Locken ligger på [212, 250, −1.6°] och [409, 248, 1.8°]. Kassen sitter kvar, mudden är torr. Fortsätt från K684 i tvåbilden [1.14, 311, 146]. För över de sista tre poserna och använd film(k) även för blinkningarna i pose.
 
 ## Skarven
 
@@ -22,6 +28,7 @@ node scenes/film/render.cjs --4b
 node scenes/film/package.cjs --4b
 node scenes/film/check-studio.cjs --4b --full
 python3 produktion/04/fortsattning/kontroll.py
+python3 produktion/04/fortsattning/delprov.py
 ```
 
-Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Välj **4B-01 · Vems?** för att spela enbart de 79 nya rutorna. Filmen sparas lokalt utanför Git enligt projektets rutin.
+Arbetsintervallet styrs av PASSES i klipp.py. Bildregi och munformer finns i scenes/film/fortsattning.js. Riggstudion visar både källruta och lokal tid. Studion öppnar senaste delen. Välj **Fyra indieband** för att granska gesten eller **Med skarven från skålen** för hela sekvensen. Filmerna sparas lokalt utanför Git enligt projektets rutin.

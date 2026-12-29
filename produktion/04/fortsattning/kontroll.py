@@ -5,8 +5,8 @@ import subprocess
 import numpy as np
 from klipp import here, cut, read, sample, rate
 
-film = here/'Toalettkon-4B.mp4'
 data = json.loads((here/'tider.json').read_text())
+film = here/data['exportName']
 streams = json.loads(subprocess.check_output([
     'ffprobe','-v','error','-show_streams','-of','json',film]))['streams']
 video, sound, text = streams

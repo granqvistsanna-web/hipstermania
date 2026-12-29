@@ -6,7 +6,7 @@ import numpy as np
 
 here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
-PASSES = [('4B-01', 'Vems?', 380, 458)]
+PASSES = [('4B-01', 'Vems?', 380, 458), ('4B-02', 'På eventet', 459, 683)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)
@@ -46,7 +46,7 @@ def assemble(passes):
     assert all(0<=a<b<=end-start for a,b,_ in subs)
     clips = [['Med skarven från skålen',0,end-start]]+[
         [ident+' · '+name,a-start,b+1-start] for ident,name,a,b in passes]
-    data = dict(total=end-start, sourceStart=start, voices=[], subs=subs, passes=clips)
+    data = dict(exportName='Toalettkon-'+passes[-1][0]+'.mp4', total=end-start, sourceStart=start, voices=[], subs=subs, passes=clips)
     (here/'tider.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     (here/'Toalettkon.srt').write_text('\n'.join(
         f'{i}\n{stamp(a)} --> {stamp(b)}\n{text}\n' for i,(a,b,text) in enumerate(subs,1)))

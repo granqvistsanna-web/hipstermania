@@ -68,14 +68,16 @@ const assert=require('node:assert/strict')
       if((movie.opening||movie.passes)&&n>=0){
        const visible=new Set()
        const distance=(a,b,z=0)=>Math.hypot(a[0]-b[0],a[1]-b[1],z)
-       for(const {role,d,s,elbow,wr,z,ez} of joints){
+       for(const {role,d,s,elbow,wr,z,ez,gesture} of joints){
         const id=role+d,prev=previous.get(id)
         if(visible.has(id))throw Error('Dubbel arm '+id+' på ruta '+n)
         visible.add(id)
         const upper=distance(s,elbow,ez),lower=distance(elbow,wr,z-ez)
         if(!(Math.abs(upper-96)<.01&&Math.abs(lower-91)<.01))
          throw Error('Armlängd '+id+' på ruta '+n)
-        if(prev&&!cuts.has(n)&&(distance(wr,prev.wr)>(movie.passes?3:15)||distance(elbow,prev.elbow)>(movie.passes?3:12)))
+        // Only Emma's gesturing arm travels beyond the resting envelope.
+        const moving=gesture&&role==='E'&&d===1
+        if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>(moving?13:movie.passes?3:15)||distance(elbow,prev.elbow)>(moving?6:movie.passes?3:12)))
          throw Error('Hopp i '+id+' på ruta '+n)
         previous.set(id,{wr,elbow});poses++
        }
