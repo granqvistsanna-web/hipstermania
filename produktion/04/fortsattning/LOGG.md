@@ -1,5 +1,15 @@
 # Toalettkön · Fortsättningen
 
+## 4B-14 · Kön tar ett steg · K2666–2717
+
+[Med Pustervik](Pustervik-Toalettkon-4B-14.mp4) · [Utan intro](Burkarna-Toalettkon-4B-14.mp4) · [Från skålen](Toalettkon-4B-14.mp4) · [Kön tar ett steg separat](4B-14.mp4) · [Riggstudio](Riggstudio.html)
+
+52 rutor, 2,17 sekunder. Klipp till 4A:s vida köbild på smällen K2666. Tjejen i keps fortsätter titta i mobilen. Hennes steg landar K2674, Emmas K2683. Emma drar in den blöta mudden och låter kassen komma efter. Ingrid ser att Emma flyttar sig, följer efter och besvarar hennes lilla leende. De två längst bak kommer sist. Behåll mixen från kortversionen. Inga repliker eller textskyltar i steget. Nästa replik med Emma börjar först i 4C.
+
+**Slutpose K2717** motsvarar ruta 51 separat, 2510 från skålen, 3012 utan intro och 3108 med Pustervik. Vid bild [1,320,180], figurlager [104,61] med skala 0.73. Utgå från `queueStep`, `advanceE` och `advanceI`. Rötter [271,194.95] och [495,176.64], blickar [0.94,0.26] och [−0.97,0.07]. Båda munnarna stängda. Handled [318,292], djup 68, armbågsriktning 0.52, `hook=1`, `cover=16.3`, fläck [−12.92,−5.462]. Ingrids hand vid höften [414,376.64]. Öppna SLOTS i ytterhänderna på [247,267,−1.5°] och [500,250,1.17°]. Kasse [214,386,−9°], mobil i fickan, glasögonen raka. Låt Emma upptäcka låset först i 4C-01. K2718 är ruta 3345 i långversionen, redan omklippt i kortmixen.
+
+Granskat skarven med ljud i normalfart och halvfart och stegat genom alla 52 rutor. Under omtaget fick armbågarna mer utrymme och jackan längst till vänster stannade utanför bildkanten. 5 022 kontrollerade grepp och 10 044 armposer. Samtliga 52 rutor är identiska i de fyra filmerna, bild och ljud fram till steget är bevarade från 4B-13. Inga kända kontaktfel.
+
 ## 4B-13 · Du följde ju med in · K2482–2665
 
 [Med Pustervik](Pustervik-Toalettkon-4B-13.mp4) · [Utan intro](Burkarna-Toalettkon-4B-13.mp4) · [Från skålen](Toalettkon-4B-13.mp4) · [Du följde ju med in separat](4B-13.mp4) · [Riggstudio](Riggstudio.html)

@@ -265,10 +265,18 @@ const corridor=(()=>{
    wash(c,f,137)
   }
  }
- function waiting(c,f,phone=false){
+ function waiting(c,f,phone=false,rear=null){
   c.save();c.translate(-277+1.3*Math.sin(f/31),41+Math.sin(f/16)*2)
   c.scale(.69,.9)
-  c.save();c.beginPath();c.rect(0,0,527,360);c.clip();c.drawImage(boys,0,0);c.restore()
+  c.save()
+  // The blue cap trails the reader. Both are on the same source
+  // cel, but only the back half is delayed in this setup.
+  if(rear)c.translate(rear[0]/.69,rear[1]/.9)
+  c.beginPath();c.rect(0,0,527,360);c.clip();c.drawImage(boys,0,0);c.restore()
+  if(rear){
+   c.fillStyle='#24212d'
+   c.fill(new Path2D('M504 217L563 186 630 217 634 360H485Z'))
+  }
   c.fillStyle='#24212d'
   c.fill(new Path2D('M498 297V205Q510 150 571 135L594 133Q634 136 646 242Z'))
   const check=ease(11,17,f)-ease(20,33,f)

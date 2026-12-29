@@ -13,24 +13,31 @@ temp = dest.with_suffix('.tmp.mp4')
 lines = [(a-start,b-start,line) for a,b,line in data['subs'] if start<=a<end]
 subs = '\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{line}\n'
                  for i,(a,b,line) in enumerate(lines,1))
+# A silent beat has room sound but no subtitle cues. An empty
+# SubRip input would make ffmpeg reject the entire cut.
+sub_input = ['-f','srt','-i','pipe:0'] if lines else []
+sub_output = ['-map','2:s:0','-c:s','mov_text','-metadata:s:s:0','language=swe',
+              '-disposition:s:0','0'] if lines else []
 subprocess.run([
     'ffmpeg','-y','-v','error','-ss',f'{start/24:.6f}','-i',source,
-    '-i',here/'mix.wav','-f','srt','-i','pipe:0',
-    '-map','0:v:0','-map','1:a:0','-map','2:s:0','-c:v','copy',
+    '-i',here/'mix.wav',*sub_input,
+    '-map','0:v:0','-map','1:a:0',*sub_output,'-c:v','copy',
     '-af',f'atrim=start_sample={sample(start)}:end_sample={sample(end)},asetpts=PTS-STARTPTS',
-    '-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata','title='+title,
-    '-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe',
-    '-disposition:s:0','0','-movie_timescale','88200','-movflags','+faststart',temp],
+    '-c:a','aac','-b:a','192k','-metadata','title='+title,
+    '-metadata:s:a:0','language=swe',
+    '-movie_timescale','88200','-movflags','+faststart',temp],
     input=subs.encode(),check=True)
 streams = json.loads(subprocess.check_output([
     'ffprobe','-v','error','-show_streams','-of','json',temp]))['streams']
-v,a,s = streams
+v,a,*text = streams
+assert len(text) == int(bool(lines))
 assert int(v['nb_frames'])==end-start and float(v['start_time'])==0
 assert abs(float(a['duration'])-(end-start)/24)<.001
 assert (v['width'],v['height'],v['r_frame_rate'])==(1920,1080,'24/1')
 def extract(*args):
     return subprocess.check_output(['ffmpeg','-v','error','-i',temp,*args,'-'])
-assert extract('-map','0:s:0','-f','srt').decode().strip()==subs.strip()
+if lines:
+    assert extract('-map','0:s:0','-f','srt').decode().strip()==subs.strip()
 pcm = read(here/'mix.wav')[sample(start):sample(end)]
 decoded = np.frombuffer(extract('-map','0:a:0','-f','f32le'),'<f4')
 assert np.corrcoef(pcm,decoded[:len(pcm)])[0,1]>.98

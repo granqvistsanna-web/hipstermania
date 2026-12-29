@@ -98,13 +98,16 @@ window.revision=(()=>{
  }
  // The foreground reader has her own depth pass. Keep the cap, face and
  // hoop on the same head pivot; let the dangling hoop lag the nod.
- function reader(f,r,wide){
+ function reader(f,r,wide,advance){
   const {S,R,path,line,O,layer,beat,blink}=r
   const page=f%147,scroll=beat(page,11,17,19,29),scan=beat(page,16,19,37,43)
   const dip=beat(page,18,26,34,48)
-  const tilt=23+3*dip+.7*Math.sin(f/26)
+  const [dx,dy,lean,lift]=advance===undefined?[0,0,0,0]:r.track(advance,[
+   [0,0,0,0,0],[2,1,1,1,0],[6,19,-5,3,-5],[9,39,4,1,-4],
+   [14,46,-1,-1,-1],[19,45,0,0,0]])
+  const tilt=lift+23+3*dip+.7*Math.sin(f/26)
   layer('queue')
-  S(wide?78:-22,(wide?252:221)+Math.sin(f/19)*1.3,0,wide?.86:1)
+  S((wide?78:-22)+dx,(wide?252:221)+dy+Math.sin(f/19)*1.3,lean,wide?.86:1)
   path('M-93 156L-82 20Q-73 -55 0 -43L21 82 65 134 54 174Z','bob')
   path('M-30 20L13 17 10 69 -34 70Z','skin')
   path('M-20 23L13 22 11 53Z','#b94d42')
@@ -191,7 +194,7 @@ window.revision=(()=>{
   const shot=beats.findLast(s=>s.f<=f)
   const insert=f>=124&&f<153
   const camera=insert?[shot.cam[0],shot.cam[1],shot.cam[2]+26*ease(145,154,f)]:shot.cam
-  const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,establishing:f<41}
+  const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,advance:options.advance,establishing:f<41||options.advance!==undefined}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
   ensemble.direct(out,t,{...options,clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
  }
@@ -218,8 +221,30 @@ window.revision=(()=>{
   a.nod+=2.6*beat(f,243,246,247,250)-1.4*beat(f,248,251,252,255)
   acting(f,r,a,b)
   b.smile+=4.5*beat(f,465,473,489,509)
-  const pass=id=>{layer(id);if(t.establishing){c().translate(117,73);c().scale(.69,.69)}}
-  if(t.establishing){layer('queue');corridor.waiting(c(),f,true)}
+  const step=t.advance!==undefined
+  const pass=id=>{
+   layer(id)
+   if(t.establishing){
+    const size=step?.73:.69
+    c().translate(step?104:117,step?61:73)
+    c().scale(size,size)
+   }
+  }
+  if(t.establishing){
+   layer('queue')
+   c().save()
+   let rear
+   if(step){
+    const [x,y]=track(t.advance,[[24,0,0],[31,12,-3],[38,31,3],[45,34,0]])
+    // Keep the outside seam beyond the edge of the wide plate.
+    rear=track(t.advance,[[31,-12,0],[38,-4,-1],[45,9,2],[51,13,0]])
+    rear[0]-=x
+    rear[1]-=y
+    c().translate(x,y)
+   }
+   corridor.waiting(c(),f,true,rear)
+   c().restore()
+  }
   if(f>=409&&f<451){pop(f,r);return}
   // The joke lands in the pause. Ingrid has worked out the answer
   // before Emma looks back up. Keep the held breath small.
@@ -254,6 +279,12 @@ window.revision=(()=>{
   }
   // A continuation can play the same two-shot with the same prop layers.
   const next=continuation?.(t,r,a,b)
+  if(step){
+   b.free=idleArm(0,r,b)
+   b.free.wrist=[b.x+K(t.advance,[0,-93,9,-85,18,-66,23,-71,34,-72,42,-83,51,-81]),b.y+200]
+   b.free.depth=37
+   b.free.elbowOut=.31
+  }
   pass('I');back(b,-1);body(b)
   if(next?.phone){
    next.phone.back()
@@ -261,7 +292,7 @@ window.revision=(()=>{
    pass('I');next.phone.front()
   }
   pass('E');if(f>=451)back(a,1);body(a)
-  const [bx,by,rot]=track(f,[[0,190,331,-5],[41,191,329,-3],[66,190,317,-4],[81,207,288,5],[109,213,284,2],[125,218,263,-2],[132,218,266,-1],[145,220,264,1],[155,211,290,5],[197,200,301,3],[222,198,302,1],[257,194,303,1],[302,199,292,2],[327,205,296,1],[348,211,284,0],[359,205,303,1],[374,173,354,-7],[403,166,382,-11],[475,161,386,-9]])
+  const [bx,by,rot]=next?.bag||track(f,[[0,190,331,-5],[41,191,329,-3],[66,190,317,-4],[81,207,288,5],[109,213,284,2],[125,218,263,-2],[132,218,266,-1],[145,220,264,1],[155,211,290,5],[197,200,301,3],[222,198,302,1],[257,194,303,1],[302,199,292,2],[327,205,296,1],[348,211,284,0],[359,205,303,1],[374,173,354,-7],[403,166,382,-11],[475,161,386,-9]])
   // Both ends stay in the local coordinates of the bag. The inner
   // handle folds over her shoulder and the loose one rests on the bag.
   const roll=a.roll*Math.PI/180, theta=rot*Math.PI/180
@@ -416,7 +447,7 @@ window.revision=(()=>{
    }
    R()
   }
-  reader(f,r,t.establishing)
+  reader(f,r,t.establishing,t.advance)
  }
  // Local frames relative to the sound. Wrist, cuff angle, index knuckle,
  // thumb pad, first index joint and loose tip. The fingertips stay in

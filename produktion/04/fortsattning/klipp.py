@@ -13,7 +13,8 @@ PASSES = [('4B-01', 'Vadå?', 380, 458), ('4B-02', 'På eventet', 459, 683),
           ('4B-07', 'Socialliberal', 1233, 1413), ('4B-08', 'Skolan och ärmen', 1414, 1695),
           ('4B-09', 'Hur ligger dom ens?', 1696, 1904), ('4B-10', 'Centralen', 1905, 2087),
           ('4B-11', 'Där stod han', 2088, 2256), ('4B-12', 'I augusti', 2257, 2481),
-          ('4B-13', 'Du följde ju med in', 2482, 2665)]
+          ('4B-13', 'Du följde ju med in', 2482, 2665),
+          ('4B-14', 'Kön tar ett steg', 2666, 2717)]
 rate = 44100
 def sample(f):
     return round(f*rate/24)

@@ -62,7 +62,7 @@ const assert=require('node:assert/strict')
     const previous=new Map()
     let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     let previousStain,previousTouch,drag=0,rubFrames=0,mimeFrames=0
-    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,followed=0,heldPose
+    let grips=0,shared=0,tabs=0,clinks=0,maxSlip=0,station=0,there=0,previousCover=0,august=0,followed=0,steps=0,heldPose
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
@@ -108,7 +108,7 @@ const assert=require('node:assert/strict')
         }
        }
       }
-      if(contact&&k>=909&&k<=2665){
+      if(contact&&k>=909&&k<=2717){
        // Read back the actual drawing transforms, independent of the
        // world-space trajectory, including the changing ellipse of the lid.
        if(k>=1076&&k<=1370){
@@ -223,7 +223,7 @@ const assert=require('node:assert/strict')
           throw Error('Blick efter Lindex på K'+k)
          august++
         }
-        if(k>=2482){
+        if(k>=2482&&k<=2665){
          const {lips:[emma,ingrid],eyes:[look,down,listener],yaw}=contact.followed
          const tip=cuff.inverse().transformPoint(pad)
          if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02)
@@ -240,6 +240,20 @@ const assert=require('node:assert/strict')
             [2495,2496,2527,2528,2534,2536,2651,2652].includes(k)&&ingrid!==0)
           throw Error('Mun eller läppslutning på K'+k)
          followed++
+        }
+        if(k>=2666){
+         const {x:[e,i],bag,eyes:[emma,ingrid],lips}=contact.step
+         const tip=cuff.inverse().transformPoint(pad)
+         if(Math.hypot(tip.x-8.7,tip.y-3,spot.e+12.92,spot.f+5.462)>.02)
+          throw Error('Tummen eller mudden under steget på K'+k)
+         if(lips.some(Boolean)||[redCan,can].some(m=>Math.abs(Math.atan2(m.b,m.a))>.065))
+          throw Error('Tal eller tippad öl i kön på K'+k)
+         if((k===2674&&(emma<2||ingrid>.1||i>443))||
+            (k===2683&&(e<248||i>453||bag[0]>e-70))||
+            (k===2696&&bag[0]<e-45)||
+            (k===2717&&(emma>.3||ingrid>.1||Math.abs(e-271)+Math.abs(i-495)+Math.abs(bag[0]-214)>.1)))
+          throw Error('Turordning eller kassens pendel på K'+k)
+         steps++
         }
        }
        if(k>=1565&&k<=1646){
@@ -268,10 +282,14 @@ const assert=require('node:assert/strict')
         const recoil=role==='I'&&d===-1&&k>=1631&&k<=1645
         const offer=moving&&k>=1646&&k<=1689
         const mime=reach&&k>=1377&&k<=1412
-        const [maxWrist,maxElbow]=k>=1905?[2.1,2.1]:mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
-        if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>maxWrist||distance(elbow,prev.elbow)>maxElbow))
+        // During the step measure limb speed relative to its moving shoulder.
+        const walking=k>=2666&&k<=2717
+        const [maxWrist,maxElbow]=walking?[6,7]:k>=1905?[2.1,2.1]:mime?[13,5.5]:offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
+        const travel=(a,b)=>walking?Math.hypot(a[0]-b[0]-s[0]+prev.s[0],a[1]-b[1]-s[1]+prev.s[1]):distance(a,b)
+        if(prev&&(movie.passes||!cuts.has(n))&&(travel(wr,prev.wr)>maxWrist||travel(elbow,prev.elbow)>maxElbow||
+           walking&&distance(s,prev.s)>7))
          throw Error('Hopp i '+id+' på ruta '+n+' K'+k+' '+distance(wr,prev.wr)+' '+distance(elbow,prev.elbow))
-        previous.set(id,{wr,elbow});poses++
+        previous.set(id,{wr,elbow,s});poses++
        }
        if(visible.size!==(movie.opening&&n>=409&&n<451?2:4))throw Error('Fel antal armkedjor på ruta '+n)
       }
@@ -288,7 +306,8 @@ const assert=require('node:assert/strict')
     if(movie.passes&&movie.total>=2050&&there!==169)throw Error('Ofullständig kontroll av Där stod han')
     if(movie.passes&&movie.total>=2275&&august!==225)throw Error('Ofullständig kontroll av I augusti')
     if(movie.passes&&movie.total>=2459&&followed!==184)throw Error('Ofullständig kontroll av Du följde ju med in')
-    return {grips,maxSlip,followed,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
+    if(movie.passes&&movie.total>=2511&&steps!==52)throw Error('Ofullständig kontroll av steget')
+    return {grips,maxSlip,steps,followed,august,there,shared,tabs,clinks,separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,rubFrames,mimeFrames,lipFrames,phoneFrames,pocketFrames,station}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

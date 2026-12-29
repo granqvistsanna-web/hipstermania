@@ -1540,6 +1540,79 @@ window.revision=(()=>{
   if(r.contact)r.contact.followed={eyes:[a.look,a.down,b.look,b.down],lips:[a.mouth[0],b.mouth[0]],yaw:a.yaw}
   return {left,right}
  }
+ // The thud breaks their private two-shot. Local frame zero is K2666.
+ // The cap lands on 8, Emma on 17. Ingrid waits to see Emma move.
+ // Keep the eye keys independent of the weight shift and the hair sample.
+ const advanceE=[...dawning.slice(-2),...bodyKeys([
+  [2667,.7,2.1,-.38,1.37,.68,.96,.08,-.14],
+  [2671,.7,1.1,-.41,.2,.68,.96,.08,-1.62],
+  [2674,.7,2.7,-.41,.76,.68,.96,.08,-.42],
+  [2680,19,-2.8,2.45,3.8,.57,.96,.08,.72],
+  [2685,40,5.7,1.26,4.2,.51,.96,.08,.91],
+  [2693,53.8,.8,-1.26,.52,.56,.96,.08,.26],
+  [2698,53,2.6,-.71,1.1,.64,.96,.08,-.19],
+  [2706,53,2.6,-.71,1.1,.64,.96,.08,-.19],
+  [2717,53,2.1,-.5,.18,.66,.96,.08,-.08]
+ ])]
+ const advanceI=[...explainRide.slice(-2),...bodyKeys([
+  [2668,-15.32,1.79,-2.01,-1.23,-.78,-.95,.07,.29],
+  [2672,-15.32,1.14,-2.01,-1.9,-.78,-.95,.07,-.35],
+  [2677,-15.32,1.79,-2.01,-1.23,-.78,-.95,.07,.29],
+  [2683,-8,4,1.6,-.92,-.75,-.95,.07,.82],
+  [2689,10,-2.2,2.1,-3.3,-.67,-.95,.07,.5],
+  [2695,32,5.3,1.47,-5.1,-.61,-.95,.07,1.42],
+  [2701,39,1,-1.84,-1.28,-.73,-.95,.07,-.27],
+  [2707,37,2.3,-2.05,-1.8,-.81,-.95,.07,-.61],
+  [2717,37,2,-1.55,-1.24,-.78,-.95,.07,.03]
+ ])]
+ function queueStep(t,r,a,b){
+  const k=t.f-134,u=k-2666,{beat,K,pose,track}=r
+  const air=K(u,[0,.45,9,-.18,26,.76,36,.76,51,-.14])
+  const breath=K(u,[0,.67,16,.91,25,-.36,44,.64,51,.59])
+  Object.assign(a,pose(t,'E',advanceE,[],218,193,air),{bag:false})
+  Object.assign(b,pose(t,'I',advanceI,[],458,174,breath))
+  const catchE=beat(u,1,4,5,10),load=beat(u,6,9,10,14)
+  const pass=beat(u,8,14,15,21),land=beat(u,15,19,20,26)
+  const catchI=beat(u,2,5,6,11),push=beat(u,15,20,23,29)
+  const plant=beat(u,24,29,30,36)
+  a.blink=beat(u,1,3,3,6)
+  a.look=K(u,[0,.96,4,.96,7,.54,20,.54,23,.94,51,.94])
+  a.down=K(u,[0,.08,4,.08,7,2.13,19,2.13,22,.12,37,.12,40,.26,51,.26])
+  a.nod+=.15+1.6*load-1.6*pass+2.6*beat(u,17,20,21,28)
+  a.smile=K(u,[0,2.5,10,.4,22,.4,33,3.4,39,3.4,51,1.16])
+  a.lipTilt=-2.84+2.1*ease(3,14,u)
+  a.dry=.46
+  a.squint=.11+.13*land
+  a.shoulders={'-1':[-2*pass,-.26+.6*air-3*catchE+2*land],1:[-.9+1.6*pass,1.5-2*catchE-3*pass]}
+  b.blink=beat(u,17,19,20,23)
+  b.down=K(u,[0,.07,12,.07,15,1.76,26,1.76,29,.07])
+  b.look=K(u,[0,-.95,12,-.95,15,-.68,26,-.68,29,-.97])
+  b.nod+=1.2*push+2.45*beat(u,27,30,31,36)
+  b.squint=.14*beat(u,31,39,42,49)
+  b.smile=K(u,[0,1.47,12,1.47,21,.21,30,.21,40,2.74,46,2.74,51,1.84])
+  b.shoulders={'-1':[-3+2*push,-2*catchI-2.7*push],1:[-2.3*push,-1.6*catchI+1.7*plant]}
+  a.mouth=b.mouth=[0,6,0,0]
+  a.seat=b.seat=1
+  a.littleFinger=.12*land
+  b.littleFinger=.11*plant
+  a.pressure=.11+.27*load+.22*land
+  b.pressure=.15+.21*push+.15*plant
+  const tuck=beat(u,7,17,21,34)
+  const wrist=track(u,[[0,265,280],[8,265,279],[14,272,269],[20,294,276],
+   [28,319,293],[36,317,290],[43,318,292],[51,318,292]])
+  a.free={wrist,depth:68+15*tuck,elbowOut:.52-.32*tuck,overJacket:true,wet:1}
+  rub(k,r,a.free,.08,{cover:16.3,hook:1})
+  // Balance each open can through the dip, absorbing the second
+  // vertical accent at the elbow, then let the wrist settle.
+  const left=track(u,[[0,195,267,-3.6],[7,195,266,-2.3],[11,201,263,-.4],
+   [17,220,262,.6],[23,244,268,-1.4],[29,250,265,-2.3],[34,247,266,-1.5],[51,247,267,-1.5]])
+  const right=track(u,[[0,447,250,1.14],[12,447,250,1.14],[17,451,249,.4],
+   [24,473,245,-.76],[30,496,252,1.2],[36,505,248,2.34],[43,500,250,1.17],[51,500,250,1.17]])
+  const bag=track(u,[[0,161,386,-9],[10,161,386,-9],[17,174,378,-3],
+   [24,210,387,-6],[30,229,384,-14],[40,209,386,-7.2],[51,214,386,-9]])
+  if(r.contact)r.contact.step={x:[a.x,b.x],bag,eyes:[a.down,b.down],lips:[a.mouth[0],b.mouth[0]]}
+  return {left,right,bag}
+ }
  function revisedAct(frame,action){
   return (t,r,a,b)=>{
    const props=action(t,r,a,b)
@@ -1616,10 +1689,11 @@ window.revision=(()=>{
    return
   }
   const pos=f-(movie.lead||0),frame=movie.sourceStart+pos,k=sourceFrame(pos)
-  const camera=k>=2546&&k<2604?[2.76,176,129]:k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
+  const camera=k>=2666?[1,320,180]:k>=2546&&k<2604?[2.76,176,129]:k>=475&&k<634?[1.445,230,103]:k>=1999?[1.26,350,165]:k>=1846?[2.38,128,178]:k>=1753?[1.24,335,170]:k>=1641?[1.6,354,151]:k>=1553?[1.27,350,137]:k>=1501?[1.72,245,140]:k>=1163?[1.32,392,151]:k>=904?[1.12,291,188]:
    k>=796?[1.9,376,102]:k>=714?[1.61,307,98]:undefined
-  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:k<2482?august:followed
+  let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:k<2482?august:k<2666?followed:queueStep
   if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
+  if(k>=2666)options={...options,advance:k-2666}
   opening.display(film(k),{...options,camera},action)
  }
  const clips=[...movie.passes,['Asså, var du tvungen?',12,96],['Vadå?',96,115],['När Majas kille skrev',115,202]]
@@ -1639,8 +1713,9 @@ window.revision=(()=>{
    ['Från mudden till augusti',2232,2307],['Bortförklaringen',2307,2377],
    ['Pausen och Nej',2377,2427],['Jo, på Lindex',2427,2482],
    ['Låta mig hämta dig',2482,2546],['Blicken upp',2537,2566],
-   ['Men du köpte ju en bh',2565,2607],['Du följde ju med in',2607,2666]])
+   ['Men du köpte ju en bh',2565,2607],['Du följde ju med in',2607,2666],
+   ['Smällen och steget',2654,2718],['Kassen och blicken tillbaka',2680,2718]])
   clips.push([name,local(first),local(end)])
  clips.push(['Från dig, min bästa kompis',1120-movie.sourceStart,1224-movie.sourceStart])
- return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999,2546,2604].map(k=>({f:local(k)})),clips}
+ return {display,sourceFrame,beats:[368,475,634,714,796,904,1163,1501,1553,1641,1753,1846,1999,2546,2604,2666].map(k=>({f:local(k)})),clips}
 })()

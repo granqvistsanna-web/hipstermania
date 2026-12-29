@@ -32,7 +32,7 @@ for k,r,size in [(777,906,132),(991,1224,96)]:
     assert np.array_equal(pcm[start:start+size],original[sample(k):sample(k)+size])
 shift=sample(991)-sample(1224-data['sourceStart'])+sample(1305)-sample(1233)
 for first,last in [(1404,1414),(1633,1796),(1897,1905),(2066,2088),(2257,2306),(2386,2426),
-                   (2482,2565),(2607,2666)]:
+                   (2482,2565),(2607,2666),(2666,2718)]:
     lo,hi=[sample(k+161-data['sourceStart']) for k in (first,last)]
     hi=min(hi,len(pcm)-1)
     assert np.array_equal(pcm[lo:hi],original[lo+shift:hi+shift])
@@ -93,7 +93,16 @@ delta=pcm[start:start+len(effect)].astype(float)-original[start+shift:start+shif
 assert np.corrcoef(delta,effect)[0,1]>.99
 assert 1388<=1384+np.argmax(abs(delta))*24/rate<=1395
 decoded = np.frombuffer(extract('-map','0:a:0','-ar',str(rate),'-f','f32le'),'<f4')
-for first,end in [(0,13),(1177,1193)]+[(a,b) for a,b,_ in data['subs']]:
+effects = []
+if data['total'] >= 2511:
+    # Preserve the short mix all the way to its splice at K2718.
+    first, end = 2666-207, 2718-207
+    assert not any(a < end and b > first for a,b,_ in data['subs'])
+    peaks = [np.std(pcm[sample(i):sample(i+1)]) for i in range(first,end)]
+    assert np.argmax(peaks)==0 and peaks[0]>2000
+    assert all(peaks[i]>max(peaks[i-1],peaks[i+1]) for i in (8,17))
+    effects.append((first,end))
+for first,end in [(0,13),(1177,1193)]+effects+[(a,b) for a,b,_ in data['subs']]:
     s = slice(sample(first),sample(end))
     similarity = np.corrcoef(pcm[s],decoded[s])[0,1]
     assert similarity>.98, (first,similarity)
