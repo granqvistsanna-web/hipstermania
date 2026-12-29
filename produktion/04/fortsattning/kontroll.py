@@ -24,16 +24,22 @@ assert subs == (here/'Toalettkon.srt').read_text().strip()
 pcm = read(here/'mix.wav')
 original = read(cut/'mix.wav')
 # Unchanged sections still come from the original short mix.
-for k,r,size in [(492,570,192),(777,926,data['total']-(926-data['sourceStart']))]:
+for k,r,size in [(492,570,192),(777,926,310)]:
     start=sample(r-data['sourceStart'])
-    # At 44.1 kHz each frame lasts 1837.5 samples. Round both endpoints
-    # on the source clock, just as dialogue() does when cutting the take.
+    # Compare unmodified passages on the source clock.
     stop = sample(k+size)
     delta = pcm[start:start+stop-sample(k)].astype(int)-original[sample(k):stop]
     # The 111 ms reflection of the preceding quote extends into the
     # first 6 ms of the room tone before 'På eventet'.
     echo = max(0,len(read(here/'roster/07.wav'))+round(.111*rate)-sample(570-483)) if k==492 else 0
     assert np.all(np.abs(delta[:echo])<=1) and not delta[echo:].any()
+# The new join removes 72 frames. Check the original breath and the
+# sneeze after the 111 ms tail of each newly directed line.
+shift=sample(777)-sample(926-data['sourceStart'])+sample(1305)-sample(1233)
+for first,last in [(1390,1414),(1633,1696)]:
+    lo,hi=[sample(k+77-data['sourceStart']) for k in (first,last)]
+    hi=min(hi,len(pcm)-1)
+    assert np.array_equal(pcm[lo:hi],original[lo+shift:hi+shift])
 decoded = np.frombuffer(extract('-map','0:a:0','-ar',str(rate),'-f','f32le'),'<f4')
 for first,end in [(0,13)]+[(a,b) for a,b,_ in data['subs']]:
     s = slice(sample(first),sample(end))

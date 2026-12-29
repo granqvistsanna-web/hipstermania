@@ -1,8 +1,30 @@
 # Toalettkön · Fortsättningen
 
-[Från Pustervik till slutet av 4B-07](Pustervik-Toalettkon-4B-07.mp4) · [Socialliberal](4B-07.mp4) · [Från skålen](Toalettkon-4B-07.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
+[Från Pustervik till slutet av 4B-08](Pustervik-Toalettkon-4B-08.mp4) · [Från kön utan intro](Burkarna-Toalettkon-4B-08.mp4) · [Skolan och ärmen](4B-08.mp4) · [Från skålen](Toalettkon-4B-08.mp4) · [Riggstudio](Riggstudio.html) · [Aktuellt manus](manus.txt) · [Animationsplan](../plan/ANIMATIONSPLAN.md)
 
-## 4B-07 · Socialliberal · K1233–1413
+## 4B-08 · Skolan och ärmen · K1414–1695
+
+282 rutor, 11,75 sekunder. I riggstudion finns tre delprov.
+
+1. **Skägget, K1414–1552.** Emma tappar skrattet och stryker med handen intill hakan. Hon tittar undan när hon berättar att hon satt där och höll med.
+2. **Om vadå och klunken, K1553–1630.** Ingrid håller upp burken medan hon frågar. Först på K1608 nuddar kanten läppen. Emma säger ”Skolan” med blicken kvar hos Ingrid.
+3. **Ölen och ärmen, K1631–1695.** Två små stötar i bröstet. Emma räcker fram sin fria ärm. Ingrid drar näsan mot stickningen och trycker till en andra gång. Fläcken följer med när armen sjunker.
+
+Riggprovet mäter armlängder och förflyttning i alla 1 405 rutor från skålen. Det följer burkkanten mot läppen i 23 rutor under den nya klunken och nästippen mot mudden i 20 rutor. I första provet accelererade Emmas armbåge för tvärt. Handen kommer nu upp tidigare och bromsar in före kontakten.
+
+Uppspelning av delprovet i normalfart och halvfart utan tappade rutor. Granskat bild för bild, inklusive övergångarna från skratt till tal och från klunk till avtorkning. Samtliga 282 avkodade rutor i delprovet är identiska med motsvarande bilder i filmen med intro och sekvensen från skålen. Versionen utan intro börjar på första bilden av Emma med inomhusmixen och har kodats om separat.
+
+**Fortsätt på K1696.** K1695 är delprovruta 281, sekvensruta 1404 och filmruta 2002 med introt. Behåll tvåbilden [1.6, 354, 151] och de sista poserna från shave, choke, ownBeer, secondSip och offer. De öppna burkarna är i de yttre händerna på [209, 252, −2.5°] och [451, 251, 2.3°]. Emmas fria handled är på [315, 246], handen vinklad −54°, mudden blöt men inte längre hoptryckt. Hon har ännu inte tittat på fläcken. Glasögonen är raka, kassen på axeln och mobilen i fickan.
+
+## Dialogklipp i 4B-08
+
+Från K1232 går bilden till K1305. Det kortar 4B-07 med 72 rutor till 109. Blicken och korridorljudet binder ihop ”satsningar på skolan” och ”Och sen när han sa …”. De två mellanliggande replikerna har strukits i ljud, manus och text. K1413 ligger nu på sekvensruta 1122 och filmruta 1720. Tidigare exporter ligger kvar som jämförelse.
+
+I frasering.py får replikerna från Folkpartiet till Skolan tydligare göteborgsk satsmelodi med de befintliga rösterna. På ”Ironi funkar inte på Facebook” lägger Emma mer tryck på ”inte” och drar ihop ögonen. Ljudet bearbetas på de separata tagningarna med Praat och samma tidiga reflexer som i ursprungsmixen.
+
+[Föregående film till 4B-07](Pustervik-Toalettkon-4B-07.mp4) · [Tidigare sekvens](Toalettkon-4B-07.mp4)
+
+## 4B-07 · Socialliberal · K1233–1413 i föregående version
 
 [Visningsprov](4B-07.mp4) med 181 rutor. Ingrid höjer ögonbrynen redan på ”han”. Hon tittar ner mot fickan, vinklar in skalet och ser på Emma igen innan hon har släppt. Tummen släpper först och pekfingret följer överkanten. Kväljningen börjar i halsen och axlarna. Emma försöker hålla masken och brister i skratt. Samma rumsljud, tagningar och text som i kortversionen. Inga nya ljudeffekter.
 
@@ -16,17 +38,17 @@ Granskat i normal och halv hastighet, med handkontakter, munformer och skarven f
 
 [Visningsprov](4B-06.mp4) med 165 rutor. Ingrids tumme går bakom mobilen. Tyget följer med och släpper när skalet går fritt. Emma byter ämne medan Ingrid fortfarande flyttar greppet. Ingrid tittar upp före huvudvridningen. Vid K1163 går vi tätare inför imitationen. Emma börjar le först på ”skolan”.
 
-K1232 är delprovruta 164, sekvensruta 1013 och ruta 1611 med Pustervik. Båda har stängt munnen och möter blicken. Mobilen är uppe i Ingrids hand till vänster i bild, med kameran mot oss och skärmen mot henne. Mobilens mitt ligger lokalt på [−57, 46, 8°]. Utgå från handset, mobile, changing, mimic, askGrip och listeningGrip i tvåbilden [1.32, 392, 151]. De öppna SLOTS-burkarna är kvar i de yttre händerna med locken på [210, 250, −2.1°] och [452, 252, 2.5°]. Emmas fria hand vilar, glasögonen är raka, kassen sitter kvar och mudden är torr. Nästa källruta är K1233.
+K1232 är delprovruta 164, sekvensruta 1013 och ruta 1611 med Pustervik. Båda har stängt munnen och möter blicken. Mobilen är uppe i Ingrids hand till vänster i bild, med kameran mot oss och skärmen mot henne. Mobilens mitt ligger lokalt på [−57, 46, 8°]. Utgå från handset, mobile, changing, mimic, askGrip och listeningGrip i tvåbilden [1.32, 392, 151]. De öppna SLOTS-burkarna är kvar i de yttre händerna med locken på [210, 250, −2.1°] och [452, 252, 2.5°]. Emmas fria hand vilar, glasögonen är raka, kassen sitter kvar och mudden är torr. I den nya klippningen följer K1305.
 
 Granskad i normalfart, halvfart och bild för bild. Riggprovet följde alla fem fingertopparna från K1076 genom K1232 och kontrollerade att greppet ligger stilla efter K1104. De avkodade bilderna är identiska i alla tre exporterna där klippen överlappar. Inga kända kontakt- eller synkfel i provet.
 
 ## Reviderad dialog och bild
 
-I [den sammanhängande filmen](Pustervik-Toalettkon-4B-07.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
+I [den sammanhängande filmen](Pustervik-Toalettkon-4B-08.mp4) ligger hela 4A med efter Pustervik. Burkarna är gröna SLOTS Pilsner. Jackan har bredare slag, nötta ärmar, markerade sömmar och en rörlig fickkant. [Ingrids näsprofil](../4a/Ingrid-profil.jpg) följer ögonvrån från första bilden i kön. Greppet i 4B används redan vid överlämningen i 4A. Vid skarven på filmruta 598 fortsätter skålen utan att greppet byts. Äldre exporter är orörda.
 
 Fem nya tagningar med Emma 1 och Ingrid 1 från ElevenLabs ligger i roster/05–09 med teckentider. Den nya öppningen i 4B börjar med ”Asså, var du tvungen att gilla hans svar på min kommentar?” och ”Vadå?”. Ingrid förklarar ironin. Emma svarar ”Ironi funkar inte på Facebook.” [Manuset](manus.txt) bygger på kortversionen. En senare vaktreplik om Mariestads återstår utanför det här avsnittet.
 
-K följer animationsplanen. R är den nya dialogens bildklocka. dialog.py och tider.json anger växlingen mellan dem. Från K777 är R = K + 149. Sekvensrutan i 4B är R − 368. Filmrutan med Pustervik är R + 230. Detaljer om repliker, tider och burkar i loggen nedan gäller de äldre proverna.
+K följer animationsplanen. R är den nya dialogens bildklocka. dialog.py och tider.json anger växlingen mellan dem. För K777–1232 är R = K + 149. Från K1305 är R = K + 77. Sekvensrutan i 4B är R − 368. Filmrutan med Pustervik är R + 230. Detaljer om repliker, tider och burkar i loggen nedan gäller de äldre proverna.
 
 ## Tidigare versioner
 
@@ -70,11 +92,14 @@ Provrutorna 0–11 är 4A-rutorna 502–513 utan sluttoning, med fortsatt leende
 
 ## Bygg om
 
-Kör från projektroten med Python 3, NumPy, FFmpeg, ffprobe, Node och Playwright med Chromium. Om Playwright ligger i den lokala granskningsmappen kan du först köra `export NODE_PATH="$PWD/renders/4a-review/node_modules"`.
+Kör från projektroten med Python 3, NumPy, praat-parselmouth, FFmpeg, ffprobe, Node och Playwright med Chromium. För projektets lokala installationer ligger Playwright i renders/4a-review/node_modules och praat-parselmouth i renders/4a-review/lib.
 
 ```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+export PYTHONPATH="$PWD/renders/4a-review/lib:$PYTHONPATH"
 python3 produktion/04/fortsattning/klipp.py
 python3 produktion/04/fortsattning/helhet.py
+python3 produktion/04/fortsattning/utan_intro.py
 node scenes/film/package.cjs --4b
 node scenes/film/check-studio.cjs --4b --full
 python3 produktion/04/fortsattning/kontroll.py

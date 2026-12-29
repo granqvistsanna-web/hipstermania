@@ -1,6 +1,6 @@
 {
-  "exportName": "Toalettkon-4B-07.mp4",
-  "total": 1195,
+  "exportName": "Toalettkon-4B-08.mp4",
+  "total": 1405,
   "sourceStart": 368,
   "retime": [
     [
@@ -30,6 +30,14 @@
     [
       926,
       777
+    ],
+    [
+      1381,
+      1232
+    ],
+    [
+      1382,
+      1305
     ]
   ],
   "voices": [],
@@ -120,26 +128,41 @@
       "Han ”gillar satsningar på skolan”."
     ],
     [
-      1014,
-      1056,
-      "Exakt så sa han."
-    ],
-    [
-      1056,
-      1091,
-      "Jag satt ju mellan er."
-    ],
-    [
+      1025,
       1097,
-      1169,
       "Och sen när han sa ”jag är socialliberal” …"
+    ],
+    [
+      1123,
+      1210,
+      "Men raka av dig hipsterskägget då, för fan."
+    ],
+    [
+      1210,
+      1262,
+      "Jag hann ju sitta där och hålla med honom"
+    ],
+    [
+      1262,
+      1289,
+      "i en halvtimme."
+    ],
+    [
+      1293,
+      1309,
+      "Om vadå?"
+    ],
+    [
+      1320,
+      1340,
+      "Skolan."
     ]
   ],
   "passes": [
     [
       "Med skarven från skålen",
       0,
-      1195
+      1405
     ],
     [
       "4B-01 · Vadå?",
@@ -174,7 +197,12 @@
     [
       "4B-07 · Socialliberal",
       1014,
-      1195
+      1123
+    ],
+    [
+      "4B-08 · Skolan och ärmen",
+      1123,
+      1405
     ]
   ]
 }

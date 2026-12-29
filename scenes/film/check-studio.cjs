@@ -57,13 +57,13 @@ const assert=require('node:assert/strict')
     let separate=0
     const active=new Set()
     const previous=new Map()
-    let poses=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
+    let poses=0,wipeFrames=0,lipFrames=0,phoneFrames=0,previousPads,pocketFrames=0
     const cuts=new Set(window.revision?.beats?.map(b=>b.f))
     for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
       out.clearRect(0,0,320,180)
       const k=movie.passes?window.revision.sourceFrame(n):-1
-      const contact=k>=909&&k<=1413?{}:undefined
+      const contact=k>=909&&k<=1695?{}:undefined
       const joints=[]
       if(n<0)pustervik(out,n+96,{active})
       else display(n,false,{active,joints,contact})
@@ -101,10 +101,20 @@ const assert=require('node:assert/strict')
         throw Error('Greppet glider på K'+k)
        const edge=mouth.inverse().multiply(rim).transformPoint({x:12,y:-3.3})
        const gap=Math.hypot(edge.x+3,edge.y-1)
-       if(k>=1004&&k<=1018){
+       if(k>=1656&&k<=1675){
+        const {x,y}=contact.cuff.inverse().transformPoint(contact.nose)
+        if(!(x>=-17.1&&x<=-13&&y>=-12.1&&y<=-4.9))throw Error('Mudd på K'+k+' '+x+' '+y)
+        wipeFrames++
+       }
+       if(k>=1565&&k<=1646){
+        const {x,y}=can.inverse().transformPoint(contact.nose)
+        if(Math.abs(x)<18&&y>-5)throw Error('Burken vid näsan på K'+k)
+        if(k>=1584&&k<=1597&&gap<30)throw Error('Klunk före repliken på K'+k)
+       }
+       if(k>=1004&&k<=1018||k>=1608&&k<=1630){
         if(!(gap<.01))throw Error('Burken tappar läppen på K'+k)
         lipFrames++
-       }else if(k>=1032&&gap<75)throw Error('Burken kvar vid repliken på K'+k)
+       }else if(k>=1032&&(k<1565||k>1646)&&gap<75)throw Error('Burken kvar vid repliken på K'+k)
       }
       if((movie.opening||movie.passes)&&n>=0){
        const visible=new Set()
@@ -117,11 +127,13 @@ const assert=require('node:assert/strict')
         if(!(Math.abs(upper-96)<.01&&Math.abs(lower-91)<.01))
          throw Error('Armlängd '+id+' på ruta '+n)
         const moving=gesture&&role==='E'&&d===1
-        const sip=role==='I'&&d===1&&k>=991&&k<=1031
+        const sip=role==='I'&&d===1&&(k>=991&&k<=1031||k>=1565&&k<=1646)
         const reach=role==='I'&&d===-1&&gesture&&k>=1046&&k<=1413
-        const [maxWrist,maxElbow]=sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
+        const recoil=role==='I'&&d===-1&&k>=1631&&k<=1645
+        const offer=moving&&k>=1646&&k<=1689
+        const [maxWrist,maxElbow]=offer?[13,10]:recoil?[4,4]:sip?[12,7.5]:reach?[9,4]:moving?[13,6]:movie.passes?[3,3]:[15,12]
         if(prev&&(movie.passes||!cuts.has(n))&&(distance(wr,prev.wr)>maxWrist||distance(elbow,prev.elbow)>maxElbow))
-         throw Error('Hopp i '+id+' på ruta '+n)
+         throw Error('Hopp i '+id+' på ruta '+n+' K'+k+' '+distance(wr,prev.wr)+' '+distance(elbow,prev.elbow))
         previous.set(id,{wr,elbow});poses++
        }
        if(visible.size!==(movie.opening&&n>=409&&n<451?2:4))throw Error('Fel antal armkedjor på ruta '+n)
@@ -132,7 +144,7 @@ const assert=require('node:assert/strict')
       for(let j=0;j<data.length;j+=256)light+=data[j]
       if(light<500)throw Error('Tom bildruta '+n)
     }
-    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,lipFrames,phoneFrames,pocketFrames}
+    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses,wipeFrames,lipFrames,phoneFrames,pocketFrames}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

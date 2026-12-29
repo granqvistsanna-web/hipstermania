@@ -302,6 +302,9 @@ const ensemble=(()=>{
   }
   R()
  }
+ function noseTip(b){
+  return -8*b-46*Math.sin(Math.min(b*1.17,1)*pi/2)
+ }
  function ingridHead(p){
   const y=p.yaw,dir=y>0?-1:1,b=Math.abs(y),sway=p.drag
   S(0,0,0,dir,1)
@@ -332,7 +335,7 @@ const ensemble=(()=>{
   const farWidth=28-11*b, farX=-7*b-(19-2*b)
   const bridge=farX+19*farWidth/40
   const turn=Math.sin(Math.min(b*1.17,1)*pi/2)
-  const tip=-8*b-46*turn
+  const tip=noseTip(b)
   if(options.ingridProfile){
    const cheek=-33+9*turn
    path('M-39 -83L-17 -98 36 -69 35 -27 13 -4 Q-4 9 -20 -6 L'+
@@ -368,6 +371,26 @@ const ensemble=(()=>{
    S(-7*b+d*(19-2*b),-60-d*1.2,-2)
    lid({...p,look:dir*p.look},d,w,true);R()
    if(far)R()
+  }
+  if(options.contact)options.contact.nose=c.getTransform().transformPoint({x:tip,y:-20})
+  if(p.drip){
+   const {age,bead}=p.drip
+   S(tip+3,-21)
+   for(const [delay,vx,vy,size] of [[0,-3.6,-1.7,2.1],[1,-2.5,-.4,1.35],[4,-1.9,-1.2,1.7]]){
+    const t=age-delay
+    if(t<0||t>=9)continue
+    S(vx*t,vy*t+.58*t*t,32,1-t*t/85,1-t*t/85)
+    O(0,0,size,1.47*size,'#f5c46e')
+    O(-.5,-1,.48*size,.58*size,'#fff0c1')
+    R()
+   }
+   if(bead>0){
+    S(0,1,16,bead,bead)
+    path('M-2 -1Q2 -4 5 -1L3 5C2 10 -4 7 -3 3Z','#e7a54c')
+    O(-1,4,1.4,1.9,'#fff0bd')
+    R()
+   }
+   R()
   }
   S(-b*8,-14,0,dir,1)
   if(options.contact)options.contact.mouth=c.getTransform()
@@ -452,8 +475,8 @@ const ensemble=(()=>{
  // Burkarna: two spheres intersect in a circle. Project an outward,
  // downward elbow pole onto that circle. Depth absorbs foreshortening
  // even when the wrist passes directly in front of the shoulder.
- function fittedSleeve(p,d,wr,back){
-  const e=p.role==='E',cloth=e?'knit':'jean',fold=e?'shade':'#283a55'
+ function armPose(p,d,wr,back){
+  const e=p.role==='E'
   const t=p.roll*rad,lead=p.shoulders?.[d]||[0,0]
   const s=[p.x+56*d*Math.cos(t)-31*Math.sin(t)+lead[0],p.y+31*Math.cos(t)+56*d*Math.sin(t)+lead[1]]
   const upper=96,lower=91
@@ -468,7 +491,12 @@ const ensemble=(()=>{
   const v=pole.map((x,i)=>x-dot*u[i])
   const h=Math.sqrt(Math.max(0,upper*upper-along*along))/Math.hypot(...v)
   const elbow=s.map((x,i)=>x+u[i]*along+v[i]*h)
-  options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:!!free,ez:u[2]*along+v[2]*h})
+  return {s,elbow,z,free,ez:u[2]*along+v[2]*h}
+ }
+ function fittedSleeve(p,d,wr,back){
+  const e=p.role==='E',cloth=e?'knit':'jean',fold=e?'shade':'#283a55'
+  const {s,elbow,z,free,ez}=armPose(p,d,wr,back)
+  options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:!!free,ez})
   const yaw=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])
   const L=Math.hypot(wr[0]-elbow[0],wr[1]-elbow[1])
   // A cut edge on the inside of the upper arm separates it from the chest.
@@ -488,7 +516,8 @@ const ensemble=(()=>{
    // leaving the full silhouette at the elbow.
    S(...elbow,yaw/rad-90)
    const end=back&&!free?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
-   const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L17 '+end+'H-17Z')
+   const press=free?.press||0, width=1-.18*press
+   const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L'+17*width+' '+end+'H'+(-17*width)+'Z')
    S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
    path(edge,cloth)
    S();c.clip(edge)
@@ -497,11 +526,23 @@ const ensemble=(()=>{
    R()
    if(!back||free){
     S(0,end)
-    path('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z',e?'knit':'seam')
+    if(options.contact&&free?.wipe)options.contact.cuff=c.getTransform()
+    S(0,0,0,width,1-.09*press)
+    const cuff=P('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z')
+    path(cuff,e?'knit':'seam')
     line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
     if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
     else O(11,2-rib/2,2.4,2.4,'bone')
     O(0,1,17.8,3.8,fold)
+    if(free?.wet){
+     S();c.clip(cuff)
+     S(-15,-8,0,free.wet,free.wet)
+     path('M-7 -10L1 -10 3 -8Q10 -10 9 -3L13 -1 11 3 8 3Q6 10 1 8L-4 10Z','#340c24aa')
+     path('M-6 -4Q0 -10 4 -5L6 0 2 6 -6 4Z','#310c1f88')
+     line('M-2 -3l1 3','#ce7655',1.25)
+     R();R()
+    }
+    R()
     if(free)free.draw(L,yaw/rad-90)
     else if(p.insert)p.cuff=yaw
     else if(p.seat){
@@ -1228,7 +1269,7 @@ const politicsI=[
   layer('bg')
   if(t.establishing)corridor.widePlate(c,t.f,opt.concert!==false)
   else wall(t.f)
-  act({layer,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
+  act({layer,armPose,noseTip,ctx:()=>c,contact:options.contact,pose,body,back,drink,sip,gesture,sleeve,hand,hold,can,guard,plastic,bone,cardPass,cardWork,transfer,watch,soft,approach,initialKnock,track,beat,blink,K,S,R,O,line,path,mix,clamp,expression})
   if(!t.noQueue){layer('queue');corridor.extra(c,t.f,-107,23,1)}
   layer(null);R()
  }

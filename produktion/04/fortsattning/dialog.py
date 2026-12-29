@@ -1,21 +1,23 @@
 """Revised dialogue clock R. K remains the reference for acting and short-cut sound."""
 import json
+from frasering import direct, redirect
 import numpy as np
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 cut = here.parent/'v4/kort'
 # R and K at every change of pace. Unchanged sections play at 24 fps.
-MAP = [(380,380),(464,436),(483,459),(570,492),(762,684),(860,714),(926,777)]
+MAP = [(380,380),(464,436),(483,459),(570,492),(762,684),(860,714),(926,777),(1381,1232),(1382,1305)]
 
 def revised(k):
+    if 1233<=k<1305:return 1382
     for (r0,k0),(r1,k1) in zip(MAP,MAP[1:]):
         if k0<=k<k1:
             return r0+round((k-k0)*(r1-r0)/(k1-k0))
-    return k+149 if k>=777 else k
+    return k+77 if k>=1305 else k
 
 def dialogue(end,read,sample):
-    source = read(cut/'mix.wav')
+    source = redirect(read(cut/'mix.wav'),cut.parent,read,sample)
     wav = np.zeros(sample(revised(end)-380))
     cues = json.loads((cut/'tider.json').read_text())['subs']
     # Match the underlying corridor recording across both punch-ins.
@@ -39,13 +41,27 @@ def dialogue(end,read,sample):
     bed(380,570,380,492)
     wav[at(570):at(762)]=source[sample(492):sample(684)]
     bed(762,926,684,777)
-    wav[at(926):]=source[sample(777):sample(end)]
-    subs=[[revised(a),revised(b),text] for a,b,text in cues if 777<=a<end or 531<=a<684]
+    # Round on the destination clock. A half-sample boundary can change
+    # the length by one sample when the new dialogue offsets the cut.
+    # K1233–1304 are out. Crossfade the remaining glance through room
+    # tone, removing the last reflection of the discarded answer.
+    tail=np.concatenate([source[sample(777):sample(1233)],source[sample(1305):sample(end)]])
+    edge=sample(1233)-sample(777)
+    fade=sample(2)
+    room=hall[sample(1231):sample(1231)+5*fade]
+    fadeout=np.interp(np.arange(len(room)),[0,fade,4*fade,5*fade],[0,1,1,0])
+    section=tail[edge-fade:edge-fade+len(room)]
+    section[:]=section*(1-fadeout)+room*fadeout
+    size=len(wav)-at(926)
+    assert abs(size-len(tail))<=1
+    wav[at(926):]=np.pad(tail[:size],(0,max(0,size-len(tail))),mode='edge')
+    subs=[[revised(a),revised(b),text] for a,b,text in cues if 777<=a<1233 or 1305<=a<end or 531<=a<684]
     subs.append([572,609,'På eventet.'])
     lines={}
     for n,start in enumerate([380,464,483,762,860],5):
         path=here/'roster'/f'{n:02}'
         x=read(path.with_suffix('.wav')).astype(float)
+        if n==9:x=direct(n,x)
         text=''.join(json.loads(path.with_suffix('.json').read_text())['characters'])
         lines[n]=text
         x*=min(27852/max(abs(x)),3440/np.sqrt(np.mean(x*x)))
@@ -65,5 +81,6 @@ def dialogue(end,read,sample):
     lines[7]+=' '+old[6]['text'].split('. ',1)[1]
     for n,line in lines.items():
         script=script.replace(old[n-1]['text'],line,1)
+    script=script.replace('EMMA\n\nExakt så sa han.\n\nINGRID\n\nJag satt ju mellan er.\n\n','')
     (here/'manus.txt').write_text(script.replace('två burkar Mariestads','två burkar SLOTS Pilsner').replace('En Mariestads i varje hand.', 'En SLOTS i varje hand.'))
     return np.rint(wav).clip(-32768,32767).astype('<i2'),sorted(subs)
