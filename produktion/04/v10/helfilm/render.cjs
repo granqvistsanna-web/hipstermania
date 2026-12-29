@@ -29,11 +29,16 @@ const custom={
   if(newRig)await rig.installShoes(page)
   await page.evaluate(([rows,poses,time])=>{
    const original=pic
+   const streetStart=rows.findIndex(row=>row[3]!==undefined)
    window.takeFrame=n=>{
     const [g,f,dub,pub]=rows[n]
     window.outputFrame=n;window.regi=g;window.inbetween=time[g];window.dub=dub||null;window.poseData=poses[g]
     window.inPub=pub!==undefined
-    if(window.inPub){window.filmFrame=7000+pub;return endShot(pub)}
+    if(window.inPub){
+     // Gången fortsätter även när vi klipper bort en paus i dialogen.
+     window.walkFrame=n-streetStart
+     window.filmFrame=7000+pub;return endShot(pub)
+    }
     if(f<0){
      out.resetTransform();out.fillStyle='black';out.fillRect(0,0,stage.width,stage.height);window.endCaption()
      return stage.toDataURL('image/jpeg',.98).split(',')[1]

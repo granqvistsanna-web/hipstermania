@@ -122,14 +122,5 @@ exports.pub=function pub(source){
   r.path('M-3 -10Q4 -15 17 -13Q26 -13 23 -5Q28 -1 24 3Q26 10 17 10Q3 12 -3 7Z','skin')
   pen('M23 -5L12 -4M24 3L12 3','#953b37ce',1.15);R()
  }`)
- block('  // Stagger the knuckles',' function walk(r,f,e){',`
-  r.path('M-16 -2Q-10 -14 3 -13Q13 -14 10 -5Q15 0 10 4Q12 13 3 14Q-9 19 -16 10Z','skin')
-  pen('M10 -5L0 -4M10 4L-1 4','#963b37cf',1.05);R()
- }
- function dismiss(r,axis,lift,f){
-  S(0,0,axis+90-6+lift*28)
-  r.hands.free(.15+.85*r.beat(f,111,120,124,136),'wave','palm')
-  R()
- }`)
  return result()
 }

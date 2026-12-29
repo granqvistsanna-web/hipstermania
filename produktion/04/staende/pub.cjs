@@ -20,7 +20,16 @@ module.exports = (source,lift=false) => {
  if(lift){
   // Låt byxorna fortsätta nedanför jackan i den närmare gångbilden.
   change('  if(wide){\n   for(const d of [-1,1]){',`  if(!wide){
-   r.path('M-71 189H70L75 305H12L0 225 -13 305H-73Z',e?'#302337':'#172239')
+   r.path('M-71 189H70V228H-71Z',e?'#302337':'#172239')
+   for(const d of [-1,1]){
+    const forward=d*Math.cos(phase),shift=-5*Math.sin(phase-.24)
+    S(d*35,211,0,d,1)
+    c.transform(1,0,(shift*d-3*forward)/100,1,0,0)
+    draw('M-36 0H35L40 120H-26L-36 14Z',e?'#302337':'#172239')
+    c.globalAlpha=.16-.13*forward
+    draw('M-34 7L33 17 38 120H-25Z','#100d20')
+    R()
+   }
   }
   if(wide){
    for(const d of [-1,1]){`)
@@ -82,17 +91,7 @@ module.exports = (source,lift=false) => {
     pen('M165 366L512 350M170 370L512 354','#a3725860',1.3)
     glow(335,361,98,19,'#ffb04e1f')
    }
-   if(wide)for(const e of [true,false]){
-    const {x,y,s}=root(f,e)
-    glow(x-4,318+f*1.13,104*s,34,'#16142a83')
-    for(const d of [-1,1]){
-     const {footX,footY,lift}=foot(f,e,d,x,y,s)
-     S(x+footX*s,y+(footY+19*lift)*s)
-     c.globalAlpha=1-.7*lift
-     ovalAt(0,0,48*s,9*s,'#161529a9')
-     glow(0,0,78*s,17*s,'#100d26c9');R()
-    }
-   }
+   if(wide)streetShadows(f)
   }
   R()
   S(ox,oy,0,zoom*640/w,zoom*360/h)

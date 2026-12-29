@@ -643,21 +643,57 @@ window.sejdeln=(()=>{
    box(0,0,640,360,'#16153041')
   }
  }
+ // One cycle from heel strike to heel strike. Ingrid takes a longer stride.
+ const stridePhase=(t,e)=>2*pi*(t-(e?4:8))/(e?23:25)
+ const lane=(t,e)=>e?315-.49*t:366+.46*t
  function root(f,e){
-  const phase=pi*(f-(e?4:8))/11
-  const side=Math.sin(phase-.54),bounce=-Math.cos(phase*2-.55)
+  const t=window.walkFrame??f,phase=stridePhase(t,e)
+  const side=Math.sin(phase-.24),bounce=-Math.cos(phase*2-.94)
   const wide=f<street,s=wide?.167+f*.00235:1.04
-  const x=wide?(e?315-.59*f:366+.53*f):(e?184:448)+Math.sin(f*.06)*2
+  const x=wide?lane(f,e):(e?184:448)+Math.sin(t*.06)*2
   const y=wide?305+f*1.13-418*s:e?218:214
-  return {x:x+side*5.2*s,y:y-bounce*4.4*s,s,phase}
+  return {x:x+side*(e?6:5)*s,y:y-(wide?3:0)-bounce*(e?3.5:4)*s,s,phase}
  }
  function foot(f,e,d,x,y,s){
-  const age=((f-(e?4:8)+(d<0?11:0))%22+22)%22
-  const contact=f-age,plant=contact+22*ease(11,22,age)
-  const lift=age>11?Math.sin((age-11)/11*pi):0
-  const footX=((e?315-.59*plant:366+.53*plant)-x+d*37*(.167+plant*.00235))/s
-  const footY=(305+plant*1.13-y)/s-19*lift
-  return {footX,footY,lift}
+  const period=e?23:25
+  const cycle=stridePhase(f,e)/(2*pi)+(d<0?.5:0)
+  const age=cycle-Math.floor(cycle),swing=ease(.53,1,age)
+  // Hold a single point on the pavement through support, then pass the
+  // other ankle on the way forward. The knee leads the toe by two frames.
+  const plant=f+(swing-age)*period+1
+  const lift=Math.sin(pi*ease(.47,.99,age))
+  const bend=Math.sin(pi*ease(.4,.96,age))
+  const footX=(lane(plant,e)-x+d*36*(.167+plant*.00235))/s-d*3*lift
+  const ground=(305+plant*1.13-y)/s
+  const pitch=13*bend-5*(1-ease(0,.1,age)+ease(.89,1,age))
+  return {footX,ground,footY:ground-19*lift,lift,bend,pitch}
+ }
+ function streetShadows(f){
+  for(const e of [true,false]){
+   const {x,y,s}=root(f,e)
+   glow(x-4,318+f*1.13,104*s,34,'#16142a83')
+   for(const d of [-1,1]){
+    const {footX,ground,lift}=foot(f,e,d,x,y,s)
+    // The soft cast shadow spreads as the shoe rises. Keep the darker
+    // contact shadow close to the sole and fade it out at toe-off.
+    S(x+footX*s,y+ground*s,0,s)
+    c.globalAlpha=1-.65*lift
+    glow(0,0,72+15*lift,19+7*lift,'#16142a91')
+    c.globalAlpha=(1-lift)**2
+    glow(3*d,-1,38,9,'#100d26bd')
+    R()
+   }
+  }
+ }
+ function streetShoe(e,d){
+  S(0,0,0,d,1)
+  const sole=e?'#996954':'#beac92'
+  draw('M-17 -43H17L18 -24Q29 -17 27 -6L25 -1Q2 2 -19 -1Q-22 -8 -17 -22Z',e?'#201925':'#202034')
+  draw('M-18 -16Q-2 -23 20 -17L24 -12Q6 -16 -18 -12Z','#504155')
+  pen('M-19 -5Q0 -1 26 -6',sole,e?3.5:5)
+  if(e)pen('M-14 -39L-15 -19M-16 -34L-8 -34','#80534c',2)
+  else pen('M-9 -29L11 -27M-10 -24L13 -22','#a9a197',2.4)
+  R()
  }
  // Emma's street jacket. Keep the red knit visible between the two zip tapes.
  const moss='#707553',fold='#444b38',welt='#93916a',brass='#dfb36c'
@@ -684,9 +720,7 @@ window.sejdeln=(()=>{
   pen('M15 189v3',fold,2)
   R()
  }
- function jacketArm(r,p,d,wr,drawHand,depth,elbowOut){
-  // Use the same joint solution and hand origin as the indoor sleeve.
-  const {s,elbow,z,ez}=r.armPose({...p,free:{depth,elbowOut}},d,wr,true)
+ function jacketArm(r,p,d,wr,drawHand,{s,elbow,z,ez}){
   r.options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:true,ez})
   r.bone(s,elbow,27,25,moss,len=>{
    S(0,0,0,d,1)
@@ -715,8 +749,12 @@ window.sejdeln=(()=>{
  // picks up the weight transfer a little later than the shoulder.
  function totePose(r,p,f,phase){
   const step=Math.sin(phase-.73),lag=Math.sin(phase-1.3)
-  const lift=r.beat(f,87,98,105,125),settle=r.beat(f,108,113,115,122)
-  const tug=r.beat(f,91,101,108,128)-.14*r.beat(f,126,133,135,143)
+  // She slides her grip higher as the door closes. The fingers tighten
+  // before the bag follows, then soften while the strap takes its weight.
+  const slide=r.beat(f,9,17,20,32)
+  const squeeze=r.beat(f,15,20,22,29)+r.beat(f,92,98,104,116)
+  const lift=r.beat(f,87,98,105,125)+.9*slide,settle=r.beat(f,108,113,115,122)
+  const tug=.7*r.beat(f,17,22,24,34)+r.beat(f,91,101,108,128)-.14*r.beat(f,126,133,135,143)
   const tilt=p.roll*pi/180
   const shoulder=[-50*Math.cos(tilt)-13*Math.sin(tilt)+p.shoulders[-1][0],
     9*Math.cos(tilt)-50*Math.sin(tilt)+.5*p.shoulders[-1][1]-1.5*lift]
@@ -727,7 +765,8 @@ window.sejdeln=(()=>{
   const turn=-1.8+2.2*Math.sin(phase-1.96)+1.1*tug
   const a=turn*pi/180
   const tab=d=>[bx+scale*(d*47*Math.cos(a)-8*Math.sin(a)),by+scale*(d*47*Math.sin(a)+8*Math.cos(a))]
-  return {x,y,bx,by,turn,scale,lag,lift,shoulder,tab,wr:[x-17,y+15]}
+  return {x,y,bx,by,turn,scale,lag,squeeze,shoulder,tab,lift,
+   wr:[x-17-2*lift,y+15+2*lift-3*squeeze]}
  }
  function strap(r,s,back){
   const {x,y,shoulder:[sx,sy],tab}=s
@@ -784,47 +823,50 @@ window.sejdeln=(()=>{
   const back='M'+seam(9.7)+'Q-19 2 -12 -6L-5 -10L4 7Q-2 17 -9 16L'+seam(-9.7)+'Z'
   r.path(back,'skin')
   pen('M-14 -4Q-10 -7 -7 -6','#ffb28e',1)
-  // Stagger the knuckles, then hook the fingertips around the far edge.
-  for(let i=3;i>=0;i--){
-   const press=s.lift*(i===0?1.5:.65)
-   const end=[7.2,8.5,7,4][i]-press
-   const h=-10.3+i*6.6
-   S(0,h)
-   const curve='M-9 6Q-3 -1 1 0L'+(end-2)+' .4Q'+(end+2)+' .8 '+end+' 3.2'
-   r.line(curve,'#a14a40',8.15)
-   r.line(curve,'skin',7.2)
-   pen('M-7 4Q-2 -.8 1 -1.3','#ffbc9b91',1.15)
-   pen('M'+(end-2)+' 2l1.5 1','#ffb996',1.25)
-   R()
-  }
-  r.path('M-17 2Q-12 -4 -6 -6L-6 -2 -8 2 -6 6 -7 10 -6 14 -11 16 -18 12Z','skin')
-  pen('M-14 3l2 -2M-12 9l2 -2','#b550435e',.9)
-  R()
- }
- function dismiss(r,axis,lift,f){
-  // The heel follows the forearm. The palm opens a beat before "hem".
-  S(0,0,axis+90)
-  r.path('M-2 -9Q6 -8 12 -10L18 9Q9 12 -2 9Z','skin')
-  S(6,0,-6+lift*28)
-  const open=r.beat(f,111,120,124,136)
-  const thumb=-8-11*open
-  r.line('M3 -4Q7 -10 12 '+thumb+'l4 -1','#993d39',9)
-  r.line('M3 -4Q7 -10 12 '+thumb+'l4 -1','skin',8)
-  r.path('M-2 -8Q10 -12 17 -8L21 6Q15 13 3 10L-1 8Z','skin')
-  for(let i=3;i>=0;i--){
-   const spread=r.beat(f,111+i,119+i,124+i,135+i)
-   S(13,-8+i*5.6,[-6,-1,4,10][i]*spread)
-   const len=[16,18,16,11][i]+2*spread
-   const curl=(1-spread)*3.2+1.2+i*.34
-   const digit='M-2 0Q5 -1 '+(len-5)+' .3L'+len+' '+curl
-   r.line(digit,'#9b3d38',7.25)
-   r.line(digit,'skin',6.3)
-   pen('M'+(len-3)+' '+(curl*.6)+'l2 1','#ffb896b0',1.2)
-   R()
-  }
-  r.path('M-2 -7L7 -9Q12 -12 15 -7L13 -3 15 0 14 4 14 9 3 10Z','skin')
-  pen('M4 -7Q9 -5 9 -2M7 6l3 -2','#ac493d8a',1.1)
+  // The same palm as the can grip, centred on the strap. The thumb
+  // has already been painted behind it, and the heel meets the cuff.
+  S(-17,5,-12-4*s.lift+3*s.squeeze,.84,.93)
+  if(r.hands)r.hands.grip({role:'E',pressure:s.squeeze},1,0,0,false)
+  else grip(r,-1)
   R();R()
+ }
+ function streetHand(r,axis,tilt,side,pose='flat',open=0){
+  // Use the film's hand drawings at the actual cuff, including its
+  // mirrored silhouettes. Keep one drawing through the entire turn.
+  S(0,0,axis+90)
+  S(2,0,tilt,.94,side*(.86+.14*open))
+  r.hand(0,0,1,0,.4+.5*open,pose)
+  R();R()
+ }
+ function swingArm(phase,d){
+  // Right foot forward means left hand forward. The arm is foreshortened
+  // on the approach and drifts inwards, passing close to the jacket.
+  const swing=-d*Math.cos(phase-.38),forward=(1+swing)/2
+  return {swing,wr:[d*(79-13*forward),205-18*forward*forward-3*swing*swing]}
+ }
+ function emmaGesture(r,p,f,phase){
+  // Rotate the forearm about an elbow at the side seam. Chasing a wrist
+  // target here used to pull the elbow across the torso twice per gesture.
+  const {swing,wr}=swingArm(phase,1)
+  const lift=r.beat(f,99,120,123,147)
+  const open=r.beat(f,107,121,125,141)
+  const reach=r.beat(f,103,114,129,145)
+  p.shoulders[1][1]-=3*lift
+  const {s:shoulder}=r.armPose(p,1,wr,false)
+  const upper=(15+1.6*swing+4*lift)*pi/180
+  const ez=17+4*swing+9*lift
+  const length=Math.sqrt(96*96-ez*ez)
+  const elbow=[shoulder[0]+length*Math.sin(upper),shoulder[1]+length*Math.cos(upper)]
+  // The palm comes in towards her chest on "jag" and settles on "hem".
+  // Foreshortening comes from depth, not a change of bone length.
+  const bend=r.K(f,[96,0,101,-2,119,112,126,104,146,0])
+  const axis=(5+4*swing*(1-lift)+bend)*pi/180
+  const depth=44+10*swing*(1-reach)+19*reach
+  const forearm=Math.sqrt(91*91-depth*depth)
+  const wrist=[elbow[0]-forearm*Math.sin(axis),elbow[1]+forearm*Math.cos(axis)]
+  const tilt=r.K(f,[98,0,111,-8,122,5,136,9,147,0])
+  return jacketArm(r,p,1,wrist,a=>streetHand(r,a,tilt,-1,'open',open),
+    {s:shoulder,elbow,ez,z:ez+depth})
  }
  function walk(r,f,e){
   const {x,y,s,phase}=root(f,e),p=acting(r,f,e,phase),wide=f<street
@@ -832,30 +874,24 @@ window.sejdeln=(()=>{
   r.layer(role);c=r.ctx();S(x,y,0,s)
   if(wide){
    for(const d of [-1,1]){
-    const {footX,footY,lift}=foot(f,e,d,x,y,s)
-    const knee=[d*(36+lift*6),.5*(190+footY)-14*lift]
+    const {footX,footY,bend,pitch}=foot(f,e,d,x,y,s)
+    const knee=[d*22+.31*footX+(e?-7:7)*bend,.5*(175+footY)-13*bend]
     r.bone([d*33,182],knee,34,25,e?'#302337':'#172239')
     r.bone(knee,[footX,footY-25],25,17,e?'#35233a':'#20263d')
-    S(footX,footY,0,d,1)
-    draw('M-19 -41H18L21 -19Q39 -7 32 0H-19Z','#181524')
-    pen('M-18 -3H31','#9f7258',4);R()
+    S(footX,footY,d*pitch,1,1+.12*bend)
+    streetShoe(e,d);R()
    }
   }
   const arms=[]
-  const bag=e?totePose(r,p,f,phase):null
+  const bag=e?totePose(r,p,window.walkFrame??f,phase):null
   if(bag){
    strap(r,bag,true)
-   arms.push(jacketArm(r,p,-1,bag.wr,axis=>carry(r,bag,axis),73,.61))
-   const wave=r.beat(f-lead,76,96,101,121)
-   const swing=Math.cos(phase)*(1-wave)
-   const wrist=[87+8*swing+9*wave-6*Math.sin(pi*wave),194+5*swing-116*wave]
-   // Bring the elbow in before the wrist passes the belt line. Keeping
-   // forearm length in projection avoids a sudden flip of the open hand.
-   const pole=.65-1.05*wave-.49*Math.sin(pi*wave)
-   arms.push(jacketArm(r,p,1,wrist,axis=>dismiss(r,axis,wave,f),78,pole))
+   const gripArm=r.armPose({...p,free:{depth:73,elbowOut:.61}},-1,bag.wr,true)
+   arms.push(jacketArm(r,p,-1,bag.wr,axis=>carry(r,bag,axis),gripArm))
+   arms.push(emmaGesture(r,p,f,phase))
   }else for(const d of [-1,1]){
-   const swing=d*Math.cos(phase)
-   arms.push(arm(r,p,d,[d*(87+8*swing),194+5*swing],()=>fingers(r,d,d*(90-8*swing)),76,1))
+   const {wr,swing}=swingArm(phase,d)
+   arms.push(arm(r,p,d,wr,axis=>streetHand(r,axis,d*(2+3*swing),d),97,.23))
   }
   S()
   c.clip(new Path2D('M-200 -200H200V202H-200Z'))
@@ -881,17 +917,7 @@ window.sejdeln=(()=>{
   }
   else{
    exterior(f)
-   if(f<street)for(const e of [true,false]){
-    const {x,y,s}=root(f,e)
-    for(const d of [-1,1]){
-     const {footX,footY,lift}=foot(f,e,d,x,y,s)
-     S(x+footX*s,y+(footY+19*lift)*s)
-     c.globalAlpha=1-.7*lift
-     ovalAt(0,0,48*s,9*s,'#161529a9')
-     glow(0,0,78*s,17*s,'#100d26c9');R()
-    }
-    glow(x-4,318+f*1.13,104*s,34,'#16142a83')
-   }
+   if(f<street)streetShadows(f)
   }
   R()
   const joints=[]
