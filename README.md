@@ -2,6 +2,10 @@
 
 ## Toalettkön · Aktuellt manus 5
 
+[Se nya öppningen vid Pustervik](produktion/04/fortsattning/polish/Pustervik.mp4) · [Jämför i halvfart](produktion/04/fortsattning/polish/Pustervik-fore-efter.mp4) · [Se hela filmen med nya öppningen](produktion/04/fortsattning/polish/Toalettkon-Pustervik.mp4)
+
+I jämförelsen syns den tidigare stillbilden till vänster och de [nya porträtten](characters/biroller/cels/Pustervik.png) till höger. Rökarna blinkar och andas i olika takt och tittar mot entrén när dörren öppnas. Armarna har fasta poser. Båda cigaretterna ryker och kvinnan blåser ut rök en gång. Välj **Pustervik** i ljusstudion för att tända och släcka **Förgrund** och **Rök** var för sig.
+
 [Se filmen med ny ljussättning](produktion/04/fortsattning/polish/Toalettkon-ljus.mp4) · [Jämför 15 sekunder](produktion/04/fortsattning/polish/Ljus-fore-efter.mp4) · [Öppna ljusstudion](produktion/04/fortsattning/polish/Ljusstudio.html)
 
 I jämförelsen syns originalljuset till vänster och den nya versionen till höger. I [ljusstudion](produktion/04/fortsattning/polish/README.md#ljussättning) går det att följa hur scenljuset faller på figurerna och hur Ingrids mobil lyser upp ansiktet.

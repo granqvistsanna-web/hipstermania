@@ -30,6 +30,9 @@ const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.inc
     frames.forEach((v,n)=>{result[n]=v.toDataURL('image/webp',.97)})
     return result
   })
+  if(polish||version==='4a'){
+    images.smokersImg='data:image/png;base64,'+fs.readFileSync(local('../../characters/biroller/cels/Pustervik.png')).toString('base64')
+  }
   // Keep the frame-zero sample when scrubbing the seam in the short test.
   const pcm=polish||version==='fortsattning'
   const audio=pcm?fs.readFileSync(root+(polish?'/../../v5/mix.wav':'/mix.wav')):execFileSync('ffmpeg',['-v','error','-i',root+(version==='4a'?'/mix-pustervik.wav':second?'/mix.wav':'/storyboard/mix.wav'),'-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})

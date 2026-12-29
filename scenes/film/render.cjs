@@ -23,7 +23,14 @@ const target=path.resolve(__dirname,'../../produktion/04')
   if(second){
    await p.evaluate(()=>window.ready)
    await p.evaluate(data=>Object.assign(movie,data),JSON.parse(fs.readFileSync(folder+'/tider.json')))
-   if(intro)await p.addScriptTag({path:__dirname+'/pustervik.js'})
+   if(intro){
+    await p.evaluate(async()=>{
+     actors.smokersImg=new Image()
+     actors.smokersImg.src='../../characters/biroller/cels/Pustervik.png'
+     await actors.smokersImg.decode()
+    })
+    await p.addScriptTag({path:__dirname+'/pustervik.js'})
+   }
    if(version==='fortsattning')await p.addScriptTag({path:__dirname+'/4a.js'})
    await p.addScriptTag({path:__dirname+'/'+version+'.js'})
    await p.evaluate(()=>{if(!window.revision)throw Error('Fel på klipplistan')})
