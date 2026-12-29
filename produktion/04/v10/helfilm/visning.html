@@ -1,0 +1,67 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Toalettkön &amp; Sejdeln · V10</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1600px;font:16px system-ui;color:#f8eadd;background:#1a161e}small,time{color:#edb17b;font:13px monospace;letter-spacing:.05em}h1{font-size:clamp(38px,6vw,80px);margin:8px 0 24px;letter-spacing:-.05em}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:26px 18px}button{background:none;color:inherit;border:0;text-align:left;padding:0;cursor:pointer;font:inherit}img,video{display:block;width:100%;margin-bottom:10px}button:hover img{outline:2px solid #edb17b}time{float:right}dialog{border:none;background:#241e27;color:inherit;width:min(93vw,620px)}dialog::backdrop{background:#09070be8}dialog button{float:right}video{max-height:76vh}a{color:inherit}nav{margin-bottom:28px}
+</style><small>HIPSTERMANIA &nbsp; / &nbsp; 04 &nbsp; / &nbsp; V10 &nbsp; / &nbsp; SVENSK TEXT</small>
+<h1>Toalettkön &amp; Sejdeln</h1>
+<nav>Välj en bild för att se scenen. &nbsp;
+<a href="FILNAMN">Hela filmen</a> &nbsp; <a href="FILNAMN#t=83">Socialliberal</a> &nbsp;
+<a href="FILNAMN#t=154">Dörren</a> &nbsp; <a href="FILNAMN#t=199">Vakten</a> &nbsp;
+<a href="FILNAMN#t=246.875">Sejdeln</a> &nbsp; <a href="Alla-repliker-v10.mp3">Lyssna på filmen</a></nav>
+<main><!--BILDER--></main><style>
+ dialog{padding:clamp(10px,2vw,24px);border:1px solid #674848;border-radius:10px}
+ dialog video{max-height:70vh;background:#100e10;margin:0}
+ .rad{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ header.rad{justify-content:space-between;margin-bottom:12px}
+ footer.rad{margin-top:14px}
+ .rad button{padding:7px 12px;color:#ffe4cc;border:1px solid #755451;border-radius:5px;font-size:15px}
+ .rad button:hover,.rad button:focus-visible{background:#523237}
+ output{font:14px ui-monospace,monospace;color:#edb17b;margin-right:auto}
+ @media(max-width:570px){output{flex-basis:100%}.rad{gap:7px}.rad button{font-size:14px}}
+</style>
+<dialog aria-labelledby="name">
+ <header class="rad"><b id="name"></b><button autofocus onclick="d.close()">Stäng ×</button></header>
+ <video aria-label="Toalettkön 04" controls playsinline preload="metadata" src="FILNAMN"></video>
+ <footer class="rad">
+  <output id="tid" aria-live="off"></output>
+  <button onclick="step(-1)">← Föregående ruta</button>
+  <button onclick="step(1)">Nästa ruta →</button>
+ </footer>
+</dialog>
+<script>
+ const d=document.querySelector('dialog'), v=d.querySelector('video')
+ const stamp=document.getElementById('tid'),heading=document.getElementById('name')
+ const pad=n=>String(n).padStart(2,'0')
+ let start=0, raf=0
+ const frame=()=>Math.min(SLUTRUTA,Math.max(0,Math.floor(v.currentTime*24+1e-5)))
+ function refresh(){
+  const n=frame()
+  stamp.value=pad(Math.floor(n/1440))+':'+pad(Math.floor(n/24)%60)+' · Ruta '+n
+ }
+ function tick(){
+  refresh()
+  if(d.open&&!v.paused)raf=requestAnimationFrame(tick)
+ }
+ function playAt(n,b){
+  heading.textContent=b.querySelector('small').textContent+' · '+b.querySelector('b').textContent
+  start=Math.max(0,n-17)
+  d.showModal()
+  if(v.readyState)v.currentTime=start/24
+  else v.onloadedmetadata=()=>{v.currentTime=start/24;v.onloadedmetadata=null}
+  v.play().catch(refresh)
+ }
+ function step(delta){
+  v.pause()
+  v.currentTime=(Math.max(0,Math.min(SLUTRUTA,frame()+delta))+.5)/24
+  refresh()
+ }
+ v.onplaying=()=>{cancelAnimationFrame(raf);tick()}
+ v.onpause=v.onseeked=refresh
+ d.onclose=()=>{cancelAnimationFrame(raf);v.pause()}
+ d.addEventListener('keydown',e=>{
+  if(e.target===v||e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();step(e.key==='ArrowRight'?1:-1)
+  }
+ })
+</script>
+</html>
