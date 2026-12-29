@@ -28,8 +28,9 @@ const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.inc
     frames.forEach((v,n)=>{result[n]=v.toDataURL('image/webp',.97)})
     return result
   })
-  const mp3=execFileSync('ffmpeg',['-v','error','-i',root+(second?'/mix.wav':'/storyboard/mix.wav'),'-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})
+  const mp3=execFileSync('ffmpeg',['-v','error','-i',root+(version==='4a'?'/mix-pustervik.wav':second?'/mix.wav':'/storyboard/mix.wav'),'-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})
   let js=['../4b/arm.js','../4b/rig.js','../4b/take.js','cuts.js','layers.js','acting.js','set.js','ensemble.js','film.js'].map(read).join('\n;\n')
+  if(version==='4a')js+='\n;'+read('pustervik.js')
   if(second)js+='\n;Object.assign(movie,'+fs.readFileSync(root+'/tider.json','utf8')+');\n'+read(version+'.js')
   const template=read('inspector.html').replace('<script type="application/x-rig-ui">','<script>')
   const dest=root+'/Riggstudio.html'

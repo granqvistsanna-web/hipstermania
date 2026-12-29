@@ -49,15 +49,17 @@ const clips=window.revision?.clips|| (window.revision?[
  ['Nyckeln',3404,3492],['Kortet byter hand',3554,3624],['Emma tar båda burkarna',3624,3689],
  ['Örat mot dörren',3798,3899],['Kortet i springan',3899,3949],['Vaktens besked',3966,4135],
  ['Vakten vänder sig',4196,4376],['Blicken på burkarna',4376,4420],['Emma stoppar Ingrid',4512,4569],['Jackorna också',4802,4943]])
+const preRoll=movie.opening?96:0
+if(preRoll)clips.push(['Pustervik',-96,0],['Med intro',-96,movie.total])
 const names={E:'Emma',I:'Ingrid',V:'Vakten',prop:'Delad rekvisita',queue:'Kön',bg:'Bakgrund',concert:'Publik och scenljus'}
 if(movie.opening){
  delete names.V
- Object.assign(names,{contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
+ Object.assign(names,{bag:'Tygkasse',door:'Entrédörr',guests:'Vid entrén',smokers:'Förgrund',smoke:'Rök',doorLight:'Ljus från dörren',paper:'Papperskorn',contour:'Tonad kontur',rim:'Varmt kantljus',depth:'Dämpad bakgrund'})
 }
 const flags={},boxes={}
 let start=0,end=movie.total,f=0,raf=0,readyForPlayback=false
 const stamp=n=>[Math.floor(n/1440),Math.floor(n/24)%60,n%24].map(i=>String(i).padStart(2,'0')).join(':')
-clips.forEach(([name,a],i)=>$('clip').add(new Option(stamp(a).slice(0,5)+'   ·   '+name,i)))
+clips.forEach(([name,a],i)=>$('clip').add(new Option((a<0?'Intro':stamp(a).slice(0,5))+'   ·   '+name,i)))
 $('clip').value='2'
 for(const [id,title] of Object.entries(names)){
  const label=document.createElement('label'),box=document.createElement('input')
@@ -70,12 +72,13 @@ function paint(frame){
  f=Math.max(start,Math.min(end-1,frame))
  out.clearRect(0,0,stage.width,stage.height)
  const active=new Set()
- display(f,false,{...flags,active})
- if(active.has('bg')&&flags.bg!==false)active.add('concert')
+ if(f<0)pustervik(out,f+preRoll,{...flags,active})
+ else display(f,false,{...flags,active})
+ if(f>=0&&active.has('bg')&&flags.bg!==false)active.add('concert')
  if(flags.bg===false)active.delete('depth')
- for(const [id,box] of Object.entries(boxes))box.disabled=!active.has(id)
+ for(const [id,box] of Object.entries(boxes)){box.disabled=!active.has(id);if(preRoll)box.parentElement.style.display=box.disabled?'none':''}
  $('info').textContent=active.size?'Släck bakgrunden för att se figurerna frilagda. PNG-filen sparar bara det som syns.':'Här används en äldre, sammansatt bild. Välj ett avsnitt med separata lager för att frilägga figurerna.'
- $('time').textContent=stamp(f)
+ $('time').textContent=preRoll?(f<0?'Intro '+(f+96):'Ruta '+f)+' · '+stamp(f<0?f+96:f):stamp(f)
  $('seek').value=f
  $('line').textContent=movie.subs.find(([a,b])=>a<=f&&f<b)?.[2]||''
 }
@@ -87,10 +90,10 @@ function choose(){
 }
 function tick(){
  if(sound.paused)return
- const n=Math.floor(sound.currentTime*24)
+ const n=Math.floor(sound.currentTime*24)-preRoll
  if(n>=end){
-  if(start===0){pause();paint(end-1);return}
-  sound.currentTime=start/24;paint(start)
+  if(start<=0&&end===movie.total){pause();paint(end-1);return}
+  sound.currentTime=(start+preRoll)/24;paint(start)
  }else if(n!==f)paint(n)
  raf=requestAnimationFrame(tick)
 }
@@ -98,7 +101,7 @@ async function toggle(){
  if(!readyForPlayback)return
  if(!sound.paused){pause();return}
  if(f===end-1)paint(start)
- sound.currentTime=f/24
+ sound.currentTime=(f+preRoll)/24
  try{await sound.play();$('play').textContent='Ⅱ Pausa';tick()}
  catch(err){pause();$('info').textContent=err.message}
 }
@@ -113,7 +116,7 @@ $('play').onclick=toggle
 $('all').onclick=()=>{for(const [id,box] of Object.entries(boxes))flags[id]=box.checked=true;paint(f)}
 $('save').onclick=()=>{
  const link=document.createElement('a')
- link.href=stage.toDataURL();link.download='Toalettkon-'+String(f).padStart(4,'0')+'.png';link.click()
+ link.href=stage.toDataURL();link.download=(f<0?'Pustervik-':'Toalettkon-')+String(f<0?f+96:f).padStart(4,'0')+'.png';link.click()
 }
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return

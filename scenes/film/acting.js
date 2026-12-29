@@ -83,7 +83,14 @@ function performanceAt(t,who){
  const char=talking?(v.chars.findLast(([k,s])=>k<=a+1)?.[1]||''):''
  const form='uoåöy'.includes(char)?'o':'äie'.includes(char)?'e':'a'
  const open=talking&&char&&!/[.?!…," mbp]/.test(char)
- const level=open?Math.min(1,(v.env[a]||0)*1.25+.12)*(/[aeiouyåäö]/.test(char)?1:.54):0
+ let level=open?Math.min(1,(v.env[a]||0)*1.25+.12)*(/[aeiouyåäö]/.test(char)?1:.54):0
+ if(t.burkarna&&talking){
+  // Let the breath carry between voiced letters but preserve complete
+  // closures, in particular both p sounds in "princip".
+  if(char===' '&&v.env[a]>.3)level=.23*v.env[a]
+  if(/[fv]/.test(char))level=Math.min(level,.26)
+  if(/[sct]/.test(char))level=Math.min(level,.31)
+ }
  const seed=who.charCodeAt(0)*7+n*13
  let blink=0
  const phase=(l+seed)%83

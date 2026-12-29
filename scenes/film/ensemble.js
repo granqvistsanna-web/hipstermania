@@ -257,7 +257,7 @@ const ensemble=(()=>{
   R()
   S(cx,-1,0,1-.12*b,1)
   path('M-48 -61 Q-49 -112 -14 -116 Q35 -123 49 -82 Q58 -41 34 -15 Q16 7 -6 0 Q-38 -4 -48 -61Z','skin')
-  S(-y*10,-1,0,options.rigid?1:side,1)
+  S(-y*10,-1,options.rigid?-p.drag*.31:0,options.rigid?1:side,1)
   path('M-64 -72 Q-54 -128 -4 -128 Q40 -129 53 -88 L38 -91 32 -88 18 -105 20 -86 9 -84 4 -74 -3 -83 -21 -80 -24 -94 -28 -78 -40 -75 -45 -61 -52 -35Z','bob')
   R()
   if(p.dust)for(let j=0;j<22;j++)O(-23+(j%8)-4,-22-(j%8)*.6+rnd(j)*4,3,.8,'#5d34436e',-35)
@@ -285,7 +285,7 @@ const ensemble=(()=>{
   line('M-3 -7Q9 -8 25 -4','#81502c',1.45)
   R()
   O(4,-63,50,53,'gold')
-  if(b<.32){
+  if(b<.32&&!options.rigid){
    path('M-42 -61 Q-37 -115 2 -100 Q47 -97 39 -44 L24 -11 Q1 13 -25 -9Z','skin')
    for(const d of [-1,1]){
     O(d*37,-43,10,14,'skin')
@@ -363,7 +363,62 @@ const ensemble=(()=>{
   path('M-'+w1+' 0Q0 -'+(w1*1.8)+' '+w1+' 0L'+w2+' '+h+' Q0 '+(h+w2*1.6)+' -'+w2+' '+h+'Z',color)
   fn?.(h);R()
  }
+ // Burkarna: two spheres intersect in a circle. Project an outward,
+ // downward elbow pole onto that circle. Depth absorbs foreshortening
+ // even when the wrist passes directly in front of the shoulder.
+ function fittedSleeve(p,d,wr,back){
+  const e=p.role==='E',cloth=e?'knit':'jean',fold=e?'shade':'#283a55'
+  const t=p.roll*rad,lead=p.shoulders?.[d]||[0,0]
+  const s=[p.x+56*d*Math.cos(t)-31*Math.sin(t)+lead[0],p.y+31*Math.cos(t)+56*d*Math.sin(t)+lead[1]]
+  const upper=96,lower=91
+  const dx=wr[0]-s[0],dy=wr[1]-s[1],r=Math.hypot(dx,dy)
+  const z=(back?37:80)*Math.sqrt(Math.max(0,1-(r/(upper+lower))**2))
+  const length=Math.hypot(r,z),u=[dx/length,dy/length,z/length]
+  const along=(length*length+upper*upper-lower*lower)/(2*length)
+  const outside=e?(d===1?.64-.58*(p.underhand||0):.62+.68*(p.atBag||0)):.57
+  const pole=[d*(back?.31:outside),1,-.38]
+  const dot=pole.reduce((n,x,i)=>n+x*u[i],0)
+  const v=pole.map((x,i)=>x-dot*u[i])
+  const h=Math.sqrt(Math.max(0,upper*upper-along*along))/Math.hypot(...v)
+  const elbow=s.map((x,i)=>x+u[i]*along+v[i]*h)
+  options.joints?.push({role:p.role,d,s,elbow,wr,z,ez:u[2]*along+v[2]*h})
+  const yaw=Math.atan2(wr[1]-elbow[1],wr[0]-elbow[0])
+  const L=Math.hypot(wr[0]-elbow[0],wr[1]-elbow[1])
+  // A cut edge on the inside of the upper arm separates it from the chest.
+  S(1.7,1.1);bone(s,elbow,23.5,23,e?'#3c091995':'#14283996');R()
+  bone(s,elbow,24,22.7,cloth,len=>{
+   S(0,0,0,d,1)
+   path('M-21 17L-13 '+(len*.68)+' -21 '+len+'Z',fold)
+   if(e)for(let j=-2;j<=2;j++)line('M'+j*7.5+' 21l0 12','shade',1.8,'butt')
+   else line('M15 0L17 '+(len-9)+'M-21 25Q0 28 21 25','seam',2.4,'butt')
+   line('M20 -2Q25 6 22 21',e?'#c462454d':'#edc69855',1.35)
+   R()
+  })
+  // Cuff ends before the carpus. On a head-on view shorten the weave,
+  // leaving the full silhouette at the elbow.
+  S(...elbow,yaw/rad-90)
+  const end=back?L:Math.max(4,L-6),rib=Math.min(19,end*.6)
+  const edge=P('M-22 0Q-21 -19 -3 -21Q18 -23 22 0L17 '+end+'H-17Z')
+  S(-d*1.6,1);line(edge,e?'#360d1ca6':'#15294188',3.3);R()
+  path(edge,cloth)
+  S();c.clip(edge)
+  path('M-22 -8L-11 0 -18 '+(end*.54)+' -13 '+(end*.29)+' -22 '+end+'Z',fold)
+  if(!e)line('M12 -19L11 '+end,'seam',2)
+  R()
+  if(!back){
+   S(0,end)
+   path('M-18 1L-19 -'+rib+'Q0 '+(3-rib)+' 19 -'+rib+'L18 1Q0 5 -18 1Z',e?'knit':'seam')
+   line('M-18 -'+rib+'Q0 '+(3-rib)+' 18 -'+rib,fold,1.5)
+   if(e)for(let i=-2;i<=2;i++)line('M'+i*6.4+' 0l'+i*.34+' '+(2-rib),fold,1.8,'butt')
+   else O(11,2-rib/2,2.4,2.4,'bone')
+   O(0,1,17.8,3.8,fold)
+   line('M0 0V10','skin',17)
+   R()
+  }
+  R()
+ }
  function sleeve(p,d,wr,bend,back=false){
+  if(options.rigid)return fittedSleeve(p,d,wr,back)
   const e=p.role==='E',v=p.role==='V',fab=e?'knit':v?'navy':'jean',under=e?'shade':v?'#111932':'#2b3d59'
   const w=v?35:24
   const angle=p.roll*rad
@@ -401,10 +456,10 @@ const ensemble=(()=>{
   })
  }
 
- function can(x,y,a=0,open=true){
+ function can(x,y,a=0,open=true,facing=1){
   // Origin at the centre of the top rim so a sip can rotate about the lips.
   S(x,y,a)
-  const shape=P('M-16 0L-19 9V72 Q-19 80 0 80 Q19 80 19 72V9L16 0Z')
+  const shape=P(options.rigid?'M-16 0L-19 13V72 Q-19 80 0 80 Q19 80 19 72V13L16 0Z':'M-16 0L-19 9V72 Q-19 80 0 80 Q19 80 19 72V9L16 0Z')
   path(shape,'bone')
   S();c.clip(shape)
   path('M-22 35L23 10V36L-22 61Z','scarlet')
@@ -416,6 +471,8 @@ const ensemble=(()=>{
   path('M-20 1V75L-14 80V2Z','#77422e23')
   line('M-18 74Q0 81 18 74','#b6a08b',2.2);R()
   O(0,0,16.9,4.7,'#ebdbbe');O(0,0,15,3.54,'metal')
+  if(!facing){R();return}
+  c.scale(facing,1)
   if(open)O(-6,.4,6,2.1,'ink')
   line(open?'M-3 -1L4 -5Q12 -5 9 -2L5 0Z':'M-4 0Q-1 -3 8 -1L10 1H-4Z','#e7d8c6',1.8)
   R()
@@ -447,7 +504,37 @@ const ensemble=(()=>{
   let offset=24+(1-grip)*32
   return [x-d*offset*Math.cos(a*rad)-45*Math.sin(a*rad),y+45*Math.cos(a*rad)-d*offset*Math.sin(a*rad)]
  }
+ // The grip is authored in lid space. Neither wrist rotation nor
+ // staggered finger closure can move the beer. o[4] is the grip height.
+ function grip(p,d,o,dir,order){
+  const [x,y,a,k,level=45,aperture=0]=o
+  const off=27+aperture,t=a*rad
+  const wr=[x-dir*off*Math.cos(t)-level*Math.sin(t),y+level*Math.cos(t)-dir*off*Math.sin(t)]
+  if(order!=='front'){
+   sleeve(p,d,wr,-d)
+   S(...wr,a,dir,1)
+   path('M-6 -7Q4 -16 17 -12L26 -4 16 11 -6 9Z','skin')
+   line('M2 -5Q6 -16 13 -17L'+(21+k*5)+' '+(-23+6*k),'skin',8.6)
+   R()
+  }
+  if(order==='back')return
+  S(...wr,a,dir,1)
+  path('M-6 -7Q1 -14 11 -15L21 -12 18 11Q9 16 -6 8Z','skin')
+  for(let j=3;j>=0;j--){
+   const curl=ease(.07*j,.76+.07*j,k),fan=(1-curl)*(-15+j*9)
+   S(10,-11.3+j*7.5,fan)
+   const tip=[26,28,25,20][j]-curl*3,drop=1-curl*2+j*.28
+   const finger='M-1 0Q7 -1 13 0L'+tip+' '+drop
+   line(finger,'skin',8.65)
+   if(j<3)line('M6 3.45Q13 3.5 '+(tip+.5)+' '+(drop+3.45),'#a3423a',1.05)
+
+   R()
+  }
+  if(k>.82)line('M2 -8L7 -13 11 -14','#c461505c',.85)
+  R()
+ }
  function hold(p,d,o,dir,order='both'){
+  if(options.rigid)return grip(p,d,o,dir,order)
   const [x,y,a,k]=o,wr=wrist(o,dir)
   if(order!=='front'){
    sleeve(p,d,wr,-d)

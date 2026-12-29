@@ -29,6 +29,13 @@ const assert=require('node:assert/strict')
    for(let i=0;i<clips.length;i++){
     const [,a,b]=clips[i];checkpoints.add(a);checkpoints.add(b-1);checkpoints.add(Math.floor((a+b)/2))
    }
+   if(movie.opening){
+    $('clip').value=clips.length-1;choose()
+    for(const frame of [-96,-81,-35,-1,0,1]){
+     paint(frame)
+     if(f!==frame||!pixels())throw Error('Fel på intro eller klipp '+frame)
+    }
+   }
    for(const frame of checkpoints)paint(frame)
    if(!movie.opening){$('clip').value=movie.shortEdit?16:18;choose();paint(window.revision?.clips?start+6:window.revision?3860:4320)}
    counts.V=movie.opening?false:boxes.V.disabled
@@ -49,17 +56,38 @@ const assert=require('node:assert/strict')
     stage.width=320;stage.height=180
     let separate=0
     const active=new Set()
-    for(let n=0;n<movie.total;n++){
+    const previous=new Map()
+    let poses=0
+    const cuts=new Set(window.revision?.beats?.map(b=>b.f))
+    for(let n=movie.opening?-96:0;n<movie.total;n++){
       active.clear()
       out.clearRect(0,0,320,180)
-      display(n,false,{active})
+      const joints=[]
+      if(n<0)pustervik(out,n+96,{active})
+      else display(n,false,{active,joints})
+      if(movie.opening&&n>=0){
+       const visible=new Set()
+       const distance=(a,b,z=0)=>Math.hypot(a[0]-b[0],a[1]-b[1],z)
+       for(const {role,d,s,elbow,wr,z,ez} of joints){
+        const id=role+d,prev=previous.get(id)
+        if(visible.has(id))throw Error('Dubbel arm '+id+' på ruta '+n)
+        visible.add(id)
+        const upper=distance(s,elbow,ez),lower=distance(elbow,wr,z-ez)
+        if(!(Math.abs(upper-96)<.01&&Math.abs(lower-91)<.01))
+         throw Error('Armlängd '+id+' på ruta '+n)
+        if(prev&&!cuts.has(n)&&(distance(wr,prev.wr)>15||distance(elbow,prev.elbow)>12))
+         throw Error('Hopp i '+id+' på ruta '+n)
+        previous.set(id,{wr,elbow});poses++
+       }
+       if(visible.size!==(n>=409&&n<451?2:4))throw Error('Fel antal armkedjor på ruta '+n)
+      }
       if(active.size)separate++
       const data=out.getImageData(0,0,320,180).data
       let light=0
       for(let j=0;j<data.length;j+=256)light+=data[j]
       if(light<500)throw Error('Tom bildruta '+n)
     }
-    return {separate,total:movie.total}
+    return {separate,total:movie.total,preRoll:movie.opening?96:0,poses}
   }))
   assert.deepEqual(errors,[])
  }finally{await b.close()}

@@ -1,14 +1,14 @@
 # Hipstermania
 
-## Aktuellt rörelseprov · 4A
+## Burkarna · Scen 4A
 
-[Burkarna, 21,4 sekunder](produktion/04/4a/Burkarna.mp4) · [Tidigare glasögonprov i halv fart](produktion/04/4a/Fore-efter.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
+[Med Pustervik, 25,4 sekunder](produktion/04/4a/Burkarna-Pustervik.mp4) · [Utan intro, 21,4 sekunder](produktion/04/4a/Burkarna.mp4) · [Föregående klippning](produktion/04/4a/Burkarna-original.mp4) · [Riggstudio](produktion/04/4a/Riggstudio.html)
 
-Öppningen har en egen klippning i 1080p. Välj **Dubbelkollen** för att följa Emmas glasögon när hon vänder sig. I **Två burkar** kan du följa överlämningen. Slå av och på **Tonad kontur**, **Varmt kantljus** och **Dämpad bakgrund** för att jämföra på samma ruta.
+Båda filmerna har 1920 × 1080 pixlar, 24 bilder per sekund och valbar svensk text. Välj **Med intro** i riggstudion för att följa övergången från gatan till kön. Inomhusscenen börjar alltid på lokal ruta 0. I **Två burkar** kan du släcka Emma och Ingrid var för sig och följa överlämningen. Tygkassen och burkarna har egna lager.
 
-I **Skålen** möts burkarna på ruta 479. Scen 4A har två nya Emma-tagningar och Slotts på burkarna. Vid nästa helfilmsklippning behöver även vaktens replik och de senare burkarna byta från Mariestads till Slotts.
+[Arbetsfiler och kontrollpunkter](produktion/04/4a/README.md) · [Pustervik i kvällsljus](referenser/Pustervik-kvall.png) · [Tidigare glasögonprov i halv fart](produktion/04/4a/Fore-efter.mp4)
 
-[Arbetsbeskrivning för nästa session](produktion/04/4a/NY-SESSION.md) · [Pustervik i kvällsljus](referenser/Pustervik-kvall.png)
+Helfilmerna har kvar den tidigare öppningen. Vid nästa helfilmsklippning behöver även vaktens replik och de senare burkarna byta från Mariestads till Slotts.
 
 ## Hela filmen · Arbetskopior av manus 4
 

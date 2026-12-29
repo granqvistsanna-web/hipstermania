@@ -265,23 +265,23 @@ const corridor=(()=>{
    wash(c,f,137)
   }
  }
- function waiting(c,f){
+ function waiting(c,f,phone=false){
   c.save();c.translate(-277+1.3*Math.sin(f/31),41+Math.sin(f/16)*2)
   c.scale(.69,.9)
   c.save();c.beginPath();c.rect(0,0,527,360);c.clip();c.drawImage(boys,0,0);c.restore()
   c.fillStyle='#24212d'
   c.fill(new Path2D('M498 297V205Q510 150 571 135L594 133Q634 136 646 242Z'))
   const check=ease(11,17,f)-ease(20,33,f)
-  c.translate(570,120+2*check);c.rotate(.39+.04*check);c.translate(-582,-154)
+  c.translate(570,120+2*check);c.rotate((phone?.46:.39)+.04*check);c.translate(-582,-154)
   c.clip(new Path2D('M528 100L552 64 592 51 640 69V167H603V181H567V157L540 149 528 132Z'));c.drawImage(boys,0,0)
   const blink=ease(25,27,f)-ease(28,30,f)
   for(const [x,y] of [[590,112],[616,111]]){
    inkSkin(c,x,y,8,7)
    stroke(c,x-7,y+1,x+6,y-1,2,pen)
-   if(blink<1)oval(c,x+3.4,y+2.6-check,2.1,3.8*(1-blink),pen)
+   if(blink<1)oval(c,x+3.4,y+2.6+(phone?1.2:-1)*check,2.1,3.8*(1-blink),pen)
   }
   c.restore()
-  c.save();c.translate(174+check*2,167+Math.sin(f/9)*1.5);c.rotate(.22+.035*check)
+  c.save();c.translate(174+check*2,(phone?179:167)+Math.sin(f/9)*1.5);c.rotate(.22+.035*check)
   c.fillStyle='#28232e';c.fill(new Path2D('M-50 67L-13 12 13 21 3 81Z'))
   c.fillStyle='#ed8272';c.fill(new Path2D('M-12 17L-19 0Q-21 -10 -15 -9L-8 3 8 -4 13 13 7 22Z'))
   c.beginPath();c.roundRect(-11,-25,23,41,4);c.fillStyle='#24212d';c.fill()
