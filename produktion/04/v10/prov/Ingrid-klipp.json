@@ -1,0 +1,38 @@
+[
+  {
+    "fil": "prov/repliker/20-Ingrid.wav",
+    "manus": "Nä, jag tror hon sa socialliberal.",
+    "kalla": "prov/roster/20-Ingrid-Emma2.mp3",
+    "rost": "emma 2",
+    "modell": "eleven_v3",
+    "prov": true,
+    "langd": 2.441
+  },
+  {
+    "fil": "prov/repliker/22-Ingrid.wav",
+    "manus": "Hur fan får man upp den när en kille precis har sagt ”jag är socialliberal”?",
+    "kalla": "prov/roster/22-Ingrid-Emma2.mp3",
+    "rost": "emma 2",
+    "modell": "eleven_v3",
+    "prov": true,
+    "langd": 4.297
+  },
+  {
+    "fil": "prov/repliker/26-Ingrid.wav",
+    "manus": "Men blä, sluta.",
+    "kalla": "prov/roster/26-Ingrid-Emma2.mp3",
+    "rost": "emma 2",
+    "modell": "eleven_v3",
+    "prov": true,
+    "langd": 2.078
+  },
+  {
+    "fil": "prov/repliker/37-Ingrid.wav",
+    "manus": "Hej. Vi är inte arga längre. Kan du knacka två gånger om du lever?",
+    "kalla": "prov/roster/37-Ingrid-Emma2.mp3",
+    "rost": "emma 2",
+    "modell": "eleven_v3",
+    "prov": true,
+    "langd": 5.098
+  }
+]

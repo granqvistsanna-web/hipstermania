@@ -1,0 +1,128 @@
+[
+  {
+    "fil": "repliker/01-Ingrid.wav",
+    "manus": "Vi kan väl bara köpa öl i baren?",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 57.61,
+    "slut": 60.76
+  },
+  {
+    "fil": "repliker/03-Ingrid.wav",
+    "manus": "Du köpte en tröja för niohundra i torsdags.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 61.92,
+    "slut": 65.04
+  },
+  {
+    "fil": "repliker/05-Ingrid.wav",
+    "manus": "Just det.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 1.52,
+    "slut": 3.04
+  },
+  {
+    "fil": "repliker/09-Ingrid.wav",
+    "manus": "Jaha. Men jag gillade det ju ironiskt.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 4.86,
+    "slut": 9.12
+  },
+  {
+    "fil": "repliker/13-Ingrid.wav",
+    "manus": "Till och med den jättelånga om att du saknade en intersektionell analys.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-222025.mp3",
+    "start": 0.79,
+    "slut": 6.76
+  },
+  {
+    "fil": "repliker/16-Ingrid.wav",
+    "manus": "Jag kan ta bort den.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 66.26,
+    "slut": 67.78
+  },
+  {
+    "fil": "repliker/20-Ingrid.wav",
+    "manus": "Han sa socialliberal också.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 19.06,
+    "slut": 22.27
+  },
+  {
+    "fil": "repliker/22-Ingrid.wav",
+    "manus": "Och Maja röstade ju på Fi i EU-valet. Hur ligger man ens med varandra efter det?",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 23.89,
+    "slut": 30.31
+  },
+  {
+    "fil": "repliker/29-Ingrid.wav",
+    "manus": "Han har sovit hos mig tre gånger.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 32.12,
+    "slut": 34.9
+  },
+  {
+    "fil": "repliker/34-Ingrid.wav",
+    "manus": "Hej. Vi är inte arga längre. Vi vill bara veta att du lever.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 36.68,
+    "slut": 41.77
+  },
+  {
+    "fil": "repliker/38-Ingrid.wav",
+    "manus": "Okej, toppen. Då får du vara på standby här.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 43.21,
+    "slut": 47.02
+  },
+  {
+    "fil": "repliker/42-Ingrid.wav",
+    "manus": "Är det nån som har nåt man kan få upp låset med?",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 48.61,
+    "slut": 52.4
+  },
+  {
+    "fil": "repliker/57-Ingrid.wav",
+    "manus": "Våra.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 53.84,
+    "slut": 54.89
+  },
+  {
+    "fil": "alternativ/13-Ingrid-forsta.wav",
+    "manus": "Till och med den jättelånga om att du saknade en intersektionell analys.",
+    "roll": "Ingrid",
+    "rost": "emma 2",
+    "kalla": "roster/Ingrid-Emma2-221947.mp3",
+    "start": 11.68,
+    "slut": 18.19
+  }
+]
