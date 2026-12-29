@@ -150,6 +150,11 @@ window.revision=(()=>{
   for(let j=3;j>=0;j--){
    S(15,3+6.4*j,-9+j*2+scroll*[2,1,0,0][j])
    const pad=[13,16,14,9][j]
+   if(r.hands){
+    S(0,0,0,-1,1)
+    r.hands.digit(j,pad,1.6-.42*j,-.74,{wide:.95,nail:.72,edge:j<3?1:0,contact:1})
+    R();R();continue
+   }
    line('M1 0h-'+(pad-4)+'l-5 '+(1.6-.42*j),'skin',7.4)
    if(j<3)line('M0 3.1h-'+(pad-5)+'l-4 1','#a4453b',1)
    R()
@@ -188,6 +193,10 @@ window.revision=(()=>{
      const fold=ease(.08*(3-i),1-.06*i,curl)
      const length=[18,18,14,10][i]+open*i-fold*[7,8,7,5][i]
      const tip=mix(mix(-3-i*.55,1.8,open),3.7,fold)
+     if(r.hands){
+      r.hands.digit(i,length,tip,-.91-fold,{nail:.75,edge:i<3?.85:0})
+      R();continue
+     }
      line('M-3 0L'+(length-6)+' 0l6 '+tip,'skin',7.4)
      if(i<3)line('M-3 3.1L'+(length-6)+' 3.2l5 '+tip,'#b04b40',.95)
      R()
@@ -201,15 +210,15 @@ window.revision=(()=>{
     R();R()
    }}
  }
- function display(f,options={},continuation){
+ function display(f,options={},continuation,dialogueFrame=f){
   const shot=beats.findLast(s=>s.f<=f)
   const insert=f>=124&&f<153
   const camera=insert?[shot.cam[0],shot.cam[1],shot.cam[2]+26*ease(145,154,f)]:shot.cam
   const t={f,cam:options.camera||camera,n:3,begin:0,d:514,l:f,v:movie.voices.find(v=>v.f<=f&&f<v.end),burkarna:true,revised:true,noQueue:true,advance:options.advance,heart:options.heart,establishing:f<41||options.advance!==undefined}
   for(const name of ['contour','rim','depth'])options.active?.add(name)
-  ensemble.direct(out,t,{...options,clock:options.polish?options.clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation))
+  ensemble.direct(out,t,{...options,clock:options.polish?options.clock:f,label:"SLOTS",ingridProfile:true,bagInsert:insert,finish:true,rigid:true,establishing:t.establishing},rig=>act(t,rig,continuation,dialogueFrame))
  }
- function act(t,r,continuation){
+ function act(t,r,continuation,dialogueFrame){
   const {f}=t
   const {layer,pose,body,back,sleeve,hold,can,track,beat,blink,K,S,R,O,line,path,mix,clamp,ctx}=r
   const c=()=>ctx(),rise=(a,b)=>ease(a,b,f)
@@ -294,6 +303,10 @@ window.revision=(()=>{
   }
   // A continuation can play the same two-shot with the same prop layers.
   const next=continuation?.(t,r,a,b)
+  // Optional pickups use the dialogue clock, independent of body retiming.
+  const lips=movie.emmaMouth?.[continuation?'4b':'4a']
+  if(lips && dialogueFrame>=lips[0][0] && dialogueFrame<=lips.at(-1)[0])
+   a.mouth=track(dialogueFrame,lips)
   if(step){
    b.free=idleArm(0,r,b)
    b.free.wrist=[b.x+K(t.advance,[0,-93,9,-85,18,-66,23,-71,34,-72,42,-83,51,-81]),b.y+200]
@@ -366,6 +379,11 @@ window.revision=(()=>{
      S(3,-19+6.4*j+1.1*pad,mix((-6+4*j)*(1-unroll)+(18-9*j)*unroll,1-j,turn))
      const w=[24,27,26,21][j]+6*unroll-fold*[0,6,9,10][j]
      const bend=(polish?1.2*beat(f,388+j,392+j,394+j,399+j):0)+1-unroll+fold*[5,4,3,2][j]+pad*(2-j*.38)
+     if(r.hands){
+      S(0,0,0,-1,1)
+      r.hands.digit(j,w-1,bend,-.68-pad,{nail:0,edge:j<3?1:0,contact:1,wide:.95})
+      R();R();continue
+     }
      line('M0 0L-'+(w-7)+' 0q-4 0 -7 '+bend,'skin',7.9)
      if(j<3)line('M-6 3.1L-'+(w-7)+' 3.6q-3 0 -6 '+bend,'#a44138',1.18)
      R()
@@ -462,6 +480,11 @@ window.revision=(()=>{
      if(polish){
       const pad=(j-1.6)*.52+1.3*spread
       S(j*6,-6)
+      if(r.hands&&tip>0){
+       S(3,3,90)
+       r.hands.digit(j,tip+2,-.32*pad-1.1*curl,-pad,{wide:.89,nail:.73*curl,edge:j?.86:0,contact:1})
+       R();R();continue
+      }
       line('M0 0q3 -1 3 4l'+pad+' '+(tip*.55+1)+'l'+(1.1*curl-pad*.68)+' '+(tip*.45+1),'skin',6.9)
       if(curl>.75)line('M'+(2+pad)+' '+(tip*.55+4)+'l2 -.35','#b6524655',.8)
       R()
@@ -536,6 +559,12 @@ window.revision=(()=>{
   }
   path('M4 3L'+local(m+2,n-6)+'L'+local(hx+4+.7*stress,hy-2)+'Q'+local(hx+3,pad+1)+local(hx-2-.7*stress,pad)+
    'Q'+local(hx-4,pad-.4)+local(hx-3.7,hy-3)+'L'+local(hx-3,hy-8)+'Z','skin')
+  if(r.hands){
+   S(hx-bx,hy-by-.85,6*stress)
+   path('M-2.1 -3Q.4 -4 2.2 -3L2 .4Q0 1.6 -2 .4Z','#ffb18a99')
+   line('M-2 2l3 .2','#b74e3f77',.6)
+   R()
+  }
   line('M'+local(m-1.6,n-6)+'l2 5 -1.35 2.4','#a74238',1.05,'butt')
   R()
   // The nail finds the underside, the last joint rolls in, then the

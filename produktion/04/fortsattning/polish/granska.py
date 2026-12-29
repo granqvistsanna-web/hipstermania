@@ -9,6 +9,11 @@ os.chdir(Path(__file__).parent)
 lighting = '--ljus' in sys.argv
 movie = 'Toalettkon-ljus.mp4' if lighting else 'Hipstermania-Toalettkon.mp4'
 before = 'Hipstermania-Toalettkon.mp4' if lighting else '../../v5/Toalettkon-v5.mp4'
+if '--hander' in sys.argv:
+    movie, before = 'Toalettkon-hander.mp4', 'Toalettkon-ljus.mp4'
+if '--hojd' in sys.argv:
+    movie, before = 'Toalettkon-hojd.mp4', 'Toalettkon-ljus.mp4'
+
 def probe(path):
     return json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',path]))['streams']
 
@@ -25,7 +30,13 @@ for stream in ['a','s']:
     fields='pts,duration,data_hash'
     assert packets(movie,stream,fields)==packets(before,stream,fields),stream
 print('5030 rutor. AAC och svensk text identiska med', before, flush=True)
-if lighting and '--jamfor' in sys.argv:
+if '--hander' in sys.argv and '--jamfor' in sys.argv:
+    import tempfile
+    with tempfile.TemporaryDirectory() as work:
+        sp.run(['node','handjamforelse.cjs',work],check=True)
+    pair, = probe('Hander-fore-efter.mp4')
+    assert (pair['width'],pair['height'],pair['nb_frames'],pair['avg_frame_rate'])==(1600,720,'360','12/1')
+elif lighting and '--jamfor' in sys.argv:
     # Six synchronous excerpts, 60 frames each. Original left, new light right.
     args,clips=[],[]
     for i,frame in enumerate([28,596,1648,3108,3545,4056]):

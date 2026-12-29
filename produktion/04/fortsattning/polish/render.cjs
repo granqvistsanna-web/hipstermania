@@ -5,13 +5,16 @@ const {pathToFileURL}=require('node:url')
 const fs=require('node:fs'),path=require('node:path')
 const {spawn,execFileSync}=require('node:child_process')
 const {once}=require('node:events')
-const lighting=process.argv.includes('--ljus')
-const [dir,mode,...args]=process.argv.slice(2).filter(s=>s!=='--ljus')
-const studio=lighting?'Ljusstudio.html':'Riggstudio.html'
-const output=lighting?'Toalettkon-ljus.mp4':'Hipstermania-Toalettkon.mp4'
+const height=process.argv.includes('--hojd')
+const hands=height||process.argv.includes('--hander')
+const lighting=hands||process.argv.includes('--ljus')
+const [dir,mode,...args]=process.argv.slice(2).filter(s=>!['--ljus','--hander','--hojd'].includes(s))
+const studio=height?'Hojdstudio.html':hands?'Handstudio.html':lighting?'Ljusstudio.html':'Riggstudio.html'
+const output=height?'Toalettkon-hojd.mp4':hands?'Toalettkon-hander.mp4':lighting?'Toalettkon-ljus.mp4':'Hipstermania-Toalettkon.mp4'
 fs.mkdirSync(dir,{recursive:true})
 const stops=[0,96,328,503,677,1063,1411,1648,1890,2080,2305,2430,2555,2762,3092,3397,3614,3787,4003,4253,4495,4681,5030]
-const file=n=>path.resolve(dir,(lighting?'ljus-':'')+n+'.mp4')
+const prefix=height?'hojd-':hands?'hander-':lighting?'ljus-':''
+const file=n=>path.resolve(dir,prefix+n+'.mp4')
 const start=async browser=>{
  const page=await browser.newPage()
  page.on('pageerror',err=>console.error(err))
@@ -25,6 +28,9 @@ const start=async browser=>{
    window.revision.display(n,{joints,contact,active})
    const tests={}
    function check(key,value){if(!value)throw Error(key+' '+n);tests[key]=1}
+   if(height&&contact.emmaEyes!=null&&contact.ingridEyes!=null){
+    check('height',contact.emmaEyes>contact.ingridEyes+24)
+   }
    const {can,redCan,redGrip,hand,support,phone,thumb,fingers,mouth,rim}=contact
    if(n>=503&&n<2305&&!(n>=572&&n<614)){
     for(const [lid,palm,x,y] of [[can,hand,27,42],[redCan,redGrip,-27,45]]){
@@ -89,14 +95,18 @@ async function render(page,n,end){
   for(const [,,checks] of rows)for(const id in checks)tests[id]=(tests[id]||0)+1
   console.log(tests,arms.length,'armar, längsta räckvidd',Math.max(...arms.map(a=>a.at(-1))))
   const expected={red:1760,blue:1718,both:6,ETab:6,ITab:6,toast:63,sip:15,phone:197,knock:4,sharedCard:6,sharedBeer:7,card:130}
+  if(height)expected.height=3450
   for(const [key,count] of Object.entries(expected)){
    if(tests[key]!==count)throw Error('Saknad kontakt '+key+' '+tests[key]+'/'+count)
   }
   if(arms.length!==14958||arms.some(a=>a.at(-1)>187))throw Error('Kontrollera armarnas räckvidd och antal')
   if(mode==='check')return
-  const list=path.resolve(dir,lighting?'ljus-list.txt':'list.txt')
+  const list=path.resolve(dir,prefix+'list.txt')
   fs.writeFileSync(list,files.map(p=>"file '"+p+"'").join('\n'))
-  execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,'-i','../../v5/mix.wav','-i','../../v5/Toalettkon-v5.srt','-map','0:v','-map','1:a','-map','2:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe','-disposition:s:0','0','-video_track_timescale','24','-movflags','+faststart',output],{cwd:__dirname})
+  const streams=hands?
+   ['-i','Toalettkon-ljus.mp4','-map','0:v','-map','1:a','-map','1:s','-c','copy']:
+   ['-i','../../v5/mix.wav','-i','../../v5/Toalettkon-v5.srt','-map','0:v','-map','1:a','-map','2:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text']
+  execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,...streams,'-metadata:s:a:0','language=swe','-metadata:s:s:0','language=swe','-disposition:s:0','0','-video_track_timescale','24','-movflags','+faststart',output],{cwd:__dirname})
   return
  }
  const browser=await chromium.launch()

@@ -1,6 +1,22 @@
 # Hipstermania
 
-## Toalettkön · Aktuellt manus 5
+## Toalettkön · Manus 6 · Dörren
+
+[Se omtaget av 4C](produktion/04/v6/Dorren.mp4) · [Öppna i Word](produktion/04/Toalettkon-manus-v6.docx) · [Läs som text](produktion/04/v6/manus.txt) · [Klippning och ljud](produktion/04/v6/README.md)
+
+Ingrid hinner lirka med kortet innan killen lägger sig i. Vakten avbryter mitt i ansatsen. Ingrids nya replik visas i bild i väntan på en rösttagning.
+
+## Toalettkön · Film till manus 5
+
+**Stående 9:16** · [Toalettkön](produktion/04/staende/Toalettkon-9x16.mp4) · [Sejdeln](produktion/04/staende/Sejdeln-9x16.mp4) · [Bakgrunder, kamera och export](produktion/04/staende/README.md)
+
+[Se helfilmen med kortare Emma](produktion/04/fortsattning/polish/Toalettkon-hojd.mp4) · [Jämför höjdskillnaden i studion](produktion/04/fortsattning/polish/Hojdstudio.html)
+
+Välj **Kommentaren** och växla mellan **Visa tidigare höjd** och **Visa kortare Emma**. Den här versionen har även den nya öppningen vid Pustervik och de omarbetade händerna.
+
+[Se filmen med omarbetade händer](produktion/04/fortsattning/polish/Toalettkon-hander.mp4) · [Jämför 30 sekunder i halvfart](produktion/04/fortsattning/polish/Hander-fore-efter.mp4) · [Öppna handstudion](produktion/04/fortsattning/polish/Handstudio.html)
+
+Handversionen följer ljusfilmen med dess tidigare öppning. Växla mellan **Före** och **Efter** i handstudion. Prova [kontrollbilderna](produktion/04/fortsattning/polish/README.md#händer) för burkarna, mobilen, knackningarna och ICA-kortet.
 
 [Se nya öppningen vid Pustervik](produktion/04/fortsattning/polish/Pustervik.mp4) · [Jämför i halvfart](produktion/04/fortsattning/polish/Pustervik-fore-efter.mp4) · [Se hela filmen med nya öppningen](produktion/04/fortsattning/polish/Toalettkon-Pustervik.mp4)
 

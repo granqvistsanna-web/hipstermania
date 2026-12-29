@@ -2,6 +2,22 @@
 function setupLights(){
  document.title='Toalettkön · Ljusstudio'
  document.querySelector('small').textContent='Hipstermania   /   Manus 5   /   Ljusstudio'
+ if(movie.emmaDrop){
+  document.title='Toalettkön · Emma och Ingrid'
+  document.querySelector('small').textContent='Hipstermania   /   Manus 5   /   Emma och Ingrid'
+  const row=document.createElement('div')
+  row.className='row'
+  const button=document.createElement('button')
+  button.id='height'
+  button.textContent='Visa tidigare höjd'
+  button.onclick=()=>{
+   flags.originalHeight=!flags.originalHeight
+   button.textContent=flags.originalHeight?'Visa kortare Emma':'Visa tidigare höjd'
+   paint(f)
+  }
+  row.append(button)
+  $('light-panel').prepend(row)
+ }
  const panel=$('light-sliders')
  const controls={}
  flags.light={...filmLight.defaults}

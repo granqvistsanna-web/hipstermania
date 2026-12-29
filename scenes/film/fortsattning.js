@@ -179,6 +179,10 @@ window.revision=(()=>{
     const roll=(1-open)*[3,1,-1,-3][j]+[-1.3,-.4,.4,1.8][j]*open
     const finger='M-2 0Q'+(joint*.6)+' -.45 '+joint+' '+roll*.22+
      'Q'+(joint+2)+' '+roll*.31+' '+tip+' '+(curl+roll)
+    if(r.hands){
+     r.hands.digit(j,tip,curl+roll,-.6+roll*.22,{nail:0,edge:j<3?1-.84*open:0})
+     R();continue
+    }
     line(finger,'skin',j===3?6.65:7.45)
     if(j<3)line('M1 3.3L'+(joint+1.6)+' 3.45','#b54f40',1-ease(.28,.92,open)*.96)
     R()
@@ -440,6 +444,10 @@ window.revision=(()=>{
     const length=[22,18,14,10][j]*(.58+.42*span)
     S([19,21,20,18][j],-9.5+6.6*j,[-7,-1,2,4][j]*open)
     const curl=(1-span)*2+span*[0,1.8,2,1.6][j]
+    if(r.hands){
+     r.hands.digit(j,length,curl,-.72,{nail:.76,edge:j<3?.88:0})
+     R();continue
+    }
     line('M-3 0L'+length*.58+' 0  '+length+' '+curl,'skin',j===3?6.6:7.3)
     if(j<3)line('M-1 3.2L'+length*.58+' 3.3 '+length*.9+' '+(3.2+.65*curl),'#b54f40',1-.29*open)
     R()
@@ -585,10 +593,11 @@ window.revision=(()=>{
    const root=w=>[w*Math.cos(theta),w*Math.sin(theta)].join(' ')
    if(back){
     // Thumb slides around the far side of the glass, ahead of the index.
-    const tip=28+9*tuck-4*seat+4*returnGrip-14*letGo-5*mime
-    const pad=-21+11*tuck-3*seat+3*returnGrip-5*letGo+6*mime
+    const scroll=r.hands?beat(r.options.clock,1690,1696,1699,1706)+.7*beat(r.options.clock,1736,1742,1745,1756):0
+    const tip=28+9*tuck-4*seat+4*returnGrip-14*letGo-5*mime+5*scroll
+    const pad=-21+11*tuck-3*seat+3*returnGrip-5*letGo+6*mime-1.6*scroll
     if(r.contact)r.contact.thumb=ctx().getTransform().transformPoint({x:tip,y:pad})
-    line('M7 -4Q12 -14 '+tip+' '+pad,'skin',8.4)
+    line('M7 -4Q12 '+(-14-scroll*4)+' '+tip+' '+pad,'skin',8.4)
     line('M16 -10Q20 -12 23 -13','#ac463b',1)
    }else{
     path('M'+root(9)+'Q9 -11 17 -13L26 -10 26 10Q18 14 12 12L'+root(-9)+'Z','skin')
@@ -597,13 +606,18 @@ window.revision=(()=>{
      const grip=ease(1086+j,1099+j,k)-ease(1338+j,1353+j,k)
      // The index clears the other knuckles before the wrist turns.
      const fold=beat(k,1377-j,1387-j,1393+j,1403+j)
-     const length=fold*[6,-4,-3,-1][j]+[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
-     const fan=fold*[3,21,17,15][j]+mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
+     const two=r.hands?fold:0
+     const length=two*[.5,8,1,.6][j]+fold*[6,-4,-3,-1][j]+[22,18,14,10][j]-[7,1,1,0][j]*ease(1377,1387,k)-[3,0,1,1][j]*close+[-1,0,0,0][j]*grip-[1,5,6,6][j]*letGo
+     const fan=two*[-3,-31,0,0][j]+fold*[3,21,17,15][j]+mix([-7,-1,2,4][j],[9,9,10,14][j],close)+[23,23,22,22][j]*grip
      const curl=[0,1.8,2,1.6][j]+1.6*close+2*letGo
      S([19,21,20,18][j],-9.5+6.6*j,fan)
      if(r.contact)(r.contact.fingers??=[]).push(ctx().getTransform().transformPoint({x:length,y:curl}))
      const flex=r.options?.polish?beat(k-j*.7,1069,1077,1084,1095)+beat(k-j,1339,1353,1359,1374):0
      const joint=length*(.58-.08*flex),knuckle=fold*(j?-2.5:-1.35)-.85*close-1.4*flex
+     if(r.hands){
+      r.hands.digit(j,length,curl,knuckle-.32,{edge:j<3?1:0,wide:.96,contact:grip>.5?1:0,nail:.81})
+      R();continue
+     }
      line('M-3 0L'+joint+' '+knuckle+'Q'+(joint+2)+' '+knuckle+' '+length+' '+curl,'skin',j===3?6.6:7.3)
      if(!j&&fold){
       S(length-2,curl-1,-9,fold,fold)
@@ -832,6 +846,13 @@ window.revision=(()=>{
   return (_,axis)=>{
    const turn=angle-axis,theta=-turn*Math.PI/180
    const root=w=>[w*Math.cos(theta),w*Math.sin(theta)].join(' ')
+   if(r.hands){
+    const n=r.options.clock
+    const lag=r.beat(n,1934,1940,1946,1955)-r.beat(n,1961,1968,1974,1980)
+    S(0,0,turn-7*lag,.93,.95)
+    r.hands.free(spread,'open','back',90-turn+7*lag,.043*lag)
+    R();return
+   }
    S(0,0,turn)
    path('M'+root(8)+'Q6 -12 16 -13L23 -9 24 11Q16 15 9 12L'+root(-8)+'Z','skin')
    for(let j=3;j>=0;j--){
@@ -992,6 +1013,10 @@ window.revision=(()=>{
     const joint=mix(len*.6,5-j*.35,bend),tip=mix(len,[-3,-5,-4,-1][j]+slide*.31,bend)
     const h=mix(curl,3-j*.9,bend)+follow*.42
     S(x-pressure*[1,1.8,1.35,.8][j],y+follow,([-16,-3,8,19][j]*span+3)*(1-bend))
+    if(r.hands&&bend<.24&&tip>5){
+     r.hands.digit(j,tip,h,-.7,{nail:.7,edge:j<3?.93:0})
+     R();continue
+    }
     line('M-3 0L'+joint+' 0Q'+(joint+4)+' '+(bend*3)+' '+tip+' '+h,'skin',7.4)
     if(j<3&&(j!==0||roll<1||bend>.12)){
      const root=j===0?mix(-2,mix(joint,1,bend),roll):-2-2*bend
@@ -1786,7 +1811,7 @@ window.revision=(()=>{
   let action=k<459?vems:k<684?event:k<777?quote:k<909?longPost:k<1068?oneLike:k<1233?politics:k<1414?social:k<1696?school:k<1905?together:k<2088?centralen:k<2257?thereHeWas:k<2482?august:k<2666?followed:queueStep
   if((frame>=380&&frame<570)||(frame>=762&&frame<906)||(frame>=1038&&frame<1224))action=revisedAct(frame,action)
   if(k>=2666)options={...options,advance:k-2666}
-  opening.display(film(k),{...options,camera},action)
+  opening.display(film(k),{...options,camera},action,frame)
  }
  const clips=[...movie.passes,['Asså, var du tvungen?',12,96],['Vadå?',96,115],['När Majas kille skrev',115,202]]
  for(const [name,first,end] of [['Blicken ner',486,522],['Problematiskt',556,587],['Fyra indieband',584,666],['Ingrids reaktion',638,684],

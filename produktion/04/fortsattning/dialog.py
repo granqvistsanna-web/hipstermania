@@ -18,10 +18,7 @@ def revised(k):
             return r0+round((k-k0)*(r1-r0)/(k1-k0))
     return k+161 if k>=1305 else k
 
-def dialogue(end,read,sample):
-    source = redirect(read(cut/'mix.wav'),cut.parent,read,sample)
-    wav = np.zeros(sample(revised(end)-380))
-    cues = json.loads((cut/'tider.json').read_text())['subs']
+def room_tone(wav,sample):
     # Match the underlying corridor recording across both punch-ins.
     import wave
     with wave.open(str(here.parents[2]/'scenes/film/korridor.wav')) as w:
@@ -39,14 +36,25 @@ def dialogue(end,read,sample):
         section[split:split+overlap]*=np.cos(u)
         tail=hall[sample(kb)-(size-split):sample(kb)].copy()
         tail[:overlap]*=np.sin(u)
-        section[split:]+=tail
+        section[split:split+overlap]+=tail[:overlap]
+        section[split+overlap:]=tail[overlap:]
     bed(380,570,380,492)
-    wav[at(570):at(762)]=source[sample(492):sample(684)]
+    wav[at(570):at(762)]=hall[sample(492):sample(684)]
     bed(762,906,684,777)
+    if len(wav)>=at(1224):
+        bed(1038,1224,909-792,991-792)
+    return hall
+
+def dialogue(end,read,sample):
+    source = redirect(read(cut/'mix.wav'),cut.parent,read,sample)
+    wav = np.zeros(sample(revised(end)-380))
+    cues = json.loads((cut/'tider.json').read_text())['subs']
+    hall=room_tone(wav,sample)
+    def at(r):return sample(r-380)
+    wav[at(570):at(762)]=source[sample(492):sample(684)]
     wav[at(906):at(1038)]=source[sample(777):sample(909)]
     # The source hall loops after 35 seconds with a two-second overlap.
     loop=len(hall)-2*44100
-    bed(1038,1224,909-792,991-792)
     # Round on the destination clock. A half-sample boundary can change
     # the length by one sample when the new dialogue offsets the cut.
     # K1233–1304 are out. Crossfade the remaining glance through room

@@ -4,6 +4,58 @@
 
 Den vänstra bilden i jämförelsen är [filmprovet till manus 5](../../v5/Toalettkon-v5.mp4). Den högra är omtaget. Båda använder samma ruta och samma ljudtid. Jämförelsen visar 12 rutor per sekund och har ett gemensamt ljudspår i halvfart. Huvudfilmen är 3 min 29,58 s med valbar svensk text.
 
+## Emma och Ingrid
+
+[Se helfilmen](Toalettkon-hojd.mp4) · [Jämför höjderna i studion](Hojdstudio.html)
+
+Välj **Kommentaren** och tryck på **Visa tidigare höjd** för att jämföra samma ruta. **Visa kortare Emma** återställer den nya höjden. Prova också **Vakten** för att se dem bakifrån. Filmen kombinerar öppningen med de nya porträtten vid Pustervik, ljuset och de omarbetade händerna.
+
+Emma står 14 enheter lägre i scenens koordinater före kamerans förstoring. Hennes axlar följer med och armarna beräknas mot de befintliga greppen. Blickarna justeras när de tittar på varandra i kön. Vid export kontrolleras ögonhöjden där båda ansiktena ritas.
+
+Bygg från projektroten med ljusfilmen kvar för ljud och svensk text.
+
+```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+pass=produktion/04/fortsattning/polish
+work=$(mktemp -d)
+node scenes/film/package.cjs --hojd
+node "$pass/hojd-test.cjs"
+node "$pass/render.cjs" "$work" render --hojd
+node "$pass/render.cjs" "$work" mix --hojd
+python3 "$pass/granska.py" --hojd
+```
+
+## Händer
+
+[Se hela filmen](Toalettkon-hander.mp4) · [Jämför tolv utsnitt i halvfart](Hander-fore-efter.mp4) · [Öppna handstudion](Handstudio.html)
+
+Handversionen bygger på ljusfilmen i 1c10340, inklusive dess fyra sekunder vid Pustervik. Den senare fristående öppningen ligger kvar separat. Jämförelsen är ljudlös och visar ljusfilmen till vänster och de nya händerna till höger. I handstudion växlar **Före** och **Efter** på samma ruta. Ljussättningen kan justeras separat. Välj ett avsnitt, ställ hastigheten på ½ × eller stega med piltangenterna.
+
+| Ruta | Detalj |
+| --- | --- |
+| 238, 549, 583 | Fingertopparna över tygkanten, stödhanden under burken och pekfingret vid fliken. |
+| 1016, 1487, 1575 | Emma visar fyra fingrar och justerar greppet. Ingrid tar en klunk. |
+| 1696, 1872, 1945 | Ingrids tumme på skärmsidan av mobilen, två fingrar vid munnen och Emmas svar. |
+| 2451, 2456, 2610, 2619 | Två lätta och två hårdare slag. Jämför hur handleden fjädrar tillbaka. |
+| 3345, 3447, 3575 | Baskerns öppna hand, sökandet i kassen och hudsalvan. |
+| 3678, 3737, 3750, 3808 | Tummarna framför kortet, det gemensamma greppet om burken, släppet och trycket mot karmen. |
+| 4071, 4509, 4918 | Vaktens tumme och Emmas grepp om båda burkarna. |
+
+[Handformerna](../../../../scenes/film/hands.js) använder handleden som origo. Fingertopparna ligger längs den lokala x-axeln. Spegling och vinkel följer handleden. Armarnas rörelse och rekvisitan styrs i ensemble.js, 4a.js, fortsattning.js och polish.js. Handstudion hämtar bildlager, ljud och den äldre gatubilden från Git vid bygget. Den färdiga HTML-filen fungerar fristående.
+
+Kör från projektroten med samma verktyg som för ljusversionen. Använd en tom arbetsmapp och behåll Toalettkon-ljus.mp4 för ljud, svensk text och jämförelse.
+
+```sh
+export NODE_PATH="$PWD/renders/4a-review/node_modules"
+pass=produktion/04/fortsattning/polish
+work=$(mktemp -d)
+node "$pass/handstudio.cjs"
+node "$pass/handtest.cjs"
+node "$pass/render.cjs" "$work" render --hander
+node "$pass/render.cjs" "$work" mix --hander
+python3 "$pass/granska.py" --hander --jamfor
+```
+
 ## Ljussättning
 
 [Se ljusversionen](Toalettkon-ljus.mp4) · [Jämför sex utsnitt](Ljus-fore-efter.mp4) · [Öppna ljusstudion](Ljusstudio.html)

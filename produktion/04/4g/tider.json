@@ -1,0 +1,60 @@
+{
+  "total": 294,
+  "street": 36,
+  "pub": 149,
+  "black": 282,
+  "reveal": 211,
+  "lead": 24,
+  "edits": [
+    [
+      "Ingrid",
+      13,
+      62,
+      13,
+      0.097
+    ],
+    [
+      "Emma",
+      78,
+      125,
+      78,
+      0.104
+    ],
+    [
+      "Emma",
+      151,
+      217,
+      151,
+      0.096
+    ],
+    [
+      "Ingrid",
+      260,
+      279,
+      231,
+      0.063
+    ]
+  ],
+  "subs": [
+    [
+      41,
+      80,
+      "Jaha, Sejdeln då?"
+    ],
+    [
+      106,
+      148,
+      "Alltså, jag går hellre hem än att gå till Sejdeln."
+    ],
+    [
+      191,
+      235,
+      "Alltså, det är ändå mysigt här."
+    ],
+    [
+      259,
+      273,
+      "Mm."
+    ]
+  ]
+}

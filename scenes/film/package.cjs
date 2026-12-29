@@ -5,7 +5,8 @@ const {execFileSync}=require('node:child_process')
 const {pathToFileURL}=require('node:url')
 const local=file=>path.resolve(__dirname,file)
 const read=file=>fs.readFileSync(local(file),'utf8')
-const lighting=process.argv.includes('--ljus')
+const height=process.argv.includes('--hojd')
+const lighting=height||process.argv.includes('--ljus')
 const polish=lighting||process.argv.includes('--polish')
 const version=polish?'fortsattning/polish':process.argv.includes('--4b')?'fortsattning':process.argv.includes('--4a')?'4a':process.argv.includes('--v4')?'v4':process.argv.includes('--v2')?'v2':''
 const second=!!version
@@ -37,6 +38,7 @@ const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.inc
   const pcm=polish||version==='fortsattning'
   const audio=pcm?fs.readFileSync(root+(polish?'/../../v5/mix.wav':'/mix.wav')):execFileSync('ffmpeg',['-v','error','-i',root+(version==='4a'?'/mix-pustervik.wav':second?'/mix.wav':'/storyboard/mix.wav'),'-b:a','112k','-f','mp3','pipe:1'],{maxBuffer:10e6})
   let js=['../4b/arm.js','../4b/rig.js','../4b/take.js','cuts.js','layers.js','acting.js','set.js','ensemble.js','film.js'].map(read).join('\n;\n')
+  if(height)js=read('hands.js')+'\n;'+js+'\n;movie.emmaDrop=14;'
   if(version==='4a')js+='\n;'+read('pustervik.js')
   if(version==='fortsattning')js+='\n;'+read('4a.js')
   if(polish){
@@ -49,7 +51,7 @@ const root=local('../../produktion/04'+(second?'/'+version:'')+(process.argv.inc
   let template=read('inspector.html').replace('<script type="application/x-rig-ui">','<script>')
   if(lighting)template=template.replace('<!--LIGHT-PANEL-->',()=>read('light-controls.html'))
     .replace('/*LIGHT-CONTROLS*/',()=>read('light-controls.js'))
-  const dest=root+(lighting?'/Ljusstudio.html':'/Riggstudio.html')
+  const dest=root+(height?'/Hojdstudio.html':lighting?'/Ljusstudio.html':'/Riggstudio.html')
   fs.writeFileSync(dest,template.replace('<!--RIG-->',()=>'<script>window.studio=true;\n'+js+'\n;const images='+JSON.stringify(images)+'</script>').replace('AUDIO_SOURCE',()=> 'data:audio/'+(pcm?'wav':'mpeg')+';base64,'+audio.toString('base64')))
   console.log(dest,fs.statSync(dest).size)
  }finally{await b.close()}

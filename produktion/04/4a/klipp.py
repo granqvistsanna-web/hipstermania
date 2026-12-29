@@ -1,7 +1,12 @@
 """A separate cut of Burkarna. Ingrid from v4, local takes for Emma."""
+import argparse
 import numpy as np, wave,json,os,re
 from pathlib import Path
 from frasering import phrasing
+parser=argparse.ArgumentParser()
+parser.add_argument('--without-emma',type=Path,metavar='WAV',help='Export only Ingrid, effects and room for alternate takes')
+dest=parser.parse_args().without_emma
+if dest:dest=dest.resolve()
 os.chdir(Path(__file__).parent)
 def read(file):
  with wave.open(str(file)) as f:
@@ -32,6 +37,7 @@ subs=[]
 for cue,voice,start in zip(cues,v,[86,119,173,244]):
  n=cue['n']
  if n in (2,4):
+  if dest:continue
   stem=f'roster/emma2-{n:02}'
   data=json.loads(Path(stem+'.json').read_text())
   text=''.join(data['characters'])
@@ -89,9 +95,10 @@ contact(479,1,.25)
 contact(479.075,1.09,.17)
 bump(479.42,144,.052)
 fade(mix,6000)
-with wave.open('mix.wav','wb') as f:
+with wave.open(str(dest or 'mix.wav'),'wb') as f:
  f.setparams((1,2,44100,0,'NONE','NONE'))
  f.writeframes((mix.clip(-.97,.97)*32767).astype('<i2').tobytes())
+if dest:raise SystemExit(0)
 def stamp(n):
  ms=round(n*1000/24)
  return '00:%02d:%02d,%03d'%(ms//60000,ms//1000%60,ms%1000)

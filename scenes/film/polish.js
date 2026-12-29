@@ -5,7 +5,7 @@ window.revision=(()=>{
  const {lines,cuts,total,subs}=polishEdit
  Object.assign(movie,{total,subs,polish:true})
  delete movie.passes
- let f,voice,k
+ let f,voice,k,emmaDrop
  const clamp=x=>Math.max(0,Math.min(1,x))
  const beat=(a,b,c,d)=>ease(a,b,f)-ease(c,d,f)
  const quiet=[0,6,0,0]
@@ -46,6 +46,11 @@ window.revision=(()=>{
   if(e&&f>=1224&&f<1261)p.mouth=[3*beat(1225,1232,1242,1256),5,0,0]
   p.jaw=p.mouth[0]*(e?.24:.18)
   p.blink=clamp(p.blink)
+  // Offset only looks towards each other. Preserve glances at the bag, phone and lock.
+  if(emmaDrop&&(e||i)&&f<2305){
+   const towards=clamp(((e?1:-1)*p.look-.4)*2.5)*clamp((.9-Math.abs(p.down))*2)
+   p.down+=(e?-.43:.28)*towards
+  }
   if(e){
    // Blicken lämnar tröjan före huvudet.
    const check=beat(388,392,415,422),wait=beat(661,669,683,693)
@@ -93,7 +98,8 @@ window.revision=(()=>{
   f=now
   const rig=time()
   voice=lines.find(v=>v.f<=f&&f<v.end)
-  const polish={perform,door,late:rig==='s'}
+  emmaDrop=flags.originalHeight?0:movie.emmaDrop||0
+  const polish={perform,door,late:rig==='s',emmaDrop}
   const opt={...flags,lighting:window.filmLight?.frame(f,flags),polish,clock:f,label:'SLOTS',finish:true,ingridProfile:true,rigid:true}
   // Keep the dialogue clock integral through fractional body in-betweens.
   movie.voices=voice?[{...voice,f:k-(f-voice.f),end:k+voice.end-f}]:[]
@@ -150,11 +156,20 @@ window.revision=(()=>{
    [b-2,hard?45:22,191,-20,0],[b,0,188,-15,0],[b+2,hard?28:13,193,-19,0],
    [b+6,21,202,-12,.08],[b+14,12,214,-16,.69],[b+24,14,215,-17,.76],
    [b+34,19,228,-15,.64],[b+48,55,331,28,.41],[b+57,69,365,61,.38]])
-  const angle=rot*Math.PI/180
-  const x=563-gap-34*Math.cos(angle)+3*Math.sin(angle)
+  // The wrist snaps back after impact. Preserve the two panel contacts.
+  const recoil=r.hands?(hard?1:.48)*(beat(a,a+2,a+2,a+4)+beat(b,b+2,b+3,b+7)):0
+  const angle=(rot-6*recoil)*Math.PI/180
+  const x=563-4*recoil-gap-34*Math.cos(angle)+3*Math.sin(angle)
   const contact=hits.includes(f)
-  sleeve(p,1,[x,y],-1)
-  S(x,y,rot)
+  const arm=r.hands?{...p,insert:true}:p
+  sleeve(arm,1,[x,y],-1)
+  S(x,y,rot-6*recoil)
+  if(r.hands){
+   const impact=beat(a-2,a,a,a+2)+beat(b-2,b,b,b+2)
+   r.hands.fist(open,(hard?1:.62)*impact,false,arm.handAxis-rot+6*recoil)
+   if(contact)report(r,'knock',x+34*Math.cos(angle)-3*Math.sin(angle)-563)
+   R();return
+  }
   path('M-8 -9L10 -16 24 -14 28 11 13 16 -9 9Z','skin')
   for(let j=3;j>=0;j--){
    const ext=open*[17,19,15,10][j],tip=[29,30,27,23][j]+ext
@@ -212,9 +227,16 @@ window.revision=(()=>{
    const [x,y,angle]=track(f,[[3489,307,393,-5],[3545,299,374,-14],[3554,308,265,-8],
     [3566,324,166,-14],[3573,326,155,-9],[3580,325,162,-6],[3596,325,162,-6],[3613,310,348,-3]])
    const wx=x-24,wy=y+8
-   sleeve(a,1,[wx,wy],-1)
+   const arm=r.hands?{...a,insert:true}:a
+   sleeve(arm,1,[wx,wy],-1)
+   if(r.hands){
+    S(wx,wy,arm.handAxis)
+    r.hands.heel()
+    R()
+   }
    S(x,y,angle)
-   path('M-31 0L-13 -13Q2 -17 7 -4L3 15 -31 17Z','skin')
+   if(r.hands)path('M-30 6Q-27 -3 -12 -12L5 -8 3 14 -16 17Q-30 17 -30 6Z','skin')
+   else path('M-31 0L-13 -13Q2 -17 7 -4L3 15 -31 17Z','skin')
    line('M-20 1Q-14 -17 5 -19','skin',8)
    if(window.drawHudsalva)drawHudsalva(r)
    else{
@@ -227,6 +249,13 @@ window.revision=(()=>{
    }
    for(let j=3;j>=0;j--){
     const w=6-1.2*j-1.7*beat(3555+j,3563+j,3570,3580)
+    if(r.hands){
+     const close=beat(3555+j,3563+j,3570,3580)+.65*beat(3592+j,3597+j,3600,3607)
+     S(-13,-6.8+6.32*j,[-6,-2,2,6][j]+2*close)
+     r.hands.digit(j,12+w+[.2,1.8,.72,-1][j],.7+.61*j,-.74-.8*close,
+      {nail:.76,wide:.93,edge:j<3?1:0,contact:1})
+     R();continue
+    }
     line('M-15 '+(-6+6*j)+'H'+w,'skin',7.4)
     if(j<3)line('M-10 '+(-3+6*j)+'H'+w,'#a5443b',1)
    }
@@ -273,7 +302,12 @@ window.revision=(()=>{
   S(46,102-33*offer,-54+9*offer)
   path('M-102 -21L-4 -18 -3 18 -103 30Z','knit')
   line('M-13 -16V17','shade',2)
-  r.hand(0,0,1,-9,.19+.26*offer,'flat')
+  if(r.hands){
+   const ask=beat(3321,3336,3370,3395)
+   S(0,0,-12+10*ask)
+   r.hands.free(.25+.55*ask,'open','palm',12-10*ask,.035*(ask-offer))
+   R()
+  }else r.hand(0,0,1,-9,.19+.26*offer,'flat')
   R();R()
  }
  function search(r){
@@ -300,19 +334,31 @@ window.revision=(()=>{
   line('M7 -3H49','#dacbb4',2)
   for(let j=0;j<4;j++){
    const h=6+j*5.6
+   if(r.hands){
+    const curl=beat(3401+j,3405+j,3407+j,3411+j)+beat(3411+j,3414+j,3417+j,3423+j)
+    S(h,-14-1.42*curl,81+j*2)
+    r.hands.digit(j,[12,14,13,9.3][j]+curl,.6*curl,-.72,{nail:.72,edge:j?1:0,wide:.91,contact:1})
+    R();continue
+   }
    line('M'+h+' -14l3 13','skin',7.4)
    if(j<3)line('M'+(h+3)+' -10l2 9','#b95745',1)
   }
   R()
   layer('E')
   const reach=ease(3420,3437,f)
-  S(x-73+reach*59,y-18-56*Math.sin(Math.PI*reach)+20*reach,64+22*reach)
+  const feel=r.hands?beat(3436,3447,3453,3464)-.68*beat(3461,3470,3475,3488):0
+  S(x-73+reach*59+18*feel,y-18-56*Math.sin(Math.PI*reach)+20*reach-8*feel,64+22*reach+11*feel)
   r.bone([-378,156],[-134,24],43,30,'knit')
   r.bone([-134,24],[-14,-3],30,19,'knit')
   path('M-154 17L-101 18 -122 22Z','shade')
   path('M-33 -23H0V19H-33Z','knit')
   for(let j=-2;j<=2;j++)line('M-26 '+7*j+'h23','shade',2)
-  r.hand(2,0,1,-22+26*reach,.26+.36*reach,'flat')
+  if(r.hands){
+   const tip=ease(3423,3439,f)
+   S(1,0,-22+26*tip-8*feel)
+   r.hands.free(.2+.53*tip-.26*feel,'flat','back',22-26*tip+8*feel,.06*feel)
+   R()
+  }else r.hand(2,0,1,-22+26*reach,.26+.36*reach,'flat')
   R()
   layer('bag');S(x,y,a)
   path('M-105 0Q-5 37 105 0L114 156H-113Z','canvasBlack')
@@ -338,9 +384,17 @@ window.revision=(()=>{
    bone(el,wr,23,17,'olive')
   }
   S(...wr,angle,d,1)
-  path('M-8 -8Q9 -19 20 -13L32 -8 19 9 -7 10Z','skin')
+  if(r.hands){
+   r.hands.heel(actor?d*(actor.handAxis-angle):0)
+   path('M-5 -7Q4 -11 14 -14L24 -12Q28 -2 20 7L11 9 -4 8Z','skin')
+  }else path('M-8 -8Q9 -19 20 -13L32 -8 19 9 -7 10Z','skin')
   for(let j=3;j>=0;j--){
-   S(10,-11+6*j,-24+9*j-9*(1-close))
+   S(10,-11+6*j,-24+9*j-9*(1-close)-(r.hands?j*5*close:0))
+   if(r.hands){
+    const unfold=1-ease(.09*j,.68+.095*j,close)
+    r.hands.digit(j,[25,24,19,14][j]+2*unfold,close*(2+j*.25),-1.4,{nail:0,wide:.95,edge:j<3?1:0})
+    R();continue
+   }
    line('M-3 0L11 -2l'+(14-3*j)+' '+(4*close),'skin',7.4)
    if(j<3)line('M0 3L12 1l'+(12-3*j)+' '+(4*close),'#a33c36',1)
    R()
@@ -349,6 +403,20 @@ window.revision=(()=>{
   return ()=>{
    layer(id);S(...wr,angle,d,1)
    const pad=29+3*close
+   if(r.hands){
+    const push=beat(3784,3806,3810,3822)+beat(3836,3856,3862,3876)+beat(3966,3979,3981,3991)
+    const ty=-9-5*close,tx=pad+push*1.35
+    const skin='M-5 7Q4 -4 10 -7L18 '+(ty-1)+'  '+(tx-3)+' '+(ty-4.8)+
+     'Q'+(tx+4)+' '+(ty-5)+' '+(tx+4)+' '+ty+'Q'+(tx+4)+' '+(ty+4)+' '+tx+' '+(ty+4.5)+
+     'L21 '+(ty+7)+'Q10 10 -5 9Z'
+    S(.8,1.8);path(skin,'#54172d55');R()
+    path(skin,'skin')
+    line('M8 5Q17 2 21 '+(ty+7)+'L'+tx+' '+(ty+4.5),'#a34a3cac',.95)
+    S(tx-.8,ty,-14,1+.07*push,1-.13*push)
+    path('M-4 -1.7Q0 -3 2 -2L2.4 .8Q1 2 -3.4 2Z','#ffb18bbb')
+    line('M-8 -2l.6 3','#ba5246af',.84)
+    R();R();return
+   }
    path('M-6 7Q5 -8 14 -6L11 7 -5 10Z','skin')
    line('M4 3Q13 -2 17 -8L'+pad+' '+(-10-4*close),'skin',9.7)
    line('M12 3l7 -7','#b05248',1.05)

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "scenes/film/inspector.html"
+        ],
+        "createdAt": "2026-12-29T06:30:52.403Z",
+        "reason": "Codex review: The inspector uses the supplied Hipstermania moodboard's warm paper ground, matching the comparison reel (#f8eedc) and storyboard paper (#FAEEDB)."
+      }
+    ]
+  }
+}
