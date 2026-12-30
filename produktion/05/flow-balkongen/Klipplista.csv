@@ -1,0 +1,28 @@
+﻿Bild;Namn;In;Ut exklusive;Poser;Klipp;Regi
+01;Glöden;0;72;;;Behåll öppningens närbild. De två glödande spetsarna behöver precis kontakt.
+02;Om Johan frågar;72;168;E4 I2;;Håll paketet tätt mot bröstet. Ingrids hand med mobilen ligger under räcket. Låt bara glöden och blicken röra sig.
+03;Två kvar;168;360;E4 E5 I2;Emma-paket;Visa de två kvarvarande cigaretterna. Behåll den befintliga rörelsen när paketet göms.
+04;Skickat 00.18;360;432;;;Använd originalets telefondetalj och sms.
+05;Vill du gå?;432;576;I3 I2;Ingrid-rokpaus;Sänk mobilen när skärmen slocknar. Behåll originalets närbild om cigaretten hamnar i vägen.
+06;Diskussionen;576;840;E2 E3 I2;Emma-bloss Ingrid-rokpaus;Spela ett enda bloss. Använd slutet av mobilsänkningen om den inte redan är nere. Flytten av Ingrids cigarett till mungipan finns i originalet.
+07;Citationstecknen;840;919;E0;;Behåll Ingrids handrigg med citationstecknen och cigaretten vid munnen. Emma följer fingrarna med blicken.
+08;Hans öl;919;1080;E0 E1 I3;Emma-lutning Ingrid-rokpaus;Återanvänd lutningen och den sista delen av mobillyftet. Skärmljuset läggs ovanpå.
+09;Bilden från elvan;1080;1272;E1 I3;;Håll I3. Behåll Emmas axel i förgrunden från originalet.
+10;Samma burk;1272;1368;;;Behåll närbilden av båda händerna vid burken. Tajma askningen lokalt.
+11;Frågetecknet;1368;1503;;;Återanvänd telefonvyn från 04 med originalets tumme under frågetecknet.
+12;Det vet ju inte han;1503;1608;E0 I1;;Håll telefonen nära kroppen. Använd originalets vridning om skärmen ska vinklas bort.
+13;Så bra på att förklara;1608;1826;E0;;Återanvänd den befintliga handen mot bröstet och låt mun och blick bära repliken.
+14;Vad skickade du?;1826;2079;E2;;Använd viloposen. Behåll originalets öppna hand om gesten behövs.
+15;P3-klippet;2079;2352;E2 E3 I4;Emma-bloss;Återanvänd blosset en enda gång. Korta pausen vid läppen jämfört med 06.
+16;Rundeln;2352;2472;;;Behåll fimpningen, ryggarna och ärmens rörelse på glaset. Efter detta försvinner de tända cigaretterna.
+17;I kör;2472;2544;E0 I4;;Behåll Johan och dörren. Låt båda svara samtidigt med ansiktsriggarna.
+18;Leendet;2544;2604;I0 I1 E0 E1;Ingrid-mobil Emma-lutning;Surret börjar på ruta 2576. Ingrid lyfter telefonen först. Efter ”Nu” på 2587 lutar sig Emma mot den. Klipp till sms på 2604.
+19;Svaret;2604;2700;;;Behåll originalets båda grå bubblor. Ge dem fyra sekunders lästid.
+20;I köket;2700;2772;;;Behåll köksbilden med Johan och basisten i jacka.
+21;Johan!;2772;2804;E4 E6 I4;;Klipp till en redan framsträckt otänd cigarett. E6 har liten marginal vid spetsen.
+22;Pedalen;2804;2876;E6 I4;;Behåll den kortare armgesten i närbilden och använd E6 för erbjudandet i den vidare bilden.
+22b;Johan öppnar igen;2876;3008;E6 I4;;Johan öppnar igen. Återanvänd 21 och behåll Johans befintliga rörelser.
+22c;Blicken genom glaset;3008;3030;E6 I4;;Återvänd till 22. Ingrid flyttar blicken genom glaset.
+22d;Jackan är på;3030;3064;;;Återanvänd köksvyn från 20. Basisten står kvar med jackan på.
+23;Varsågod;3064;3111;;;Behåll den befintliga överlämningen. Samma otända cigarett lämnar Emmas hand.
+24;Hälsa;3111;3184;I4;;Använd befintlig huvudvinkel åt höger och håll axlarna stilla. Lägg ljusstrimman över kinden.

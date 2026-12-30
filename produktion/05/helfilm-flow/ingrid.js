@@ -1,0 +1,96 @@
+// Lokalt koordinatsystem i Flow-klippet, med origo mitt mellan ögonen.
+function ingridFlow(p,x,y,a,scale){
+ S(x,y,a,scale)
+ c.translate(-15.45,-60.215)
+ c.scale(1/1.17,1/1.17)
+ c.translate(5,-11)
+ const blink=clamp(p.blink,0,1),down=clamp(p.down/2.1,-.38,1),look=clamp(p.look,-1,1)
+ const smile=clamp(p.smile/8,-.4,1),talk=clamp(p.mouth[0]/7,0,1)
+ const brow=clamp(p.brow,-12,12)
+ const wine='#301a24'
+ // Blicken leder de små uttrycken. Lock och bryn följer utan att deformera pupillen.
+ const intent=p.intent||0,soft=clamp(smile,0,1)
+ function flush(x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,color);g.addColorStop(1,'#ba353000')
+  O(x,y,r,r,g)
+ }
+ flush(21,17-1.6*soft,17,'#c736393c')
+ flush(-23,15-soft,10,'#c739342a')
+ for(const [u,v,r] of [[-25,12,.87],[-21,15,.81],[-18,11,.75],[6,14,.86],[11,17,1],[14,12,.8],[18,16,1.08],[23,13,.75],[25,18,.84]]){
+  O(u,v-smile*1.6,r,r*1.09,'#922f29ab')
+ }
+ for(const side of [-1,1]){
+  const near=side>0
+  const ex=near?20.3:-19.7,ey=(near?-.6:.9)+down*2+side*p.offsetLid*.6
+  const w=near?14.8:11.6
+  const lift=near?1.1+1.5*smile+2.25*intent:-.3+.5*smile+.52*intent
+  S(ex,ey-11.2-lift+.65*blink+down*1.5,side*(3+brow*.8)-2-(near?4:1)*intent,side*w/12,1)
+  path('M-10 1.3Q-10 -1.6 -6 -2.1C-1 -3.2 6 -2.7 11 1Q3 -1.1 -6 1.5Q-10 2.8 -10 1.3','#b76a3b')
+  path('M-10 .2Q-9 -2.7 -5 -2.9Q4 -4 11 .8Q4 -1.6 -6 .3Q-10 1.6 -10 .2','#f2bf6a')
+  R()
+  const height=1-.16*soft-.1*down
+  S(ex,ey-.82*smile,side*brow*.64+(near?3.5:1.6)-.9*intent,side*w/12,height)
+  const lid=blink*4.85,arc=blink*3.3
+  const upper='M-12 '+lid+'Q0 '+(lid+arc)+' 12 '+lid
+  if(blink<.995){
+   S()
+   const eye=P(upper+'C11 '+mix(9,7.05,blink)+' -9 '+mix(11.6,7.05,blink)+' -12 '+lid+'Z')
+   path(eye,'#ffe5c7');c.clip(eye)
+   const px=side*look*6.8-.35*down,py=1.6+down*2.85
+   O(px,py+1.85*blink*(1-.65*down),2.8,4.1/height,wine)
+   line(upper,'#8e3f3220',4.2)
+   R()
+  }
+  line(upper,'#291920',2.24/height)
+  R()
+ }
+ // Samma korta vinkel som på Emma, speglad mot vänster.
+ const shape={
+  A:'M-2 17.4L-13.35 39.2L-1.25 44.1',
+  B:'M-2 17.4L-13.6 43.8L-1 41.6',
+  // B förstoras kring (-1, 30.6) i själva banan. Pennan förblir 3.04.
+  'B+':'M-2.15 15.42L-15.49 45.78L-1 43.25',
+  C:'M-2 17.4Q-4 29 -10.6 39.5Q-13 46.5 -1 42',
+  D:'M-1 16.4L-19 45.7L-1.2 40',
+  E:'M-2 17.4C-3 27 -18.3 33 -14 43.6Q-8 39.7 -2 41.5',
+  F:'M-2.7 18Q-1.5 31.7 -9.1 45.8L.4 40'
+ }[globalThis.noseChoice||'B+']
+ line(shape,'#a73c31',3.04)
+ // Överläpp, mungipor och underläpp delar samma fästpunkter i alla fonem.
+ const [h,width,teeth,tongue]=p.mouth
+ const u=-.65+look*.48,v=56.2+.65*talk-.62*soft
+ const xy=coord(u,v)
+ const open=ease(0,3.8,h)
+ const w=mix(7.05+.48*(width-6),width*1.09,open)+smile*3.55
+ const lift=3.45*smile
+ S(u,v,-3-1.6*soft)
+ const L=-lift*.86,Ry=-lift*1.13-.18
+ const t=-h*.39,b=h*.84
+ const ax=w*.55
+ const left='M'+(-w)+' '+L, right=w+' '+Ry
+ const cupid=1.86-.48*open-.92*soft
+ const peak=t-3.18+.65*open+.88*soft
+ const upper=left+'Q'+(-ax)+' '+peak+' 0 '+(t-cupid)+' Q'+(ax*.8)+' '+peak+' '+right
+ const low=b+3.33+.36*soft-.32*open
+ const lip=upper+' C'+(w*.44)+' '+(low*1.34)+' '+(-w*.54)+' '+(low*1.3)+' '+(-w)+' '+L+'Z'
+ path(lip,'#d75678')
+ const m=1.12*lift
+ const bend=mix(.28+m*.35,t*1.4,open)
+ const edge=left+' C'+(-w*.68)+' '+bend+' '+(w*.62)+' '+(bend-.08)+' '+right
+ const bottom=1.32*b+m*.37+.17
+ const mouth=edge+' C'+(w*.85)+' '+bottom+' '+(-w*.82)+' '+bottom+' '+(-w)+' '+L+'Z'
+ if(h>.12){
+  line(mouth,'#d75678',open*(1.9+.68*talk))
+  path(mouth,'#301723')
+  S();c.clip(P(mouth))
+  O(0,b+1.15,w*.78,1.3+tongue*h*.48,'#ad445a')
+  if(teeth>.16)round(-w*.84,t-3,w*1.68,3+Math.min(h*.59,2.65*teeth),1.25,'#ffe0bf')
+  R()
+ }
+ if(open<1)line(edge,'#792a46',1.45*(1-open))
+ line('M-'+w*.28+' '+(b+1.72-.04*soft-.32*open)+'q'+w*.245+' .4 '+w*.5+' -.09','#ffb8bb',.76)
+ R()
+ R()
+ return xy
+}
