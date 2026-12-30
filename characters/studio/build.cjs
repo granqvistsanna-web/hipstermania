@@ -25,8 +25,8 @@ const shared=[jacket,emma.installPin.toString(),heads,hips,cut(duo,' function to
  cut(film,' function bone(',' function fittedSleeve('),
  cut(film,' function lips(',' function lid('),cut(film,' function slots(',' // Fingers fan')].join('\n')
 const styled=ingrid.style(emma.style(shared,'p.newFace'),'p.newFace')
-const images=['emma','ingrid'].map(id=>'data:image/png;base64,'+read('../'+id+'/cels/04b.png','base64'))
-async function build(){
+async function characterSource(){
+ const images=['emma','ingrid'].map(id=>'data:image/png;base64,'+read('../'+id+'/cels/04b.png','base64'))
  // Only embed the two small regions used by the shoe masks.
  const sharp=require('sharp')
  for(const [id,left,top,width] of [['emma',150,480,180],['ingrid',130,780,240]]){
@@ -35,9 +35,13 @@ async function build(){
   images.push('data:image/png;base64,'+png.toString('base64'))
  }
  images.push('data:image/png;base64,'+read('emma-pin.png','base64'))
- const code=['"use strict"','const sources='+JSON.stringify(images),styled,read('rigg.js'),read('studio.js')].join('\n;\n')
+ return ['"use strict"','const sources='+JSON.stringify(images),styled,read('rigg.js')].join('\n;\n')
+}
+async function build(){
+ const code=[await characterSource(),read('studio.js')].join('\n;\n')
  new Function(code)
  const html=read('studio.html').replace('/* STYLE */',()=>read('studio.css')).replace('/* SCRIPT */',()=>code)
  fs.writeFileSync(path.join(__dirname,'Karaktarsstudio.html'),html)
 }
-build().catch(err=>{console.error(err);process.exitCode=1})
+module.exports={characterSource}
+if(require.main===module)build().catch(err=>{console.error(err);process.exitCode=1})

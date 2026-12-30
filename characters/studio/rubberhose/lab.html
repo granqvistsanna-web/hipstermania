@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubberhose 2D · Hipstermania</title><style>/* STYLE */</style></head>
+<body>
+<header><div class="wrap row">
+ <svg viewBox="0 0 52 32" width="46" height="32" fill="none" stroke="#ad382c" stroke-width="4"><path d="M6 22C13 -9 39 -5 46 21"/><circle cx="6" cy="24" r="4"/><circle cx="46" cy="24" r="4"/></svg>
+ <b>HIPSTERMANIA</b><h1>Rubberhose 2D</h1>
+ <button id="png" class="dark push"><svg viewBox="0 0 24 24"><path d="M12 3V16M7 11L12 16L17 11M4 16V21H20V16"/></svg>Spara bild</button>
+</div></header>
+<main class="wrap">
+<section>
+ <div class="row tools">
+  <div class="switch"><button data-mode="pair">Emma &amp; Ingrid</button><button data-mode="compare">Jämför</button></div>
+  <label class="push"><input type="checkbox" id="whole">Helfigur</label>
+  <label><input type="checkbox" id="show">Visa rigg</label>
+ </div>
+ <div class="stage">
+  <div><button id="leftLabel"></button><canvas aria-label="Vänster figur"></canvas></div>
+  <div><button id="rightLabel"></button><canvas aria-label="Höger figur"></canvas></div>
+  <output id="message" aria-live="polite">Läser in figurer…</output>
+ </div>
+ <div class="row transport">
+  <button id="play" aria-label="Spela" class="dark"></button>
+  <button id="prev" aria-label="Föregående ruta"><svg viewBox="0 0 24 24"><path d="M6 5V19M18 5L9 12L18 19Z"/></svg></button>
+  <input id="frame" aria-label="Bildruta" type="range" min="0" max="95" value="48">
+  <button id="next" aria-label="Nästa ruta"><svg viewBox="0 0 24 24"><path d="M18 5V19M6 5L15 12L6 19Z"/></svg></button>
+  <output id="count"></output>
+  <select id="speed" aria-label="Hastighet"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select>
+ </div>
+ <div id="poses" aria-label="Grundposer"></div>
+</section>
+<aside>
+ <div class="row"><h2>Justera rigg</h2><button class="push" id="reset">Återställ</button></div>
+ <div class="switch wide"><button data-role="E">Emma</button><button data-role="I">Ingrid</button></div>
+ <h3>Arm i bild</h3>
+ <div class="switch wide"><button data-side="0">Vänster</button><button data-side="1">Höger</button></div>
+ <div class="row direction">Böjriktning<select id="direction" aria-label="Böjriktning" class="push"><option value="0">Automatisk</option><option value="-1">Moturs</option><option value="1">Medurs</option></select></div>
+ <div id="params"></div>
+ <div class="row"><button id="anchor"><svg viewBox="0 0 24 24"><path d="M8 3H16L15 10L19 15H5L9 10ZM12 15V22"/></svg><span></span></button><output id="reach" class="push"></output></div>
+ <p>Dra en hand för att låsa den i bilden. Spela upp rörelsen för att testa greppet.</p>
+ <div class="legs"><label>Knäböj <output for="dip"></output><input type="range" id="dip" min="0" max="45" value="0"></label>
+ <p>Båda figurerna böjer knäna med fötterna kvar på golvet.</p></div>
+</aside>
+</main>
+<script>/* SCRIPT */</script>
+</body></html>

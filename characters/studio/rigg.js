@@ -50,7 +50,7 @@ function guidedElbow(s,wr,goal){
  }
  return pivot.map((v,j)=>mix(v,goal[j],amount))
 }
-function sample(state,f,after){
+function sample(state,f,after,beforeContact){
  const {role,id,body}=state,e=role==='E',data=presets[id],two=id===1
  const beat=(a,b,u,v)=>ease(a,b,f)-ease(u,v,f)
  const h=beat(14,39,66,92),lead=beat(10,34,64,90)
@@ -117,6 +117,7 @@ function sample(state,f,after){
   return {d,wr,elbow,s,axis,rest,angle:angle+ctrl.angle,hand,open:ctrl.hand?1:spread,
     second:ctrl.hand?1:special&&after?beat(29,39,64,75):t}
  })
+ if(beforeContact)beforeContact(p,arms)
  if(after&&id===5)phoneGesture(arms,state,f)
  return {p,arms,after}
 }
@@ -191,14 +192,15 @@ function hipShift(p){
 function lowerBody(p,after){
  const e=p.role==='E',skirt=e&&after,floor=soleY(p.role)
  const [x,y]=hipShift(p)
- S(-x,-y)
+ S(-x,-y-(p.dip||0))
  for(const d of [-1,1])O(d*(e?36:48),floor-1,e?40:43,4.2,'#26383124')
  if(!e){
   S(0,floor,0,.222)
   c.translate(-625,-542);c.clip(P(sneakerMask))
   c.drawImage(sneakers,0,0,1200,600);R()
  }
- if(skirt){
+ if(p.drawLegs)p.drawLegs()
+ else if(skirt){
   for(const d of [-1,1]){
    S(d*31,0)
    path('M-26 226H26L17 388H-17Z','#19181b')
@@ -429,7 +431,10 @@ function drawFigure(ctx,pose,full=false){
  const fronts=p.jacket?arms.map(a=>jacketArm({bone,options:{}},p,a.d,a.wr,()=>{},a)):null
  bodyDraw(p,after,full)
  if(fronts)for(const draw of fronts)draw()
- else for(const arm of arms)sleeve(arm,p.role==='E',after)
+ else for(const arm of arms){
+  if(arm.drawSleeve)arm.drawSleeve()
+  else sleeve(arm,p.role==='E',after)
+ }
  if(arms[1].tap){drawHand(arms[1],after);drawHand(arms[0],after)}
  else for(const arm of arms)drawHand(arm,after)
 }

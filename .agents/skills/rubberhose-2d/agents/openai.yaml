@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rubberhose 2D"
+  short_description: "Rig curved 2D limbs and verify pinned contacts"
+  default_prompt: "Use $rubberhose-2d to rig flexible limbs and test contact poses on my character."

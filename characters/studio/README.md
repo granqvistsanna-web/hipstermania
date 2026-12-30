@@ -29,3 +29,21 @@ De åtta provrörelserna är gjorda för studion. Två fingrar bygger på Ingrid
 ## Utveckling
 
 Redigera rigg.js, studio.js, emma.cjs, ingrid.cjs, studio.html och studio.css. Jackans geometri hämtas från scenes/film/sejdeln.js och märket från emma-pin.png. Bygg med `node characters/studio/build.cjs` från projektroten. Bygget använder sharp, filmens ritfunktioner och karaktärernas 04b.png och 01-Modell.png. Testa med `node characters/studio/check.cjs` när Playwright och Chromium finns tillgängliga. Ange NODE_PATH till Playwright-installationens node_modules om den är extern.
+
+## Rubberhose 2D
+
+[Öppna provstudion](rubberhose/Rubberhose.html) eller [se jämförelsen i 12 sekunder](rubberhose/Emma-Ingrid.mp4). HTML-filen innehåller båda figurerna och fungerar utan server. Provet ändrar inga filmscener.
+
+Välj figur och arm i bild. I **Jämför** syns karaktärsstudions förbättrade rigg till vänster och den böjliga riggen till höger. **Visa rigg** visar leder och rörelsebanan genom ärmen. Med **Automatisk** följer armbågen posens tecknade djup. **Medurs** och **Moturs** beräknar i stället böjen från axeln till handleden. Sänk rundningen för en skarpare armbåge. Tillåten töjning styr hur långt en låst hand kan nå. Kompression låter armen kortas när handen kommer nära kroppen.
+
+Dra i handen eller välj **Lås hand**. Handleden behåller sitt mål när figuren rör sig. Om målet ligger utom räckhåll visar **Saknar** avståndet i riggens pixlar. **Släpp hand** återgår till gesten. Vid mobiltrycket på ruta 47–50 kan du dra själva mobilen så följer fingret med inom räckvidden. En låst pekhand styrs separat. **Knäböj** visar båda figurerna i helfigur och håller skorna kvar på golvet. **Spara bild** exporterar båda vyerna i PNG utan hjälplinjer. Reglagen sparas bara under den öppna sessionen.
+
+Motorn och instruktionerna finns i [rubberhose-2d](../../.agents/skills/rubberhose-2d/SKILL.md). Kör från projektroten med Node, sharp och Playwright. Ange NODE_PATH vid extern Playwright-installation och CHROMIUM om webbläsaren finns på en egen sökväg.
+
+```sh
+node .agents/skills/rubberhose-2d/scripts/check.cjs
+node characters/studio/rubberhose/build.cjs
+node characters/studio/rubberhose/check.cjs
+```
+
+Lägg till `--video` på sista raden för att bygga om jämförelsefilmen med FFmpeg.
