@@ -1,3 +1,25 @@
+// The cheeks rotate with the jaw, behind the frames.
+function freckles(c,jaw,v){
+ c.save()
+ c.clip(jaw)
+ c.fillStyle='#96342b88'
+ for(const [x,y,r] of [
+  [-129,119,3.8],[-111,135,3],[-94,115,4.4],[-74,128,3.6],[-52,110,3.1],
+  [48,115,3.4],[67,128,4.1],[83,112,3],[104,124,3.8]
+ ]){
+  const scale=1-.27*Math.max(0,Math.sign(x)*v)
+  c.beginPath()
+  c.ellipse(x*scale,y,r*scale,r*.92,0,0,2*Math.PI)
+  c.fill()
+ }
+ c.restore()
+}
+function style(src,enabled){
+ const face='shade(c,jaw,red,-82*v,8,207)'
+ if(!src.includes(face))throw Error('Saknar Emmas ansikte')
+ const test=enabled?'if('+enabled+')':''
+ return lips(src).replace(face,()=>face+'\n   ;'+test+'('+freckles+')(c,jaw,v)')
+}
 // Colour follows the actual speaking shape, including laughs and puckering.
 function lips(src){
  const closed="if(h<1.25)line('M-'+width"
@@ -42,4 +64,4 @@ function installPin(img){
   ctx.restore()
  }
 }
-module.exports={lips,jacket,installPin}
+module.exports={style,lips,jacket,installPin}

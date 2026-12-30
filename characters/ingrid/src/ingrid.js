@@ -26,24 +26,31 @@ const Ingrid = (() => {
     }
     return p;
   }
+  const lip='#db587b', seam='#792f48', shine='#ffabb0';
   function mouth(shape,a){
-    const h=num(1+24*a);
-    const line=d=>'<path d="'+d+'" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    const fill=d=>'<path d="'+d+'" fill="'+ink+'"/>';
-    if(shape==='o')return '<ellipse rx="'+(4+6*a)+'" ry="'+(2+14*a)+'" fill="'+ink+'"/>';
+    const rim=`stroke="${lip}" stroke-width="8" stroke-linejoin="round"`;
+    if(shape==='o')return `<ellipse rx="${num(4+6*a)}" ry="${num(2+14*a)}" fill="${ink}" ${rim} paint-order="stroke"/>`;
     if(shape==='teeth'){
-      const depth=num(2+16*a);
-      return '<path d="M-18 4 Q-16 '+(-depth)+' 0 '+(-depth)+' Q16 '+(-depth)+' 18 4Z" stroke="'+ink+'" fill="#ffebce" stroke-width="3.3" stroke-linejoin="round"/><path d="M-6 4 V'+(-depth+1)+' M6 4 V'+(-depth+1)+'" stroke="'+ink+'" stroke-width="2.6"/>';
+      const y=num(-2-16*a);
+      const d=`M-18 4 Q-16 ${y} 0 ${y} Q16 ${y} 18 4Z`;
+      return `<path d="${d}" ${rim}/><path d="${d}" fill="#ffebce" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M-6 4 V${y+1} M6 4 V${y+1}" stroke="${ink}" stroke-width="2.6"/>`;
     }
-    if(shape==='talk'){
-      if(a<.03)return line('M-13 0 H13');
-      return '<g transform="scale(1 '+num(.2+.95*a)+')">'+fill('M-17 -6 Q-2 -8 17 -6 Q17 17 1 17 Q-13 17 -17 -6Z')+'<path d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/></g>';
+    if(shape==='talk'&&a>=.03){
+      // Keep the lip thickness constant as the jaw opens.
+      const k=.2+.95*a, y=num(-6*k), bottom=num(17*k);
+      const d=`M-17 ${y} Q-2 ${num(-8*k)} 17 ${y} Q17 ${bottom} 1 ${bottom} Q-13 ${bottom} -17 ${y}Z`;
+      return `<path d="${d}" fill="${ink}" ${rim} paint-order="stroke"/>
+        <path transform="scale(1 ${num(k)})" d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/>`;
     }
-    const w=shape==='flat'?10:15;
-    const c=shape==='smile'?12:shape==='sad'?-15:0;
-    const y=shape==='smile'?-5:shape==='sad'?5:0;
-    const d='M-'+w+' '+y+' Q0 '+(y+c)+' '+w+' '+(shape==='smile'?-9:y);
-    return line(d)+fill(d+' Q0 '+num(c+y+1.6*h)+' -'+w+' '+y+'Z');
+    const w=shape==='flat'||shape==='talk'?14:17;
+    const y=shape==='smile'?-5:shape==='sad'?5:0, end=shape==='smile'?-9:y;
+    const bend=shape==='smile'?7:shape==='sad'?-10:0;
+    const mid=(y+2*bend+end)/4, gap=shape==='talk'?0:num(18*a);
+    const top=`M-${w} ${y} Q0 ${bend} ${w} ${end}`;
+    return `<path fill="${lip}" d="M-${w} ${y} Q-5 ${(y+bend)/2-7} 0 ${mid-3} Q5 ${(end+bend)/2-7} ${w} ${end} Q0 ${bend+gap+11} -${w} ${y}Z"/>
+      <path d="${top} Q0 ${bend+gap} -${w} ${y}Z" fill="${ink}" stroke="${seam}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-4 ${mid+gap/2+3}q2 .8 5 0" fill="none" stroke="${shine}" stroke-width="1.2" stroke-linecap="round"/>`;
   }
   // The cut paper eye whites retract behind a straight upper lid.
   function eye(p,s,id){
@@ -118,6 +125,12 @@ const Ingrid = (() => {
         <path data-part="face" fill="#ff887d" d="M1203 249 L1293 161 L1369 292 C1418 262 1438 346 1375 360 L1355 360 L1320 400 Q1289 434 1256 425 C1232 419 1218 405 1217 386 L1216 365 L1180 370 Q1174 371 1178 365 L1205 327Z"/>
         <path d="M1203 249 L1256 260 L1205 327Z" fill="#f3a27c"/>
         <path d="M1205 327 L1256 260" stroke="#ffd0ad" stroke-width="1.7"/>
+        <g data-part="freckles" fill="#9f3f30" opacity=".55">
+          <circle cx="1215" cy="315" r="1.9"/><circle cx="1223" cy="328" r="2.2"/><circle cx="1231" cy="310" r="2.4"/>
+          <circle cx="1240" cy="322" r="1.8"/><circle cx="1251" cy="312" r="2.1"/><circle cx="1263" cy="319" r="1.65"/>
+          <circle cx="1279" cy="314" r="2"/><circle cx="1290" cy="325" r="2.3"/><circle cx="1299" cy="309" r="1.9"/>
+          <circle cx="1307" cy="331" r="2.5"/><circle cx="1318" cy="317" r="2.1"/><circle cx="1319" cy="336" r="1.65"/>
+        </g>
         <g transform="translate(1229 259)" data-part="left">${u.left}</g>
         <g transform="translate(1305 265)" data-part="right">${u.right}</g>
         <g transform="translate(1252 391) rotate(4)" data-part="lips">${u.lips}</g>

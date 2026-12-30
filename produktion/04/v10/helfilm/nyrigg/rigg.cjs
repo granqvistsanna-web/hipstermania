@@ -14,7 +14,7 @@ function edit(src,from,to){
  return src.replace(from,()=>to)
 }
 function studio(html,root){
- let src=ingrid.style(emma.lips(base.studio(html,root)))
+ let src=ingrid.style(emma.style(base.studio(html,root)))
  const set=(a,b)=>{src=edit(src,a,b)}
  set('lips(p,x,y,.68,a)',"lips({...p,lipstick:'red'},x,y,.68,a)")
  set('lips(p,0,0,.64,2*y)',"lips({...p,lipstick:'pink'},0,0,.64,2*y)")

@@ -6,7 +6,7 @@
 
 [Prova Mobil](Karaktarsstudio.html#mobil) för att se hur pekfingret går bakom telefonens kant. Skärmen är vänd mot figuren. Dra i telefonen i Efter så följer pekhanden med under trycket på rutorna 47–50. Pekhandens egna reglage finjusterar träffpunkten.
 
-[Prova Emmas jacka](Karaktarsstudio.html#jacka) för att se märket i vila. Under **Kropp** kan du slå på och av den gröna jackan. Valet följer Emma mellan poser och sparas i JSON-filen. **Återställ** tar av jackan. Läppfärgen följer hennes munformer i Efter.
+[Prova Emmas jacka](Karaktarsstudio.html#jacka) för att se märket i vila. Under **Kropp** kan du slå på och av den gröna jackan. Valet följer Emma mellan poser och sparas i JSON-filen. **Återställ** tar av jackan. I Efter har Emma fräknar under glasögonen och röda läppar som följer munformerna.
 
 Öppna [Emma och Ingrid i helfigur](Karaktarsstudio.html#helfigur) för att se båda i Vila. **Tillsammans** visar de två förbättrade riggarna på samma golvlinje. Välj Emma eller Ingrid för att justera en figur i taget. Båda följer samma tidslinje och kommer med i **Spara bild**. **Spara pose** gäller den valda figuren.
 

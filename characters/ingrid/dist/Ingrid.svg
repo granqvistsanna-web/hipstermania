@@ -38,9 +38,17 @@
         <path data-part="face" fill="#ff887d" d="M1203 249 L1293 161 L1369 292 C1418 262 1438 346 1375 360 L1355 360 L1320 400 Q1289 434 1256 425 C1232 419 1218 405 1217 386 L1216 365 L1180 370 Q1174 371 1178 365 L1205 327Z"/>
         <path d="M1203 249 L1256 260 L1205 327Z" fill="#f3a27c"/>
         <path d="M1205 327 L1256 260" stroke="#ffd0ad" stroke-width="1.7"/>
+        <g data-part="freckles" fill="#9f3f30" opacity=".55">
+          <circle cx="1215" cy="315" r="1.9"/><circle cx="1223" cy="328" r="2.2"/><circle cx="1231" cy="310" r="2.4"/>
+          <circle cx="1240" cy="322" r="1.8"/><circle cx="1251" cy="312" r="2.1"/><circle cx="1263" cy="319" r="1.65"/>
+          <circle cx="1279" cy="314" r="2"/><circle cx="1290" cy="325" r="2.3"/><circle cx="1299" cy="309" r="1.9"/>
+          <circle cx="1307" cy="331" r="2.5"/><circle cx="1318" cy="317" r="2.1"/><circle cx="1319" cy="336" r="1.65"/>
+        </g>
         <g transform="translate(1229 259)" data-part="left"><g transform="translate(0 0) rotate(4)"><clipPath id="ingrid-left"><path d="M-27 0 H27 C26 26.64 -26 20.7 -27 0Z"/></clipPath><path d="M-27 0 H27 C26 26.64 -26 20.7 -27 0Z" fill="#ffdbbd"/><ellipse clip-path="url(#ingrid-left)" cx="-15" cy="6" rx="5.6" ry="7.7" fill="#201520"/><path d="M-27 0 H27" stroke="#201520" stroke-width="5.5"/></g></g>
         <g transform="translate(1305 265)" data-part="right"><g transform="translate(0 0) rotate(4)"><clipPath id="ingrid-right"><path d="M-30 0 H30 C29 26.64 -29 20.7 -30 0Z"/></clipPath><path d="M-30 0 H30 C29 26.64 -29 20.7 -30 0Z" fill="#ffdbbd"/><ellipse clip-path="url(#ingrid-right)" cx="-17.25" cy="6" rx="5.6" ry="7.7" fill="#201520"/><path d="M-30 0 H30" stroke="#201520" stroke-width="5.5"/></g></g>
-        <g transform="translate(1252 391) rotate(4)" data-part="lips"><path d="M-10 0 Q0 0 10 0" stroke="#201520" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-10 0 Q0 0 10 0 Q0 1.6 -10 0Z" fill="#201520"/></g>
+        <g transform="translate(1252 391) rotate(4)" data-part="lips"><path fill="#db587b" d="M-14 0 Q-5 -7 0 -3 Q5 -7 14 0 Q0 11 -14 0Z"/>
+      <path d="M-14 0 Q0 0 14 0 Q0 0 -14 0Z" fill="#201520" stroke="#792f48" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-4 3q2 .8 5 0" fill="none" stroke="#ffabb0" stroke-width="1.2" stroke-linecap="round"/></g>
         <g transform="rotate(0 1380 350)" data-part="hoops" fill="none" stroke="#ffe8cd" stroke-width="4.3" stroke-linecap="round">
           <path d="M1370 352 C1385 358 1376 394 1367 371 Q1365 364 1366 361"/>
           <path d="M1388 347 C1400 348 1397 381 1386 370 Q1382 365 1383 359"/>

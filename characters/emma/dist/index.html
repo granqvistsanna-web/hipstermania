@@ -148,24 +148,31 @@ const Emma = (() => {
     }
     return p;
   }
+  const lip='#bb102a', seam='#650f27', shine='#f96655';
   function mouth(shape,a){
-    const h=num(1+24*a);
-    const line=d=>'<path d="'+d+'" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    const fill=d=>'<path d="'+d+'" fill="'+ink+'"/>';
-    if(shape==='o')return '<ellipse rx="'+(4+6*a)+'" ry="'+(2+14*a)+'" fill="'+ink+'"/>';
+    const rim=`stroke="${lip}" stroke-width="9" stroke-linejoin="round"`;
+    if(shape==='o')return `<ellipse rx="${num(4+6*a)}" ry="${num(2+14*a)}" fill="${ink}" ${rim} paint-order="stroke"/>`;
     if(shape==='teeth'){
-      const depth=num(2+16*a);
-      return '<path d="M-18 4 Q-16 '+(-depth)+' 0 '+(-depth)+' Q16 '+(-depth)+' 18 4Z" stroke="'+ink+'" fill="#ffebce" stroke-width="3.3" stroke-linejoin="round"/><path d="M-6 4 V'+(-depth+1)+' M6 4 V'+(-depth+1)+'" stroke="'+ink+'" stroke-width="2.6"/>';
+      const y=num(-2-16*a);
+      const d=`M-18 4 Q-16 ${y} 0 ${y} Q16 ${y} 18 4Z`;
+      return `<path d="${d}" ${rim}/><path d="${d}" fill="#ffebce" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M-6 4 V${y+1} M6 4 V${y+1}" stroke="${ink}" stroke-width="2.6"/>`;
     }
-    if(shape==='talk'){
-      if(a<.03)return line('M-13 0 H13');
-      return '<g transform="scale(1 '+num(.2+.95*a)+')">'+fill('M-17 -6 Q-2 -8 17 -6 Q17 17 1 17 Q-13 17 -17 -6Z')+'<path d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/></g>';
+    if(shape==='talk'&&a>=.03){
+      // Keep the lip thickness constant as the jaw opens.
+      const k=.2+.95*a, y=num(-6*k), bottom=num(17*k);
+      const d=`M-17 ${y} Q-2 ${num(-8*k)} 17 ${y} Q17 ${bottom} 1 ${bottom} Q-13 ${bottom} -17 ${y}Z`;
+      return `<path d="${d}" fill="${ink}" ${rim} paint-order="stroke"/>
+        <path transform="scale(1 ${num(k)})" d="M-10 8 Q-1 4 8 12 Q-2 19 -10 8Z" fill="#ec7769"/>`;
     }
-    const w=shape==='flat'?10:15;
-    const c=shape==='smile'?12:shape==='sad'?-15:0;
-    const y=shape==='smile'?-5:shape==='sad'?5:0;
-    const d='M-'+w+' '+y+' Q0 '+(y+c)+' '+w+' '+(shape==='smile'?-9:y);
-    return line(d)+fill(d+' Q0 '+num(c+y+1.6*h)+' -'+w+' '+y+'Z');
+    const w=shape==='flat'||shape==='talk'?14:17;
+    const y=shape==='smile'?-5:shape==='sad'?5:0, end=shape==='smile'?-9:y;
+    const bend=shape==='smile'?7:shape==='sad'?-10:0;
+    const mid=(y+2*bend+end)/4, gap=shape==='talk'?0:num(18*a);
+    const top=`M-${w} ${y} Q0 ${bend} ${w} ${end}`;
+    return `<path fill="${lip}" d="M-${w} ${y} Q-5 ${(y+bend)/2-7} 0 ${mid-3} Q5 ${(end+bend)/2-7} ${w} ${end} Q0 ${bend+gap+11} -${w} ${y}Z"/>
+      <path d="${top} Q0 ${bend+gap} -${w} ${y}Z" fill="${ink}" stroke="${seam}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-4 ${mid+gap/2+3}q2 .8 5 0" fill="none" stroke="${shine}" stroke-width="1.2" stroke-linecap="round"/>`;
   }
   // Lens coordinates keep the pupils clipped even at extreme diagonal gaze.
   function eye(p,s,id){
@@ -240,6 +247,11 @@ const Emma = (() => {
             <path d="M-61 -14H-49V2H-61Z M151 -14H164V2H151Z M44 -14Q51 -19 61 -14V1Q51 -4 44 1Z" fill="#80350e"/>
             ${refs}
           </g>
+        </g>
+        <g data-part="freckles" fill="#9f3f30" opacity=".55">
+          <circle cx="192" cy="236" r="1.9"/><circle cx="202" cy="245" r="1.5"/><circle cx="211" cy="233" r="2.2"/>
+          <circle cx="222" cy="240" r="1.8"/><circle cx="234" cy="230" r="1.55"/><circle cx="278" cy="227" r="1.65"/>
+          <circle cx="285" cy="234" r="2"/><circle cx="291" cy="224" r="1.4"/><circle cx="298" cy="230" r="1.8"/>
         </g>
         <path data-part="nose" d="M259 201l11 22 -11 5" fill="none" stroke="#9e382b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <g data-part="lips" transform="translate(254 264) rotate(-4)">${u.lips}</g>

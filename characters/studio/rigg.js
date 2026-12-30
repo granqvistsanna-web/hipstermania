@@ -57,7 +57,7 @@ function sample(state,f,after){
  const wave=beat(30,40,57,69)*Math.sin((f-39)*.42),arc=Math.sin(h*Math.PI)
  const [lean,tilt,turn,smile]=data[3],g=after?lead:h
  const roll=body.roll+lean*h*(after?(e?.72:1.18):1)
- const p={id,role,newIngrid:after&&!e,lipstick:after&&(e?'red':'pink'),jacket:e&&after&&body.jacket,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
+ const p={id,role,newFace:after,lipstick:after&&(e?'red':'pink'),jacket:e&&after&&body.jacket,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
   look:clamp(body.look/100+(id===5?-.56:turn)*beat(5,14,76,90),-1,1),
   blink:Math.max(body.blink/100, two&&!e?1-ease(after?5:38,after?10:44,f)+ease(90,96,f):beat(5,8,9,13)),
   brow:body.brow+(id===7?7:0)*g,asym:after?(e?-2:4)*g:0,
@@ -426,7 +426,7 @@ function drawFigure(ctx,pose,full=false){
  c=ctx
  const {p,arms,after}=pose
  // On the coat the upper arm goes behind the lapel, and the forearm in front.
- const fronts=p.jacket?arms.map(a=>jacketArm({armPose:()=>a,bone,options:{}},p,a.d,a.wr,()=>{})):null
+ const fronts=p.jacket?arms.map(a=>jacketArm({bone,options:{}},p,a.d,a.wr,()=>{},a)):null
  bodyDraw(p,after,full)
  if(fronts)for(const draw of fronts)draw()
  else for(const arm of arms)sleeve(arm,p.role==='E',after)

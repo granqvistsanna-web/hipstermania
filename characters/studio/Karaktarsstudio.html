@@ -190,9 +190,7 @@ const sources=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABGIAAAV6CAYAAACmwd
   pen('M15 189v3',fold,2)
   R()
  }
- function jacketArm(r,p,d,wr,drawHand,depth,elbowOut){const draw=path,pen=line,ovalAt=O,pi=Math.PI
-  // Use the same joint solution and hand origin as the indoor sleeve.
-  const {s,elbow,z,ez}=r.armPose({...p,free:{depth,elbowOut}},d,wr,true)
+ function jacketArm(r,p,d,wr,drawHand,{s,elbow,z,ez}){const draw=path,pen=line,ovalAt=O,pi=Math.PI
   r.options.joints?.push({role:p.role,d,s,elbow,wr,z,gesture:true,ez})
   r.bone(s,elbow,27,25,moss,len=>{
    S(0,0,0,d,1)
@@ -283,6 +281,21 @@ function installPin(img){
    const left=-200-4*v,right=200-10*v
    const jaw=pth('M'+left+' -69L-175 -113H-132L-116 -163L-103 -113L-28 -113L-5 -74L10 -113H48L51 -169L85 -113H135L'+right+' -50Q'+(right-6)+' 145 '+(86-13*v)+' 204Q'+(25+21*v)+' 235 '+(-82+8*v)+' 209Q'+(left+12)+' 180 '+left+' -69Z')
    shade(c,jaw,red,-82*v,8,207)
+   ;if(p.newFace)(function freckles(c,jaw,v){
+ c.save()
+ c.clip(jaw)
+ c.fillStyle='#96342b88'
+ for(const [x,y,r] of [
+  [-129,119,3.8],[-111,135,3],[-94,115,4.4],[-74,128,3.6],[-52,110,3.1],
+  [48,115,3.4],[67,128,4.1],[83,112,3],[104,124,3.8]
+ ]){
+  const scale=1-.27*Math.max(0,Math.sign(x)*v)
+  c.beginPath()
+  c.ellipse(x*scale,y,r*scale,r*.92,0,0,2*Math.PI)
+  c.fill()
+ }
+ c.restore()
+})(c,jaw,v)
    c.restore()
    c.save();c.translate(mid,348);c.rotate(tilt)
    const blink=p.blink||0
@@ -338,7 +351,7 @@ function installPin(img){
    const lx=432+8*u,rx=768+8*u
    const jaw=pth('M'+fringe+' 248Q'+(lx+16)+' 385 '+lx+' 447L'+lx+' 526Q'+(mx-73)+' 700 '+mx+' 690Q'+(mx+73)+' 700 '+rx+' 526L'+rx+' 447Q'+(rx-16)+' 385 '+fringe+' 248Z')
    shade(c,jaw,apricot,600,490,173)
-   ;if(p.newIngrid)(function details(c,jaw,mx,u,eye,p){
+   ;if(p.newFace)(function details(c,jaw,mx,u,eye,p){
  c.save()
  c.clip(jaw)
  c.fillStyle='#9f3f3080'
@@ -440,7 +453,7 @@ function installPin(img){
     c.save()
     c.clip(new Path2D('M17 -5L61 5L59 63L20 74L13 106L12 39Z'))
     c.drawImage(I,617,706,137,261,12,-6,46,89)
-    if(side<0||p.newIngrid){
+    if(side<0||p.newFace){
      c.beginPath();c.arc(29,32,8,0,Math.PI*2);c.clip()
      c.drawImage(I,657,1040,44,41,20,23,18,18)
     }
@@ -644,7 +657,7 @@ function sample(state,f,after){
  const wave=beat(30,40,57,69)*Math.sin((f-39)*.42),arc=Math.sin(h*Math.PI)
  const [lean,tilt,turn,smile]=data[3],g=after?lead:h
  const roll=body.roll+lean*h*(after?(e?.72:1.18):1)
- const p={id,role,newIngrid:after&&!e,lipstick:after&&(e?'red':'pink'),jacket:e&&after&&body.jacket,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
+ const p={id,role,newFace:after,lipstick:after&&(e?'red':'pink'),jacket:e&&after&&body.jacket,x:0,y:0,roll,yaw:clamp(body.yaw/100+turn*g+(e?.18:-.19)*(1-g),-1,1),
   look:clamp(body.look/100+(id===5?-.56:turn)*beat(5,14,76,90),-1,1),
   blink:Math.max(body.blink/100, two&&!e?1-ease(after?5:38,after?10:44,f)+ease(90,96,f):beat(5,8,9,13)),
   brow:body.brow+(id===7?7:0)*g,asym:after?(e?-2:4)*g:0,
@@ -1013,7 +1026,7 @@ function drawFigure(ctx,pose,full=false){
  c=ctx
  const {p,arms,after}=pose
  // On the coat the upper arm goes behind the lapel, and the forearm in front.
- const fronts=p.jacket?arms.map(a=>jacketArm({armPose:()=>a,bone,options:{}},p,a.d,a.wr,()=>{})):null
+ const fronts=p.jacket?arms.map(a=>jacketArm({bone,options:{}},p,a.d,a.wr,()=>{},a)):null
  bodyDraw(p,after,full)
  if(fronts)for(const draw of fronts)draw()
  else for(const arm of arms)sleeve(arm,p.role==='E',after)

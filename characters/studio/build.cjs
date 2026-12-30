@@ -19,12 +19,12 @@ const emma=require('./emma.cjs'),ingrid=require('./ingrid.cjs')
 const street=read('../../scenes/film/sejdeln.js')
 const jacket=emma.jacket(cut(street,' const moss=', ' // The strap, wrist'))
  .replace('function jacket(p){','function jacket(p){const draw=path,pen=line,ovalAt=O')
- .replace('function jacketArm(r,p,d,wr,drawHand,depth,elbowOut){',
+ .replace('function jacketArm(r,p,d,wr,drawHand,{s,elbow,z,ez}){',
           '$&const draw=path,pen=line,ovalAt=O,pi=Math.PI')
 const shared=[jacket,emma.installPin.toString(),heads,hips,cut(duo,' function torso(',' return {unit,prepare'),
  cut(film,' function bone(',' function fittedSleeve('),
- emma.lips(cut(film,' function lips(',' function lid(')),cut(film,' function slots(',' // Fingers fan')].join('\n')
-const styled=ingrid.style(shared,'p.newIngrid')
+ cut(film,' function lips(',' function lid('),cut(film,' function slots(',' // Fingers fan')].join('\n')
+const styled=ingrid.style(emma.style(shared,'p.newFace'),'p.newFace')
 const images=['emma','ingrid'].map(id=>'data:image/png;base64,'+read('../'+id+'/cels/04b.png','base64'))
 async function build(){
  // Only embed the two small regions used by the shoe masks.
