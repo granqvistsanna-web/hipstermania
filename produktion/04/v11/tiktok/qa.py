@@ -183,7 +183,13 @@ def beer(data,full):
 def card(data):
     sleeves={i:row for i,*row in data['sleeve']}
     fingers={i:row for i,*row in data['pinch']}
-    assert sleeves.keys()==fingers.keys()==set(range(3580,3670))
+    assert sleeves.keys()==fingers.keys()==set(range(3526,3670))
+    # Båda ska rymmas tillsammans med givaren tills vi klipper in på greppet.
+    heads={(i,role):x for i,role,x,*_ in data['head']}
+    view={i:(x-w/2,x+w/2) for i,shot,x,w,_ in data['cam']}
+    for i in range(3526,3623):
+        left,right=view[i]
+        assert left<sleeves[i][0]<heads[i,'E']<heads[i,'I']<right
     worst_angle=worst_slip=0.
     speeds=[]
     last=None
@@ -299,6 +305,18 @@ def details(timeline,data):
     assert all(210<cam[i][1]+cam[i][2]*.5 for i in listen)
     look={i:p[6] for i,who,*p in data['head'] if who=='E'}
     assert look[3215]>.9 and look[3226]<-.8
+    # Kväljningen, frågan och läppbalsamet har egna handposer.
+    arms={(i,role,d):(kind,wy) for i,role,d,kind,sx,sy,ex,ey,wx,wy,axis in data['arm']}
+    assert all(arms[i,'I',-1][1]<205 for i in range(1813,1819))
+    assert all(arms[i,'E',1][0]=='rest' for i in range(2077,2195))
+    # Mät läppbalsamets lyft inklusive inbromsning. Vinkeln passerar ±180°.
+    balm={i:(sy,ey,wx,wy,axis) for i,role,d,sx,sy,ex,ey,wx,wy,arc,err,axis in data['hose']
+          if role=='E' and d==1 and 3395<=i<3510}
+    assert sorted(balm)==list(range(3395,3510))
+    assert all(ey>sy for sy,ey,wx,wy,axis in balm.values())
+    assert all(balm[i][3]<balm[i][1] for i in range(3453,3488))
+    turns=np.diff(np.unwrap(np.deg2rad([balm[i][-1] for i in sorted(balm)])))
+    assert np.max(np.abs(np.rad2deg(turns)))<25
     # Pagens öppning förskjuts med ansiktet. Båda sidor
     # ritas om för varje huvud, även när Emma vänder sig om.
     hair=Counter(i for i,_,_,_ in data['bob'])

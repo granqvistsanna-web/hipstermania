@@ -87,6 +87,23 @@ window.cut11=(()=>{
     set('brow',1.3*pulse(1595,1605,1617,1625)+3.5*beat(1595,1603,1607,1617),focus)
    }
   }
+  if(!e&&i>=1805&&i<1827){
+   // Håll kvar grimasen ett ögonblick sedan fingrarna lämnat mungipan.
+   const breath=beat(1805,1809,1809,1813),g=beat(1809,1813,1818,1824)
+   p.retch=p.tongue=g
+   p.mouth=[14*g,7+7*g,.42*g,1.3*g]
+   p.jaw=3*g
+   p.blink=beat(1809,1813,1819,1825)
+   p.brow=5*g-2*breath
+   p.angle+=3.8*breath-4*g
+   p.nod-=3*breath
+   p.headX-=2*g
+  }
+  if(e&&i>=2077&&i<2195){
+   const sip=beat(2157,2165,2186,2195)
+   p.look=.95-.63*sip
+   p.down=-.48+1.55*sip
+  }
   if(i>=2527&&i<2570&&!e){
    // Blicken före handen. Kontrollera burken medan fingrarna sluts.
    const glance=beat(2535,2539,2550,2555)
@@ -143,6 +160,12 @@ window.cut11=(()=>{
    p.nod=1.1+2*beat(3296,3301,3304,3310);p.squint=.08
    p.brow=4.5*beat(3290,3296,3310,3325)
    p.smile=-1.7;p.roll=3.8+3*b(3282,3298)
+  }
+  if(e&&i>=3395&&i<3510){
+   const item=beat(3431,3437,3463,3468)
+   p.down=.08+1.78*item
+   p.look=.94-.27*item
+   p.nod+=2.9*beat(3433,3446,3466,3478)
   }
   // Följ kortets övre kant. Blicken tillbaka till givaren föregår
   // ”Genialt”, medan handen fortfarande bär upp kortet.
@@ -203,11 +226,6 @@ window.cut11=(()=>{
   if(p.behindBeer&&d===-1&&back){
    w[0]=p.x-94-208*Math.sin(p.roll*Math.PI/180)+1.2*b(4811,4828);w[1]=p.y+205
   }
-  if(p.role==='I'&&d===-1&&p.free&&back&&i>=1820&&i<=1833){
-   const k=b(1820,1833)
-   w[0]=392-25*k+6*Math.sin(k*Math.PI)
-   w[1]=192+190*k
-  }
  }
  function elbow(p,d,s,el,w,free,back,guide){
   const kind=p.knockElbow?'knock':p.canGrip?'can':p.pinch!=null?'card':p.intent!=null?'talk':free?'free':back?'rest':'other'
@@ -236,8 +254,8 @@ window.cut11=(()=>{
    aim(s[0]-24-24*pocket-27*arc,Math.min(s[1]+87-24*arc-10*pocket,w[1]+78),h)
   }
   if(p.role==='E'&&d===1&&p.insert&&audioFrame>=3395&&audioFrame<3510){
-   const h=beat(3422,3439,3442,3465)+beat(3492,3506,3507,3519)
-   aim(s[0]+40+34*h,Math.min(s[1]+84-26*h,w[1]+80))
+   const up=beat(3423,3453,3487,3509)
+   aim(s[0]+65-17*up,s[1]+80+7*up)
   }
   log.push(['arm',audioFrame,p.role,d,kind,...s,...el,...w,Math.atan2(w[1]-el[1],w[0]-el[0])*180/Math.PI])
  }
@@ -250,11 +268,9 @@ window.cut11=(()=>{
   return k2
  }
  function balm(){
-  const i=audioFrame
-  if(i<3423)return mix(3490,3541,b(3395,3423))
-  if(i<3469)return mix(3541,3573,b(3423,3469))
-  if(i<3492)return mix(3573,3595,b(3469,3492))
-  return mix(3595,3613,b(3492,3518))
+  const up=beat(3423,3453,3487,3509)
+  const settle=beat(3444,3452,3452,3461)
+  return [265+44*up+4*Math.sin(up*Math.PI),417-169*up-4*settle,-17+15*up+2*settle]
  }
  // Emma vänder handflatan uppåt först när underarmen är på väg att stanna.
  duoFilm.arm=(p,d,w)=>{

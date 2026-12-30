@@ -9,7 +9,7 @@
       913.5,
       391.0
     ],
-    "armkurvor": 2973,
+    "armkurvor": 3210,
     "max_fel_handled": 0,
     "max_axel_handled": 175.815,
     "tryck_paa_handtaget": 2,
@@ -24,7 +24,7 @@
       "max_steg_handled": 13.95
     },
     "kepsen": {
-      "rutor": 90,
+      "rutor": 144,
       "max_vinkel_handled_grader": 25.77,
       "max_fel_tumgrepp": 0.00012,
       "max_steg_handled": 13.35
@@ -49,7 +49,7 @@
     "dBTP": -1.7,
     "LU": 6.0,
     "ljudfel_i_sampel": -0.5,
-    "byte": 61444413
+    "byte": 63859962
   },
   "Vinkla": {
     "texter": 36,
@@ -61,7 +61,7 @@
       918.0,
       391.0
     ],
-    "armkurvor": 3337,
+    "armkurvor": 3574,
     "max_fel_handled": 0,
     "max_axel_handled": 175.815,
     "tryck_paa_handtaget": 2,
@@ -76,7 +76,7 @@
       "max_steg_handled": 13.95
     },
     "kepsen": {
-      "rutor": 90,
+      "rutor": 144,
       "max_vinkel_handled_grader": 25.77,
       "max_fel_tumgrepp": 0.00012,
       "max_steg_handled": 13.35
@@ -118,7 +118,7 @@
     "dBTP": -1.7,
     "LU": 5.9,
     "ljudfel_i_sampel": 0.0,
-    "byte": 67753242
+    "byte": 70168791
   },
   "Helfilm": {
     "texter": 110,
@@ -130,7 +130,7 @@
       918.0,
       391.0
     ],
-    "armkurvor": 16182,
+    "armkurvor": 16491,
     "max_fel_handled": 0,
     "max_axel_handled": 181.725,
     "tryck_paa_handtaget": 2,
@@ -140,7 +140,7 @@
     },
     "helfilm": {
       "pustervik_rutor": 96,
-      "emma_haar_rutor": 4251,
+      "emma_haar_rutor": 4348,
       "tygkasse": {
         "armgrepp": 471,
         "max_roerelse_axelfaeste": 8e-05,
@@ -173,7 +173,7 @@
       }
     },
     "kepsen": {
-      "rutor": 90,
+      "rutor": 144,
       "max_vinkel_handled_grader": 25.77,
       "max_fel_tumgrepp": 0.00012,
       "max_steg_handled": 13.35
@@ -215,6 +215,6 @@
     "dBTP": -1.7,
     "LU": 6.4,
     "ljudfel_i_sampel": 0.5,
-    "byte": 304088989
+    "byte": 306620678
   }
 }

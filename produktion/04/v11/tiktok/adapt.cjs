@@ -97,13 +97,15 @@ function patch(rig,html,root,look=false){
   // ur bålen och teckna en enda arm från axeln till kortets tumgrepp.
   set("piece(c,'K',461,179,187,276);c.restore()", "if(card.offer)cut11.coat(c,art.K);else piece(c,'K',461,179,187,276);c.restore()")
   set('roller.waiting(c,frame,[72+11*ease(5,27,u),19-5*ease(7,29,u)])',
-      'roller.waiting(c,frame,[27+11*ease(5,27,u),19-5*ease(7,29,u)])')
+      'roller.waiting(c,audioFrame,[78,-52])')
   set('Math.sin(f/19)*1.3,lean,wide?.86:1)', 'Math.sin(f/19)*1.3,lean+(card?.roll||0),wide?.86:1)')
   set('openingRig.reader(f,r,false,undefined,{x:110,y:166,tilt:-6+9*beat(3627,3646,3660,3687),',
-     'openingRig.reader(f,r,false,undefined,{...cut11.ready(),')
-  set('const right=pinch(r,277+(x-277)*notice','const right=audioFrame<3623?()=>{}:pinch(r,277+(x-277)*notice')
+     'openingRig.reader(audioFrame,r,false,undefined,{...cut11.ready(),')
+  set('const right=pinch(r,277+(x-277)*notice','const right=audioFrame<3610?()=>{}:pinch(r,277+(x-277)*notice')
+  set('  let handAxis=-40',`  if(actor)cut11.receive(wr)
+  let handAxis=-40`)
   set('const tilt=press?tailor.tilt(angle):angle*.65+(actor?60:0)',
-     'const tilt=press?tailor.tilt(angle):actor?angle*.65+60:cut11.pinchAngle(angle)')
+     'const tilt=press?tailor.tilt(angle):actor?cut11.receiveTilt(angle):cut11.pinchAngle(angle)')
   block('   const el=[141+Math.max(0,wr[0]-201)*.56,Math.min(317,wr[1]+76)]',
     '  }\n  S(...wr,tilt,d,1)', '   return cut11.offer(r,wr,tilt,close,[tx,ty])\n')
   // The passing arm is kept alive to the cut. No pose swap after release.
@@ -143,12 +145,49 @@ function patch(rig,html,root,look=false){
   set('  if(tap)knock(r,b,f>=2586)','  if(tap)knock(r,b,f>=2586)\n  }')
   set('const x=spel.knuckle(anchor-gap-edge,wristY,p)','const x=spel.knuckle(anchor-gap*(hard?.70:.86)-edge,wristY,p)')
   set('const meet=rise(371,381),ready=rise(288,315)','const meet=rise(371,381),ready=ease(397,423,audioFrame)')
-  set('const [x,y,angle]=track(f,[[3489,307,393,-5]','const [x,y,angle]=track(cut11.balm(),[[3489,307,393,-5]')
+  // Låt tummen vila bakom stiftet och handloven bära det underifrån.
+  block('   const [x,y,angle]=track(f,[[3489,307,393,-5]', '   const arm=r.hands?{...a,insert:true}:a',
+      `   const [x,y,angle]=cut11.balm()
+   const wx=x-12,wy=y+15
+`)
+  set('M-30 6Q-27 -3 -12 -12L5 -8 3 14 -16 17Q-30 17 -30 6Z','M-22 6Q-22 -3 -12 -12L5 -8 3 14 -10 21Q-22 19 -22 6Z')
+  // Låt den lediga armen vila. Öppna handen i nästa replik.
+  set('  dampHand(k,r,a)','  if(audioFrame<2077||audioFrame>=2195)dampHand(k,r,a)')
+  set(' function social(t,r,a,b){\n  const k=t.f-134,',
+      ` function social(t,r,a,b){
+  const n=audioFrame
+  const k=n<1805||n>=1827?t.f-134:1372+17*ease(1805,1813,n)+4*ease(1813,1817,n)+15*ease(1817,1828,n),`)
+  set('[1389,-55,13,-24]', '[1389,-65,18,-22]')
+  set('[1393,-54,14,-24]', '[1393,-64,19,-22]')
+  set("if(window.speaker11 && (p.role==='E'||p.role==='I'))",
+      "if(window.speaker11 && (p.role==='E'||p.role==='I'&&(audioFrame<1805||audioFrame>=1827)))")
   set('function findPocket(k,r,b){','function findPocket(k,r,b){if(audioFrame>=1451&&audioFrame<1472)k=1046+21*ease(1450,1471,audioFrame);')
   set('function mobile(k,r,b){','function mobile(k,r,b){k=cut11.phone(k);')
   // Byt bara skärmens innehåll. Behåll riggens koordinater och tid för tumtrycket.
   block('  box(-80,-133,160,266', '  O(0,149,10,10',read(__dirname+'/facebook.js'))
-  set('[3566,324,166,-14],[3573,326,155,-9],[3580,325,162,-6],[3596,325,162,-6]', '[3566,317,166,-14],[3573,320,155,-9],[3580,319,162,-6],[3596,319,162,-6]')
+  // Emma stannar i kön. Samma placering genom frågan och svaret.
+  set("    openingRig.reader(f,r,false,undefined,{x:279,y:184,tilt:9-14*ease(19,32,u),mouth:[0,6]})",
+      `    cut11.inQueue(r,t)
+    openingRig.reader(audioFrame,r,false,undefined,{...cut11.ready(),tilt:9-14*ease(19,32,u),mouth:[0,6]})
+    const lift=ease(3565,3580,audioFrame)
+    const x=142+80*lift,y=455-120*lift,angle=58-94*lift
+    const thumb=pinch(r,x,y,angle,1,0,1)
+    r.plastic(x,y,angle)
+    thumb()`)
+  set("  const accept=ease(3651,3675,f),release=ease(3680,3699,f)",
+      `  const accept=ease(3651,3675,f),release=ease(3680,3699,f)
+  if(audioFrame<3623){
+   const start=1-ease(3580,3596,audioFrame)
+   b.x+=23*(1-ease(3580,3623,audioFrame))
+   b.y+=7*start;b.roll-=5.3*start;b.angle-=2*start
+   layer('queue')
+   roller.waiting(r.ctx(),audioFrame,[78,-52])
+   cut11.inQueue(r,t)
+   layer('I')
+   if(audioFrame<3610)r.back(b,-1)
+  }`)
+  set("  drink(b,1,[421,277,-1,1,42],-1)",
+      "  drink(b,1,[421,272+5*ease(3580,3596,audioFrame),-1-2*(1-ease(3580,3596,audioFrame)),1,42],-1)")
   // Both actresses use the same material and projection logic in wide shots and inserts.
   set('if(filmHose(p))return filmSleeve(p,a)', 'if(cut11.hose(p,a))return filmSleeve(p,a)')
   set('if(filmHose(p)&&free){','if(free?.overJacket&&!free.wool&&cut11.hose(p,{s,elbow,wr,d})){')

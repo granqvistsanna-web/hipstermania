@@ -35,6 +35,25 @@
   c.clip(shape);c.drawImage(src,461,179,187,276,461,179,187,276)
   c.restore()
  }
+ cut11.inQueue=(r,t)=>{
+  const left=b(3554,3558),turn=b(3556,3568),card=b(3586,3592)
+  const a=r.pose(t,'E',[[0,0,0,0,0,.7,.85,0,0]],[],257,169)
+  Object.assign(a,{bag:true,roll:2-4*turn,yaw:.64-1.42*turn,headX:2-5*turn,
+    angle:1.6-4*turn+4*card,look:.91-1.88*left+.7*card,down:-.54+.81*left+1.25*card,
+    blink:beat(3554,3556,3557,3560),brow:2.8*beat(3586,3593,3601,3612)})
+  r.layer('E');r.back({...a,roll:a.roll+7},1);r.body(a)
+  r.drink(a,-1,[a.x-31,286+2*Math.sin(audioFrame/10),-3,1],1)
+ }
+ // Låt Ingrid förbereda handen under sista ordet. Möt närbildens
+ // position och vinkel innan det gemensamma kortgreppet börjar.
+ const approach=()=>audioFrame>=3610&&audioFrame<3623
+ cut11.receive=wr=>{
+  if(!approach())return
+  const h=b(3610,3623)
+  wr[0]=lerp(336,wr[0],h)-17*Math.sin(Math.PI*h)
+  wr[1]=lerp(377,wr[1],h)
+ }
+ cut11.receiveTilt=angle=>angle*.65+60-136*approach()*(1-b(3610,3622))
  cut11.ready=()=>{
   const pull=beat(3580,3585,3586,3594),show=beat(3585,3598,3602,3615)
   const reach=beat(3601,3637,3645,3663)
