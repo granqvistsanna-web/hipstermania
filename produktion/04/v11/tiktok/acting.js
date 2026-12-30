@@ -44,6 +44,23 @@ window.cut11=(()=>{
    p.brow=1+3.1*beat(1005,1014,1026,1044)
    p.angle+=1.55*beat(998,1013,1016,1033)
   }
+  // ”Han hade en.” Vänta ut siffran innan hon söker Ingrids blick.
+  if(e&&i>=1258&&i<1361){
+   const count=beat(1298,1303,1315,1319),land=beat(1318,1324,1344,1358)
+   set('look',-.36,count)
+   set('down',.93,count)
+   p.angle-=2.2*beat(1301,1311,1317,1326)
+   p.brow+=3.2*land
+   set('look',.99,land)
+   set('squint',.14,land)
+  }
+  // Ett litet, för sent leende på ”min bästa kompis”.
+  if(!e&&i>=1361&&i<1400){
+   const wince=beat(1365,1374,1380,1397)
+   set('smile',2.45,wince)
+   set('down',1.45,beat(1378,1382,1390,1396))
+   p.angle+=1.8*wince
+  }
   if(i>=1546&&i<1639){
    // Under pausen fortsätter spelet i realtid. Blicken fastnar
    // vid telefonen. Emma väljer sina ord innan hon ser på Ingrid.
@@ -77,6 +94,17 @@ window.cut11=(()=>{
    set('look',-.13,glance)
    set('down',1.68,glance)
    p.angle+=5.1*tip;p.nod+=2.1*tip;p.yaw-=.27*tip
+  }
+  // Kroppen tar sats en gång per par. Låt knogarna studsa utan
+  // att hela huvudet följer med fram och tillbaka mellan slagen.
+  if(!e&&(i>=2627&&i<2661||i>=2870&&i<2903)){
+   const again=i>=2870,a=again?2882:2633,z=again?2892:2641
+   const drive=beat(a-6,a+1,z+2,z+17),yieldBack=beat(a+1,a+5,z-3,z+1)
+   const range=beat(a-8,a-4,z+5,z+15)
+   set('x',415+26*drive-4*yieldBack,range)
+   set('roll',-3.5+10*drive-1.6*yieldBack,range)
+   p.headX-=2.7*beat(a-3,a+1,a+1,a+5)+1.85*beat(z-3,z,z+1,z+5)
+   p.nod+=1.65*beat(z-1,z+2,z+3,z+10)
   }
   if(i>=3196&&i<3260){
    // Hon får syn på honom mitt i ”verkligen”. Ögonen leder
@@ -116,12 +144,49 @@ window.cut11=(()=>{
    p.brow=4.5*beat(3290,3296,3310,3325)
    p.smile=-1.7;p.roll=3.8+3*b(3282,3298)
   }
+  // Följ kortets övre kant. Blicken tillbaka till givaren föregår
+  // ”Genialt”, medan handen fortfarande bär upp kortet.
+  if(!e&&i>=3623&&i<3670){
+   const catchCard=beat(3623,3632,3643,3649)
+   set('down',1.97,catchCard)
+   set('look',-.53,catchCard)
+   set('down',.52,b(3645,3651))
+   set('look',-.98,b(3646,3652))
+   p.nod+=2.6*beat(3628,3639,3642,3655)-1.4*beat(3647,3655,3656,3669)
+   p.brow+=2.7*beat(3645,3651,3655,3668)
+  }
+  // Hon hinner lyssna en gång till mellan ”ingenting” och ”helt tyst”.
+  if(e&&i>=3965&&i<4018){
+   const ear=beat(3977,3988,3994,4015)
+   set('look',.96,beat(3978,3982,3995,4000))
+   p.angle+=4*ear
+   p.headX+=3.8*ear
+   set('blink',beat(3992,3994,3995,3998),ear)
+  }
   if(e&&i>=4595&&i<4636){
    const down=beat(4596,4600,4608,4612),recover=beat(4608,4615,4621,4630)
    p.look=-.83+.58*down;p.down=.16+1.56*down
    p.blink=beat(4606,4608,4609,4612)
    p.brow=3*recover;p.nod=2*down-1.6*recover
    p.smile=1.4*recover-.55
+  }
+  if(i>=4804&&i<4833&&!window.cover){
+   // Kontakten leder till ett snabbt samförstånd. Ingrid går
+   // tillbaka till vakten först, Emma stannar hos henne lite till.
+   const focus=e?beat(4804,4809,4813,4818):beat(4804,4809,4815,4820)
+   set('down',1.78,focus)
+   set('look',e?.71:-.64,focus)
+   const up=e?b(4814,4819):b(4816,4821)
+   set('down',e?-.76:.33,up)
+   set('look',e?.98:-.98,up)
+   if(e){
+    set('smile',2.75,beat(4807,4814,4825,4832))
+    p.brow+=2.35*beat(4815,4820,4823,4832)
+   }else{
+    set('look',-.34,b(4824,4828))
+    set('down',-.25,b(4824,4828))
+    p.angle+=1.7*b(4824,4832)
+   }
   }
   log.push(['head',i,p.role,p.x,p.y,p.angle,p.nod,p.headX,p.roll,p.look,p.down,p.blink,p.smile,p.yaw])
  }

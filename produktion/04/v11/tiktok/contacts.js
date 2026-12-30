@@ -32,7 +32,7 @@
  // naturligt nedanför handlederna under hela det gemensamma greppet.
  cut11.share=(r,e,i)=>{
   const give=b(4801,4812),touch=b(4807,4812)
-  const open=b(4818,4823),off=b(4819,4832),pull=b(4819,4831)
+  const open=b(4818,4823),off=b(4819,4833),pull=b(4819,4831)
   const weight=beat(4814,4819,4819,4826),float=beat(4821,4826,4826,4832)
   const x=307+45*give+70*pull+(window.cover?-10:0)
   const y=242-18*give+3*weight+36*pull-6*float
@@ -47,14 +47,17 @@
    return [x0+dx,y0+dy,angle,k,level]
   }
   const depart=b(4819,4825),seek=1-b(4802,4811),prep=1-b(4790,4804)
-  const lower=pose(1,bottom,1-open,-70*pull-23*depart-98*off,
-     -36*pull+6*off-4*Math.sin(Math.PI*off),a-10*off)
+  // Först loss med fingertopparna, sedan in mot kroppen.
+  // Lyft över vänsterburkens kant och låt handen falla i slutet.
+  const trail=b(4824,4833)
+  const lower=pose(1,bottom,1-open,-70*pull-17*depart-116*off,
+     -36*pull+12*trail-9*Math.sin(Math.PI*off),a-16*depart+13*trail)
   const upper=pose(-1,top,touch,93*seek+100*prep,28*seek-11*Math.sin(Math.PI*seek)+69*prep,a+7*seek-94*prep)
   // Håll kvar sömmarna i ärmarnas riktning även när armbågarna
   // böjs i djupled. De båda axlarna följer varsin kropp.
-  const offer={...e,seat:1,pressure:.57-.5*open,frontSleeve:true,
+  const offer={...e,seat:1,pressure:.57-.5*open,frontSleeve:true,releaseFingers:depart,
     shoulders:{[-1]:[5*give*(1-off),-4*give*(1-off)]},
-    sleeveGuide:[e.x-32+38*give-83*off,e.y+100-9*give+15*off]}
+    sleeveGuide:[e.x-32+38*give-99*off,e.y+100-9*give+34*off]}
   const receive={...i,seat:1,pressure:.09+.54*touch,frontSleeve:true,
     shoulders:{1:[-6*(1-pull)*(1-prep),-2*(1-pull)*(1-prep)]},
     sleeveGuide:[i.x+10+32*seek+24*prep+42*pull,i.y+95+10*seek+27*pull]}
@@ -67,7 +70,7 @@
   // följa med upp igen ett ögonblick efter att högerhanden släppt.
   const dip=beat(4800,4816,4819,4832)
   r.layer('E')
-  r.drink({...e,sleeveGuide:[e.x+94,e.y+143]},1,[e.x+5+5*dip,340+7*dip-15*off,2+1.5*dip,1,29],-1)
+  r.drink({...e,sleeveGuide:[e.x+94,e.y+143]},1,[e.x+5+5*dip,340+7*dip-10*trail,2+1.5*dip,1,29],-1)
   const arms=order=>{
    r.layer('I');r.hold(receive,1,upper,-1,order)
    r.layer('E');r.hold(offer,-1,lower,1,order)

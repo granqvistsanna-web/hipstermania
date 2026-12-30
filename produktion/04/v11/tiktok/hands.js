@@ -19,8 +19,10 @@
    return
   }
   S(0,0,hip?3:p.role==='E'?-1:1,1-.045*press+.13*spread,1+.03*press+.095*spread)
-  const t=hip?.5:spread
-  const i=32+3.1*t,m=35+4.4*t,r=33+2.6*t,l=28+1.7*t
+  // Handen mjuknar från lillfingret när den har lämnat plåten.
+  const drop=(p.releaseFingers||0)*ease(4824,4832,audioFrame)
+  const t=hip?.5:spread*(1-.82*drop)
+  const i=32+3.1*t,m=35+4.4*t,r=33+2.6*t-2*drop,l=28+1.7*t-4*drop
   const h=-14.3-2*t
   const outline='M-7 -7Q-1 -8 6 -12Q11 -14 15 '+(h+.4)+
     'L'+(i-3)+' '+h+'C'+(i+2.4)+' '+h+' '+(i+3)+' -9 '+i+' -6.9'+

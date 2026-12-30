@@ -146,6 +146,8 @@ function patch(rig,html,root,look=false){
   set('const [x,y,angle]=track(f,[[3489,307,393,-5]','const [x,y,angle]=track(cut11.balm(),[[3489,307,393,-5]')
   set('function findPocket(k,r,b){','function findPocket(k,r,b){if(audioFrame>=1451&&audioFrame<1472)k=1046+21*ease(1450,1471,audioFrame);')
   set('function mobile(k,r,b){','function mobile(k,r,b){k=cut11.phone(k);')
+  // Byt bara skärmens innehåll. Behåll riggens koordinater och tid för tumtrycket.
+  block('  box(-80,-133,160,266', '  O(0,149,10,10',read(__dirname+'/facebook.js'))
   set('[3566,324,166,-14],[3573,326,155,-9],[3580,325,162,-6],[3596,325,162,-6]', '[3566,317,166,-14],[3573,320,155,-9],[3580,319,162,-6],[3596,319,162,-6]')
   // Both actresses use the same material and projection logic in wide shots and inserts.
   set('if(filmHose(p))return filmSleeve(p,a)', 'if(cut11.hose(p,a))return filmSleeve(p,a)')

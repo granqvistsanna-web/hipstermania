@@ -145,7 +145,7 @@ def effects(total,ref):
     keep(535,550,-.7,240)
     keep(1645,1657,.1,360)
     keep(2444,2457,-.6,80,900,1440)
-    keep(2878,2901,-.4,80)
+    keep(2878,2901,-3.2,80)
     keep(3750,3798,-.25,220)
     keep(4019,4040,-1.2,240)
     lid=band(decode(FILM/'finish/music-5s-f6faf4944077.wav'),215,11800)
@@ -164,8 +164,10 @@ def effects(total,ref):
     cue(lid,.315,444,-24,.06,.94)
     # Små skiftningar i material och styrka mellan slagen på dörren.
     wood=band(ref[sample(source(2880)):sample(source(2899))].mean(axis=1),85,6900)
-    cue(wood,.082,2633,-14.5,.15,1.065,after=.212)
-    cue(wood,.50,2641,-13.7,.15,.955,after=.226)
+    cue(wood,.082,2633,-11.2,.15,1.065,after=.212)
+    # Ta fram anslaget över sista stavelsen i ”lina” på små högtalare.
+    cue(band(wood,180,1850),.082,2633,-12.1,.15,1.065,before=.036,after=.122)
+    cue(wood,.50,2641,-12.7,.15,.955,after=.226)
     # Tryck och fjäderretur i den nya halva sekunden.
     for j in (0,9):
         cue(door,.85,None,-20.4+j*.14,.12,1+j*.012,.065,.114,master(3335)+j)
@@ -173,6 +175,8 @@ def effects(total,ref):
     cue(card,1.415,3599,-27,-.11,1.18)
     cue(card,.636,3641,-25,.07,1.21)
     cue(lid,3.126,3689,-23,-.04,.92)
+    # Fingrarna tar över vikten, även när de inte skålar.
+    cue(lid,.315,4816,-31,-.02,.81,after=.135)
     cue(card,3.71,3937,-21,.16,.87)
     cue(card,1.41,3973,-27,.15,1.03)
     for t,i,v,p,s in [(1.055,4113,-23,.2,1.1),(.18,4119,-18,-.16,.94),

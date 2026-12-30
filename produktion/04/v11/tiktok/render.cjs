@@ -15,6 +15,13 @@ const {setup,rig}=studio(width)
 const rows=require('./time.cjs')(rig)
 const capsPath=work+'/text.json'
 const captions=JSON.parse(read(fs.existsSync(capsPath)?capsPath:root+'/renders/spel11/text.json'))
+// Ladda bara bilderna vid tagningar som innehåller närbilden av mobilen.
+const phoneInsert=!args.length||args.some(range=>{
+  const [a,b]=range.split(':').map(Number)
+  return a<1670&&(b??a+1)>1639
+})
+const selfies=phoneInsert&&['emma','johan'].map(name=>
+  [name,'data:image/png;base64,'+fs.readFileSync(__dirname+'/selfies/'+name+'.png','base64')])
 let html
 const custom={
   studio:src=>(html??=adapt.patch(rig,src,root,mode==='look')),
@@ -29,6 +36,15 @@ const custom={
     await rig.installShoes(page)
     await rig.install(page,root)
     for(const file of ['acting','listener','tote','hands','contacts','knack','offer','camera'])await page.addScriptTag({path:__dirname+'/'+file+'.js'})
+    if(selfies)await page.evaluate(async images=>{
+      cut11.selfies={}
+      await Promise.all(images.map(async ([name,src])=>{
+        const img=new Image()
+        img.src=src
+        await img.decode()
+        cut11.selfies[name]=await createImageBitmap(img,{resizeWidth:224,resizeHeight:224,resizeQuality:'high'})
+      }))
+    },selfies)
     if(mode==='look')await page.addScriptTag({path:__dirname+'/look.js'})
     if(mode==='cover')await page.addScriptTag({path:__dirname+'/cover.js'})
     await page.evaluate(async ({rows,captions,quality,portrait,cover,still,replyHold})=>{
