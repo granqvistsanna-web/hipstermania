@@ -1,0 +1,26 @@
+[
+  {
+    "fil": "repliker/41-Kalle.wav",
+    "manus": "Verkligen…",
+    "omtag": "Mm, verkligen.",
+    "kalla": "roster/Kalle-20261230-110112.mp3",
+    "rost": "Kalle",
+    "modell": "eleven_voice_changer_v2",
+    "history_item_id": "3VWOthrTdhVZLS4pAm0X",
+    "start": 0.02,
+    "slut": 1.32,
+    "langd": 1.3
+  },
+  {
+    "fil": "repliker/48-Kalle.wav",
+    "manus": "Du måste vinkla det uppåt!",
+    "omtag": "Ey, du måste vinkla den mer uppåt!",
+    "kalla": "roster/Kalle-20261230-110112.mp3",
+    "rost": "Kalle",
+    "modell": "eleven_voice_changer_v2",
+    "history_item_id": "3VWOthrTdhVZLS4pAm0X",
+    "start": 2.58,
+    "slut": 5.18,
+    "langd": 2.6
+  }
+]
