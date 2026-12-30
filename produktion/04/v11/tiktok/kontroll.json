@@ -1,0 +1,220 @@
+{
+  "Kort": {
+    "texter": 33,
+    "textade_rutor": 1126,
+    "minsta_grad_px": 62.0,
+    "textomraade_px": [
+      88.5,
+      227.0,
+      913.5,
+      391.0
+    ],
+    "armkurvor": 2973,
+    "max_fel_handled": 0,
+    "max_axel_handled": 175.815,
+    "tryck_paa_handtaget": 2,
+    "gemensamma_grepp": {
+      "håll": 8,
+      "våra": 7
+    },
+    "oel": {
+      "gemensamt_grepp_rutor": 7,
+      "max_greppfel": 0.00011,
+      "max_vinkel_handled_grader": 29.89,
+      "max_steg_handled": 14.11
+    },
+    "kepsen": {
+      "rutor": 90,
+      "max_vinkel_handled_grader": 25.77,
+      "max_fel_tumgrepp": 0.00012,
+      "max_steg_handled": 13.35
+    },
+    "vinkla": null,
+    "synk": {
+      "tagningar": 15,
+      "min_korrelation": 0.9615,
+      "max_avvikelse_sampel": 1
+    },
+    "vakten": {
+      "blick_rutor": 15,
+      "vokal_rutor": 18
+    },
+    "bildrutor": 1439,
+    "sekunder": 59.958333,
+    "format": "1080 × 1920, H.264, 24 fps, BT.709",
+    "tidssteg_ms": 41.666667,
+    "svarta_rutor": 0,
+    "ljud": "AAC, stereo, 44.1 kHz",
+    "LUFS": -16.2,
+    "dBTP": -1.7,
+    "LU": 6.0,
+    "ljudfel_i_sampel": -0.5,
+    "byte": 60890448
+  },
+  "Vinkla": {
+    "texter": 36,
+    "textade_rutor": 1292,
+    "minsta_grad_px": 62.0,
+    "textomraade_px": [
+      84.0,
+      227.0,
+      918.0,
+      391.0
+    ],
+    "armkurvor": 3337,
+    "max_fel_handled": 0,
+    "max_axel_handled": 175.815,
+    "tryck_paa_handtaget": 2,
+    "gemensamma_grepp": {
+      "håll": 8,
+      "våra": 7
+    },
+    "oel": {
+      "gemensamt_grepp_rutor": 7,
+      "max_greppfel": 0.00011,
+      "max_vinkel_handled_grader": 29.89,
+      "max_steg_handled": 14.11
+    },
+    "kepsen": {
+      "rutor": 90,
+      "max_vinkel_handled_grader": 25.77,
+      "max_fel_tumgrepp": 0.00012,
+      "max_steg_handled": 13.35
+    },
+    "vinkla": {
+      "start_sekunder": 26.7083,
+      "motbild_rutor": 21,
+      "repliker": {
+        "K": {
+          "korrelation": 0.9828,
+          "avvikelse_sampel": -1
+        },
+        "I": {
+          "korrelation": 0.9811,
+          "avvikelse_sampel": 0
+        },
+        "E": {
+          "korrelation": 0.9819,
+          "avvikelse_sampel": 0
+        }
+      }
+    },
+    "synk": {
+      "tagningar": 18,
+      "min_korrelation": 0.9606,
+      "max_avvikelse_sampel": 1
+    },
+    "vakten": {
+      "blick_rutor": 15,
+      "vokal_rutor": 18
+    },
+    "bildrutor": 1614,
+    "sekunder": 67.25,
+    "format": "1080 × 1920, H.264, 24 fps, BT.709",
+    "tidssteg_ms": 41.666667,
+    "svarta_rutor": 0,
+    "ljud": "AAC, stereo, 44.1 kHz",
+    "LUFS": -16.2,
+    "dBTP": -1.7,
+    "LU": 5.9,
+    "ljudfel_i_sampel": 0.0,
+    "byte": 67199055
+  },
+  "Helfilm": {
+    "texter": 110,
+    "textade_rutor": 4523,
+    "minsta_grad_px": 62.0,
+    "textomraade_px": [
+      84.0,
+      227.0,
+      918.0,
+      391.0
+    ],
+    "armkurvor": 16182,
+    "max_fel_handled": 0,
+    "max_axel_handled": 181.725,
+    "tryck_paa_handtaget": 2,
+    "gemensamma_grepp": {
+      "håll": 8,
+      "våra": 7
+    },
+    "helfilm": {
+      "pustervik_rutor": 96,
+      "emma_haar_rutor": 4251,
+      "tygkasse": {
+        "armgrepp": 471,
+        "max_roerelse_axelfaeste": 8e-05,
+        "max_glidning_grepp": 0.0
+      },
+      "replikpaus_s": 1.435,
+      "rumsljud_dBFS": -32.45,
+      "koereplik_s": 134.75,
+      "kameraaakning_rutor": 101,
+      "kvar_efter_replik_rutor": 30,
+      "reaktion": {
+        "oegonkontakt_rutor": 12,
+        "bortvaend_rutor": 21,
+        "rumsljud_dBFS": -35.31
+      }
+    },
+    "oel": {
+      "gemensamt_grepp_rutor": 7,
+      "max_greppfel": 0.00011,
+      "max_vinkel_handled_grader": 29.89,
+      "max_steg_handled": 14.11,
+      "knackningar": {
+        "traeffar_sekunder": [
+          110.708,
+          111.042,
+          121.083,
+          121.5
+        ],
+        "dubbelt_grepp_vid_handbyte_rutor": 6
+      }
+    },
+    "kepsen": {
+      "rutor": 90,
+      "max_vinkel_handled_grader": 25.77,
+      "max_fel_tumgrepp": 0.00012,
+      "max_steg_handled": 13.35
+    },
+    "vinkla": {
+      "start_sekunder": 160.2917,
+      "motbild_rutor": 21,
+      "repliker": {
+        "K": {
+          "korrelation": 0.9829,
+          "avvikelse_sampel": 0
+        },
+        "I": {
+          "korrelation": 0.981,
+          "avvikelse_sampel": 0
+        },
+        "E": {
+          "korrelation": 0.9819,
+          "avvikelse_sampel": 0
+        }
+      }
+    },
+    "synk": {
+      "tagningar": 66,
+      "min_korrelation": 0.9541,
+      "max_avvikelse_sampel": 0
+    },
+    "vakten": {
+      "blick_rutor": 15,
+      "vokal_rutor": 18
+    },
+    "bildrutor": 5565,
+    "sekunder": 231.875,
+    "format": "1080 × 1920, H.264, 24 fps, BT.709",
+    "tidssteg_ms": 41.666667,
+    "svarta_rutor": 12,
+    "ljud": "AAC, stereo, 44.1 kHz",
+    "LUFS": -16.2,
+    "dBTP": -1.7,
+    "LU": 6.4,
+    "ljudfel_i_sampel": 0.5,
+    "byte": 303361321
+  }
+}
