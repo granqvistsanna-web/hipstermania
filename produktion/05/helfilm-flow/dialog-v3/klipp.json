@@ -1,0 +1,772 @@
+{
+ "cuts": [
+  0,
+  72,
+  184,
+  521,
+  587,
+  733,
+  1254,
+  1323,
+  1477,
+  1671,
+  1731,
+  1811,
+  2195,
+  2387,
+  2591,
+  2899,
+  3019,
+  3101,
+  3161,
+  3257,
+  3329,
+  3361,
+  3445,
+  3601,
+  3623,
+  3657,
+  3704,
+  3784
+ ],
+ "starts": [
+  0,
+  74,
+  157,
+  186,
+  333,
+  422,
+  451,
+  590,
+  705,
+  734,
+  800,
+  1031,
+  1260,
+  1328,
+  1395,
+  1444,
+  1479,
+  1544,
+  1567,
+  1630,
+  1761,
+  1815,
+  1872,
+  1941,
+  2010,
+  2034,
+  2100,
+  2142,
+  2197,
+  2357,
+  2391,
+  2566,
+  2592,
+  2653,
+  2843,
+  2874,
+  2943,
+  3034,
+  3078,
+  3144,
+  3335,
+  3370,
+  3461,
+  3659,
+  3708,
+  3754
+ ],
+ "subs": [
+  [
+   74,
+   152,
+   "Du, om Johan frågar så är dom slut."
+  ],
+  [
+   157,
+   179,
+   "Mm."
+  ],
+  [
+   186,
+   227,
+   "För sist sa du att dom var slut."
+  ],
+  [
+   227,
+   266,
+   "Och sen öppnade du paketet och ba"
+  ],
+  [
+   266,
+   329,
+   "”Kolla, jag har bara två kvar.”"
+  ],
+  [
+   333,
+   369,
+   "Ja, jag trodde han skulle fatta"
+  ],
+  [
+   369,
+   417,
+   "att man inte tar nåns sista cigg."
+  ],
+  [
+   422,
+   445,
+   "Men du hade ju två?"
+  ],
+  [
+   451,
+   488,
+   "Ja, en var ju till dig."
+  ],
+  [
+   590,
+   656,
+   "Alltså, Johan får dämpa sig."
+  ],
+  [
+   656,
+   698,
+   "Jag känner mig typ inte trygg här."
+  ],
+  [
+   705,
+   727,
+   "Vill du gå?"
+  ],
+  [
+   734,
+   786,
+   "Nä, alltså jag har skitkul!"
+  ],
+  [
+   800,
+   838,
+   "Jag sa bara ”Dom i filmen"
+  ],
+  [
+   838,
+   896,
+   "kallar sig själva för inuiter.”"
+  ],
+  [
+   896,
+   933,
+   "Och han ba ”Jaha,"
+  ],
+  [
+   933,
+   1003,
+   "så nu får man inte säga ’eskimåer’ heller?”"
+  ],
+  [
+   1031,
+   1081,
+   "Och nu har han sagt det typ nio gånger"
+  ],
+  [
+   1081,
+   1148,
+   "bara för att förklara att han aldrig skulle säga det."
+  ],
+  [
+   1148,
+   1191,
+   "Asså jag fattar inte."
+  ],
+  [
+   1191,
+   1251,
+   "Är det så jävla svårt att vara antirasist?"
+  ],
+  [
+   1260,
+   1311,
+   "Fast sista gången gjorde han ju så här."
+  ],
+  [
+   1328,
+   1383,
+   "Jag vet. Jag fick hålla hans öl."
+  ],
+  [
+   1395,
+   1435,
+   "Har inte basisten svarat än?"
+  ],
+  [
+   1444,
+   1467,
+   "Han repar."
+  ],
+  [
+   1479,
+   1539,
+   "Nä, han la ju precis upp en bild från elvan."
+  ],
+  [
+   1544,
+   1566,
+   "Jaha."
+  ],
+  [
+   1567,
+   1625,
+   "På Instagram. Du har lajkat den."
+  ],
+  [
+   1630,
+   1673,
+   "Ja, jag såg inte att det var en spårvagn."
+  ],
+  [
+   1761,
+   1807,
+   "Vänta. Är inte det där hans ex?"
+  ],
+  [
+   1815,
+   1868,
+   "Men Ingrid, man ser ju bara en arm."
+  ],
+  [
+   1872,
+   1922,
+   "Nej, men jag känner igen den tatueringen."
+  ],
+  [
+   1941,
+   2007,
+   "Åh, jag skulle nog inte frågat om han kommer hit."
+  ],
+  [
+   2010,
+   2032,
+   "Varför då?"
+  ],
+  [
+   2034,
+   2066,
+   "Det låter ju som att jag står här"
+  ],
+  [
+   2066,
+   2098,
+   "och väntar på honom, typ."
+  ],
+  [
+   2100,
+   2139,
+   "Du står ju här och väntar på honom."
+  ],
+  [
+   2142,
+   2173,
+   "Ja, men det vet ju inte han."
+  ],
+  [
+   2197,
+   2237,
+   "Och vet du vad Maja sa till mig sen?"
+  ],
+  [
+   2237,
+   2292,
+   "”Kan inte du skicka nån länk till Johan?"
+  ],
+  [
+   2292,
+   2350,
+   "Han tycker du är så himla bra på att förklara.”"
+  ],
+  [
+   2357,
+   2379,
+   "Åh, fy fan."
+  ],
+  [
+   2391,
+   2438,
+   "Ska jag sitta på min lediga tid"
+  ],
+  [
+   2438,
+   2505,
+   "och folkbilda en tjugoåttaårig vit cisman"
+  ],
+  [
+   2505,
+   2561,
+   "för att hon ska få ligga med en feminist?"
+  ],
+  [
+   2566,
+   2588,
+   "Vad skickade du då?"
+  ],
+  [
+   2592,
+   2629,
+   "Ja, men en grej från Rummet."
+  ],
+  [
+   2653,
+   2720,
+   "Och så hittade jag faktiskt ett jättebra P3-klipp"
+  ],
+  [
+   2720,
+   2758,
+   "på typ fyra minuter,"
+  ],
+  [
+   2758,
+   2797,
+   "för hon sa att om det är för långt"
+  ],
+  [
+   2797,
+   2840,
+   "så blir det att han inte läser."
+  ],
+  [
+   2843,
+   2872,
+   "Gud vad du håller på."
+  ],
+  [
+   2874,
+   2896,
+   "Ja."
+  ],
+  [
+   2943,
+   2975,
+   "Ser du om han har kommit?"
+  ],
+  [
+   3034,
+   3076,
+   "Hörrni, har ni en cigg?"
+  ],
+  [
+   3078,
+   3100,
+   "Nej!"
+  ],
+  [
+   3144,
+   3166,
+   "Nu."
+  ],
+  [
+   3335,
+   3357,
+   "Johan!"
+  ],
+  [
+   3370,
+   3442,
+   "Du, han kan väl komma ut och ta den själv?"
+  ],
+  [
+   3461,
+   3538,
+   "Nä, han skulle bara hämta sin pedal och dra."
+  ],
+  [
+   3538,
+   3591,
+   "Han ville ha en cigg for the road."
+  ],
+  [
+   3659,
+   3681,
+   "Varsågod."
+  ],
+  [
+   3708,
+   3730,
+   "Du!"
+  ],
+  [
+   3754,
+   3777,
+   "Hälsa."
+  ]
+ ],
+ "clips": [
+  {
+   "n": 1,
+   "name": "Emma",
+   "frame": 74,
+   "start": 1.21,
+   "end": 4.29,
+   "dB": 2.03
+  },
+  {
+   "n": 2,
+   "name": "Ingrid",
+   "frame": 157,
+   "start": 1.24,
+   "end": 1.86,
+   "dB": 2.47
+  },
+  {
+   "n": 3,
+   "name": "Emma",
+   "frame": 186,
+   "start": 5.31,
+   "end": 11.12,
+   "dB": -0.4
+  },
+  {
+   "n": 4,
+   "name": "Ingrid",
+   "frame": 333,
+   "start": 3.23,
+   "end": 6.56,
+   "dB": 1.69
+  },
+  {
+   "n": 5,
+   "name": "Emma",
+   "frame": 422,
+   "start": 12.55,
+   "end": 13.33,
+   "dB": 0.07
+  },
+  {
+   "n": 6,
+   "name": "Ingrid",
+   "frame": 451,
+   "start": 7.85,
+   "end": 9.24,
+   "dB": -1.39
+  },
+  {
+   "n": 7,
+   "name": "Emma",
+   "frame": 590,
+   "start": 14.85,
+   "end": 19.19,
+   "dB": 6.85
+  },
+  {
+   "n": 8,
+   "name": "Ingrid",
+   "frame": 705,
+   "start": 10.55,
+   "end": 11.14,
+   "dB": 1.61
+  },
+  {
+   "n": 9,
+   "name": "Emma",
+   "frame": 734,
+   "start": 20.6,
+   "end": 22.58,
+   "dB": 0.68
+  },
+  {
+   "n": 10,
+   "name": "Emma",
+   "frame": 800,
+   "start": 23.97,
+   "end": 32.27,
+   "dB": 0.74
+  },
+  {
+   "n": 11,
+   "name": "Emma",
+   "frame": 1031,
+   "start": 34.6,
+   "end": 43.59,
+   "dB": 0.73
+  },
+  {
+   "n": 12,
+   "name": "Ingrid",
+   "frame": 1260,
+   "start": 13.09,
+   "end": 15.03,
+   "dB": 1.76
+  },
+  {
+   "n": 13,
+   "name": "Emma",
+   "frame": 1328,
+   "start": 45.3,
+   "end": 47.43,
+   "dB": 1.57
+  },
+  {
+   "n": 14,
+   "name": "Emma",
+   "frame": 1395,
+   "start": 48.82,
+   "end": 50.32,
+   "dB": 1.2
+  },
+  {
+   "n": 15,
+   "name": "Ingrid",
+   "frame": 1444,
+   "start": 16.74,
+   "end": 17.55,
+   "dB": 0.92
+  },
+  {
+   "n": 16,
+   "name": "Emma",
+   "frame": 1479,
+   "start": 51.82,
+   "end": 54.14,
+   "dB": 0.94
+  },
+  {
+   "n": 17,
+   "name": "Ingrid",
+   "frame": 1544,
+   "start": 18.86,
+   "end": 19.45,
+   "dB": -0.0
+  },
+  {
+   "n": 18,
+   "name": "Emma",
+   "frame": 1567,
+   "start": 55.41,
+   "end": 57.65,
+   "dB": 3.0
+  },
+  {
+   "n": 19,
+   "name": "Ingrid",
+   "frame": 1630,
+   "start": 20.78,
+   "end": 22.39,
+   "dB": 1.14
+  },
+  {
+   "n": 20,
+   "name": "Ingrid",
+   "frame": 1761,
+   "start": 23.49,
+   "end": 25.25,
+   "dB": 1.93
+  },
+  {
+   "n": 21,
+   "name": "Emma",
+   "frame": 1815,
+   "start": 59.13,
+   "end": 61.17,
+   "dB": 2.0
+  },
+  {
+   "n": 22,
+   "name": "Ingrid",
+   "frame": 1872,
+   "start": 26.6,
+   "end": 28.52,
+   "dB": -1.08
+  },
+  {
+   "n": 23,
+   "name": "Ingrid",
+   "frame": 1941,
+   "start": 31.15,
+   "end": 33.73,
+   "dB": 1.32
+  },
+  {
+   "n": 24,
+   "name": "Emma",
+   "frame": 2010,
+   "start": 62.59,
+   "end": 63.26,
+   "dB": 2.54
+  },
+  {
+   "n": 25,
+   "name": "Ingrid",
+   "frame": 2034,
+   "start": 36.06,
+   "end": 38.54,
+   "dB": -0.63
+  },
+  {
+   "n": 26,
+   "name": "Emma",
+   "frame": 2100,
+   "start": 64.67,
+   "end": 66.13,
+   "dB": 0.33
+  },
+  {
+   "n": 27,
+   "name": "Ingrid",
+   "frame": 2142,
+   "start": 39.88,
+   "end": 41.0,
+   "dB": 1.67
+  },
+  {
+   "n": 28,
+   "name": "Emma",
+   "frame": 2197,
+   "start": 68.1,
+   "end": 74.3,
+   "dB": 1.13
+  },
+  {
+   "n": 29,
+   "name": "Ingrid",
+   "frame": 2357,
+   "start": 42.43,
+   "end": 43.14,
+   "dB": -0.31
+  },
+  {
+   "n": 30,
+   "name": "Emma",
+   "frame": 2391,
+   "start": 75.51,
+   "end": 82.43,
+   "dB": 1.42
+  },
+  {
+   "n": 31,
+   "name": "Ingrid",
+   "frame": 2566,
+   "start": 44.19,
+   "end": 44.94,
+   "dB": 0.48
+  },
+  {
+   "n": 32,
+   "name": "Emma",
+   "frame": 2592,
+   "start": 83.73,
+   "end": 85.09,
+   "dB": 1.27
+  },
+  {
+   "n": 33,
+   "name": "Emma",
+   "frame": 2653,
+   "start": 86.11,
+   "end": 93.72,
+   "dB": 1.61
+  },
+  {
+   "n": 34,
+   "name": "Ingrid",
+   "frame": 2843,
+   "start": 46.46,
+   "end": 47.51,
+   "dB": 4.27
+  },
+  {
+   "n": 35,
+   "name": "Emma",
+   "frame": 2874,
+   "start": 95.22,
+   "end": 95.59,
+   "dB": -0.63
+  },
+  {
+   "n": 36,
+   "name": "Ingrid",
+   "frame": 2943,
+   "start": 48.78,
+   "end": 49.96,
+   "dB": -2.82
+  },
+  {
+   "n": 37,
+   "name": "Johan",
+   "frame": 3034,
+   "start": 1.06,
+   "end": 2.64,
+   "dB": 3.91
+  },
+  {
+   "n": 38,
+   "name": "Emma",
+   "frame": 3078,
+   "start": 97.37,
+   "end": 97.77,
+   "dB": -8.39
+  },
+  {
+   "n": 38,
+   "name": "Ingrid",
+   "frame": 3078,
+   "start": 51.13,
+   "end": 51.54,
+   "dB": -6.45
+  },
+  {
+   "n": 39,
+   "name": "Ingrid",
+   "frame": 3144,
+   "start": 53.04,
+   "end": 53.38,
+   "dB": -3.54
+  },
+  {
+   "n": 40,
+   "name": "Emma",
+   "frame": 3335,
+   "start": 99.18,
+   "end": 99.83,
+   "dB": -4.62
+  },
+  {
+   "n": 41,
+   "name": "Emma",
+   "frame": 3370,
+   "start": 100.85,
+   "end": 103.69,
+   "dB": 1.31
+  },
+  {
+   "n": 42,
+   "name": "Johan",
+   "frame": 3461,
+   "start": 4.04,
+   "end": 9.3,
+   "dB": 5.44
+  },
+  {
+   "n": 43,
+   "name": "Emma",
+   "frame": 3659,
+   "start": 105.34,
+   "end": 105.87,
+   "dB": 2.05
+  },
+  {
+   "n": 44,
+   "name": "Ingrid",
+   "frame": 3708,
+   "start": 54.9,
+   "end": 55.4,
+   "dB": -7.21
+  },
+  {
+   "n": 45,
+   "name": "Ingrid",
+   "frame": 3754,
+   "start": 56.57,
+   "end": 57.36,
+   "dB": -4.18
+  }
+ ]
+}

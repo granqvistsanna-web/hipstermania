@@ -28,23 +28,26 @@ async function loadClips(n){
 function cell(k,j){
  const key=k+j
  if(layersFlow.has(key))return layersFlow.get(key)
- const w=360*640*4,rgba=new Uint8ClampedArray(movies.get(k),j*w,w)
- const img=surface(360,640),ctx=img.getContext('2d')
- const d=new Uint8ClampedArray(rgba),emma=k.startsWith('Emma')
+ const wide=k==='F02'||k==='F11'||k==='F06',width=wide?640:360,height=wide?360:640
+ const w=width*height*4,rgba=new Uint8ClampedArray(movies.get(k),j*w,w)
+ const img=surface(width,height),ctx=img.getContext('2d')
+ const d=new Uint8ClampedArray(rgba),emma=k.startsWith('Emma')||k==='F10'
  for(let i=0;i<w;i+=4){
   if(!d[i+3])continue
-  let u=(i/4)%360,v=Math.floor(i/1440)
-  const lit=emma?1-u/360:u/360
+  let u=(i/4)%width,v=Math.floor(i/(4*width))
+  const lit=wide?.6:emma?1-u/360:u/360
   const shade=.79+.13*lit-.11*clamp((v-220)/156)
   const skin=clamp((d[i]-d[i+1]-46)/31)*clamp((d[i]-147)/61)
-  const edge=v>2&&u>2&&u<357?1-rgba[i-2880+3+(emma?4:-4)]/255:0
+  const edge=!wide&&v>2&&u>2&&u<357?1-rgba[i-2880+3+(emma?4:-4)]/255:0
   const rim=edge*(emma?.74:.6)*clamp((365-v)/155)
   const amber=emma?0:clamp((d[i]-163)/48)*clamp((d[i+1]-144)/40)
-  d[i]=mix(d[i]*(shade+.035*skin+.06*amber),245,rim)
-  d[i+1]=mix(d[i+1]*(shade*.965+.02*skin),146,rim)
+  // Återför det gula i Ingrids hår i tagningar där originalhuvudet följer med.
+  const gold=(k==='F07'||k==='F06')?clamp((d[i+1]-d[i+2]-33)/38)*clamp((d[i]-170)/45):0
+  d[i]=mix(d[i]*(shade+.035*skin+.06*amber),245,rim)+gold*15
+  d[i+1]=mix(d[i+1]*(shade*.965+.02*skin),146,rim)+gold*29
   d[i+2]=mix(d[i+2]*(shade+.08-.162*skin-.1*amber)+3,93,rim)
  }
- ctx.putImageData(new ImageData(d,360,640),0,0)
+ ctx.putImageData(new ImageData(d,width,height),0,0)
  layersFlow.set(key,img)
  return img
 }
@@ -97,6 +100,7 @@ function playFlow(m){
    p.look=mix(-.8+.085*cue(2552,2555,2569,2572),.07,turn);p.down=mix(.32,2.06,turn)
   }
  }
+ if(N===1)return lightPair(e,p,k,j,fx,fy,rot)
  const ox=e?155:178,oy=e?201:208
  save(x+4.4*Math.tanh(dx/12),y+3.1*Math.tanh(dy/7),1.6*Math.tanh(a/6),s)
  c.translate(-ox,-oy)

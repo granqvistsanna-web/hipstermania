@@ -56,7 +56,7 @@ function ingridFlow(p,x,y,a,scale){
   E:'M-2 17.4C-3 27 -18.3 33 -14 43.6Q-8 39.7 -2 41.5',
   F:'M-2.7 18Q-1.5 31.7 -9.1 45.8L.4 40'
  }[globalThis.noseChoice||'B+']
- line(shape,'#a73c31',3.04)
+ line(p.profile<1?'M-2.15 15.42L-'+(3+12.49*p.profile)+' 45.78L-1 43.25':shape,'#a73c31',3.04)
  // Överläpp, mungipor och underläpp delar samma fästpunkter i alla fonem.
  const [h,width,teeth,tongue]=p.mouth
  const u=-.65+look*.48,v=56.2+.65*talk-.62*soft

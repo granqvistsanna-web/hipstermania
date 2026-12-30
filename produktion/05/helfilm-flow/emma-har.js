@@ -37,7 +37,7 @@ function emmaBody(k,j,img,fx,fy,rot){
   emmaPlates.set(key,{b,front})
  }
  const {b,front}=emmaPlates.get(key)
- c.drawImage(b,0,0)
+ drawPaper(b,0,0)
  save();c.transform(head.a,head.b,head.c,head.d,head.e,head.f)
  if(!bobGrain){
   const tile=surface(112,112),ctx=tile.getContext('2d')
@@ -73,7 +73,7 @@ function emmaBody(k,j,img,fx,fy,rot){
  restore()
  restore()
  // Framför håret passerar askens lock, fingrarna och cigaretten.
- if(front)c.drawImage(front,0,0)
+ if(front)drawPaper(front,0,0)
 }
 function emmaFront(k,j,img){
   const b=surface(360,640),ctx=b.getContext('2d')

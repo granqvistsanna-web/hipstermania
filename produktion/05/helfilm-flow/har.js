@@ -17,7 +17,7 @@ function paperHair(img,fx,fy,rot){
  save();c.transform(map.a,map.b,map.c,map.d,map.e,map.f)
  fill('M213 584L375 534L382 574Q325 632 241 634Z','#a3463c')
  restore()
- save();c.clip(body,'evenodd');c.drawImage(img,0,0);restore()
+ save();c.clip(body,'evenodd');drawPaper(img,0,0);restore()
  save();c.transform(map.a,map.b,map.c,map.d,map.e,map.f)
  const earPath='M388 473L423 425C461 377 513 432 486 478Q469 509 426 502L389 550Z'
  fill(earPath,grad(403,456,486,493,'#df8066','#e5866b','#de7966'))
