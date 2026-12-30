@@ -14,9 +14,10 @@ const role={
 }
 const movies=new Map(),layersFlow=new Map()
 async function loadClips(n){
- layersFlow.clear();grainIngrid=null
+ layersFlow.clear();grainIngrid=null;bobGrain=null;emmaPlates.clear()
  const required=new Set(Object.values(role[n]).map(v=>v[0]))
  if(refined&&required.has(mobile))required.add(resting)
+ if(refineEmma&&role[n].E)required.add(leaning)
  for(const k of movies.keys())if(!required.has(k))movies.delete(k)
  for(const k of required)if(!movies.has(k)){
   const bytes=await(await fetch('/flow/'+k)).arrayBuffer()
@@ -100,7 +101,8 @@ function playFlow(m){
  save(x+4.4*Math.tanh(dx/12),y+3.1*Math.tanh(dy/7),1.6*Math.tanh(a/6),s)
  c.translate(-ox,-oy)
  c.imageSmoothingQuality='high'
- if(!e&&refined)paperHair(cell(k,j),fx,fy,rot)
+ if(e&&refineEmma){p.contact=contact;emmaBody(k,j,cell(k,j),fx,fy,rot)}
+ else if(!e&&refined)paperHair(cell(k,j),fx,fy,rot)
  else c.drawImage(cell(k,j),0,0)
  const scale=e?1.245:1.17
  const angle=rot+(e?-6:3)

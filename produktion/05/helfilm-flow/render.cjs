@@ -7,7 +7,10 @@ function frames(k){
  return execFileSync('ffmpeg',['-v','error','-i',path.join(__dirname,'frilagt',k+'.mov'),'-f','rawvideo','-pix_fmt','rgba','-'],{maxBuffer:100e6})
 }
 // Behåll hybridriggens minspel. Hoppa över dess skalle, hud, öron och hår.
+const {emmaFlow,emmaLenses}=require('./emma.cjs')
+const emma=process.env.EMMA==='ny'
 function features(src){
+ if(emma)src=emmaLenses(src)
  function between(first,last){
   const a=src.indexOf(first),b=src.indexOf(last,a+first.length)
   if(a<0||b<0)throw Error('Kontrollera huvudriggen '+first)
@@ -22,10 +25,11 @@ function features(src){
 }
 const ingrid=process.env.INGRID==='original'?'':fs.readFileSync(__dirname+'/ingrid.js','utf8')
 function head(src){
- if(!ingrid)return src
+ if(!ingrid&&!emma)return src
  const marker='draw(p,x,y,a,scale){'
  if(!src.includes(marker))throw Error('Kontrollera huvud.js')
- return ingrid+'\n'+src.replace(marker,marker+'\n  if(p.flow&&!p.e)return ingridFlow(p,x,y,a,scale)')
+ const test=(emma?'if(p.flow&&p.e)return emmaFlow(p,x,y,a,scale)\n':'')+(ingrid?'if(p.flow&&!p.e)return ingridFlow(p,x,y,a,scale)\n':'')
+ return ingrid+'\n'+(emma?emmaFlow.toString():'')+'\n'+src.replace(marker,marker+'\n'+test)
 }
 let code=fs.readFileSync(hybrid+'/render.cjs','utf8')
  .replace("fs.readFileSync('huvud.js','utf8')","head(fs.readFileSync('huvud.js','utf8'))")
@@ -34,6 +38,7 @@ let code=fs.readFileSync(hybrid+'/render.cjs','utf8')
  .replace('const index=Number(req.url.slice(1))',"if(req.url.startsWith('/flow/')){res.end(frames(req.url.slice(6)));return}\n  const index=Number(req.url.slice(1))")
  .replace('   current=n','   await p.evaluate(n=>loadClips(n),n);current=n')
 let extra='\n;const headsFlow='+JSON.stringify(tracks)+',cigs='+JSON.stringify(data)+';\n'+fs.readFileSync(__dirname+'/har.js','utf8')+'\nconst refined='+Boolean(ingrid)+';\n'+fs.readFileSync(__dirname+'/scen.js','utf8')
+extra+='\nconst refineEmma='+emma+';\n'+fs.readFileSync(__dirname+'/emma-har.js','utf8')
 if(['alla','par'].includes(process.env.NASA)){
  extra+='\nconst nosePair='+(process.env.NASA==='par')+';'
  extra+='\n'+fs.readFileSync(__dirname+'/nasor.js','utf8')

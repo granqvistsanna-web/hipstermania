@@ -47,3 +47,11 @@ Senaste versionen ligger i `ingrid/finputs`. `Ingrid.mp4` visar bild 05 och 18. 
 Ögonlocken täcker nu pupillen under blinkningen. Bryn och blick får egna rörelser. Läpparnas mungipor följer med från sluten till öppen mun och reflexen följer underläppen. B+ och ögonens inbördes avstånd har samma mått som i föregående prov. Örhängen, hårslinga och övergången vid hakan är också justerade.
 
 `./bygg.sh --ingrid` renderar i den nya katalogen med B+ som standard. För jämförelsevideon behövs tidigare `ingrid/Ingrid-B-plus.mp4`. De äldre provklippen ligger kvar.
+
+## Emma och Ingrid
+
+I `emma/Balkongen-Emma-Ingrid.mp4` har Emma den nya riggen i bild 02, 03, 06, 08, 12, 14, 15 och 18. Ingrid behåller B+. `emma/Jamforelse.mp4` visar fyra utdrag med förra versionen till vänster och den nya till höger.
+
+Emmas röda läppar, kupidobåge och reflex på underläppen utgår från närbilderna i produktion/001.mp4. I `emma.cjs` följer läpparna samma taldata som tidigare, och ögonlocken täcker pupillerna vid blinkning. I `emma-har.js` följer den ritade hårkonturen huvudspåret. Ytan kommer från Flow-klippet. Handen, cigaretten och paketets lock ligger framför håret.
+
+Kör `./bygg.sh --emma` för den nya versionen. Förutom de vanliga lokala filmfilerna behövs `ingrid/finputs/Balkongen-Ingrid.mp4` för jämförelsen. Masterfilmen och WAV-mixen hämtas från `../helfilm-hybrid/slut-johan/Hipstermania-Balkongen`. MP4 och MOV är lokala filer som projektet undantar från Git.
