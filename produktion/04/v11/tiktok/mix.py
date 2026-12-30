@@ -144,7 +144,8 @@ def effects(total,ref):
     keep(470,507,-.8,280)
     keep(535,550,-.7,240)
     keep(1645,1657,.1,360)
-    keep(2444,2457,-.6,80,900,1440)
+    # Bara den mjukare andra knackningen. Knogen landar i bild 2452.
+    keep(2451,2457,-4.2,110,1024,1800)
     keep(2878,2901,-3.2,80)
     keep(3750,3798,-.25,220)
     keep(4019,4040,-1.2,240)

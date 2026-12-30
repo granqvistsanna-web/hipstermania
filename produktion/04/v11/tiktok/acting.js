@@ -104,6 +104,16 @@ window.cut11=(()=>{
    p.look=.95-.63*sip
    p.down=-.48+1.55*sip
   }
+  if(!e&&i>=2439&&i<2512){
+   const lock=1-b(2445,2450),call=beat(2451,2464,2467,2478)
+   const listen=beat(2491,2504,2511,2522)
+   set('look',.95-.19*lock)
+   set('down',1.72*lock-.21*call)
+   p.angle+=3.2*lock-2.6*call+2.2*listen
+   p.headX+=2.2*call+1.6*listen
+   p.brow+=2.4*call-1.6*beat(2478,2485,2498,2508)
+   p.blink=Math.max(p.blink,beat(2445,2447,2448,2451))
+  }
   if(i>=2527&&i<2570&&!e){
    // Blicken före handen. Kontrollera burken medan fingrarna sluts.
    const glance=beat(2535,2539,2550,2555)

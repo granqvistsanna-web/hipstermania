@@ -11,7 +11,7 @@
     ],
     "armkurvor": 3210,
     "max_fel_handled": 0,
-    "max_axel_handled": 175.815,
+    "max_axel_handled": 176.017,
     "tryck_paa_handtaget": 2,
     "gemensamma_grepp": {
       "håll": 8,
@@ -32,7 +32,7 @@
     "vinkla": null,
     "synk": {
       "tagningar": 15,
-      "min_korrelation": 0.9615,
+      "min_korrelation": 0.9624,
       "max_avvikelse_sampel": 1
     },
     "vakten": {
@@ -49,7 +49,7 @@
     "dBTP": -1.7,
     "LU": 6.0,
     "ljudfel_i_sampel": -0.5,
-    "byte": 63859962
+    "byte": 63815838
   },
   "Vinkla": {
     "texter": 36,
@@ -63,7 +63,7 @@
     ],
     "armkurvor": 3574,
     "max_fel_handled": 0,
-    "max_axel_handled": 175.815,
+    "max_axel_handled": 176.017,
     "tryck_paa_handtaget": 2,
     "gemensamma_grepp": {
       "håll": 8,
@@ -101,7 +101,7 @@
     },
     "synk": {
       "tagningar": 18,
-      "min_korrelation": 0.9606,
+      "min_korrelation": 0.9615,
       "max_avvikelse_sampel": 1
     },
     "vakten": {
@@ -118,7 +118,7 @@
     "dBTP": -1.7,
     "LU": 5.9,
     "ljudfel_i_sampel": 0.0,
-    "byte": 70168791
+    "byte": 70124767
   },
   "Helfilm": {
     "texter": 110,
@@ -215,6 +215,6 @@
     "dBTP": -1.7,
     "LU": 6.4,
     "ljudfel_i_sampel": 0.5,
-    "byte": 306620678
+    "byte": 306576236
   }
 }

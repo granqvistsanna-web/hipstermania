@@ -150,6 +150,16 @@ def beer(data,full):
                 steps.append(math.dist(arms[i,role,d][4:6],arms[i-1,role,d][4:6]))
     assert both==list(range(4812,4819)) and max(flex)<32 and max(steps)<16
     assert all(arms[i,r,d][3]>arms[i,r,d][5] for i in both for r,d in [('E',-1),('I',1)])
+    # En enda lätt knack med vänster hand före ”Hallå?”. Ölen stannar i höger.
+    first={(i,d):kind for i,role,d,kind,*_ in data['arm'] if role=='I' and 2439<=i<2512}
+    assert all(first[i,-1]=='can' for i in range(2439,2512))
+    hits=[]
+    assert [r[0] for r in data['enkelknack']]==list(range(2439,2512))
+    for i,d,x,y,angle,axis,gap in data['enkelknack']:
+        assert d==1 and first[i,d]=='knock' and gap>=-.001
+        if gap<.001:hits.append(i)
+    assert hits==[2452]
+    assert all(y>380 for i,d,x,y,*_ in data['enkelknack'] if i>=2492)
     for i,role,d,kind,*_ in data['arm']:
         if 4869<=i<5129 and role in ('E','I'):
             assert kind==('can' if d==1 else 'rest'),(role,i,d,kind)
@@ -220,6 +230,10 @@ def voices(cut,timeline):
     cmd=['ffmpeg','-v','error','-i',file(cut).with_suffix('.mp4'),'-vn','-ac','1',
          '-ar',str(RATE),'-f','f32le','-']
     y=np.frombuffer(sp.check_output(cmd),'<f4')
+    # Bilden där knogen når dörren ska även ha ljudets enda anslag.
+    peaks=[np.max(np.abs(y[sample(timeline.index(i)):sample(timeline.index(i+1))]))
+           for i in range(2444,2457)]
+    assert [2444+i for i,v in enumerate(peaks) if v>.14]==[2452],(cut,peaks)
     offsets={source(i):j for j,i in enumerate(timeline) if int(i)==i}
     scores={}
     for a,b,tag,*_ in read('klipp'):

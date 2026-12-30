@@ -1,4 +1,4 @@
-// Den andra och tredje dubbelknackningen. I Ingrids lokala koordinater
+// De två dubbelknackningarna efter handbytet. I Ingrids lokala koordinater
 // är -1 hennes högerarm, närmast oss när hon vänder sig mot dörren.
 ;(()=>{
  const rad=Math.PI/180, mix=(x,y,k)=>x+(y-x)*k
@@ -36,7 +36,7 @@
   give('front');receive('front')
   cut11.log.push(['byte',i,x,y,a,...wrists])
  }
- // Sluten högerhand. Vid träff är långfingrets knoge i (36,-18).
+ // Sluten hand. Vid träff är långfingrets knoge i (36,-18).
  // Tummen vilar över pekfingret. Färgerna följer samma ljus som jackan.
  const shape='M-11 -3L-2 -11C2 -15 3 -24 9 -28L16 -32C21 -35 27 -35 26 -29Q32 -30 32 -24Q36 -24 36 -18Q36 -16 34.4 -14.5Q36 -10 32 -7L28 -4Q24 -1 19 0L12 2L3 10Z'
  function fist(r,arm,x,y,turn,near,press){
@@ -118,8 +118,46 @@
   if(atWall&&Math.abs(offset)>.001)throw Error('Knoge vid dörren '+i)
   cut11.log.push(['slag',i,right,left,x,y,pose,arm.handAxis,cx,cy,tilt,atWall?1:0,offset])
  }
+ // Första försöket är en lätt knack med vänster hand. Håll kvar
+ // armbågen lågt och låt handen falla medan hon väntar på svar.
+ function single(r,p){
+  const i=audioFrame
+  const [x0,y,angle,ex,ey]=r.track(i,[
+   [2439,520,316,52,482,298],
+   [2443,530,262,0,478,291],
+   [2447,525,214,-26,478,280],
+   [2449,520,211,-28,476,278],
+   [2450,524,211,-23,477,278],
+   [2451,535,212,-13,479,278],
+   [2452,550,213,0,482,278],
+   [2453,544,211,-6,483,277],
+   [2456,524,207,-22,481,276],
+   [2460,520,211,-25,478,279],
+   [2468,524,247,-11,479,290],
+   [2476,528,317,49,484,297],
+   [2485,517,383,98,494,302],
+   [2492,520,389,104,496,302],
+   [2511,517,388,103,493,302]])
+  const press=.55*arc(2451,2452,2452,2454),x=x0+36*.045*press
+  const arm={...p,insert:true,knockElbow:[ex,ey],sleeveGuide:[ex,ey]}
+  r.sleeve(arm,left,[x,y],-1)
+  fist(r,arm,x,y,angle,1-ease(0,30,550-x0),press)
+  const reach=36*(1-.045*press)*Math.cos(angle*rad)+18*(1+.03*press)*Math.sin(angle*rad)
+  cut11.log.push(['enkelknack',i,left,x,y,angle,arm.handAxis,586-x-reach])
+ }
  cut11.knack=(r,p)=>{
   const i=audioFrame
+  if(i>=2439&&i<2512){
+   // ”Hallå?” Hon läser av låset, lutar sig mot dörren och väntar.
+   const lean=arc(2449,2466,2492,2512)
+   delete p.shoulders
+   p.x=421+6*lean
+   p.roll=3.7+2.25*lean
+   single(r,p)
+   r.body(p)
+   r.drink(p,right,[p.x-38,273+2*Math.sin((i-2439)/13),-3,1,42],1)
+   return true
+  }
   if(i<2527||i>=2903)return false
   delete p.shoulders
   r.body(p)
