@@ -121,6 +121,7 @@ function helKroppT(k,j,img){
   save();clip('M-1 -1H360V640H108L99 462L83 435L71 385H0Z')
   drawPaper(body,0,0);restore()
  }else drawPaper(body,0,0)
+ if(k===pack||k==='F10')emmaPaketT(j)
  metrics['leder'+poseDela.id]=[k,j,nod,pivot?.[2]||0]
  if(e)metrics.hals=[k,j,nod]
  save()

@@ -4,7 +4,7 @@
 
 [Spela scener i halvfart och fyll i din prompt](Hipstermania.html) · [Illustrerat recept och ifyllbart scenblad](Hipstermania-recept.pdf) · [Kopiera grundprompten](grundprompt.txt) · [Färdig prompt för 001](001-prompt.txt) · [Granska pauserna i 002](002-pauser.txt)
 
-Se först [002 på 59,92 sekunder](../002-TikTok-Dela-kort.mp4). Se sedan [samma historia i helformat](../002-TikTok-Tempo-v4.mp4). Låna rytmen från kortfilmen och utseendet på texten från den senaste helfilmen. Se hur ett löfte kan bära hela berättelsen. I helfilmen får även utvikningarna en egen liten poäng. [Svensk text](../002-TikTok-Tempo-v4.srt) · [Byggfiler och kontroll](../05/helfilm-flow/tempo/README.md)
+Se först [002 på 59,92 sekunder](../002-TikTok-Dela-kort.mp4). Se sedan [samma historia i helformat](../002-TikTok-Tempo-v7.mp4). Låna rytmen från kortfilmen och utseendet på texten från den senaste helfilmen. Se hur ett löfte kan bära hela berättelsen. I helfilmen får även utvikningarna en egen liten poäng. [Svensk text](../002-TikTok-Tempo-v7.srt) · [Byggfiler och kontroll](../05/helfilm-flow/tempo/README.md)
 
 ## Börja här
 
@@ -35,8 +35,8 @@ Skriv en egen rad innan du börjar. **De säger _____. Publiken ser _____. På s
 | En person är orimligt säker | Låt oss själva leta i bilden före inzoomningen. | 1:02–1:10. Basisten, armen och elvan. På ”Vänta” blir armen hela bilden. Beviset är en triangel. |
 | Orden säger emot det vi ser | Backa till en stilla helbild. | 1:15. Ingrid vill inte verka som om hon väntar. Där står hon. En råtta stannar och nosar på plåtlisten. |
 | Någon ställer en alldeles för bra fråga | Klipp till den som behöver svara. Ge ögonen tid att hitta en utväg. | 1:34. ”Vad skickade du då?” Emma tittar ner innan hon erkänner. |
-| En förklaring fortsätter länge | Låt en annan handling visa utfallet samtidigt. | 1:43. Ett fyra minuter långt klipp blir pausat efter en sekund. |
-| Någon ändrar sig | Låt båda vara med i slutbilden. | 2:23. Paketet öppnas igen. Nu finns bara en kvar. |
+| En förklaring fortsätter länge | Låt en annan handling visa utfallet samtidigt. | 1:42. Ett fyra minuter långt klipp blir pausat efter en sekund. |
+| Någon ändrar sig | Låt båda vara med i slutbilden. | 2:20. Paketet öppnas igen. Nu finns bara en kvar. |
 
 Använd det som hör hemma i avsnittet. Om samma replik redan är rolig i ett ansikte, stanna där. Om vi hör och ser exakt samma information, prova att låta bilden avslöja en annan persons tanke.
 
@@ -67,9 +67,13 @@ Använd det som hör hemma i avsnittet. Om samma replik redan är rolig i ett an
 
 Det här är ett första försök. Anpassa tiderna efter rösten. Vid en annan bildfrekvens kan du använda samma tid i sekunder. Sex rutor vid 24 bilder/s är en kvarts sekund.
 
-**Luftcitaten i 002.** Markera två betonade stavelser i [Ingrids tagning](../05/helfilm-flow/tempo/omtag/Ingrid-och-basisten.mp4). På 0:51,04 i helfilmen böjs fingrarna. Vid 0:51,29 är de uppe igen. Vid 0:51,50 kommer den andra böjningen. Låt frågan få en egen blick. Prova först i normal hastighet. Granska sedan gesten en ruta i taget.
+**Luftcitaten i 002.** Markera två betonade stavelser i [Ingrids tagning](../05/helfilm-flow/tempo/omtag/Ingrid-och-basisten.mp4). På 0:51,04 i helfilmen böjs fingrarna. Vid 0:51,29 är de uppe igen. Vid 0:51,50 kommer den andra böjningen. Låt frågan få en egen blick. Prova först i normal hastighet. Granska sedan gesten en ruta i taget. Här behövde ciggen ett eget fäste i mungipan. Ta bort en fastmålad kopia innan du ritar ett föremål som rör sig.
 
-**Knackningen i 002.** Vem har en ledig hand? [Emma ropar, Ingrid knackar och Johan hör](../05/helfilm-flow/tempo/Balkongdorren.mp4). Låt knogarna möta sin spegelbild i glaset. Lägg ljudet på kontakten, först vid 2:07,08 och igen vid 2:07,33. Fördela reaktionen över de två slagen. Börja med ögonen och låt kroppen följa efter.
+**Två sorters väntan.** Se hur [Ingrid letar i fotot](../05/helfilm-flow/tempo/Instagram-2014.mp4). Hon hinner humma medan vi letar med henne. Visa orden ”Vem är det han är med?” först när frågan hörs. [Johan behöver en annan sorts tid](../05/helfilm-flow/tempo/Johan-v7.mp4). Efter ”Nej!” står han med handen kvar på dörren. Under 26 rutor hinner han flytta blicken från den ena till den andra. Jämför med [den kortare reaktionen](../05/helfilm-flow/tempo/Justeringar-v7.mp4) och lyssna efter dörrslaget.
+
+**Spela känslan i ljudet.** På 1:56,50 vet vi att basisten är i köket. Telefonen plingar som vanligt. En kort ordlös kör talar om hur stort det är för Ingrid. Låt nästa pling höras genom klangen. Prova en gång med och en gång utan musiken. Behåll den om den berättar något om personen.
+
+**Knackningen i 002.** Vem har en ledig hand? [Emma ropar, Ingrid knackar och Johan hör](../05/helfilm-flow/tempo/Balkongdorren.mp4). Låt knogarna möta sin spegelbild i glaset. Lägg ljudet på kontakten, först vid 2:03,96 och igen vid 2:04,21. Fördela reaktionen över de två slagen. Börja med ögonen och låt kroppen följa efter.
 
 **Arbeta i lager.** Separera bakgrund, kropp, överarm, underarm, hand, föremål, tumme, huvud, ögon, mun och förgrund när de behöver olika rörelser. Rotera kring den riktiga leden. Lås kontaktpunkten i föremålets koordinater under greppet. Följ handen med ärm, glöd och skugga. Ändra bara de delar som behöver röra sig.
 
@@ -78,8 +82,9 @@ Det här är ett första försök. Anpassa tiderna efter rösten. Vid en annan b
 - Börja med den fullständiga, godkända inspelningen. Skriv upp talare, första och sista hörbara stavelse, småord, skratt och viktiga andetag. En undertextrad kan bära flera repliker, och en replik kan sträcka sig över flera textblock.
 - Markera tom tid och spela hela stycket före och efter en tänkt förkortning. Om ett ”Mm” blir mindre roligt, ett sms blir svårläst eller en tanke försvinner, lägg tillbaka tiden.
 - I 002 börjar ”Vad skickade du då?” på 1:34,33. Texten försvinner på 1:35,25. Nästa text börjar på 1:35,88. Där finns **15 rutor utan text**, varav 12 på Emma. Det är där hon försöker komma undan.
+- Ge plats åt en gest som ändrar vad vi tror ska hända. [I 002](../05/helfilm-flow/tempo/Fimpar.mp4) släpper Ingrid först sin cigg i burken, sedan Emma. Vid 1:47,58 lånar vi fem rutor efter ”Ja.” och fem från fönsterbilden. Med 30 rutor i stället för 20 hinner man se båda släppa. De två ljuden ligger 14 rutor isär. Vänta med nästa text tills vi ser glaset. [Se löftet, burken och den sista ciggen](../05/helfilm-flow/tempo/Nya-scener-v6.mp4).
 - Låt bild, ljud, mun, blick, text och ljudeffekter läsa samma klipplista. Spara vilken källruta varje ny ruta kommer från. En minnesbild kan ersätta bilden mitt i en mening medan rösten ligger kvar.
-- Korta ett andetag bara om du vet att repliken klarar det. I 002 har rösterna kvar sin inspelade hastighet och tonhöjd. 45 förkortningar tog bort sammanlagt 399 rutor, 16,625 sekunder. I version 4 följer 84 av 89 textblock ljudet från Dela. Fyra följer Ingrids nya luftcitat och ett den tidigare tagningen av ”Ja, han repar”. Kontrollera varje replik mot rätt inspelning i [repliklistan](../05/helfilm-flow/tempo/Repliker.tsv).
+- Korta ett andetag bara om du vet att repliken klarar det. I 002 har rösterna kvar sin inspelade hastighet och tonhöjd. I version 7 är 44 pauser kortare med totalt 386 rutor. Redovisa strukna repliker för sig. [Lyssna på övergången](../05/helfilm-flow/tempo/Nya-scener-v7.mp4) när Emma går från Rummet till P3. Hela citatet försvann, men inandningen på nästa tanke behövdes. 81 av 87 replikdelar kommer från Dela. Fyra följer luftcitaten, en är ”Ja, han repar” och en är Ingrids fråga om fotot. Hummandet får egen text, så det blir 88 textblock. Kontrollera varje replik mot rätt inspelning i [repliklistan](../05/helfilm-flow/tempo/Repliker.tsv).
 - Om en kortversion också behövs, gör en separat klippning kring en enda historia. Spara alltid helfilmen.
 
 ## 5. Behåll seriens bildspråk

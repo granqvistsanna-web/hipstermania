@@ -50,28 +50,51 @@ def omtag(track):
         room[delay:,ch]+=.029*reply[:-delay]
     w=ljud.smooth(np.arange(len(old)),0,1480)
     old+=(room-old)*(w*w[::-1])[:,None]
+    # Instagram. Bevara först fotots egna två små klick. Lägg repliken
+    # i obruten balkongton fram till ”Vänta”, utan att återanvända gammalt tal.
+    question=instagram()
+    old=track[igfirst*sp:iglast*sp]
+    room=pcm(here/'../oppning/Balkongton.wav')[32*sp:32*sp+len(old)]*.81
+    room+=question[:,None]
+    for ch,delay in enumerate((765,1132)):
+        room[delay:,ch]+=.029*question[:-delay]
+    w=ljud.smooth(np.arange(len(old)),0,1270)
+    old+=(room-old)*(w*w[::-1])[:,None]
     # Två röster i kör, +2,6 dB precis över ansatsen och vokalen. Lämna
     # avstånd till dörrslaget så att reaktionen först får en egen tystnad.
     a=out[3300]*sp
     b=out[3313]*sp
     u=ljud.smooth(np.arange(b-a),0,1660)
     track[a:b]*=1+(10**(2.6/20)-1)*(u*u[::-1])[:,None]
-    # Flytta slutblecket till det nya mötet med karmen (fem bilder).
+    # Samma korta dörrslag som förut, men 13 extra rutor balkongton
+    # medan Johan tittar mellan dem. Lägg tillbaka surret i sin helhet.
     a=out[3315]*sp
     b=out[3321]*sp
     door=track[a:b].copy()
-    tone=pcm(here/'../oppning/Balkongton.wav')[:sp*5]*.46
-    assert len(door)==6*sp
-    seg=track[a:a+11*sp]
-    dst=np.concatenate([tone,door])
+    length=out[3339]*sp-a
+    assert length==24*sp
+    tone=pcm(here/'../oppning/Balkongton.wav')[:length]*.46
+    buzz=track[out[3339]*sp:out[3349]*sp].copy()
+    assert len(door)==6*sp and len(buzz)==10*sp
+    dst=np.concatenate([tone,door,buzz])
+    seg=track[a:a+len(dst)]
     u=ljud.smooth(np.arange(len(seg)),0,720)
     seg+=(dst-seg)*(u*u[::-1])[:,None]
+    # En enda ordlös körklang. Samma start som första plinget. Andra
+    # svaret landar i klangen. Svansen tonas ut innan harpan tar vid.
+    choir=pcm(here/'omtag/Anglakor.wav')
+    assert len(choir)==129600 and len(choir)<=(out[3458]-out[3386])*sp
+    start=out[3386]*sp
+    n=np.arange(len(choir))
+    level=1.44*ljud.smooth(n,0,180)*ljud.smooth(n[::-1],0,6200)
+    track[start:start+len(choir)]+=choir*level[:,None]
 
 def ref_omtag():
     def stereo(x):return np.repeat(x.reshape(-1,sp,1),2,axis=2)
     voice=stereo(ingrid())
     return {**{n:voice[a:b] for n,(a,b,_) in revised.items()},
-            36:stereo(repar())[cues[35][0]-repfirst:cues[35][1]-repfirst]}
+            36:stereo(repar())[cues[35][0]-repfirst:cues[35][1]-repfirst],
+            41:stereo(instagram())[cues[40][0]-igfirst:cues[40][1]-igfirst]}
 
 def effects(track):
     # Hänvisningarna nedan är till den tecknade bilden, före omklippningen.
@@ -151,23 +174,34 @@ def effects(track):
     tap(2381,157,.036,-.1,.023,1.83)
     brush(2531,.26,230,2020,.033,-.22)
     brush(2729,.318,304,1373,.032,-.36)
-    brush(2803,.239,202,2100,.038,.06)
     brush(2908,.245,317,2110,.034,-.08)
     for i in (2949.18,2982.1):
         tap(i,553,.067,.095,.023,1.48)
         brush(i-.72,.054,813,3325,.022,.03)
     brush(2999,.41,281,1965,.035,.15)
     tap(3008,714,.034,.12,.021,1.92)
-    # Var sin fimp. Handen lägger sig på glaset mellan de två ljuden av tyg.
-    for i,volume,pan in [(3148.7,.082,.14),(3157.64,.073,-.16)]:
-        tap(i,865,volume,pan,.071,.86)
-        tap(i+.55,432,volume*.63,pan,.046,.94)
-        brush(i+.29,.167,1263,6214,volume*.53,pan)
-    brush(3162,.282,122,1690,.054,.03)
-    tap(3166,166,.042,.08,.04,1.25)
-    brush(3165,.48,640,2810,.045,.086)
-    brush(3180,.532,438,2571,.039,-.05)
-    brush(3194,.392,368,2506,.034,.07)
+    # Källan har egna burkslag i den gamla takten. Lägg tillbaka enbart regnet
+    # i luckan mellan stavelserna. Behåll upptakten till ”Ser du” vid 3166.
+    a,b=out[3140]*sp,out[3166]*sp
+    dst=track[a:b]
+    env=ljud.smooth(np.arange(b-a),0,440)
+    bed=ambience[30*sp:30*sp+b-a]
+    assert len(bed)==len(dst) and max(abs(dst.reshape(-1)))<.18
+    dst+=(bed*.0045/bed.std()-dst)*(env*env[::-1])[:,None]
+    # Två träffar på innerkanten. Den första snuddar vid fliken,
+    # den andra försvinner djupare i burken med ett litet fräs.
+    for i,pk,pan,hz in [(3146.85,.084,.14,812),(3160.82,.076,-.16,747)]:
+        tap(i,hz,pk,pan,.035,1.6)
+        tap(i+.63,398,pk*.52,pan,.032,1.33)
+        t=ljud.ticks(.217)
+        fizz=ljud.hiss(t,1840,8400)*np.exp(-t/.077)
+        fizz*=ljud.smooth(t,0,.011)*ljud.smooth(t[::-1],0,.052)
+        ljud.mix(frame(i)+.99,fizz,.044 if pan>0 else .056,pan)
+    brush(3170,.235,122,1690,.043,.03)
+    tap(3172,166,.042,.08,.04,1.25)
+    brush(3170,.48,640,2810,.045,.086)
+    brush(3183,.532,438,2571,.039,-.05)
+    brush(3195,.392,368,2506,.034,.07)
     # Två torra knogar på samma ruta. Stommen, det korta knogljudet och
     # glastonens högre partialer klingar av olika fort. Den andra är ivrigare.
     brush(3564,.244,240,2010,.024,-.15)
@@ -206,7 +240,8 @@ def save():
     original_audio=src.reshape(-1,sp,2)
     check=[]
     fresh=ref_omtag()
-    for number,((oldA,oldB,lines),(a,b,newlines)) in enumerate(zip(original,cues),1):
+    for number,(a,b,newlines) in aktiva.items():
+        oldA,oldB,lines=original[number-1]
         if number in fresh:
             assert kalltid(number)[0].startswith('Ingrid 1')
             ref=fresh[number]
@@ -221,7 +256,7 @@ def save():
         assert corr>.965 and loud>=1,(number,newlines,corr,loud)
         check.append([number,oldA,oldB,a,b,loud,round(corr,6),' '.join(newlines)])
     (cache/'orden.json').write_text(json.dumps(check,ensure_ascii=False,indent=1))
-    print(len(check),'textblock',len(track)/sr,'sekunder, lägsta korrelation',min(j[6] for j in check),flush=True)
+    print(len(check),'replikdelar',len(track)/sr,'sekunder, lägsta korrelation',min(j[6] for j in check),flush=True)
     stats=measure(cache/'Tempo.wav')
     print(stats,flush=True)
 if __name__=='__main__':save()

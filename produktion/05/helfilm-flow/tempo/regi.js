@@ -63,8 +63,8 @@ view3=function(n,t){
    return push(343,301,-94,pushT(2678,8),[341,354,-125,'E'])
   case 15:
    if(i<2740)return [288,306,-65,'E']
-   if(i<2797)return [283,361,-102,'E']
-   if(i<2876)return [299,305,-61,'E']
+   if(i<2788)return [283,361,-102,'E']
+   if(i>=2876&&i<2910)return push(291,271,-39,gT(2886,2909),[288,284,-52,'E'])
    if(i>=3035&&i<3063)return [279,341,-89,'E']
    if(i>=3063&&i<3095)return [571,352,-126,'I']
    if(i>=3095)return [421,514,-187]
@@ -79,6 +79,14 @@ view3=function(n,t){
    return v
   default:return v
  }
+}
+// Låt handleden fullfölja rörelsen efter Rummet. P3-tagningen börjar
+// annars med ciggen femton teckningar från den förra handens läge.
+const innanRummetT=takeFlow
+takeFlow=function(k,i){
+ if(k===smoking&&N===15&&delFrame>=2876&&delFrame<2884)
+  return gest(delFrame,2876,19,12)
+ return innanRummetT(k,i)
 }
 const gamlaKroppar=playHands
 playHands=function(){
@@ -216,6 +224,12 @@ direct002=function(p,id,k,j){
    p.smile+=1.84*kT(2677,2685,2692,2699)
   }
  }
+ if(part002===15&&e&&i>=2876&&i<2886){
+  // Hon har redan blinkat på vägen upp från länken. Håll kvar
+  // ögonkontakten när hon kommer på att hon också skickade P3.
+  p.blink=0
+  p.brow+=1.36*kT(2876,2880,2882,2886)
+ }
  p.jaw=.22*p.mouth[0]
  metrics['mun'+id]=[p.mouth[0],p.look,p.down,p.blink]
  metrics['humor'+id]=[p.eyes||0,p.smile,p.brow]
@@ -231,7 +245,6 @@ finish002=function(t){
  if(i>=1646&&i<1680)return elvanT(i)
  if(i>=2037&&i<2058)return tatueringT(i)
  if(i>=2199&&i<2273)return vantanT(i)
- if(i>=2804&&i<2876)return citatT(i,true)
  if(i>=2910&&i<3014)return p3T(i)
  if(part002===1&&i<84){
   const [x,w,top]=view002
@@ -250,14 +263,57 @@ finish002=function(t){
 // I originalet ryms två långa svep på glaset. Här finns tid för ett.
 // Först fimpar de varsin cigg. Ingrid lägger därefter handen mot imman.
 const tidigareTidT=motion3
+// Höger och vänster hand träffar öppningen på ruta 8 och 22. Låt
+// förflyttningen löpa mellan poser även när samma teckning står kvar.
+function fimpTidT(){
+ const u=tempoTick-tempoKlipp.order.indexOf(3140)
+ if(u<=8)return 2352+u
+ if(u<=22)return 2360+(u-8)*12/14
+ if(u<30)return 2372+(u-22)*(.93+.071*(u-22))
+ return 2383+(u-30)*60/39
+}
 motion3=function(n,t){
  if(n!==16)return tidigareTidT(n,t)
- const u=tempoTick-tempoKlipp.order.indexOf(3145)
- let j
- if(u<20){
-  j=u<=4?2355+u*1.25:u<=13?2360+(u-4)*12/9:u===14?2373:2372+(u-13)*10/6
- }else j=2383+(u-20)*60/44
- return 2516+Math.round(j)-2352
+ return 2516+Math.round(fimpTidT())-2352
+}
+// Måtten kommer från canV(382,625,181). Främre läppen ska skymma
+// papperet när det glider ned. Ringens högra kant ligger vid x = 382.
+function burkKantT(){
+ c.moveTo(352,324)
+ c.lineTo(362.09,282.91)
+ c.ellipse(389.24,282.91,27.15,7.24,0,Math.PI,0,true)
+ c.lineTo(429,327);c.lineTo(429,415);c.lineTo(352,415);c.closePath()
+ c.clip('evenodd')
+}
+function burkSlappT(){
+ const t=fimpTidT()
+ metrics.fimpTid=t
+ // Kort skugga nere i öppningen när glöden slocknar. En tunn strimma
+ // stiger när fingrarna lämnar burken. Den andra hinner precis skingras.
+ for(const [u,x,a] of [[t-2360,399,1],[t-2372,394,-1]]){
+  if(u>=-2&&u<7){
+   save()
+   const p=gT(-2,0,u)*(1-gT(4,7,u))
+   c.globalAlpha=.74*p
+   c.beginPath();c.ellipse(389.24,282.91,27.15,7.24,0,0,Math.PI*2);c.clip()
+   box(377,275,40,16,grad(0,275,0,290,'#09111c00','#09111c25','#09111cfd'))
+   restore()
+  }
+  if(u>.6&&u<10){
+   save(x,282)
+   const z=(u-.6)/9.4
+   c.globalAlpha=.30*Math.sin(z*Math.PI)
+   c.scale(a,1)
+   const path=new Path2D()
+   for(let j=0;j<=16;j++){
+    const v=j/16
+    const Y=-44*z*v-22*z*z,X=2.2*v+4*Math.sin(5.2*v-4*z)*z-4*z
+    if(!j)path.moveTo(X,Y);else path.lineTo(X,Y)
+   }
+   c.strokeStyle='#c2d2db';c.lineWidth=1.5+2*z;c.lineCap='round';c.stroke(path)
+   restore()
+  }
+ }
 }
 // Åtta tysta rutor har försvunnit före motbilden på Ingrid. Låt Emma
 // ändå hinna avbryta och sedan fullfölja ansatsen före nästa klipp.

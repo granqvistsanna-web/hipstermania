@@ -1,7 +1,13 @@
 // Rummet dyker upp hos Emma. Därefter ser vi telefonen från andra sidan.
 // P3-länken får en egen närbild i stället för en andra lös meddelanderuta.
 const forraTipsetT=tipsDela
-tipsDela=function(i){if(i<2804)forraTipsetT(i)}
+tipsDela=function(i){
+ if(i<2754||i>=2788)return
+ // Behåll uppslaget på länkljudet. Låt sexrutorsutgången i Dela
+ // följa Emmas blinkning precis före inandningen till ”Och så …”.
+ forraTipsetT(i<2781?i:2803+(i-2781))
+ metrics.rummet=1-gT(2781,2787,i)
+}
 function mottagetT(t){
  const [rise,tilt,shy]=keyT(t,[0,3,-4,.71],[5,7,0,1],[10,-5,-5,.56],[14,-7,-4,.23],[26,-4,1,.2],[41,-2,3,.14],[47,2,-3,.3],[53,0,-2,.33],[59,5,4,.71],[65,3,2,.81])
  // Nederarm, manschett och telefon vrids i samma armbåge.

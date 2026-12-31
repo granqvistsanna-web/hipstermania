@@ -59,7 +59,7 @@ fringe002=function(k,j){
  // följer efter med en bråkdel av huvudets rörelse, med en enda landning.
  const i=delFrame
  const nick=(poseDela?.nod||0)
- const pull=k==='F03'?kT(1428,1435,1437,1442)+kT(1443,1447,1448,1453):0
+ const pull=k==='F03'?kT(51,54,55,59,tidI())+kT(62,65,66,70,tidI()):0
  const follow=clamp(.5+(a+nick)/23)-.5
  const loose=follow*2.9+pull*.92
  const l=loose*.66
@@ -71,7 +71,6 @@ fringe002=function(k,j){
  harstyckeT('M172.5 62Q122 51 138 21.7Q139.5 44.6 172.5 62Z',main)
  const left='M172 61.2Q121.5 48.8 '+(94.6+l)+' 95C111 73 135 66 147.6 65Q78.2 97.4 '+(97.1+l)+' 168.2Q96 133 107.8 119.6Q101 159.3 '+(119.4+l)+' 203Q107.2 131.5 130.4 106.6Q142 88.6 166.1 74.4Z'
  harstyckeT(left,main)
- if(k==='F03')fill('M96.3 192.97L119.5 185.4L119.5 190.45L96.3 197.68Z',grad(108,189,109.5,194,'#f1ded6','#e8d5cb','#cbaea6'))
  const right='M158.7 71.4Q196 109.2 210.9 139.8Q220 132.4 228.8 138.9Q234 119 229.5 104.2Q244.9 128 246.8 158.7Q259.2 111.2 221.1 75.6Q241.6 80.4 256.4 98Q244.5 67.7 214 63.6Q192.9 57.6 163.1 60.2Z'
  harstyckeT(right,gold)
  ringarT(k,j,a,nick)

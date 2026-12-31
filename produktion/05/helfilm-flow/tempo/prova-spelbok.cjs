@@ -26,7 +26,7 @@ const check=async()=>{
   await page.goto(src,{timeout:60000})
   await page.evaluate(()=>document.fonts.ready)
   assert.deepEqual(log,[])
-  assert.equal(await at('#chapters li').count(),10)
+  assert.equal(await at('#chapters li').count(),11)
   await snap('desktop')
   await click('#speed')
   await click('#toggle')
@@ -36,7 +36,7 @@ const check=async()=>{
   await click('#sound');assert(await at('#film').evaluate(e=>e.muted))
   await click('#again');assert(await at('#film').evaluate(e=>e.loop))
   await click('#sound');await click('#again')
-  for(let n=0;n<10;n++){
+  for(let n=0;n<11;n++){
    await at('#chapters button').nth(n).click()
    await page.waitForFunction(()=>document.querySelector('#film').readyState>0)
    const [want,count,w,h,rate]=await page.evaluate(()=>{
@@ -46,7 +46,7 @@ const check=async()=>{
    assert(Math.abs(want-count)<.055,[want,count])
    assert.deepEqual([w,h,rate],[468,832,.5])
    const total=await at('#beats button').count()
-   assert.equal(total,[2,3,7].includes(n)?4:3)
+   assert.equal(total,n===7?5:[0,2,3,6,8].includes(n)?4:3)
    for(let b=0;b<total;b++){
     const cue=at('#beats button').nth(b)
     await cue.click()
@@ -55,7 +55,12 @@ const check=async()=>{
     const [seek,screen]=await page.evaluate(()=>[+document.querySelector('#bar').value,Math.floor(document.querySelector('#film').currentTime*24)])
     assert.equal(seek,screen)
     if(n===3&&b===0)await snap('elvan')
-    if(n===7&&b===1)await snap('glas')
+    if(n===0&&b===3)await snap('ask')
+    if(n===6&&b===0)await snap('rummet')
+    if(n===7&&b===0)await snap('burk')
+    if(n===7&&b===3)await snap('svar')
+    if(n===7&&b===4)await snap('angel')
+    if(n===8&&b===1)await snap('glas')
     if(n===2&&b===1)await snap('citat')
    }
    const pos=Number(await at('#bar').inputValue())
@@ -122,7 +127,7 @@ const check=async()=>{
   }
   assert.deepEqual(log,[])
   assert(await at('#err').isHidden())
-  console.log('Tio scener, 33 sökningar, uppspelning, mobil, prompt och filkontroll OK')
+  console.log('Elva scener, 40 sökningar, uppspelning, mobil, prompt och filkontroll OK')
  }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

@@ -12,7 +12,13 @@ const replikReparT=tagningT.repar
 const iReparT=replikerDela.findIndex(([a,b,text])=>text==='Han repar.')
 if(iReparT<1)throw Error('Läs om replik 36')
 replikerDela.splice(iReparT-1,2,...replikReparT.text)
+replikerDela.find(([a])=>a===3166)[0]=3170
 replikerDela.find(([a])=>a===3301)[1]=3313
+const iFotoT=replikerDela.findIndex(([a])=>a===1849)
+if(iFotoT<1)throw Error('Läs om replik 41')
+replikerDela.splice(iFotoT,1,...tagningT.instagram)
+delete fokusDela[1849]
+replikerDela.find(([a])=>a===3367)[1]=3384
 tyngdDela[1443]=83
 let citatVaggT,citatRackeT
 function citatKameraT(){
@@ -55,6 +61,7 @@ function spelOmtagT(i){
 const spelForeOmtagT=direct002
 direct002=function(p,id,k,j){
  spelForeOmtagT(p,id,k,j)
+ p.hallerCigg=k==='F03'&&nyIngridT()
  if(id==='I'&&tempoTick>=replikReparT.first&&tempoTick<replikReparT.last){
   const u=tempoTick-replikReparT.first
   p.mouth=replikReparT.mouth[u].slice(0,4)
@@ -83,10 +90,52 @@ bodyDela=function(k,j,img){
  if(nyIngridT()&&k===resting){
   const t=tidI()
   const [nod,arm]=keyT(t,[0,1.6,1],[9,0,2],[19,-2,-4],[28,1.5,1],
-     [37,-2,-8],[42,0,-10],[85,.5,-6],[94,-1,-4],[103,-3,-1],[113,1,1])
+     [35,-2,-7],[39,-1,-14],[42,0,-23],[88,.5,-21],[95,-1,-3],[103,-3,-1],[113,1,1])
   poseDela.nod=nod;poseDela.arm=arm
  }
- kroppForeOmtagT(k,j,img)
+ kroppForeOmtagT(k,j,k==='F03'&&nyIngridT()?renKindT(img):img)
+}
+
+// F03 innehåller både ett fast filter på kinden och en vit pappersbit
+// i luften. Frilägg kindens ursprungliga båge före ansikte och lugg.
+let renPlattaT
+function renKindT(img){
+ const b=renPlattaT??=surface(720,1280),g=b.getContext('2d')
+ g.clearRect(0,0,720,1280);g.drawImage(img,0,0)
+ g.save();g.scale(2,2)
+ g.clearRect(87,175,61,28)
+ g.beginPath();g.moveTo(120.55,175)
+ g.bezierCurveTo(124.03,184.35,129.06,194.44,136.93,203)
+ g.lineTo(148,203);g.lineTo(148,175);g.closePath();g.clip()
+ // Samma pappersstruktur och belysning som på resten av kinden.
+ g.drawImage(img,301,341,45,46,120,175,29,28)
+ g.restore()
+ return b
+}
+function citatCiggT(p){
+ const t=tidI(),m=c.getTransform().inverse().multiply(p.grepp)
+ const x=m.e,y=m.f
+ // Bottenläppen rör sig runt filtret. Bara lite av käkrörelsen når
+ // pappersänden, med en rutas eftersläpning. Håll samma längd.
+ const open=i=>Math.min(1,tagningT.mouth[i][0]/7)
+ const jaw=(open(t-2)+2*open(t-1)+open(t))*.25
+ const a=163+Math.atan2(m.b,m.a)/degree+3.1*jaw-1.34*kT(63,68,71,81,t)
+ const len=47.6,dx=Math.cos(a*degree),dy=Math.sin(a*degree)
+ const endX=x+dx*len,endY=y+dy*len
+ save(x,y,a)
+ // Filteränden försvinner innanför läppkonturen. En tunn skugga
+ // börjar på huden och upphör strax före kindens ytterkant.
+ fill('M0 -1.6L16 -2.35L15 -4L.1 -2.78Z','#7e362d49')
+ fill('M-2.31 -1.03Q-1.17 -1.85 .48 -2.18L13.2 -2.18V2.18H.48Q-.83 2 -2.31 1.01Q-1.77 .05 -2.31 -1.03Z',
+    grad(0,-2.16,0,2.16,'#a75d37','#d78c47','#efb96b','#f2bf75'))
+ box(12.7,-2.18,len-13.25,4.36,grad(0,-2.18,0,2.18,'#b7958d','#e3cbbc','#f4e3d7','#f9eae1'))
+ box(11.45,-2.15,.42,4.3,'#f8d48e')
+ box(12.47,-2.17,.54,4.34,'#bd855e')
+ line('M16 1.36H43','#fffbec94',.48)
+ fill('M44.7 -2.18L47.6 -2.08L48.4 -.84L48 1.98L45.6 2.2L45.24 .76L44.9 .23L45.53 -.77Z','#94827b')
+ restore()
+ emberV(endX,endY,.09,3.83)
+ metrics.cigg=[x,y,endX,endY,a]
 }
 fingertoppDela=function(){
  const t=tidI(),strike=kT(51,54,55,58,t)+kT(62,65,66,69,t)

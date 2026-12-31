@@ -15,7 +15,7 @@ temp=None if os.environ.get('D') else tempfile.TemporaryDirectory(prefix='HM-sce
 cache=Path(os.environ['D'])/'foto' if temp is None else Path(temp.name)
 cache.mkdir(exist_ok=True)
 dest=cache.parent/'Hipstermania-recept.pdf' if os.environ.get('D') else docs/'Hipstermania-recept.pdf'
-videos={'T':root/'002-TikTok-Tempo-v4.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
+videos={'T':root/'002-TikTok-Tempo-v7.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
 if os.environ.get('D') and (cache.parent/videos['T'].name).exists():
     videos['T']=cache.parent/videos['T'].name
 fonts=Path(os.environ.get('HM_FONT',Path.home()/'Library/Fonts'))
@@ -122,7 +122,7 @@ txt(M-2,129,'Låt blicken','head',70,linen,cap=B)
 txt(M-2,193,'hinna före.','head',70,ochre,cap=B)
 para(M,229,'Så får en hel dialog samma driv som en kortfilm. Behåll replikerna och låt det roliga hända medan någon pratar.',B-9,'med',16,21.5,paper,254)
 sw=(B-20)/3
-for j,(code,mark,title) in enumerate([('T5','00:00','Löftet'),('T333','00:14','Invändningen'),('T3489','02:25','Vänskapen')]):
+for j,(code,mark,title) in enumerate([('T5','00:00','Löftet'),('T333','00:14','Invändningen'),('T3414','02:22','Vänskapen')]):
     x=M+j*(sw+10)
     bottom=shot(code,x,283,sw)
     small(x,bottom+23,mark,ochre)
@@ -171,7 +171,7 @@ for j,(code,time0,label,detail) in enumerate([
 line(M,536,R,536,border)
 step(M,569,'01','Lyssna efter betoningen.','Markera de två slagen när du lyssnar på rösten. Visa hela gesten mellan dem. Här går det elva rutor från första böjningen till den andra.',B,617,12.4)
 step(M,649,'02','Låt resten av kroppen hjälpa till.','Börja i blicken. Låt armbågarna leda när händerna går upp. Håll sedan axlarna lugna så att publiken ser vad fingrarna gör.',B,697,12.4)
-step(M,729,'03','Flytta rytmen till fönstret.','Vid 2:07,08 och 2:07,33 träffar knogarna glaset. Låt handen studsa tillbaka. Johan blinkar och lutar sig fram. Se om du förstår varför även utan ljud.',B,778,12.4)
+step(M,729,'03','Flytta rytmen till fönstret.','Vid 2:03,96 och 2:04,21 träffar knogarna glaset. Låt handen studsa tillbaka. Johan blinkar och lutar sig fram. Se om du förstår varför även utan ljud.',B,778,12.4)
 finish()
 # 4. Tre bildpar med varsin dramatisk funktion.
 start(4,'Vem är roligast just nu?','03   /   KAMERA OCH BERÄTTELSE',True)
@@ -179,7 +179,7 @@ head('Vem är roligast just nu?','Rösten kan fortsätta över ett bildbyte. Gå
 for j,(left,right,mark,title,body,verb) in enumerate([
     ('T1035','T1064','0:43   /   HALLEN','Följ den som lyssnar.','Vinkningen stannar av. Hon tittar på honom. Han stoppar ner handen i fickan. Rita de två lägena först och låt Flow fylla i rörelsen.','Behåll berättarens röst över minnet.'),
     ('T1803','T1851','1:15   /   GÅRDEN','Backa på motsägelsen.','Ingrid vill inte verka som om hon står och väntar. Från gården ser vi exakt hur hon står och väntar. En råtta stannar och nosar på plåtlisten.','Pröva en helbild när någon förnekar något.'),
-    ('T2517','T2558','1:45   /   MOBILEN','Visa hur det gick.','Emma förklarar hur kort klippet är. Låt Johan starta klippet och pausa vid 0:01 av 4:00. Nu kommer poängen medan hon fortfarande pratar.','Ge ögat tid att läsa båda tiderna.')]):
+    ('T2429','T2470','1:41   /   MOBILEN','Visa hur det gick.','Emma förklarar hur kort klippet är. Låt Johan starta klippet och pausa vid 0:01 av 4:00. Nu kommer poängen medan hon fortfarande pratar.','Ge ögat tid att läsa båda tiderna.')]):
     y=188+j*199
     for m,code in enumerate([left,right]):shot(code,M+m*105,y,97,5)
     x=M+225
@@ -194,7 +194,7 @@ start(5,'Låt publiken leta','04   /   BILDEN I BILDEN')
 head('Låt publiken leta.','Vi väntar på basisten. Ett foto visar att han sitter på elvan. Hinner vi upptäcka den andra armen innan Ingrid berättar vems den är?')
 small(M,196,'002    /    ETT FOTO I TRE UTSNITT')
 for j,(code,mark,title,body) in enumerate([
-    ('T1514','1:03,08','Hela inlägget','Låt tummen vila under fotot. Nu syns både basisten, fodralet och armen till vänster.'),
+    ('T1514','1:03,08','Hela inlägget','Håll fotot stilla genom ”Hmm…” och frågan. Ser du armen till vänster om basisten?'),
     ('T1550','1:04,58','”Vänta.”','Gå nära på ordet. Låt stolpen och handen leda ögat ner mot triangeln.'),
     ('T1566','1:05,25','”Hans ex?”','Ju säkrare Ingrid låter, desto sämre blir bilden. Visa sedan hur enkel tatueringen är.')]):
     w=(B-24)/3;x=M+j*(w+12)
@@ -232,8 +232,8 @@ for j,(col,title,code) in enumerate([('#FFF7E7','Text','FFF7E7'),('#FFCB6A','Lam
     txt(x0+42,562,title,'bold',11.7,ink)
     txt(x0+42,578,'#'+code,'med',10.3,muted)
 line(M,610,R,610,border)
-txt(M,643,'Två pling från elvan.','title',20,ink)
-para(M,666,'Låt regnet följa med genom klippen. Ge vagnen två korta pling. Sänk dem om ett ordslut försvinner. Lyssna på den komprimerade filmen i mono på låg volym.',B,'txt',12.6,16.8,ink,711)
+txt(M,643,'Vad hör hon i ett pling?','title',20,ink)
+para(M,666,'Vid 1:56,50 får basistens sms en änglakör. Låt plinget höras genom klangen. Prova i mono på låg volym. Hörs också nästa svar?',B,'txt',12.6,16.8,ink,711)
 rect(M,729,B,44,blue,6)
 txt(M+15,756,'1080 × 1920     /     24 bilder/s     /     H.264     /     AAC-stereo     /     Svensk SRT','bold',12.3,linen,cap=B-26)
 finish()

@@ -4,15 +4,17 @@ const kameraForeDorrT=view3
 view3=function(n,t){
  const i=delFrame
  if(n===17){
-  const u=i-3242
+  const u=tempoTick-tempoKlipp.dorr[0]
   if(u<56){
    const f=gT(6,45,u)
    return [566+18*f,493-31*f,-188+22*f,'I']
   }
   if(u>=56&&u<66)return [342,458,-163]
   if(u>=66){
-   const a=pushT(66,4,u),b=gT(73,80,u)
-   return [650+12*a+18*b,308-49*a+23*b,-92+23*a-12*b,'J']
+   // Först tvärstoppet på ”Nej!”. Kryp sedan en aning närmare
+   // kring ögonen, tills han äntligen släpper blicken och backar.
+   const a=pushT(66,4,u),b=gT(92,99,u),near=gT(73,93,u)
+   return [650+12*a+18*b,308-49*a+23*b-9*near,-92+23*a-12*b+6.6*near,'J']
   }
  }
  if(n===23&&i<3755){
@@ -76,12 +78,17 @@ function handledT(img,j){
 }
 function forvanadT(u,blast,shut){
  // Pupillerna hejdar sig först, sedan far ögonbrynen och hakan upp.
+ // Två korta ögonrörelser. Hakan och det närmaste ögonbrynet
+ // hinner reagera på den andra innan dörren rör sig.
+ const glance=gT(74,76,u)-gT(84,86,u),doubt=kT(85,89,92,95,u)
+ const drop=kT(66,69,91,95,u)*(1-.105*gT(71,75,u)-.19*doubt)
+ metrics.forvanad=[glance,doubt,drop,shut]
  save(117.6,67,-9)
  for(const far of [true,false]){
   const w=far?10.43:16.31,h=far?4.22:5.35
   const side=far?-1:1,open=(1-shut)*(.32+.68*blast)
   save(far?0:15.7,far?1.2:.49,side*1.3)
-  save(0,-9.6-(far?3.9:6.25)*blast+.75*shut,side*3.1+(far?-9:9)*blast)
+  save(0,-9.6-(far?3.9:6.25)*blast+.75*shut-(far?-.31:.92)*doubt,side*3.1+(far?-9:9)*blast-3*doubt)
   fill(far?'M-1 0Q3 -3.1 9 -2.35L10.3 -.2Q4.1 -.85 -.6 1.65Z':
    'M-1 -1.7Q9 -3.56 14 -1.5L18 1.3Q10 -.12 -1 1.25Z','#3c1f24')
   restore()
@@ -90,7 +97,7 @@ function forvanadT(u,blast,shut){
    const p='M0 1.7C.55 '+(1.7-1.42*lid)+' '+(w-1)+' '+(1.7-1.3*lid)+' '+w+' 1.3C'+(w-.6)+' '+(2+1.31*lid)+' 1 '+(2+1.33*lid)+' 0 1.7Z'
    fill(p,'#ffecd3')
    save();clip(p)
-   const pupil=w*(.32+.093*gT(70,73,u)-.10*gT(73,77,u))
+   const pupil=w*(.32+.15*glance-.019*doubt)
    oval(pupil,1.81+.7*blast,far?1.41:1.75,2.38,'#271520')
    restore()
   }
@@ -98,7 +105,6 @@ function forvanadT(u,blast,shut){
   restore()
  }
  restore()
- const drop=kT(66,69,72,76,u)
  profile36(136,101,[.24+drop*6.2,5.1-.84*drop,.17,.27,.68])
 }
 function dorrFingrarT(img,j){
@@ -129,18 +135,20 @@ function otaktT(t){
  }
 }
 johanFlow=function(j,oldOpen,srcMouth,blink){
- const first=part002===17,t=delFrame-(first?3242:3679)
+ const first=part002===17,t=first?tempoTick-tempoKlipp.dorr[0]:delFrame-3679
  const edge=camKeys[5],mouth=lips3.J[now3]
  const [gap,s,angle,y]=first?keyT(t,
    [0,0,1.19,7,320],[2,5,1.2,8,320],[9,151,1.29,6,320],[15,186,1.504,-1.7,320],
    [20,181,1.616,-4,320],[25,181,1.591,-1.5,320],[34,181,1.618,-2,320],
    [43,181,1.603,-1,320],[51,181,1.63,-3,320],[63,181,1.596,-2,320],
    [66,181,1.598,-2.4,320],[70,181,1.522,5.3,320],[73,181,1.536,4.2,320],
-   [75,176,1.47,6.9,320],[80,0,1.18,9,320],[81,0,1.18,9,320]):
+   [77,181,1.538,3.98,320],[83,181,1.543,3.62,320],
+   [88,181,1.539,4.05,320],[92,181,1.536,4.2,320],
+   [94,176,1.47,6.9,320],[99,0,1.18,9,320],[100,0,1.18,9,320]):
    keyT(t,[0,138,1.34,6.6,320],[8,179,1.584,-1.1,320],[15,173,1.693,-2.2,320],
     [24,173,1.68,-1,320],[38,173,1.74,-2,321],[52,173,1.79,-.56,329],
     [79,173,1.79,.15,335],[100,173,1.78,-.77,333],[132,173,1.785,.52,335])
- const shock=first?kT(65,69,75,79,t):0
+ const shock=first?kT(65,69,94,98,t):0
  const open=gap/181,door=edge+gap
  if(gap>0)dorrKokT(edge,gap,t)
  if(gap>1){
@@ -151,7 +159,7 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
   line('M'+(edge-1)+' -328v1284','#f3ab7975',1.55)
   restore()
  }
- const full=first?gT(9,15,t)*(1-gT(74,77,t)):gT(0,6,t)
+ const full=first?gT(9,15,t)*(1-gT(93,96,t)):gT(0,6,t)
  const L=edge+8-289*full
  const armLift=first?0:gT(20,37,t)
  const img=cell('F08',j)
@@ -165,7 +173,7 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
   const b=handledT(img,j)
   drawPaper(b,0,0)
   if(first&&t>=66){
-   const closed=kT(64,65.6,65.9,67,t)+gT(74.7,77.4,t)
+   const closed=kT(64,65.6,65.9,67,t)+gT(93.7,96.4,t)
    forvanadT(t,shock,closed)
    otaktT(t-66)
   }else{
@@ -407,18 +415,21 @@ function rutaT(t){
  endT('Knacka på rutan',0)
  metrics.knack=[t,contact,dx,look,up,shut]
 }
+// Följ Ingrids hand på filmens klocka även när vi klipper före scenen.
+const knackStartT=tempoKlipp.order.indexOf(3572)-7
 const innanRutaT=finish002
 finish002=function(t){
  innanRutaT(t)
- if(tempoTick>=3043&&tempoTick<3065)rutaT(tempoTick-3043)
+ const u=tempoTick-knackStartT
+ if(u>=0&&u<22)rutaT(u)
 }
 const blickForeRutaT=direct002
 direct002=function(p,id,k,j){
  blickForeRutaT(p,id,k,j)
  if(part002===21&&id==='I'){
-  const nod=gT(3033,3039,tempoTick)
+  const u=tempoTick-knackStartT,nod=gT(-10,-4,u)
   p.look=-.73+1.65*nod;p.down=.07-.39*nod
-  p.brow=1.6+3.1*nod;p.eyes=.04+.56*nod;p.blink=blinkT(tempoTick,3035)
+  p.brow=1.6+3.1*nod;p.eyes=.04+.56*nod;p.blink=blinkT(u,-8)
   metrics.munI=[p.mouth[0],p.look,p.down,p.blink]
  }
 }
