@@ -11,8 +11,9 @@ function replace(s,a,b){
  if(!s.includes(a))throw Error('Kontrollera Dela vid '+a)
  return s.replace(a,()=>b)
 }
-const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','balkong.js','paket.js','tidslinje.js']
-const script='\nconst tempoKlipp='+JSON.stringify({...data,still})+';\n'+lib.map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n')
+const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','knackning.js','balkong.js','paket.js','tidslinje.js']
+const handBild=fs.readFileSync(path.join(__dirname,'knackning','Emma.png'),'base64')
+const script='\nconst handPngT="data:image/png;base64,'+handBild+'";\nconst tempoKlipp='+JSON.stringify({...data,still})+';\n'+lib.map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n')
 let core=replace(recipe,' if(process.env.OMSLAG){',' scripts+=nyRegi\n if(process.env.OMSLAG){')
 core=replace(core,'let s=baseServer(code)',`let s=replace(baseServer(code),"path.join(d,'flow',key,ix)","path.join(d,'lager',key,ix)")`)
 core=replace(core,' scripts+=nyRegi',String.raw`
@@ -46,6 +47,8 @@ core=replace(core,' scripts+=nyRegi',String.raw`
  scripts=replace(scripts,rygg,'')
  scripts=replace(scripts,'if(ct<.4){','if(lid>.04){')
  scripts=replace(scripts,'Math.min(1,.5-.7*ct),0,-37*st','gT(.04,.64,lid)*(1+.11*st),0,0')
+ // Slutets tvåbild kommer från en enda obruten Flow-tagning av Emma.
+ scripts=replace(scripts,"  flowActor('E',leaning,0,264,238,1.08,0,.81)\n  offerDela(age)","  sistaEmmaT(age)")
  scripts+=nyRegi`)
 if(!still){
  core=replace(core,'const units=clips.map','const units=partier.map')
@@ -54,6 +57,7 @@ if(!still){
  core=replace(core,'const units=clips.map','const units=clips.map(([id,n,a,b])=>[id,n,id===18?'+data.order[data.dorr[1]]+':a,id===17?'+data.order[data.dorr[1]]+':b]).map')
 }
 core=replace(core,' if(process.env.DUMP_FINAL)fs.',String.raw`
+ change('async function renderHD(i){','async function renderHD(i){\n await lasKnackT(i)')
  // När även exemplet med Emma använder den fristående figuren följer glöden
  // hennes handled på exakt samma sätt som i tagningarna med båda.
  change('if(k===resting){armDela();emberV(cigs[k]','if(k===resting||k===smoking){armDela();emberV(cigs[k]')

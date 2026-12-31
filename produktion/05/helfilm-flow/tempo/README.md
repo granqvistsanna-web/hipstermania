@@ -1,10 +1,12 @@
 # 002 · Balkongen
 
-[**Se hela filmen · Tempo 7**](../../../002-TikTok-Tempo-v7.mp4) · [Svensk text](../../../002-TikTok-Tempo-v7.srt) · [Omslag](Omslag.jpg) · [Johans blick · 6 s](Johan-v7.mp4) · [Från Rummet till ”Nu.” · 22 s](Nya-scener-v7.mp4) · [Före och efter](Justeringar-v7.mp4) · [Ingrids repliker](omtag/Ingrid-och-basisten.mp4) · [Balkongdörren](Balkongdorren.mp4)
+[**Se hela filmen · Tempo 8**](../../../002-TikTok-Tempo-v8.mp4) · [Svensk text](../../../002-TikTok-Tempo-v8.srt) · [Omslag](Omslag.jpg) · [Emmas knackning och slutbilden · 9 s](Nya-scener-v8.mp4) · [Jämför med Tempo 7](Justeringar-v8.mp4) · [Johans blick · 6 s](Johan-v7.mp4) · [Från Rummet till ”Nu.” · 22 s](Nya-scener-v7.mp4) · [Ingrids repliker](omtag/Ingrid-och-basisten.mp4) · [Balkongdörren](Balkongdorren.mp4)
 
 [Spela scener i halvfart och skapa en prompt](../../../recept/Hipstermania.html) · [Illustrerat recept och scenblad](../../../recept/Hipstermania-recept.pdf) · [Metod](../../../recept/README.md) · [Prompt för 001](../../../recept/001-prompt.txt) · [Granska pauserna i 002](../../../recept/002-pauser.txt)
 
 **2 min 23,54 s.** De två vännerna ljuger om hur många cigg de har kvar. Sedan kommer ett sms. Tempot drivs av det de avslöjar för varandra medan de pratar. Sista frågan ger löftet i öppningen en annan betydelse.
+
+I [Tempo 7](../../../002-TikTok-Tempo-v7.mp4) knackade Ingrid. Nu är det Emma som både ropar och knackar. I slutbilden kommer både handen och ärmen från originaltagningen med asken. Ljudet, pauserna och texttiderna är desamma som i Tempo 7.
 
 Jämfört med [Tempo 6](../../../002-TikTok-Tempo-v6.mp4) går Emma nu direkt från Rummet till P3. Hennes citat av Johans svar och bilden av honom med mobilen är bortklippta, totalt 88 rutor. Hans tidigare replik i hallen är kvar. Efter ”Nej!” får han 13 rutor till på sig att reagera. Filmen är 3,125 sekunder kortare.
 
@@ -31,10 +33,16 @@ Jämfört med [Dela](../../../002-TikTok-Dela.mp4) är 44 pauser kortare med tot
 | 1:47,58 | Efter Emmas ”Ja.” fimpar [först Ingrid och sedan Emma](Fimpar.mp4). De två slagen ligger 14 rutor isär. ”Ser du om han har kommit?” leder till fönstret vid 1:48,83. |
 | 1:53,25 | På det gemensamma ”Nej!” klipper vi till [Johans min](Johan-v7.mp4). I 26 rutor är ögonen uppspärrade. Blicken flyttar sig, kommer tillbaka och först då börjar han stänga dörren. |
 | 1:56,50 | Basisten svarar. En ordlös [änglakör](omtag/Anglakor.wav) börjar samtidigt som den första bubblan. Det andra plinget hörs under efterklangen. |
-| 2:03,38 | Emma ropar ”Johan!”. Ingrid knackar på glaset 2:03,96 och 2:04,21. Johan ser upp och kommer tillbaka till dörren. |
-| 2:19,54 | Från två till en. Handen kommer fram och båda får vara kvar i bilden efter frågan. |
+| 2:03,38 | Emma ropar ”Johan!” och knackar på glaset 2:03,96 och 2:04,21. Johan ser upp och kommer tillbaka till dörren. |
+| 2:19,54 | Från två till en. Emma tittar ned i asken. Vid 2:20,63 ser vi båda i bild fram till leendet. |
 
 ## Så gjordes tagningarna
+
+### Knackningen och den sista ciggen
+
+I [fönsterbilden](Nya-scener-v8.mp4) syns [Emmas vänsterhand](knackning/Emma.png) med tröjans vinröda mudd. Bilden är genererad med Emmas figur och ärm som referenser. Handen är tom i både närbilden och speglingen. `knackning.js` böjer ett sammanhängande nät med tätare punkter kring handleden. Knogarna håller formen när ärmen följer efter. Under de 22 rutorna möter knogen sin spegelbild två gånger, på ruta 7 och 13 räknat från noll. Ljudet ligger på samma rutor. Johan kommer från F09.
+
+När vi går från närbilden av den sista ciggen till de båda vännerna använder `sistaEmmaT` i `paket.js` den befintliga Flow-tagningen `Emma-paket`. Vi går från källruta 47 till 95 i normal fart och håller sedan kvar slutposen. Hela armen, från axel till fingertoppar, kommer ur samma tagning. Asken följer greppet. På frågan lutar sig Emma mot Ingrid och väntar på hennes blick.
 
 ### Asken och ölburken
 
@@ -69,11 +77,12 @@ Skärmdumpen består av en ram och ett separat originalfoto på 1 254 × 1 254. 
 - `render.cjs` använder grundriggen, Dela och den nya regin. `regi.js` styr spel och utsnitt. `omtag.js` låser filtret i den tecknade mungipan, synkar fingrarna och läser den nya Instagramtexten. `balkong.js` låser handen mot skjutdörren och synkar reaktionen med knackningarna. `hallen.js`, `vagn315.js`, `elvan.js`, `instagram.js`, `regn.js` och `lankar.js` bygger de olika scenerna.
 - `mix.py` läser den tidigare mixen. Sex millisekunder rumston på var sida om varje skarv mjukar upp tysta partier. Den gemensamma repliken ”Nej!” höjs 2,6 dB och dörrslaget kommer 24 rutor senare än i Dela. På så sätt får vi höra regnet hela vägen tills Johan drar igen dörren. Den ordlösa kören är ett original skapat i Sound för scenen. Den får 2,7 sekunder innan köksmusiken tar vid. Regnet och hjulen tonas ned under den sista stavelsen i ”elvan”.
 - `leverera.py` kontrollerar alla 3 445 bildrutor, 33 delar och 88 textblock. Den jämför läpprörelser, synk, grepp, läsytor, bildtider, ljudnivå och första och sista aktiva talrutan i var och en av de 87 replikdelarna. Den färdiga MP4-filen avkodas till slutet. `kontroll.py` jämför det levererade exemplaret med arbetsfilen och skriver de två tabellerna.
+- [Jämför Tempo 7 och 8](Justeringar-v8.mp4). Se vem som knackar och hur Emma håller asken när hon ställer sista frågan.
 - [Jämför Tempo 6 och 7](Justeringar-v7.mp4). Först Emmas svar, sedan Johans reaktion. Varje scen spelas två gånger i normal hastighet med respektive films ljud. [Tempo 5 och 6](Justeringar-v6.mp4) · [Tempo 5](../../../002-TikTok-Tempo-v5.mp4) · [Tempo 4 och 5](Justeringar-v5.mp4) · [Tempo 4](../../../002-TikTok-Tempo-v4.mp4) · [Tempo 3 och 4](Justeringar-v4.mp4) · [Tempo 3](../../../002-TikTok-Tempo-v3.mp4). [Tidigare jämförelse](Justeringar.mp4) · [Tempo 1](../../../002-TikTok-Tempo.mp4) · [Tempo 2](../../../002-TikTok-Tempo-v2.mp4).
 
 ## Bygg från den här mappen
 
-Arbeta på en kopia om du vill behålla flera omtag. Filmskriptet ersätter utgåvan med just namnet `002-TikTok-Tempo-v7` efter godkänd kontroll. Originaltagningarna i de tidigare projektmapparna lämnas kvar. MP4- och MOV-filer ligger lokalt enligt projektets `.gitignore`. Du behöver bland annat de 16 källklippen i `produktion/05/flow-helkropp/prov/alfa-720p` och `hallen-flow/F12-Hallen.mp4` från länken till Flow ovan. För att köra bygget behövs även projektets ljudfiler, FFmpeg, FFprobe, Node med Playwright och Chromium samt Python 3 med NumPy, OpenCV och SciPy.
+Arbeta på en kopia om du vill behålla flera omtag. Filmskriptet ersätter utgåvan med just namnet `002-TikTok-Tempo-v8` efter godkänd kontroll. Originaltagningarna i de tidigare projektmapparna lämnas kvar. MP4- och MOV-filer ligger lokalt enligt projektets `.gitignore`. Du behöver bland annat de 16 källklippen i `produktion/05/flow-helkropp/prov/alfa-720p` och `hallen-flow/F12-Hallen.mp4` från länken till Flow ovan. För att köra bygget behövs även projektets ljudfiler, FFmpeg, FFprobe, Node med Playwright och Chromium samt Python 3 med NumPy, OpenCV och SciPy.
 
 ```sh
 ./bygg.sh --prov
@@ -83,4 +92,4 @@ Arbeta på en kopia om du vill behålla flera omtag. Filmskriptet ersätter utg�
 
 Provbygget skriver ut arbetsmappens namn och gör stillbilder, omslag, SRT och mix. Det fullständiga bygget skriver en stående H.264-film i 1080 × 1920, BT.709, 24 bilder/s och AAC-stereo i 48 kHz. Svenska undertexter är inbrända. Den matchande SRT-filen finns för separat användning.
 
-Kör `./utdrag.sh` för att återskapa exemplen med Ingrid, Instagram, fimparna, Johans min och balkongdörren ur den godkända exporten. Kör `D="/sökväg/till/arbetsmappen" ./smakprov.sh` för den sammanhängande scenen från Rummet till ”Nu.”. För jämförelsen kan du köra `D="/sökväg/till/arbetsmappen" node jamfor.cjs` efter ett fullständigt bygge. Projektets Playwright behöver då kunna laddas av Node. Det sista kommandot för receptet bygger PDF och den lokala HTML-spelaren från färdiga filmer och promptfiler. Det använder även ReportLab, Bricolage Grotesque och Instrument Sans från `~/Library/Fonts` eller mappen `HM_FONT`. Kör `node prova-spelbok.cjs` med Chrome och Playwright för att prova alla elva scener, tidslänkar och promptfält.
+Kör `./utdrag.sh` för att återskapa exemplen med Ingrid, Instagram, fimparna, Johans min och balkongdörren ur den godkända exporten. Kör `D="/sökväg/till/arbetsmappen" ./smakprov.sh` för att se knackningen och slutscenen tillsammans. För jämförelsen kan du köra `D="/sökväg/till/arbetsmappen" node jamfor.cjs` efter ett fullständigt bygge. Projektets Playwright behöver då kunna laddas av Node. Det sista kommandot för receptet bygger PDF och den lokala HTML-spelaren från färdiga filmer och promptfiler. Det använder även ReportLab, Bricolage Grotesque och Instrument Sans från `~/Library/Fonts` eller mappen `HM_FONT`. Kör `node prova-spelbok.cjs` med Chrome och Playwright för att prova alla elva scener, tidslänkar och promptfält.

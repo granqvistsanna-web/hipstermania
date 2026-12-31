@@ -1,17 +1,15 @@
-// Klippningarna har olika längd. Spela varje version med sin egen mix
-// i normal fart, med samma in- och utgång för varje par.
+// Spela samma två scener från varje helfilm med dess eget ljud i normal fart.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {execFileSync}=require('node:child_process')
 const {chromium}=require('playwright')
 const d=path.resolve(process.env.D),file=s=>path.join(d,s)
-const name='Justeringar-v7.mp4',copy=path.join(__dirname,name)
-const sources=[6,7].map(n=>{
+const name='Justeringar-v8.mp4',copy=path.join(__dirname,name)
+const sources=[7,8].map(n=>{
  const src='002-TikTok-Tempo-v'+n+'.mp4'
  return fs.existsSync(file(src))?file(src):path.resolve(__dirname,'../../..',src)
 })
-// Från ”Vad skickade du då?” genom ”han inte läser”, sedan från
-// dörrens öppning genom ”Nu.”. Slutrutan är exklusiv.
-const cuts=[[0,2262,2626],[1,2262,2538],[0,2740,2869],[1,2652,2794]]
+// Från ”Johan!” genom ”själv?”, sedan från ”Hälsa.” till slutet.
+const cuts=[[0,2955,3052],[1,2955,3052],[0,3320,3445],[1,3320,3445]]
 const count=cuts.reduce((n,[,a,b])=>n+b-a,0)
 const probe=name=>JSON.parse(execFileSync('ffprobe',['-v','error','-of','json','-show_streams',name])).streams
 const ff=(...args)=>execFileSync('ffmpeg',['-v','error','-nostdin','-y',...args],{stdio:['ignore','inherit','inherit']})
@@ -27,14 +25,14 @@ async function labels(){
     ctx.textBaseline='middle'
     ctx.font='bold 22px "Helvetica Neue", Arial, sans-serif'
     ctx.letterSpacing='2.2px'
-    const left=i<2?'RUMMET OCH P3':'JOHANS BLICK'
+    const left=i<2?'PÅ RUTAN':'DEN SISTA'
     ctx.fillStyle='#fff7e7'
     ctx.fillText(left,28,40)
     const x=ctx.measureText(left).width+50
     ctx.letterSpacing='0px'
     ctx.textAlign='right'
     ctx.font='bold 29px "Helvetica Neue", Arial, sans-serif'
-    const right=i%2?'B  /  Tempo 7':'A  /  Tempo 6'
+    const right=i%2?'B  /  Tempo 8':'A  /  Tempo 7'
     ctx.fillText(right,692,39)
     ctx.fillStyle='#fff7e754'
     ctx.fillRect(x,38,669-ctx.measureText(right).width-x,2)
@@ -45,10 +43,10 @@ async function labels(){
  }finally{await browser.close()}
 }
 async function run(){
- for(const [j,src] of sources.entries()){
+ for(const src of sources){
   const [v,s]=probe(src)
   assert.equal(v.r_frame_rate,'24/1')
-  assert.equal(Number(v.nb_frames),[3520,3445][j])
+  assert.equal(Number(v.nb_frames),3445)
   assert.equal(Number(s.sample_rate),48000)
  }
  await labels()
@@ -67,7 +65,7 @@ async function run(){
     '-c:v','libx264','-preset','veryfast','-threads','2','-crf','17','-pix_fmt','yuv420p',
     '-g','48','-r','24','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
     '-c:a','aac','-b:a','224k','-movflags','+faststart+write_colr','-movie_timescale','48000',
-    '-metadata','title=Hipstermania 002 · Rummet och Johans blick','-metadata:s:a:0','language=swe',
+    '-metadata','title=Hipstermania 002 · Emmas knackning och sista ciggen','-metadata:s:a:0','language=swe',
     '-progress',file('jamfor.encode.log'),file(name))
  const [v,s]=probe(file(name))
  assert(Number(v.nb_frames)===count&&v.r_frame_rate==='24/1'&&v.width===720&&v.height===1356)

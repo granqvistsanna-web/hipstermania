@@ -6,7 +6,7 @@ prod=here.parents[2]
 docs=prod/'recept'
 docs.mkdir(exist_ok=True)
 sources={
-    'T':('002-TikTok-Tempo-v7.mp4','002  /  Helfilmen'),
+    'T':('002-TikTok-Tempo-v8.mp4','002  /  Helfilmen'),
     'A':('001.mp4','001  /  Originalet')}
 # Källrutor, inklusive första och exklusive sista. Tredje talet ger affischbilden.
 clips=[('T',0,234,5),('T',966,1078,1035),('T',1171,1287,1225),

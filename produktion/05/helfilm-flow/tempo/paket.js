@@ -44,7 +44,7 @@ function tryckAskT(){
  box(118,1,4,144,'#4d122429')
 }
 // Pekfinger och långfinger rundar kartongens sida. Tummen ligger mot
-// framsidan. Samma handflata syns bakom paketet även i slutets tvåbild.
+// framsidan. Greppet gäller bara närbilderna på asken.
 function askGreppT(lid){
  const squash=lid*(1-lid)*4
  const hand='M-161 112C-131 92 -121 59 -92 39C-74 25 -64 12 -51 21C-37 31 -41 50 -53 61Q-71 83 -70 109Q-69 145 -50 151Q-54 177 -105 185L-119 181Z'
@@ -137,7 +137,7 @@ const greppKurvaT=[
  'M-26 32C-8 24 12 22 27 25C40 27 46 37 36 46L50 51',
  'M-28 31C-10 23 13 24 25 27C38 30 40 42 33 49L47 55'
 ]
-function emmaPaketT(j){
+function emmaPaketT(j,n){
  const pose=Math.min(10,Math.max(0,Math.floor((j-33)/2)))
  const [x,y,X,Y,s,h]=askVeckT[pose]
  const dx=X-x,dy=Y-y
@@ -163,8 +163,7 @@ function emmaPaketT(j){
   tryckLockT()
   restore()
  }else{
-  // Samma två filter syns i halvbilden efter närbilden. Locket fälls
-  // igen i tre steg när handen går tillbaka. Fodret skymmer nederdelen.
+  // Två filter i början, ett efter att Johan har gått. Fodret skymmer nederdelen.
   const k=pose-6,L=-a-1,T=[-40,-44,-46,-49,-51][k],V=dx+3
   const topEdge=[-66,-71,-68,-68,-69][k]
   const roof='M'+L+' '+T+'L'+(L+8)+' '+(topEdge+1.5)+'L'+(V-10)+' '+topEdge+'L'+V+' '+(T+dy)+'Z'
@@ -175,8 +174,8 @@ function emmaPaketT(j){
   line(roof,'#581121',1.35)
   line('M'+L+' '+T+'L'+V+' '+(T+dy),'#e97858',1.33)
   fill('M-'+a+' -14L3 -19L'+(dx-9)+' '+(dy-15)+'L'+dx+' '+dy+'L0 0Z','#471d24')
-  for(let f=0;f<2;f++){
-   const u=22+k*.8+f*15
+  for(let f=0;f<n;f++){
+   const u=(n===1?32:22)+k*.8+f*15
    save(u,dy*.53,1.3+2*k+f*1.1)
    const top=-28+Math.max(0,2-k)*2-f*1.3
    box(-5.4,top,10.8,5-top,grad(-6,0,6,0,'#be815d','#ffe7b5','#ffe6c1','#b67658'))
@@ -198,4 +197,12 @@ function emmaPaketT(j){
  line(cut,'#541523ba',1.14)
  restore()
  metrics.askHand=[j,pose,x,y,X,Y]
+ if(n===1)metrics.ask=[n,0,h?0:1]
+}
+// Högerarmen, fingrarna och hela tröjan följer samma råbild. Hon
+// erbjuder den sista med en liten lutning, sen möts deras blickar.
+function sistaEmmaT(age){
+ const u=age-26,j=Math.min(95,47+u)
+ const fram=gT(6,23,u)-.31*gT(36,51,u)
+ flowActor('E',pack,j,281,232,1.08,0,.81,0,3.8*fram)
 }

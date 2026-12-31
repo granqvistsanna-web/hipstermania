@@ -1,5 +1,5 @@
 #!/bin/bash
-# Hela Tempo 7 med den godkända dialogen. Tidigare exporter lämnas kvar.
+# Hela Tempo 8 med den godkända dialogen. Tidigare exporter lämnas kvar.
 set -euo pipefail
 cd "$(dirname "$0")"
 unset RANGES FAST OMSLAG DUMP DUMP_FINAL
@@ -46,7 +46,7 @@ python3 -B mix.py
 OMSLAG=1 node render.cjs still 77
 mv "$D/77.jpg" "$D/Omslag.jpg"
 if [[ "${1:-}" == "--prov" ]]; then
-  node render.cjs still 77 165 243 281 290 435 611 754 977 1188 1232 1260 1445 1467 1506 1595 1661 1872 1907 1924 2047 2245 2466 2735 2786 2876 2908 2998 3148 3162 3170 3241 3263 3304 3313 3322 3331 3337 3456 3572 3584 3744 3815 3886 4002 4018 4065
+  node render.cjs still 77 165 243 281 290 435 611 754 977 1188 1232 1260 1445 1467 1506 1595 1661 1872 1907 1924 2047 2245 2466 2735 2786 2876 2908 2998 3148 3162 3170 3241 3263 3304 3313 3322 3331 3337 3456 3565 3572 3575 3584 3592 3744 3815 3886 4002 4018 4026 4033 4065 4083 4095
   echo "Provbilder, klipplista, ljudmix och SRT finns i $D"
   exit 0
 fi
@@ -60,4 +60,4 @@ python3 -B leverera.py --leverera
 python3 -B kontroll.py
 cp "$D/Omslag.jpg" Omslag.jpg
 cp "$D/F12-Hallen-omtag.mp4" hallen-flow/
-echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v7."
+echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v8."

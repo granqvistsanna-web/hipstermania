@@ -7,7 +7,7 @@ from mix import ref_omtag
 from export import ff, test, probe, deliver, digest
 from ljud import read as pcm
 
-name='002-TikTok-Tempo-v7'
+name='002-TikTok-Tempo-v8'
 target=cache/(name+'.mp4')
 
 def assemble():
@@ -67,7 +67,15 @@ def assemble():
         lid=[F[j]['ask'][2] for j in range(a,b)]
         assert all(F[j]['ask'][:2]==[n,1] and F[j]['count']==n for j in range(a,b))
         assert lid[0]==0 and lid[12]==1 and min(np.diff(lid))>=0
-    assert all(F[j]['ask']==[1,0,1] for j in range(4026,4096))
+    # Efter närbilden kommer båda ärmar och fingrar från Emma-paket.
+    # Ingen andra arm eller extra hand ovanpå källan.
+    for j in range(4026,4096):
+        f=F[j]
+        ix=min(95,47+j-4026)
+        assert f['ask']==[1,0,1] and f['askHand'][0]==ix
+        assert f['sources']['Emma-paket']==ix and len(f['sources'])==2
+        assert f['lederE']==['Emma-paket',ix,0,0]
+        assert 'offer' not in f and 'held' not in f
     # Låt rörelsen ensam berätta mellan ”Ja.” och frågan om fönstret.
     drop=[r for r in rows if 'fimpTid' in r]
     assert len(drop)==30 and [f['tick'] for f in drop]==list(range(cues[72][1],cues[73][0]))
@@ -139,7 +147,14 @@ def assemble():
     assert F[3341]['dorr'][0]==F[3342]['dorr'][0]==0 and F[3343]['shot']==18
     assert [f['tick'] for f in rows if f.get('knack',[0,0])[1]]==[out[3572],out[3584]]
     assert [f['knack'][0] for f in rows if 'knack' in f]==list(range(22))
-    assert F[3572]['sources']['F09']==F[3584]['sources']['F09']==95
+    for f in rows:
+        assert ('knack' in f)==('knackHand' in f)
+        if 'knackHand' in f:
+            person,x,y,d=f['knackHand']
+            assert person=='Emma' and f['sources']['F09']==95
+            assert d>=0 and (d==0)==bool(f['knack'][1])
+            if d==0:assert 190<x<238 and 365<y<405
+    assert F[3575]['knackHand'][3]>=1
     assert F[3572]['knack'][4]<F[3584]['knack'][4] and F[3592]['knack'][2]<F[3584]['knack'][2]
     assert [F[i]['lyssnat'][:2] for i in (2948,2949,2973,2982,3000)]==[[0,0],[1,0],[1,1],[0,1],[0,1]]
     assert F[2949]['tryck'][0]==F[2982]['tryck'][0]==1

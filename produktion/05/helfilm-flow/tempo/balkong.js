@@ -278,55 +278,8 @@ function innerrumT(t){
  nearT(186,282,323,314,'#ffba61',.31)
  dustT(t+42,41)
 }
-// Knogarna når glaset i tur och ordning, tummen håller
-// om pekfingret. Hand och manschett går in i samma rörelse.
-function knogeT(slag){
- const p='M-35 18Q-37 -8 -47 -32L-58 -72Q-61 -85 -52 -91L-49 -119Q-47 -135 -36 -136Q-28 -138 -20 -134Q-16 -143 -7 -144Q3 -146 11 -136Q23 -140 32 -130Q36 -126 38 -113Q48 -113 52 -105Q57 -95 55 -73L49 -40Q45 -19 35 -6L32 18Z'
- fill(p,grad(-51,-53,51,-85,'#aa4b41','#df7756','#ed9165','#db7250'))
- save();clip(p)
- fill('M-65 -115L-22 -131Q16 -134 61 -97V-166H-65Z','#ffb17c90')
- fill('M-45 21Q-13 14 15 -13Q44 -42 56 -86L59 -8L21 48Z','#ad4a3939')
- fill('M-49 -19Q-11 -7 33 -24L44 24L-62 31Z','#97384251')
- for(const [x,y,a] of [[-20,-133,-4],[11,-135,6],[38,-113,8]]){
-  save(x,y,a)
-  fill('M-1 -5Q-1 13 3 28Q2 11 2 -5Z','#9a4438')
-  restore()
- }
- for(let [x,y,w] of [[-36,-131,9],[-6,-139,9],[24,-132,8],[46,-108,5]]){
-  save(x,y,6)
-  line('M'+(-w*.68)+' 3Q0 -1 '+(w*.8)+' 2','#ffd49699',2.55)
-  oval(-2,9,6.1+slag*2,4.6,'#fcba7f53')
-  restore()
- }
- line('M-20 -9L-4 -5M-8 -47L-13 -76M18 -56L17 -82','#9c4a393a',1.8)
- restore()
- // Tummen syns på insidan. De fyra välvda knogarna möter rutan.
- fill('M-44 -28Q-62 -54 -76 -81C-83 -97 -72 -113 -61 -113Q-54 -114 -53 -102L-53 -86L-29 -64Q-22 -46 -44 -28Z',grad(-73,-97,-43,-58,'#b35141','#eb855e','#df7756'))
- line('M-55 -106Q-57 -89 -49 -82L-39 -76','#953532',2.4)
- line('M-72 -94Q-71 -106 -62 -106','#fcc18b96',2.4)
-}
-function armRutaT(x,y,a,z,slag){
- save(x,y,a,z)
- fill('M-45 22Q-77 157 -186 378L28 429Q32 218 49 16Z',grad(-83,33,49,61,'#232338','#454567','#38415f','#1a2039'))
- fill('M-30 47L-42 130L-69 242L-58 261L-9 94Z','#67709952')
- fill('M25 67L14 143L-4 272L49 172L62 45Z','#18213a61')
- line('M-35 56Q-58 198 -113 299','#7b789363',2.6)
- line('M-30 56Q-54 198 -107 299','#aaa6ba44',1.35)
- knogeT(slag)
- fill('M-49 -4Q-4 5 40 -9L50 51Q4 75 -67 56Z',grad(-62,9,55,33,'#474462','#6d6c87','#535978','#31354f'))
- line('M-46 3Q-7 12 39 -2M-62 50Q1 65 45 45','#beb3b04d',2.6)
- line('M14 4L24 55','#272944',1.9)
- oval(32,23,8,9,'#292947',-12)
- oval(31,21,6.5,6.7,'#b69067',-12)
- line('M28 18L32 17','#fbd89ca6',1.8)
- restore()
-}
 function rutaT(t){
  spaceT()
- const [x,y,a,z]=keyT(t,[0,69,879,31,1.56],[3,98,666,25,1.49],
-  [5,105,593,18,1.42],[6,138,573,18,1.34],[7,160,554,19,1.28],
-  [10,103,597,13,1.47],[11,110,595,14,1.46],[12,140,572,17,1.37],
-  [13,166,548,20,1.28],[16,106,599,13,1.48],[18,106,613,15,1.48],[20,104,660,20,1.47],[24,41,972,37,1.54])
  const [dx,dy,lean,nod,look,up,down]=keyT(t,
   [0,343,374,-1,-5,-.59,.04,.68],[5,342,376,-.8,-6,-.46,.04,.64],
   [8,343,375,-1,-6,.4,.48,.32],[10,349,368,1,-1,.88,.84,.27],
@@ -374,17 +327,12 @@ function rutaT(t){
  box(-59,788,704,304,grad(0,787,0,946,'#26374b','#172638','#0f1b30'))
  box(-61,792,707,4,'#59626b');box(-61,823,707,6,'#0f1524')
  restore()
- // Slut avståndet till spegelbilden precis när de två anslagen hörs.
- const contact=impact===1?1:0,depth=Math.max(0,(z-1.28)*5)
- save(x+13+105*depth,y-17-44*depth,a+4,.91*z)
- c.globalAlpha=.12+.05*(1-depth)
- knogeT(0)
- restore()
- armRutaT(x,y,a,z,contact)
+ const contact=impact===1?1:0
+ spelaKnackT(t)
  for(let strike of [7,13]){
   const dt=t-strike
   if(dt<0||dt>3)continue
-  const fx=strike===7?209:222,fy=strike===7?379:376
+  const [fx,fy]=knackPunktT(strike)(521,266)
   save(fx,fy)
   c.globalAlpha=[.87,.98,.62,.18][dt]
   nearT(0,0,67,61,'#ffea94',.43)
@@ -396,26 +344,10 @@ function rutaT(t){
   }
   restore()
  }
- // En glimt av Ingrids axel, guldring och lugg. Håll Johans blick fri.
- save(-21-5*gT(16,23,t),9+2.4*impact)
- fill('M-46 572Q21 571 52 640Q93 760 107 989H-72Z',grad(0,610,137,693,'#24223a','#505470','#2b2941'))
- line('M-44 630Q31 597 55 718','#8b8b9666',3)
- fill('M-76 180Q77 261 54 435L21 572L-62 608Z',grad(21,411,61,512,'#a4493d','#cb6951'))
- oval(32,412,27,42,'#d67553',15)
- line('M42 412Q28 392 24 424Q47 406 29 437','#b05240',6)
- for(let j of [0,1]){
-  save(27+10*j,461,2+j*9)
-  c.beginPath();c.ellipse(0,0,13,27,0,0,Math.PI*2);c.strokeStyle=j?'#e7b864':'#f3d37e';c.lineWidth=3.8;c.stroke()
-  restore()
- }
- fill('M-47 113Q79 147 91 318Q76 293 54 287Q84 315 62 407L46 365L35 379Q8 315 -8 327L-52 396Z',grad(5,160,64,444,'#a16c30','#eab642','#e9c448'))
- save(35,260,-2.2+impact*1.1+2*Math.cos(.29*t))
- fill('M-25 -37Q81 53 24 269Q41 110 -2 69Z','#f1c74c')
- restore();restore()
  endT('Knacka på rutan',0)
  metrics.knack=[t,contact,dx,look,up,shut]
 }
-// Följ Ingrids hand på filmens klocka även när vi klipper före scenen.
+// Följ Emmas hand på filmens klocka även när vi klipper före scenen.
 const knackStartT=tempoKlipp.order.indexOf(3572)-7
 const innanRutaT=finish002
 finish002=function(t){

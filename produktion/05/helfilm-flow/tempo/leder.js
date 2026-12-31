@@ -108,7 +108,7 @@ function helKroppT(k,j,img){
  const nod=poseDela.nod*split
  const t=now3
  let other=null,angle=0
- if(k===pack){
+ if(k===pack&&part002!==28){
   other=t<170?gest(t,93,6,16)+gest(t,134,0,-10):gest(t,216,6,15)+gest(t,273,0,-9)
   angle=-5+6*ease(85,148,t)-4*ease(222,265,t)+4*ease(483,518,t)+poseDela.arm*.55
   metrics.held=[other,angle]
@@ -117,11 +117,8 @@ function helKroppT(k,j,img){
    other!==null?[221,343,angle]:null
  poseDela.pivot=pivot
  const body=ledYtaT(img,other,e,nod,pivot)
- if(part002===28&&e){
-  save();clip('M-1 -1H360V640H108L99 462L83 435L71 385H0Z')
-  drawPaper(body,0,0);restore()
- }else drawPaper(body,0,0)
- if(k===pack||k==='F10')emmaPaketT(j)
+ drawPaper(body,0,0)
+ if(k===pack||k==='F10')emmaPaketT(j,part002===28?1:2)
  metrics['leder'+poseDela.id]=[k,j,nod,pivot?.[2]||0]
  if(e)metrics.hals=[k,j,nod]
  save()

@@ -15,7 +15,7 @@ temp=None if os.environ.get('D') else tempfile.TemporaryDirectory(prefix='HM-sce
 cache=Path(os.environ['D'])/'foto' if temp is None else Path(temp.name)
 cache.mkdir(exist_ok=True)
 dest=cache.parent/'Hipstermania-recept.pdf' if os.environ.get('D') else docs/'Hipstermania-recept.pdf'
-videos={'T':root/'002-TikTok-Tempo-v7.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
+videos={'T':root/'002-TikTok-Tempo-v8.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
 if os.environ.get('D') and (cache.parent/videos['T'].name).exists():
     videos['T']=cache.parent/videos['T'].name
 fonts=Path(os.environ.get('HM_FONT',Path.home()/'Library/Fonts'))
@@ -171,7 +171,7 @@ for j,(code,time0,label,detail) in enumerate([
 line(M,536,R,536,border)
 step(M,569,'01','Lyssna efter betoningen.','Markera de två slagen när du lyssnar på rösten. Visa hela gesten mellan dem. Här går det elva rutor från första böjningen till den andra.',B,617,12.4)
 step(M,649,'02','Låt resten av kroppen hjälpa till.','Börja i blicken. Låt armbågarna leda när händerna går upp. Håll sedan axlarna lugna så att publiken ser vad fingrarna gör.',B,697,12.4)
-step(M,729,'03','Flytta rytmen till fönstret.','Vid 2:03,96 och 2:04,21 träffar knogarna glaset. Låt handen studsa tillbaka. Johan blinkar och lutar sig fram. Se om du förstår varför även utan ljud.',B,778,12.4)
+step(M,729,'03','Flytta rytmen till fönstret.','Emmas knogar träffar glaset vid 2:03,96 och 2:04,21. En bild räcker. Böj den vid handleden och låt handen fjädra tillbaka. Se hur Johan reagerar.',B,778,12.4)
 finish()
 # 4. Tre bildpar med varsin dramatisk funktion.
 start(4,'Vem är roligast just nu?','03   /   KAMERA OCH BERÄTTELSE',True)

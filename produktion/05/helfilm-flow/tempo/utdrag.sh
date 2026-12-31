@@ -2,7 +2,7 @@
 # Fristående smakprov ur den kontrollerade helfilmen. Alla rutor räknas från noll.
 set -euo pipefail
 cd "$(dirname "$0")"
-film=../../../002-TikTok-Tempo-v7.mp4
+film=../../../002-TikTok-Tempo-v8.mp4
 [[ -s "$film" ]]
 temp=$(mktemp -d "${TMPDIR:-/tmp}/Balkongen-utdrag.XXXXXXXX")
 trap 'rm -rf "$temp"' EXIT
