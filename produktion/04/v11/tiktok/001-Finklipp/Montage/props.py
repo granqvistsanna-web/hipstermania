@@ -1,5 +1,6 @@
 """Rekvisita. Lokala ledpunkter i ursprungsrutan. Teckna i utgående upplösning."""
 from functools import lru_cache
+import vaska
 import numpy as np, cv2 as cv
 from math import sin,cos,radians
 
@@ -23,6 +24,12 @@ def sprite(name):
   cv.ellipse(m,(w//2,h-21),(w//2-24,20),0,0,360,255,-1)
   cv.rectangle(m,(2,17),(w-3,60),255,-1)
   for y in (18,60):cv.ellipse(m,(w//2,y),(w//2-2,18),0,0,360,255,-1)
+  # Avlägsna den vita kanten på referensbilden längs tubens nederkant.
+  outside=(cv.inRange(v,(121,127,117),(255,255,255)))>0
+  yy,xx=np.indices(m.shape)
+  m[outside & (yy>80) & ((xx<38)|(xx>w-38)|(yy>h-32))]=0
+  m=cv.morphologyEx(m,cv.MORPH_CLOSE,np.ones((3,3),'uint8'))
+  m[80:]=cv.erode(m[80:],np.ones((4,4),'uint8'))
   v=np.dstack((v,m))
  v[:,:,:3]=cv.convertScaleAbs(v[:,:,:3],alpha=.91,beta=1)
  return v
@@ -60,15 +67,14 @@ def skin(z):
  # Återskapa tunna veck i fingrarna.
  return cv.GaussianBlur(cv.morphologyEx(m,cv.MORPH_CLOSE,np.ones((7,7),np.uint8)).astype('float32'),(3,3),.65)
 
+from kortgrepp import measured
 card_tracks={}
 def prepare(k,t,z,alpha,c):
  if k not in ('T25','T26','T27','T29','T32','T33','T36'):return
  if k=='T25':
   if t<23:return
-  keys=np.array([[22,78,402,-78],[24,77,398,-74],[26,75,391,-66],[28,73,381,-56],[30,73,368,-49],[32,73,356,-45],[34,74,343,-36],[36,76,331,-27],[38,80,319,-18],[40,83,309,-11],[42,85,304,-9],[44,85,304,-9],[46,86,300,-6],[48,89,291,0],[50,93,282,0],[52,98,271,11],[54,105,260,16],[56,113,250,23],[58,123,240,28],[60,133,230,35],[62,146,221,41],[64,158,213,51],[66,172,206,56],[68,186,199,59],[70,202,196,68],[72,217,191,69],[74,233,190,72],[76,249,189,83],[78,267,191,87],[80,281,192,90]])
-  x,y,a=[np.interp(t,keys[:,0],v) for v in keys.T[1:]]
-  x-=6*cos(radians(a));y-=6*sin(radians(a))
-  w,h=26,48;a-=90;kind='balm'
+  x,y,a=vaska.rig(t)
+  w,h=26.38,48.88;kind='balm'
  elif k=='T27':
   x=np.interp(t,[0,34,40,44,46,48,50,52,54,56,58,60,62,64,95],[278,278,281,281,284,291,299,310,321,331,340,346,351,352,352])
   y=np.interp(t,[0,42,53,60,95],[165,165,161,163,163])
@@ -82,9 +88,13 @@ def prepare(k,t,z,alpha,c):
   a=(a+90)%180-90
   x,y=x/2,y/2;w,h=w/2+2,h/2+2
   kind='card'
-  if k=='T36':w,h=41,26
+  if k=='T36':
+   # Den andra stora röda ytan är tröjan. Den får aldrig bli ett andra kort.
+   x,y,w,h,a=216.2,208.3,39.4,24.8,-17.8
   if k=='T26':w,h=58,39
-  if k in ('T32','T33','T29'):w,h=80.5,50
+  if k in ('T32','T33','T29'):
+   w,h=80.5,50
+   x,y,a=measured[k,t]
  orig=np.dstack([c,(1-alpha)*255]).astype('uint8')
  b0,g0,r0=cv.split(z.astype('int16'))
  m=((r0>178)&(g0>104)&(b0>72)&(g0>b0-8)&(r0-g0>32)&(r0-g0<124)).astype('uint8')
@@ -105,10 +115,10 @@ def prepare(k,t,z,alpha,c):
   if t<=29:mask[800:]=1
  if k in ('T26','T27','T29','T32','T33','T36'):
   card_tracks[k,t]=(x,y,w,h,a,cv.convertScaleAbs(mask,alpha=255))
-  if len(card_tracks)>6:del card_tracks[next(iter(card_tracks))]
- if k=='T25' and t>=80:
-  mask[:399,534:567]=0
+  if len(card_tracks)>40:del card_tracks[next(iter(card_tracks))]
+ if k=='T25' and t>=36:mask[:]=0
  stamp(orig,kind,x*2,y*2,2*w,2*h,a,mask)
+
  c[:]=orig[:,:,:3];alpha[:]=1-orig[:,:,3].astype('float32')/255
 
 def handoff(z,t,scale,dx,dy):
@@ -122,26 +132,45 @@ def handoff(z,t,scale,dx,dy):
  inside=(xx>(x-53)*2)&(xx<(x+53)*2)&(yy>109)&(yy<633)
  return x,mask,inside
 
-def cans(im,j,placed):
+def cans(im,j,placed,view=(1,.5,.5)):
  if j!=placed.get('j'):return
  sc,dx,dy=placed['screen'];sc*=1.5;dx*=1.5;dy*=1.5
  tag=placed['key'],placed['t']
+ if tag[0] in ('T09','T39','T45'):
+  import burkar
+  zoom,u,v=view
+  if tag[0]=='T45':
+   for which,k,t,a,b,c,z in placed['skal']:
+    burkar.draw(im,k,t,a*1.5*zoom,b*1.5*zoom+(1-zoom)*u*1080,c*1.5*zoom+(1-zoom)*v*1920,z,stamp,which)
+  else:burkar.draw(im,*tag,sc*zoom,dx*zoom+(1-zoom)*u*1080,dy*zoom+(1-zoom)*v*1920,placed['cel'],stamp)
  if tag in card_tracks:
+  zoom,u,v=view
+  sc*=zoom;dx=dx*zoom+(1-zoom)*u*1080;dy=dy*zoom+(1-zoom)*v*1920
   x,y,w,h,a,front=card_tracks[tag]
   m=cv.warpAffine(front,np.float32([[sc/2,0,dx],[0,sc/2,dy]]),(1080,1920))
   m=cv.GaussianBlur(m,(5,5),1.0).astype('float32')/255
-  m[:,round(placed['edge']*1.5):]=1
+  ex=min(1080,max(0,round(placed['edge']*1.5*zoom+(1-zoom)*u*1080)))
+  m[:,ex:]=1
   stamp(im,'card',dx+sc*x,dy+sc*y,sc*w,sc*h,a,m)
- if placed['key']=='T25' and 3473<=j<3501:
-  # Nytt avtryck efter den digitala inåkningen för läsbar etikett.
-  zoom=2.50
-  dx=zoom*dx+1080*(1-zoom)*.81;dy=zoom*dy+1920*(1-zoom)*.634;sc*=zoom
-  x,y=dx+281*sc,dy+186*sc
-  roi=placed['mask'].copy();roi[:392,535:568]=0
-  m=skin(im)
-  m[:int(y+sc*3)]=0
-  m[:,int(x-4*sc):int(x+4*sc)]=0
-  stamp(im,'balm',x,y,26.4*sc,48.5*sc,0,m)
+  if placed['key'] in ('T29','T32','T33') and 3737<=j<4117:
+   # Tät kontaktskugga på kortet, strax före den målade dörrlisten.
+   u=radians(a);px=dx+sc*x;py=dy+sc*y
+   top=max(0,round(py-57*sc));bot=min(1920,round(py+57*sc))
+   l=max(0,ex-round(6.6*sc))
+   if bot>top and ex>l:
+    yy,xx=np.mgrid[top:bot,l:ex].astype('float32')
+    X=xx-px;Y=yy-py
+    dist=np.maximum(np.abs(X*cos(u)+Y*sin(u))-.5*w*sc,np.abs(Y*cos(u)-X*sin(u))-.5*h*sc)
+    mark=np.clip(.5-dist/2,0,1)*np.exp(-(ex-xx)/max(1,1.8*sc))
+    part=im[top:bot,l:ex]
+    part[:]=part*(1-np.float32([.34,.53,.52])*mark[:,:,None])
+
+ if placed['key']=='T24':
+  vaska.beer(im,sc,dx,dy,stamp)
+ elif placed['key']=='T25':
+  zoom,u,v=view
+  if 3473>j or j>=3501:vaska.jacketbeer(im,placed['t'],sc,dx,dy,stamp)
+  vaska.lip(im,placed['t'],sc*zoom,dx*zoom+(1-zoom)*u*1080,dy*zoom+(1-zoom)*v*1920,stamp)
  elif placed['key']=='T28':
   x,mask=placed['hand']
   m=cv.warpAffine(mask,np.float32([[sc/2,0,dx],[0,sc/2,dy]]),(1080,1920))

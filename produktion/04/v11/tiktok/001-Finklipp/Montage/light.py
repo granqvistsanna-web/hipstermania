@@ -23,6 +23,9 @@ def paintlight(c,a,k):
  b=b*(shade+.085-.194*skin-.075*gold)+9-gold*6
  edge=np.roll(a,(2,1 if em else -1),axis=(0,1));edge[:2]=0;edge[:,0]=edge[:,-1]=0
  rim=edge*fall*(.48 if em else .4)
+ if k=='T34':
+  # Rensa den rödbruna glorian på axeln längs den frilagda kanten.
+  rim[265:480]*=.24
  return cv.merge([b+(98-b)*rim,g+(154-g)*rim,r+(254-r)*rim])
 @lru_cache(maxsize=5)
 def field(h,w,kind):

@@ -14,11 +14,11 @@ def key(t,*pairs):
  return pairs[-1]
 def breath(k,j):
  # Kroppsleden ligger vid fötterna. Små skiftningar följer ett andetag, sedan stillhet.
- if k in ('Emma-vila','Ingrid-vila','Emma-tal','Emma-lyssna','Ingrid-tal','Ingrid-lyssna','T34','T39','T08','T38'):
+ if k in ('Emma-vila','Ingrid-vila','Emma-tal','Emma-lyssna','Ingrid-tal','Ingrid-lyssna','T34','T39','T08','T38','T20'):
   q=dest(j)
   if k=='T38':return (.31*sin(.047*q),.65*sin(.056*q))
   if k=='T39' and j<4845:return (0,0)
-  em=k.startswith('Emma') or k in ('T34','T39')
+  em=k.startswith('Emma') or k in ('T34','T39','T20')
   off=0 if em else 2.26
   dx=.72*sin(.047*q+off)+.45*sin(.116*q+3*off);dy=.95*cos(q*.073+off)+.32*sin(q*.158+off)
   if k=='T39':dx*=.55;dy*=.55
@@ -27,7 +27,7 @@ def breath(k,j):
  return 0.,0.
 def emma_take(j):
  # Ett sammanhängande svar genom motbilderna. Tysta poser använder hela vilotagningen.
- for a,b,keyname,first in [(646,742,'tal',0),(1169,1296,'tal',0),(1539,1627,'tal',6),(1815,1874,'tal',34),(2065,2145,'tal',16),(2734,2828,'tal',0),(2895,3031,'tal',0),(3538,3635,'tal',0)]:
+ for a,b,keyname,first in [(646,742,'tal',0),(1169,1296,'tal',0),(1539,1627,'tal',6),(1815,1874,'tal',34),(2067,2183,'tal',0),(2734,2828,'tal',0),(2895,3031,'tal',0),(3538,3635,'tal',0)]:
   if a<=j<b:return 'Emma-'+keyname,min(95,first+dest(j)-dest(a))
  return 'Emma-vila',0
 def ingrid_take(j):
@@ -71,8 +71,15 @@ def emma(j,look,down,blink,smile):
  if 1815<=j<1874:
   squint=gate(j,1823,1838,1851,1874);brow=gate(j,1816,1821,1842,1851)
  if 1987<=j<2027:brow=gate(j,1987,1998,2011,2027)
- if 2065<=j<2154:
-  brow=.85*gate(j,2076,2085,2117,2128);down=key(j,2067,-.33,2129,-.35,2138,1.75,2154,1.92)
+ if 2067<=j<2183:
+  # Samma lyssnare hela vägen ut ur frågan. Ett kort ögonkast i luckan före motbilden.
+  q=dest(j)-dest(2067)
+  brow=.64*gate(q,10,19,45,52)+1.03*gate(q,56,66,79,91)
+  look=key(q,0,.95,39,.91,47,.70,55,.94,81,.94,86,1.,92,.93)
+  down=key(q,0,-.33,46,-.32,54,-.54,81,-.44,86,.88,92,.88,97,-.21)
+  if q>=56:blink=gate(q,80,82,83,86)
+  squint=.42*gate(q,67,72,78,83)
+  smile=key(q,0,3.8,29,1.05,43,1.13,55,.8,72,2.4,81,3.45,88,2.2,97,1.4)
  if 2260<=j<2324:look=key(j,2260,.7,2307,.83,2313,1);down=key(j,2260,-.26,2305,-.4,2314,1.2)
  if 2373<=j<2417:
   look=key(j,2373,.95,2386,.95,2391,.57,2404,.57,2410,1);down=key(j,2373,1.25,2387,1.32,2392,-.55,2405,-.55,2410,1.12)
@@ -92,15 +99,29 @@ def emma(j,look,down,blink,smile):
   look=key(j,3784,1,3808,.98,3875,-.81,3893,-.82,3901,.89,3979,.98,4027,.96,4054,1,4099,.98,4106,.4)
   down=key(j,3784,1.1,3805,.77,3875,-.24,3896,-.21,3902,-.45,3981,.2,3999,.04,4027,-.32,4054,-.38,4098,-.24,4107,1.92)
   squint=.7*gate(j,3983,3990,4016,4026)
- if 4152<=j<4191:look=key(j,4152,.54,4167,.8,4171,-1);down=key(j,4152,1.7,4164,1.7,4171,-.38)
+ if 4077<=j<4117:
+  m=gate(j,4080,4087,4091,4099);brow=.96*m
+  squint=.83*ease(j,4090,4097)
+  look=key(j,4077,.98,4093,.95,4099,1.)
+  blink=gate(j,4094,4096,4097,4099)
+  down=key(j,4077,-.31,4095,-.35,4102,.9)
+ if 4117<=j<4191:
+  n=dest(j)-dest(4117)
+  squint=.86*(1-ease(n,50,53))
+  look=key(n,0,.98,15,.9,34,.68,51,.93,55,-1.)
+  down=key(n,0,.84,7,1.8,31,1.79,42,.48,51,.04,56,-.56)
+  brow=1.18*ease(n,51,54)
+  blink=gate(n,51,52,53,55)
  if 4332<=j<4406:
   v=gate(j,4341,4345,4360,4366)
   look=-.84+1.6*v;down=-.43+.4*v;brow=gate(j,4333,4341,4354,4363)
  if 4607<=j<4648:
   look=key(j,4607,-.1,4619,-.1,4624,-.95);down=key(j,4607,2.1,4619,2,4624,-.46);brow=gate(j,4617,4627,4636,4648)
  if 4775<=j<4845:
-  look=key(j,4775,-.92,4796,-.92,4802,1,4821,.67,4836,.91)
-  down=key(j,4775,-.36,4807,-.46,4814,1.62,4827,1.26,4833,-.48)
+  look=key(j,4775,-.92,4804,-.92,4809,.99,4818,.94,4825,.75,4841,.91)
+  down=key(j,4775,-.36,4817,-.46,4823,1.62,4836,1.26,4842,-.48)
+  brow=gate(j,4805,4809,4819,4828)
+  blink=gate(j,4805,4807,4807.5,4810)
  if 4882<=j<5141:
   v=gate(j,4968,4972,4988,4994);look=-.84+1.78*v;down=-.52+.65*v
   brow=gate(j,4888,4894,4916,4928)+gate(j,4999,5007,5020,5038)+.8*gate(j,5073,5083,5115,5141)

@@ -2,10 +2,9 @@
 import os,sys,cv2 as cv,numpy as np,math
 from typotempo import dest,timeline
 from cache import root
-from ast import literal_eval
-oldgaps=literal_eval(open('../Regi/tempo/clock001.py').read().split('gaps=')[1].split(']')[0]+']')
+oldgaps=[(48, 60), (101, 121), (375, 381), (426, 438), (466, 476), (675, 683), (807, 825), (887, 891), (925, 929), (1219, 1223), (1321, 1325), (1652, 1658), (1851, 1859), (2146, 2150), (2177, 2183), (2318, 2324), (2353, 2359), (2417, 2427), (2499, 2515), (2652, 2660), (2854, 2858), (2885, 2895), (2916, 2922), (2976, 2982), (3015, 3031), (3107, 3119), (3260, 3280), (3403, 3407), (5200, 5216), (5260, 5272), (5346, 5362), (5418, 5426), (5483, 5517)]
 def grid(spec,nums,ncols,width,path,rect=None,labels=True):
- src={'1':'../../tempo-001/Tidigare/001-Fore-tempo2.mp4','5':str(root/'Tempo2.mp4'),'2':'../../../../../002-TikTok-Dela-kort.mp4','3':'../../../../../002-TikTok-Tempo.mp4','4':'../001-Toalettkon.mp4','A':'../../flow-001/Sejdeln/Sejdeln-A.mp4','B':'../../flow-001/Sejdeln/Sejdeln-B.mp4'}.get(spec)
+ src={'1':'../../tempo-001/Tidigare/001-Fore-tempo2.mp4','5':str(root/'Tempo2.mp4') if (root/'Tempo2.mp4').is_file() else '../../../../../001-TikTok-Tempo.mp4','2':'../../../../../002-TikTok-Dela-kort.mp4','3':'../../../../../002-TikTok-Tempo.mp4','4':'../001-Toalettkon.mp4','A':'../../flow-001/Sejdeln/Sejdeln-A.mp4','B':'../../flow-001/Sejdeln/Sejdeln-B.mp4'}.get(spec)
  if spec in ('new','single'):
   from exportTempo import paint,single
  elif src:

@@ -1,0 +1,38 @@
+{
+  "bildrutor": 5065,
+  "bildformat": [
+    1080,
+    1920,
+    24,
+    "h264",
+    "yuv420p",
+    "bt709"
+  ],
+  "sekunder": 211.041667,
+  "ljudformat": [
+    "aac",
+    "stereo",
+    44100
+  ],
+  "stereosampel": 9306938,
+  "peak_dBFS": -1.66,
+  "textblock": 110,
+  "sista_replik": "Mm.",
+  "sista_text_ut": "00:03:29,458",
+  "avvikelse_vid_220_replikkanter": 0,
+  "max_avvikelse_fran_ny_stereomaster": 0,
+  "andring_fran_tempo2": {
+    "replik": 88,
+    "beskrivning": "Nivå på utljudet i funktion, ursprunglig tagning",
+    "fran_s": 164.430658,
+    "till_s": 164.815238,
+    "avvikande_stereosampel": 16960
+  },
+  "sha256": {
+    "intro_H264": "9d4e81951c0fdc3925b8319614d36fd120137becfdaca28ee1d93d6867194c49",
+    "AAC_ADTS": "32867aea28db41906508fe250683a6e32ceffcc284a4ce899f9f0c7e35982e0e",
+    "hela_ljudet_PCM_f32": "90a950bbc29e55e7c2cac97bbbdffc6998ad2349623176172bc187e90c974ac3",
+    "srt": "cd22cf46cf333b98c753a5898229760b0592be676ed2f80f09a31abcd7b74c2f",
+    "mp4": "dfd99ec50f3a79bc0732bd334ba5a3bfe7d00c8f9e5bd20cb8a33e8ef96f98ef"
+  }
+}

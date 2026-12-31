@@ -1,0 +1,140 @@
+{
+  "sektioner": [
+    {
+      "källruta": 60,
+      "första_ruta": 48,
+      "antal": 279,
+      "sha256": "3ae1dfd7b4e2b7519c4a7ac4d66deba3506f3902bea1d21353abf37d6e823d5a"
+    },
+    {
+      "källruta": 383,
+      "första_ruta": 327,
+      "antal": 103,
+      "sha256": "a24d30d19f2f7a2c95e9dc5a32ae9ba932fe2fee776e319a35edd7329098897f"
+    },
+    {
+      "källruta": 520,
+      "första_ruta": 430,
+      "antal": 373,
+      "sha256": "53a0e243cf4cfb392df74a530c5a01098848635bd53842681b7aedbfd0d85fc0"
+    },
+    {
+      "källruta": 929,
+      "första_ruta": 803,
+      "antal": 233,
+      "sha256": "1889fb5da3c111bab26281227e7a314ad7e4ce0c89b3c34b5819f90d2980ecf4"
+    },
+    {
+      "källruta": 1174,
+      "första_ruta": 1036,
+      "antal": 139,
+      "sha256": "ff4bad02dc9aad67c5ceb841f1ae110a58c5137799ae32b22024c147662633f1"
+    },
+    {
+      "källruta": 1327,
+      "första_ruta": 1175,
+      "antal": 321,
+      "sha256": "b5fa7be3846c76be743febc389f487311be2a37d488c2ce44da31fb47c49b777"
+    },
+    {
+      "källruta": 1658,
+      "första_ruta": 1496,
+      "antal": 261,
+      "sha256": "f29ab6aa7591d6bd5b227245f795066d3292110cd05caade0e8a40ad67f50017"
+    },
+    {
+      "källruta": 1939,
+      "första_ruta": 1757,
+      "antal": 124,
+      "sha256": "e9439df79a7b094742bccfee01b1f419a21c4107e1d2aaa81fadf7e0f5d5249f"
+    },
+    {
+      "källruta": 2067,
+      "första_ruta": 1881,
+      "antal": 262,
+      "sha256": "ef89241f07cd0d31a54673cea55bc63eb23e06fce5c5b4a46e7dfe995ad2dba4"
+    },
+    {
+      "källruta": 2359,
+      "första_ruta": 2143,
+      "antal": 341,
+      "sha256": "a766941d6e877ddbfbaf9c2403b925f207f57e2d8d9a25288875ea486dfd3f3d"
+    },
+    {
+      "källruta": 2734,
+      "första_ruta": 2484,
+      "antal": 304,
+      "sha256": "aef8d29a42b093174d70eed71e14c406ec866a2321f02793276e936e8c1b682f"
+    },
+    {
+      "källruta": 3090,
+      "första_ruta": 2788,
+      "antal": 245,
+      "sha256": "6a7d55bfff41cf2aa32c2fe46b13f99fb2267ef18b60f804e49b6951d890dc6a"
+    },
+    {
+      "källruta": 3367,
+      "första_ruta": 3033,
+      "antal": 167,
+      "sha256": "6ef1119afd9050fc46ae18d7a041f41f0c41bcb98906ddeea0ad8780df188cee"
+    },
+    {
+      "källruta": 3538,
+      "första_ruta": 3200,
+      "antal": 193,
+      "sha256": "a515584128f8fae7c25365f2526454704446ff57e919d77e1803b84d16118188"
+    },
+    {
+      "källruta": 3737,
+      "första_ruta": 3393,
+      "antal": 199,
+      "sha256": "66d628b66ff8560eacf221432dd668ff6a19bcd6c549a2734018fbb878668863"
+    },
+    {
+      "källruta": 3940,
+      "första_ruta": 3592,
+      "antal": 169,
+      "sha256": "dffc0d0de8309fd9448dc1553b108a4dd80185784614f472e74c24e466375688"
+    },
+    {
+      "källruta": 4117,
+      "första_ruta": 3761,
+      "antal": 285,
+      "sha256": "2830df2cf67c610b9aac5abd19ce2cfeb9eff3f9a66db8be0ad721c7135e13c2"
+    },
+    {
+      "källruta": 4406,
+      "första_ruta": 4046,
+      "antal": 369,
+      "sha256": "dd75b62f12ff446758e5a9fe6ba56b2b9ac3df8070cf341ffc61bc2db6ce85f8"
+    },
+    {
+      "källruta": 4775,
+      "första_ruta": 4415,
+      "antal": 107,
+      "sha256": "0aadedc4fd8ea582369f3cddf90111859104d9e32c6bf9b787b3f6cbe6a26aa3"
+    },
+    {
+      "källruta": 4882,
+      "första_ruta": 4522,
+      "antal": 294,
+      "sha256": "24507d98ac3e3f782451c4e2f69f009dcbc100fe7b9bbf0e5733c2edbb25fe49"
+    },
+    {
+      "källruta": 5180,
+      "första_ruta": 4816,
+      "antal": 102,
+      "sha256": "38af33065ee54d40198258d89b32191e04dd5ffd5016dc28931c0fa201987476"
+    },
+    {
+      "källruta": 5324,
+      "första_ruta": 4918,
+      "antal": 147,
+      "sha256": "af8a305373caadcdb6151823a4a107c84665870441d531b6a156578916f589ae"
+    }
+  ],
+  "antal_ombyggda_sektioner": 22,
+  "antal_kopierade_introbilder": 48,
+  "mp4_sha256": "dfd99ec50f3a79bc0732bd334ba5a3bfe7d00c8f9e5bd20cb8a33e8ef96f98ef",
+  "srt_sha256": "cd22cf46cf333b98c753a5898229760b0592be676ed2f80f09a31abcd7b74c2f"
+}

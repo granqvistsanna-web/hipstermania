@@ -1,22 +1,29 @@
-# Regi och omrendering
+# Bygg Toalettkön
 
-Kör `bash build.sh` här i projektmappen på Mac. Använd Python 3 med OpenCV, Pillow och NumPy, FFmpeg, Node med Playwright och Chromium samt Helvetica Neue. Bildlagren i ../Bildlager.zip packas upp lokalt vid första körningen. Resultatet skrivs till tempo/001-TikTok-Tempo.mp4 i arbetsmappen. Huvudfilen byts inte ut av skriptet.
+Kör från mappen `001-Finklipp`. En hel byggning skriver om MP4, SRT och leveransprotokoll i denna mapp. Projektets andra 001- och 002-exporter lämnas orörda.
 
-## Beroenden
+```bash
+bash Montage/build.sh
+bash Kontroll/granska.sh
+```
 
-* ../Tidigare/001-Ljus.mp4 innehåller referensljudet och det godkända introt. De 48 första bildrutorna ligger färdigkodade i Bildlager.zip.
-* ../../flow-001/Klipp-001/Flow-720p innehåller de nedladdade bilderna. Klipp.csv kopplar tagningarna till filnamnen. Mappen Urval bredvid ger rörelsepunkter, ocklusion och mobilmask i gamla koordinater.
-* Bildlager.zip innehåller bakgrunder, inklippsbilder, fönstret från originalriggen på Sejdeln samt ljud för kontrollen.
-* Verifieringen använder produktion/001.mp4 och 001-TikTok-Tempo.srt. Emmas hår i paper.py använder ruta 143 i produktion/002-TikTok-Dela-kort.mp4. Stora medier och zippar finns lokalt utanför Git.
+Bygget använder macOS, Helvetica Neue, Python 3 med NumPy, OpenCV, Pillow och SciPy, Node med Playwright och Chromium samt FFmpeg och ffprobe. Verifierat med Python 3.9.6, NumPy 2.0.2, OpenCV 5.0.0, Pillow 11.3.0, SciPy 1.13.1, Node 24, Playwright 1.49.1 och FFmpeg 9.1. Playwright söks i projektet, via `renders/en-blick/node-path` och i `NODE_PATH`.
 
-## Redigera
+## Underlag
 
-Använd publicerad bildruta j i tempoFlow.py. tempo/clock001.py mappar j till bildruta q i Tempo. Tiderna tar redan hänsyn till öppningens 36 rutor. tempo/faces.json innehåller spelet för varje ruta. Ändra Ingrids ögon och tunga i tempo/ingrid.js och kör node faces.cjs i tempo innan rendering. Emmas bågar och ögon ligger i film.py, funktionen draw.
+- `../tempo-001/Bildlager.zip` och `../flow-001/` räknat från leveransmappen. Kontrollen av röstlägen kräver också `produktion/001.mp4`. Pappersstrukturen hämtas ur `produktion/002-TikTok-Dela-kort.mp4`.
+- `cache.py` verifierar 2 590 filer mot `lager.csv` och läser bara in det som saknas eller avviker i den lokala temporärmappen `hipstermania-001-finklipp`. Bildlager, röststam, 52 urval, 67 Flow-tagningar i 720p och två tidigare Sejdeln-tagningar ligger kvar lokalt för nästa byggning.
+- `tempo/Tempo2.m4a` är den låsta ljudkällan. `slutljud.py` lägger in 16 AAC-paket från `tempo/slutljud.bin` och återskapar `tempo/Toalettkon.m4a`. Den korta justeringen kan också räknas fram från okomprimerad tempomix och vaktens ursprungliga röstfil med funktionen `recover`.
+- `tempo/clock001.py` översätter manusets källruta `j` till leveransruta `q` med `dest(j)`. Båda räknas från noll. Sista ruta i intervall är exklusiv om inget annat anges.
 
-Sejdeln använder två sittande tagningar från ../../flow-001/Sejdeln. Ansiktena följer huvudena via seated-flow.json. För att spåra om huvudena kan du köra `python3 trackpub.py` följt av `python3 headpub.py`. Fönstrets rörelse kommer från slut0. I nya tagningar används bara karaktärsrörelser mot greenscreen enligt projektets AGENTS.md.
+## Scener
 
-## Rekvisita
+`montera.py` samlar scenerna och kontrollerar att alla tidsstämplar följer 24 b/s. `exportTempo.py` lägger på kamera, ljus, effekter och text. `tempoFlow.py` och `spel.py` styr tagningar, viloposer och klipp. Ett klipp får starta senare, sluta tidigare, hoppa över en mellanställning eller ta vägen tillbaka ur en gest. Pauser byggs med viloposer. Inga mellanrutor skapas med övertoning eller optiskt flöde.
 
-* Kör `node kort.cjs` för att rita om ica-tryck.png i 3200 × 2028. Kortet innehåller enbart stiliserade markeringar för personuppgifter. props.py styr vinklar och grepp, lägger fingrarna framför trycket och tecknar detaljerna i slutlig upplösning. I tempoFlow.py beräknas dörrkarmens position för varje kameravinkel så att kortets hörn kan försvinna in i skarven.
-* Kör `node mkcan.cjs` för att hämta burkens tryck från scenes/film/ensemble.js. balm.png är referensen för Försvarets hudsalva. De färdiga bilderna finns redan här.
-* Efter ändring av kortet i ett renderat projekt, kör `python3 exportTempo.py 3367 4191` och `python3 exportTempo.py 4191 5324`. För enbart slutscenen kör du `python3 exportTempo.py 5324 5529`. Avsluta med `python3 assembleTempo.py`, `python3 verify.py`, `python3 checkTempo.py` och `python3 reviewTempo.py`.
+- `emma.py`, `kille.py`, `tempo/ingrid.js` och `tempo/blick.js` styr ansikten och ögon. `hair.py` och `paper.py` håller ihop hår, hals, korn och axlar.
+- `overlamna.py` använder Emma från T09 eller T39 och Ingrid från T45. `nara.py`, `vaska.py`, `burkar.py`, `salvgrepp.py`, `kortgrepp.py` och `props.py` hanterar placering, kontaktpunkter och fingrar.
+- `ansats.py` styr lyften på ett och två. `reflex.py` ger korta ljusaccenter. `typotempo.py` ritar undertexterna.
+
+Efter ett helt bygge kan valda sektioner byggas på nytt. Använd startvärden ur `parts` i `montera.py`. För båda överlämningarna och skålen kör du `bash Montage/build.sh 383 4775`. En ändring i en delad funktion kan kräva fler sektioner. Utan argument byggs allt om.
+
+`Kontroll/granska.sh` lägger en ny kontroll i `Kontroll/Ny-kontroll`. Den tekniska uppspelningen tar ungefär 25 minuter. För att uppdatera spelarens lista efter ändrad klippning, kör `python3 Kontroll/markera.py Kontroll/Ny-kontroll`. De namngivna scenerna i HTML-filen har egna bildrutenummer.

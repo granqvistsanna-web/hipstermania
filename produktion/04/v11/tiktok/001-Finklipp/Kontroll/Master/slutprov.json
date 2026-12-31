@@ -1,0 +1,31 @@
+{
+  "film_sha256": "dfd99ec50f3a79bc0732bd334ba5a3bfe7d00c8f9e5bd20cb8a33e8ef96f98ef",
+  "textblock": 110,
+  "textade_bildrutor": 4225,
+  "kontrollerade_replikkanter": 220,
+  "ljudskarvar": 48,
+  "hallpunkter": 213,
+  "teknisk_avkodning": [
+    {
+      "fil": "Hela/spelning.log",
+      "bildrutor": 5065,
+      "hastighet": 1,
+      "tappade": 0,
+      "dubblerade": 0
+    },
+    {
+      "fil": "visning-1.log",
+      "bildrutor": 10224,
+      "hastighet": 1,
+      "tappade": 0,
+      "dubblerade": 0
+    },
+    {
+      "fil": "visning-0.5.log",
+      "bildrutor": 10224,
+      "hastighet": 0.5,
+      "tappade": 0,
+      "dubblerade": 0
+    }
+  ]
+}

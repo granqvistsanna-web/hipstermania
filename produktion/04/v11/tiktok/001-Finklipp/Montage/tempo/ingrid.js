@@ -1,15 +1,10 @@
 // Lokalt koordinatsystem i Flow-klippet, med origo mitt mellan ögonen.
 function ingridFlow(p,x,y,a,scale){
  S(x,y,a,scale)
- const toast=ease(477,499,p.j)*(1-ease(510,522,p.j))
- const grin=ease(485,504,p.j)*(1-ease(507,519,p.j))
- if(toast>0)p={...p,smile:Math.max(p.smile,toast*9),brow:p.brow-toast*2,blink:Math.max(p.blink,ease(503,506,p.j)*(1-ease(507,510,p.j))),mouth:[grin*5,7+grin*4,1,0]}
- if(p.j>=5180&&p.j<5324){
-  const turn=ease(5182,5191,p.j)
-  const half=ease(5284,5300,p.j)*(1-ease(5310,5324,p.j))
-  p={...p,look:-.22-.66*turn,down:.25+.64*turn,smile:p.smile+half*2,eyes:.06,offsetLid:.16,brow:p.brow-.85*half}
- }
- if(p.j>=5426)p={...p,look:-.87,smile:Math.max(p.smile,4*ease(5444,5462,p.j)),blink:Math.max(p.blink,ease(5438,5442,p.j)*(1-ease(5443,5447,p.j)))}
+ p=regi(p)
+ const toast=ease(478,498,p.j)*(1-ease(513,534,p.j))
+ const grin=ease(489,503,p.j)*(1-ease(508,523,p.j))
+ if(toast>0)p={...p,smile:Math.max(p.smile,toast*7.75),brow:p.brow-toast*2,mouth:[0,6+grin*2.9,0,0]}
  c.translate(-15.45,-60.215)
  c.scale(1/1.17,1/1.17)
  c.translate(5,-11)
@@ -74,7 +69,7 @@ function ingridFlow(p,x,y,a,scale){
  const xy=coord(u,v)
  const open=ease(0,3.8,h)
  const w=mix(7.05+.48*(width-6),width*1.09,open)+smile*3.55
- const lift=3.45*smile+toast*2.4
+ const lift=3.45*smile+toast*1.42
  S(u,v,-3-1.6*soft)
  const L=-lift*.86,Ry=-lift*1.13-.18
  const t=-h*.39,b=h*.84
@@ -103,15 +98,15 @@ function ingridFlow(p,x,y,a,scale){
  line('M-'+w*.28+' '+(b+1.72-.04*soft-.32*open)+'q'+w*.245+' .4 '+w*.5+' -.09','#ffb8bb',.76)
  // Kväljningen följer öppningen. Låt spetsen väga ned på vägen ut.
  const j=p.j
- const gag=(ease(1796,1802,j)-ease(1809,1815,j))+.96*(ease(2245,2249,j)-ease(2252,2257,j))
+ const gag=(ease(1797,1802,j)-ease(1807,1813,j))+.91*(ease(2246,2249,j)-ease(2252,2256,j))
  if(gag>.02){
   const tip=(ease(1798,1805,j)-ease(1809,1815,j))+(ease(2246,2251,j)-ease(2253,2257,j))
-  S(-1,0,3-8*tip,gag*1.14,gag*(1.12+.32*tip))
+  S(-.45,.38,2-5*tip,gag*.91,gag*(.71+.20*tip))
   path('M-12 -2Q-4 -11 11 -3Q13 4 9 10Q-2 17 -11 9Z','#401826')
-  path('M-9 2Q-2 -2 9 2C10 13 4 29 -9 27C-18 26 -20 20 -15 14Q-9 9 -9 2Z','#86263e')
-  path('M-9 2Q0 -.5 8 2C7 16 1 27 -9 25C-16 24 -18 19 -13 14Q-8 9 -9 2Z','#e0546b')
-  line('M0 4Q0 10 -6 15','#b53350',1.45)
-  line('M-13 19Q-13 23 -6 22','#ff9d9a',1.55)
+  path('M-9 2Q-2 -2 9 2C10 13 4 29 -9 27C-18 26 -20 20 -15 14Q-9 9 -9 2Z','#782637')
+  path('M-9 2Q0 -.5 8 2C7 16 1 27 -9 25C-16 24 -18 19 -13 14Q-8 9 -9 2Z','#c54c60')
+  line('M0 4Q0 10 -6 15','#9e3747',1.12)
+  line('M-13 19Q-13 23 -6 22','#e39490',1.2)
   R()
  }
  R()

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toalettkön · Hipstermania 001</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff5df;--line:#39333b;--muted:#c0b9ba;--peach:#ffb180;--gold:#ffdaa3}
+body{margin:0;background:radial-gradient(ellipse at 18% 0%,#332530,transparent 58%),#121318;color:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer}button{background:none;border:0;text-align:left}a{text-underline-offset:4px;text-decoration-color:#77616a}a:hover{color:var(--peach)}
+button:focus-visible,video:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+main{width:min(100%,1080px);min-height:100vh;padding:32px clamp(18px,4vw,48px);margin:auto;display:grid;grid-template-columns:clamp(300px,calc((100dvh - 136px)*.5625),min(44vw,490px)) minmax(0,1fr);align-content:center;gap:clamp(24px,5vw,68px)}
+figure{margin:0}video{display:block;width:100%;aspect-ratio:9/16;background:#060608;box-shadow:0 12px 48px #0005;border-radius:6px}
+figcaption{display:flex;justify-content:space-between;font:13px/1.3 ui-monospace,Menlo,monospace;margin-top:12px;color:var(--muted);gap:8px;align-items:center}#now{color:var(--gold)}
+article{display:flex;flex-direction:column;justify-content:center;min-height:0;gap:16px}
+small{font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--peach)}
+h1{font-size:clamp(32px,5vw,64px);letter-spacing:-.05em;line-height:1.04;margin:7px 0 9px}
+p{margin:0;color:var(--muted);font-size:13px}
+nav,.transport,footer,.tabbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav,.transport{gap:7px}
+nav button,.transport button{padding:9px 13px;border:1px solid #554b55;font-weight:500;font-size:14px;border-radius:7px;line-height:20px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+nav button:first-child{background:var(--gold);border-color:var(--gold);color:#2e1b24;font-weight:650}
+nav button:hover,.transport button:hover,li button:hover{background:#ffffff0f;color:var(--paper)}
+nav button:first-child:hover{background:#ffbf88;color:#20141a}
+button[aria-pressed=true]{border-color:var(--peach);background:#493334;color:var(--gold)}
+#loop{flex:1}#play{min-width:76px}
+.tabbar{gap:20px;border-bottom:1px solid var(--line);margin-top:4px}
+.tabbar button{padding:7px 0;font-weight:600;position:relative;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+.tabbar button[aria-pressed=true]{background:none;color:var(--paper);border-color:var(--peach)}
+ul{list-style:none;padding:0;margin:0;height:clamp(182px,calc(100dvh - 470px),465px);overflow-y:auto;scrollbar-color:#665966 transparent}
+li button{border-bottom:1px solid #ffffff0f;padding:12px 8px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:15px;width:100%;font-size:14px;line-height:1.35}
+li time{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:-.04em;color:var(--peach)}
+li i{font-style:normal;color:var(--muted);font-size:12px;display:block;margin-top:3px}
+li button[aria-current=true]{background:#ffb88716;box-shadow:inset 2px 0 var(--peach);color:var(--gold)}
+footer{color:var(--muted);font-size:13px;gap:18px}
+#problem{color:var(--peach)}
+@media(max-width:780px){
+ main{display:flex;flex-direction:column;padding:17px 18px 26px;gap:14px;max-width:510px}
+ article{display:contents}header{order:-1}h1{font-size:29px;display:inline;margin-right:10px}small{display:block;font-size:10px;margin-bottom:3px}header p{display:inline}
+ video{max-width:min(100%,30dvh);margin:auto}figcaption{max-width:330px;margin:10px auto 0}
+ .transport,nav{justify-content:center}#loop{flex:0 1 auto}.transport button,nav button{padding:8px 11px}ul{height:40dvh}
+}
+</style>
+<main>
+<figure>
+ <video src="001-Toalettkon.mp4" controls preload="auto" playsinline aria-label="Hipstermania 001, hela filmen"></video>
+ <figcaption><span id="now">00:00:00</span><span id="number">Ruta 0 / 5064</span><span>03:31:01</span></figcaption>
+ <p hidden id="problem" role="alert"></p>
+</figure>
+<article>
+ <header><small>Hipstermania &nbsp; / &nbsp; 001</small><h1>Toalettkön</h1><p>1080 × 1920 &nbsp;·&nbsp; 24 b/s &nbsp;·&nbsp; stereo</p></header>
+ <nav aria-label="Uppspelning">
+  <button id="whole">Spela hela</button><button id="play">Spela</button>
+  <button id="slow" aria-pressed="false">½ fart</button>
+  <button id="loop" aria-pressed="false" title="Upprepa en sekund på var sida om vald bildruta">Loop ±1 s</button>
+ </nav>
+ <div class="transport">
+  <button id="prev" title="Vänsterpil">← En ruta</button>
+  <button id="next" title="Högerpil">En ruta →</button>
+  <button id="back" title="Föregående markering" aria-label="Föregående markering">↑</button>
+  <button id="forward" title="Nästa markering" aria-label="Nästa markering">↓</button>
+ </div>
+ <div class="tabbar" aria-label="Välj lista">
+  <button aria-pressed="true" id="moments">Scener</button>
+  <button aria-pressed="false" id="all">Alla hållpunkter</button>
+ </div>
+ <ul aria-label="Hoppa till en bildruta"></ul>
+ <p>Välj en scen eller hållpunkt. Med ← och → stegar du en bildruta i taget. Tiden visas i minuter, sekunder och bildrutor.</p>
+ <footer><a href="001-Toalettkon.mp4">Öppna filmen</a><a href="001-Toalettkon.srt" download>Hämta SRT</a><a href="Kontroll/Master/Skarvar.csv" download>Klipp och tider</a></footer>
+</article>
+</main>
+<script>
+'use strict';
+const cuts = /*MARK*/[[48,"Bildväxling","001  /  bild · ljud"],[73,"Bildväxling","002  /  bild · ljud · regi"],[75,"Mellan repliker","003  /  rörelse"],[77,"Mellan repliker","004  /  rörelse"],[79,"Bildväxling","005  /  bild"],[81,"Mellan repliker","006  /  rörelse"],[83,"Mellan repliker","007  /  rörelse"],[85,"Mellan repliker","008  /  rörelse"],[87,"Mellan repliker","009  /  rörelse"],[89,"Mellan repliker","010  /  rörelse"],[91,"Mellan repliker","011  /  regi"],[98,"Bildväxling","012  /  bild"],[145,"Asså, jag är pank, Ingrid.","013  /  bild · regi"],[167,"Asså, jag är pank, Ingrid.","014  /  regi"],[179,"Asså, jag är pank, Ingrid.","015  /  bild"],[193,"Asså, jag är pank, Ingrid.","016  /  bild"],[244,"Du köpte en tröja för niohundra i torsdags.","017  /  bild"],[297,"Ja, som du har på dig.","018  /  bild"],[327,"Bildväxling","019  /  bild · ljud · regi"],[339,"Mellan repliker","020  /  regi"],[344,"Bildväxling","021  /  bild · regi"],[353,"Mellan repliker","022  /  regi"],[362,"Bildväxling","023  /  bild · ljud · regi"],[369,"Mellan repliker","024  /  rörelse"],[375,"Bildväxling","025  /  bild"],[382,"Mellan repliker","026  /  rörelse"],[390,"Bildväxling","027  /  bild · ljud"],[414,"Mellan repliker","028  /  regi"],[430,"Bildväxling","029  /  bild"],[456,"Hallå, var du tvungen att gilla","030  /  regi"],[465,"Hallå, var du tvungen att gilla","031  /  regi"],[484,"Hallå, var du tvungen att gilla","032  /  regi"],[499,"hans svar på min kommentar?","033  /  bild · regi"],[536,"hans svar på min kommentar?","034  /  bild"],[556,"Vems svar?","035  /  bild"],[585,"Majas kille.","036  /  ljud"],[639,"att dom hade bokat fyra indieband","037  /  bild · regi"],[644,"att dom hade bokat fyra indieband","038  /  bild"],[691,"och inte en enda tjej.","039  /  bild"],[707,"Bildväxling","040  /  bild · ljud · regi"],[749,"”Tråkigt att du känner så”.","041  /  bild · regi"],[769,"”Tråkigt att du känner så”.","042  /  bild · ljud · regi"],[803,"Och så lajkar du det.","043  /  bild · ljud"],[889,"ironisk lajk.","044  /  bild · ljud"],[927,"Ja, men hur ska folk veta det?","045  /  bild · ljud"],[973,"Jag gillade ju båda dina kommentarer.","046  /  bild · ljud"],[989,"Mm.","047  /  bild"],[1036,"om att du saknade en intersektionell analys.","048  /  bild · regi"],[1081,"om att du saknade en intersektionell analys.","049  /  bild · ljud"],[1152,"Han hade en.","050  /  bild · ljud · regi"],[1175,"Och den var från dig,","051  /  bild · ljud"],[1234,"Är inte det lite weird?","052  /  bild"],[1239,"Är inte det lite weird?","053  /  regi"],[1257,"Ja, jag kan ta bort den.","054  /  bild · regi"],[1263,"Ja, jag kan ta bort den.","055  /  bild"],[1282,"Ja, jag kan ta bort den.","056  /  bild · ljud"],[1299,"Nej, men gud, jag ska inte stå här","057  /  regi"],[1354,"och bestämma vad du får gilla på Facebook.","058  /  bild"],[1358,"och bestämma vad du får gilla på Facebook.","059  /  bild"],[1383,"och bestämma vad du får gilla på Facebook.","060  /  bild · regi"],[1392,"och bestämma vad du får gilla på Facebook.","061  /  bild"],[1398,"Mellan repliker","062  /  regi"],[1419,"Bildväxling","063  /  bild"],[1433,"Ja, fast du får gärna ta bort den.","064  /  bild"],[1447,"Ja, fast du får gärna ta bort den.","065  /  regi"],[1471,"Bildväxling","066  /  bild"],[1483,"Mellan repliker","067  /  regi"],[1496,"Bildväxling","068  /  bild · ljud"],[1579,"att han var socialdemokrat?","069  /  bild"],[1601,"Nä, socialliberal.","070  /  bild · regi"],[1607,"Nä, socialliberal.","071  /  regi"],[1608,"Nä, socialliberal.","072  /  bild · regi"],[1626,"Nä, socialliberal.","073  /  bild · regi"],[1631,"Nä, socialliberal.","074  /  bild"],[1642,"Mellan repliker","075  /  regi"],[1650,"Mellan repliker","076  /  regi"],[1651,"Bildväxling","077  /  bild · ljud"],[1683,"Mellan repliker","078  /  ljud"],[1696,"Och Maja som röstade på Fi i EU-valet.","079  /  bild"],[1757,"Och Maja som röstade på Fi i EU-valet.","080  /  bild · ljud"],[1805,"när en kille precis har sagt","081  /  bild · regi"],[1845,"när en kille precis har sagt","082  /  bild · regi"],[1881,"”jag är socialliberal”?","083  /  bild · ljud"],[1886,"Jag tror att dom har jättebra sex.","084  /  regi"],[1938,"Har du sett hur dom hånglar?","085  /  regi"],[1940,"Har du sett hur dom hånglar?","086  /  regi"],[1959,"Har du sett hur dom hånglar?","087  /  bild"],[1960,"Mellan repliker","088  /  ljud · regi"],[1979,"Bildväxling","089  /  bild · ljud"],[1997,"Han säger det säkert i sängen också.","090  /  regi"],[2032,"Han säger det säkert i sängen också.","091  /  bild"],[2045,"Nämen blä.","092  /  regi"],[2056,"Nämen blä.","093  /  bild"],[2114,"Alltså, som en krydda typ.","094  /  bild · ljud"],[2143,"Bildväxling","095  /  bild · ljud"],[2157,"Du, har den varit låst hela tiden?","096  /  bild"],[2201,"Bildväxling","097  /  bild · ljud"],[2212,"Mellan repliker","098  /  rörelse"],[2214,"Mellan repliker","099  /  regi"],[2219,"Mellan repliker","100  /  rörelse"],[2221,"Mellan repliker","101  /  rörelse"],[2236,"Hallå?","102  /  bild · regi"],[2273,"Bildväxling","103  /  bild · ljud"],[2316,"Tror du dom knarkar där inne eller nånting?","104  /  bild"],[2334,"Tror du dom knarkar där inne eller nånting?","105  /  bild"],[2373,"Alltså, hur lång tid tar det att dra en lina?","106  /  bild"],[2379,"Alltså, hur lång tid tar det att dra en lina?","107  /  regi"],[2387,"Alltså, hur lång tid tar det att dra en lina?","108  /  regi"],[2410,"Mellan repliker","109  /  ljud"],[2439,"basisten i bandet som ska spela nu.","110  /  bild · regi"],[2484,"basisten i bandet som ska spela nu.","111  /  bild"],[2526,"Känner och känner.","112  /  bild"],[2578,"Han har sovit hos mig typ tre gånger.","113  /  bild"],[2604,"Bildväxling","114  /  bild · ljud"],[2616,"Mellan repliker","115  /  regi"],[2626,"Mellan repliker","116  /  regi"],[2631,"Bildväxling","117  /  bild · ljud"],[2650,"Ingrid.","118  /  bild · ljud"],[2700,"Bildväxling","119  /  bild · ljud"],[2729,"Bildväxling","120  /  bild · ljud"],[2788,"Eller en panikattack?","121  /  bild · regi"],[2805,"Mellan repliker","122  /  ljud"],[2811,"Var det inte väldigt mycket ångest","123  /  bild"],[2839,"Var det inte väldigt mycket ångest","124  /  regi"],[2846,"i luften under förbandet?","125  /  regi"],[2881,"i luften under förbandet?","126  /  regi"],[2902,"Mm, verkligen.","127  /  regi"],[2908,"Mm, verkligen.","128  /  regi"],[2946,"Bildväxling","129  /  bild · ljud"],[2993,"om du lever?","130  /  bild"],[3033,"Har du typ en hårnål eller nånting?","131  /  bild"],[3044,"Har du typ en hårnål eller nånting?","132  /  regi"],[3046,"Har du typ en hårnål eller nånting?","133  /  rörelse"],[3048,"Har du typ en hårnål eller nånting?","134  /  rörelse"],[3069,"Har du typ en hårnål eller nånting?","135  /  bild · ljud · regi"],[3100,"Eh… Jag har en halv påse mandlar","136  /  regi"],[3126,"Eh… Jag har en halv påse mandlar","137  /  regi"],[3135,"och Försvarets läppbalsam.","138  /  regi"],[3162,"och Försvarets läppbalsam.","139  /  regi"],[3163,"och Försvarets läppbalsam.","140  /  regi"],[3184,"och Försvarets läppbalsam.","141  /  bild"],[3186,"och Försvarets läppbalsam.","142  /  regi"],[3200,"Hallå, är det nån som har nåt","143  /  bild"],[3254,"Jag har ett sånt här plastkort!","144  /  bild"],[3297,"Jag har ett sånt här plastkort!","145  /  bild"],[3341,"Genialt.","146  /  bild · ljud"],[3393,"Och lyssna efter andetag.","147  /  bild"],[3417,"Bildväxling","148  /  bild"],[3421,"Mellan repliker","149  /  regi"],[3440,"Bildväxling","150  /  bild"],[3446,"Mellan repliker","151  /  regi"],[3467,"Bildväxling","152  /  bild"],[3496,"Ey, du måste vinkla den mer uppåt!","153  /  regi"],[3527,"Ey, du måste vinkla den mer uppåt!","154  /  bild · ljud"],[3571,"Tack, men vi klarar oss galant.","155  /  bild · regi"],[3578,"Tack, men vi klarar oss galant.","156  /  regi"],[3592,"Du gör det jättebra, Ingrid.","157  /  bild"],[3601,"Du gör det jättebra, Ingrid.","158  /  regi"],[3609,"Du gör det jättebra, Ingrid.","159  /  bild"],[3618,"Du gör det jättebra, Ingrid.","160  /  regi"],[3627,"Du gör det jättebra, Ingrid.","161  /  bild · ljud"],[3675,"Bildväxling","162  /  bild · ljud"],[3678,"Mellan repliker","163  /  regi"],[3688,"Mellan repliker","164  /  regi"],[3698,"Bildväxling","165  /  bild · regi"],[3708,"Okej.","166  /  regi"],[3721,"Vi sparkar in den.","167  /  regi"],[3726,"Vi sparkar in den.","168  /  regi"],[3761,"På tre.","169  /  bild"],[3775,"Ett…","170  /  bild · regi"],[3792,"Bildväxling","171  /  bild · ljud · regi"],[3800,"Två…","172  /  regi"],[3813,"Nej, ni behöver inte försöka bryta er in där.","173  /  regi"],[3831,"Nej, ni behöver inte försöka bryta er in där.","174  /  bild"],[3927,"Låset hakade sig för en timme sen.","175  /  bild"],[3957,"Bildväxling","176  /  bild"],[3972,"Bildväxling","177  /  bild"],[4004,"Vi… vi trodde att nån hade kollapsat.","178  /  regi"],[4046,"Ja, ingen har kollapsat.","179  /  bild"],[4146,"Bildväxling","180  /  bild"],[4150,"Mellan repliker","181  /  regi"],[4162,"Eh, var har ni fått ölen ifrån?","182  /  bild"],[4247,"Bildväxling","183  /  bild"],[4288,"Ja, vi säljer inte SLOTS på burk.","184  /  bild"],[4344,"Bildväxling","185  /  bild"],[4378,"Bildväxling","186  /  bild"],[4415,"Bildväxling","187  /  bild"],[4422,"Mina.","188  /  regi"],[4436,"Mina.","189  /  bild"],[4444,"Våra.","190  /  regi"],[4453,"Våra.","191  /  regi"],[4456,"Våra.","192  /  bild"],[4465,"Våra.","193  /  regi"],[4471,"Mellan repliker","194  /  regi"],[4475,"Bildväxling","195  /  bild · regi"],[4476,"Bildväxling","196  /  bild"],[4479,"Mellan repliker","197  /  regi"],[4485,"Bildväxling","198  /  bild"],[4522,"Bildväxling","199  /  bild"],[4567,"Men vi försökte ju hjälpa nån?","200  /  bild"],[4591,"Mm.","201  /  bild"],[4680,"Bildväxling","202  /  bild · regi"],[4712,"Bildväxling","203  /  bild"],[4781,"Bildväxling","204  /  bild"],[4816,"Bildväxling","205  /  bild · ljud"],[4828,"Mellan repliker","206  /  ljud"],[4852,"Jaha, Sejdeln då?","207  /  regi"],[4868,"Bildväxling","208  /  bild · ljud · regi"],[4918,"Bildväxling","209  /  bild · ljud"],[4940,"Mellan repliker","210  /  ljud"],[4996,"Mellan repliker","211  /  ljud · regi"],[5007,"Mm.","212  /  regi"],[5053,"Bildväxling","213  /  bild · ljud"]]/*SLUT*/;
+const scenes = [
+ [0,"Pustervik"],[91,"Emma öppnar väskan"],[167,"Två Slots i väskan"],[344,"Ingrid tar emot burken"],[414,"Skålen"],
+ [1137,"Han hade en."],[1483,"Ingrid tar bort sin lajk"],[1642,"Socialliberal"],[1959,"Har du sett hur dom hånglar?"],[2045,"Nämen blä."],
+ [2214,"Första knackningen"],[2379,"Hallå?!"],[2653,"Tänk om hen har kollapsat?"],[2886,"Inzoomningen · Mm, verkligen."],
+ [3048,"Slots och väskan"],[3117,"Läppbalsamet framför ansiktet"],[3421,"Kortet i dörrspringan"],[3446,"Emma lyssnar vid dörren"],
+ [3496,"Rådet om kortet"],[3578,"Killen tystnar"],[3618,"Ingrid vinklar kortet"],[3721,"Vi sparkar in den."],[3775,"Emmas känga · Ett…"],
+ [3800,"Ingrids ansats · Två…"],[3813,"Vakten avbryter"],[3950,"Ur funktion"],[4150,"Vakten får syn på burkarna"],
+ [4422,"Mina."],[4444,"Våra."],[4475,"Greppet om burken"],[4852,"Utanför Pustervik"],[4918,"Klippet till Sejdeln"],[5007,"Sista ”Mm”"]
+];
+const $=id=>document.getElementById(id), v=document.querySelector('video'), list=document.querySelector('ul');
+const fps=24,total=5065,pad=n=>String(n).padStart(2,'0');
+const tc=f=>[Math.floor(f/1440),Math.floor(f/24)%60,f%24].map(pad).join(':');
+const clamp=f=>Math.max(0,Math.min(f,total-1));
+const frame=()=>clamp(Math.floor(v.currentTime*fps+0.00001));
+let items=scenes, focusFrame=0, loop=false, chosen=0, last=-1, pending=null;
+function setPress(id,value){$(id).setAttribute('aria-pressed',String(value))}
+function error(message){$('problem').textContent=message;$('problem').hidden=false}
+function run(){v.play().catch(e=>{if(e.name!=='AbortError')error('Öppna Granska.html i en webbläsare med H.264-stöd, i samma mapp som filmen.')})}
+function paint(){
+ const n=frame();
+ if(n!==last){$('now').textContent=tc(n);$('number').textContent='Ruta '+n+' / 5064';last=n}
+}
+function move(n){
+ n=clamp(n);
+ if(!v.readyState){pending=n;return}
+ v.currentTime=(n+.05)/fps;paint();
+}
+function mark(index,scroll){
+ chosen=index;
+ list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ const el=list.children[index]?.firstElementChild;
+ if(el){
+   el.setAttribute('aria-current','true');
+   if(scroll)el.scrollIntoView({block:'nearest'});
+ }
+}
+function select(index,scroll=false){
+ const n=items[index][0];focusFrame=n;mark(index,scroll);
+ if(loop){move(n-24);run()}else{v.pause();move(n)}
+}
+function switchList(rows){
+ items=rows;
+ setPress('moments',rows===scenes);setPress('all',rows===cuts);
+ list.replaceChildren();
+ let nearest=0;
+ rows.forEach(([n,txt,note],idx)=>{
+   if(Math.abs(n-frame())<Math.abs(rows[nearest][0]-frame()))nearest=idx;
+   const li=document.createElement('li'), el=document.createElement('button'), t=document.createElement('time'), s=document.createElement('span');
+   t.textContent=tc(n);s.textContent=txt;
+   if(note){const i=document.createElement('i');i.textContent=note;s.append(i)}
+   el.append(t,s);el.onclick=()=>select(idx);li.append(el);list.append(li);
+ });
+ mark(nearest,false);
+ list.scrollTop=list.children[nearest].offsetTop-list.firstElementChild.offsetTop;
+}
+function toggleLoop(on){
+ loop=on;setPress('loop',on);
+ if(loop){focusFrame=frame();move(focusFrame-24);run()}
+}
+function speed(rate){v.playbackRate=rate;setPress('slow',rate===.5)}
+function step(by){v.pause();toggleLoop(false);move(frame()+by)}
+function navigate(dir){
+ const n=loop?focusFrame:frame();
+ const i=dir===1?items.findIndex(row=>row[0]>n):items.reduce((j,row,k)=>row[0]<n?k:j,-1);
+ select(i<0?(dir===1?0:items.length-1):i,true)
+}
+function tick(){
+ if(v.paused)return;
+ if(loop&&!v.seeking&&frame()>=focusFrame+24)move(focusFrame-24);
+ paint();requestAnimationFrame(tick);
+}
+v.onloadedmetadata=()=>{if(pending!==null){move(pending);pending=null}paint()};
+v.onerror=()=>error('Lägg 001-Toalettkon.mp4 i samma mapp som Granska.html och öppna filen igen.');
+v.onplay=()=>{$('play').textContent='Pausa';requestAnimationFrame(tick)};
+v.onpause=()=>{$('play').textContent='Spela';paint()};
+v.onratechange=()=>setPress('slow',v.playbackRate===.5);
+v.ontimeupdate=paint;v.onseeked=paint;
+v.onended=()=>{if(loop){move(focusFrame-24);run()}};
+$('whole').onclick=()=>{toggleLoop(false);speed(1);move(0);switchList(scenes);run()};
+$('play').onclick=()=>v.paused?run():v.pause();
+$('slow').onclick=()=>speed(v.playbackRate===.5?1:.5);
+$('loop').onclick=()=>toggleLoop(!loop);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('back').onclick=()=>navigate(-1);$('forward').onclick=()=>navigate(1);
+$('moments').onclick=()=>switchList(scenes);$('all').onclick=()=>switchList(cuts);
+$('all').textContent='Alla hållpunkter · '+cuts.length;
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===v)return;
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();step(e.code==='ArrowRight'?1:-1)}
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
+});
+switchList(scenes);paint();
+</script>
+</html>

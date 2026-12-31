@@ -4,7 +4,7 @@ const fs=require('fs'),{chromium}=require('playwright')
  try{
   const p=await b.newPage()
   let src=fs.readFileSync('ingrid.js','utf8').replace('c.translate(-15.45,-60.215)','').replace('c.scale(1/1.17,1/1.17)','').replace('c.translate(5,-11)','')
-  await p.addScriptTag({content:src})
+  await p.addScriptTag({content:fs.readFileSync('blick.js','utf8')+'\n'+src})
   const rows=require('./faces.json')
   await p.evaluate(()=>{
    const a=document.createElement('canvas');a.width=300;a.height=418;window.c=a.getContext('2d')
@@ -14,8 +14,9 @@ const fs=require('fs'),{chromium}=require('playwright')
   })
   const dir=require('path').join(require('os').tmpdir(),'hipstermania-001-finklipp','tempo','ansikten')
   fs.mkdirSync(dir,{recursive:true})
-  for(let i=0;i<rows.length;i+=48){
-   let imgs=await p.evaluate(q=>q.map(paint),rows.slice(i,i+48))
+  const start=Number(process.argv[2]||0),end=Number(process.argv[3]||rows.length)
+  for(let i=start;i<end;i+=48){
+   let imgs=await p.evaluate(q=>q.map(paint),rows.slice(i,Math.min(end,i+48)))
    imgs.forEach((v,n)=>fs.writeFileSync(dir+'/'+(i+n)+'.png',Buffer.from(v,'base64')))
   }
  }finally{await b.close()}

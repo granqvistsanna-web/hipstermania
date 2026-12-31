@@ -1,10 +1,11 @@
 """Läs Flow-filer i 720p. Rörelsepunkterna i riggen är i halva upplösningen."""
 import cv2 as cv,numpy as np,csv,functools
+from cache import asset
 with open('Klipp.csv',encoding='utf-8-sig') as file:
  names={r[3][:-4]:r[4] for r in list(csv.reader(file,delimiter=';'))[1:]}
 @functools.lru_cache(maxsize=3)
 def source(key):
- c=cv.VideoCapture('../../flow-001/Klipp-001/Flow-720p/'+names[key])
+ c=cv.VideoCapture(asset('flow-001/Klipp-001/Flow-720p/'+names[key]))
  assert c.isOpened() and c.get(7)==96 and c.get(5)==24,key
  return c
 @functools.lru_cache(maxsize=16)
@@ -15,23 +16,33 @@ def raw(key,j):
  assert ok and min(z.shape[:2])==720,(key,j)
  return z
 Y,X=np.mgrid[:1280,:720].astype('float32')*.5
+def rawnumber(key,i):
+ # Endast hela exponerade rutor. En stilla pose placeras före eller efter gesten.
+ if key=='T08':return 0
+ if key in ('T02','T25'):return 95-i
+ return i
 def frame(key,i):
  if not key.startswith('T'):return raw(key,i)
- k=int(key[1:])
- maps={1:([0,5,39,95],[0,2,36,36]),2:([0,24,44,55,95],[16,16,6,0,0]),3:([0,23,32,59,95],[0,8,68,95,95]),12:([0,43,52,95],[0,43,43,0]),14:([0,7,9,65,95],[0,0,18,74,95]),15:([0,39,53,95],[76,29,29,76]),16:([0,42,52,95],[83,18,18,83]),23:([0,12,38,53,75,95],[36,36,53,53,36,36]),25:([0,95],[95,0]),32:([0,26,34,48,60,95],[18,18,48,51,55,95]),33:([0,26,34,53,95],[14,14,44,50,95])}
- a,b=maps.get(k,([0,95],[0,95]));j=round(np.interp(i,a,b));z=raw(key,j).copy()
+ k=int(key[1:]);j=rawnumber(key,i)
+ # T32 och T33 är nu bara rörelsekurvor för handleden. Behåll grepp och ärm från T29.
+ z=(raw('T29',j) if k in (32,33) else raw(key,j)).copy()
+ if k==9 or k==39 and j<50:
+  from overlamna import pair
+  z=pair(key,j)
+ if k==45:
+  from nara import settle
+  z=settle(z)
+ if k==24:
+  from vaska import hold
+  z=hold(z)
  if k in [1,2,3]:
   # Keep beer hand and torso on the first frame from this take.
   border=np.where(Y>409,193,166) if k==1 and j<=22 else 156
   alpha=np.clip((X-border)/8,0,1)*np.clip((Y-120)/22,0,1)
   z=cv.convertScaleAbs(z+(raw(key,0).astype('float32')-z)*alpha[:,:,None])
- if k in (32,33):
-  # Preserve the unmodified head and body. Anchor the outer corner and distribute the wrist translation up the sleeve.
-  if i<34 and j>20:j=18 if k==32 else 14;z=raw(key,j).copy()
-  b0,g,r=cv.split(z[:690,460:].astype(int));ys,xs=np.where((r>125)&(r>g*1.65)&(g<112));idx=np.argmax(xs+ys*.85)
-  tx,ty=333-(230+xs[idx]/2),319-ys[idx]/2
-  f0=np.clip((X-113)/91,0,1);u=f0*f0*(3-2*f0)
-  z=cv.remap(z,(X-u*float(tx))*2,(Y-u*float(ty))*2,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+ if k in (29,32,33):
+  from kortgrepp import pose
+  z=pose(key,i,z)
  if k in (14,15,37):
   # The first few edge pixels can cut into the cloth. Continue the curved sleeve using its own edge.
   if k==37:z=cv.flip(z,1)

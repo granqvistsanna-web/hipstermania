@@ -1,11 +1,12 @@
 from meta import *
+from cache import asset
 import numpy as np,cv2 as cv
 import film as f
 S=json.load(open('full/skin.json'));A={};R={}
 from functools import lru_cache
 @lru_cache(maxsize=3)
 def tracker(k):
- c=cv.VideoCapture('../../flow-001/Klipp-001/Urval/'+k+'.mp4')
+ c=cv.VideoCapture(asset('flow-001/Klipp-001/Urval/'+k+'.mp4'))
  assert c.isOpened(),k
  return c
 @lru_cache(maxsize=16)

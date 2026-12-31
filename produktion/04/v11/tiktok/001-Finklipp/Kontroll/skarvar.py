@@ -10,12 +10,25 @@ base={dest(int(r[3])) for r in rows}
 edit={dest(a) for a,b in gaps}
 regi={dest(j) for j in [589,737,807,867,891,1174,1296,1539,1763,1987,2027,2201,2689,3090,3160,3195,3473,3501,3840,5426]}
 if (d.parent/'extra.json').exists() and d.name!='Kalla':regi.update(map(dest,json.loads((d.parent/'extra.json').read_text())))
+# Komplettera basens utsnitt med varje faktiskt byte av kropp, riktning och bildstorlek.
+from cache import root
+from poser import read_poses
+poses={q:items for q,j,items in read_poses(d)}
+units={}
+for q,items in poses.items():
+ units[q]=[k for k,t,r,z,x,y in items]
+for q,last in sorted(poses.items()):
+ if q-1 not in poses:continue
+ prev=poses[q-1]
+ if units[q]!=units[q-1] or any(abs(c[3]-d[3])>.1 or abs(c[4]-d[4])>26 or abs(c[1]-d[1])>9 for c,d in zip(last,prev)):base.add(q)
 w,h=324,576
 vid=sp.Popen(f'ffmpeg -v error -threads 3 -i'.split()+[src]+f'-an -filter_threads 2 -vf scale={w}:{h}:flags=area -pix_fmt bgr24 -f rawvideo -'.split(),stdout=sp.PIPE)
-frames=[];diff=[0.];prev=None
+temp=tempfile.TemporaryFile()
+frames=np.memmap(temp,dtype='uint8',mode='w+',shape=(N,h,w,3))
+diff=[0.];prev=None
 for q in range(N):
  im=np.frombuffer(vid.stdout.read(w*h*3),np.uint8).reshape(h,w,3)
- frames.append(im)
+ frames[q]=im
  if q:diff.append(float(cv.absdiff(im[122:],prev[122:]).mean()))
  prev=im
 assert not vid.wait()
@@ -28,7 +41,7 @@ with open(d/'Bildandringar.csv','w') as f:
  for q,v in enumerate(diff):f.write(f'{q};{timeline[q]};{v:.3f}\n')
 print('antal',len(cuts),flush=True)
 with open(d/'Skarvar.csv','w',encoding='utf-8-sig')as f:
- wri=csv.writer(f,delimiter=';');wri.writerow(['Nr','Film','Ruta','Källruta','Replik','Märkning','Bildskillnad','Skarvrulle 1×','Skarvrulle ½×'])
+ wri=csv.writer(f,delimiter=';',lineterminator='\n');wri.writerow(['Nr','Film','Ruta','Källruta','Replik','Märkning','Bildskillnad','Skarvrulle 1×','Skarvrulle ½×'])
  for n,q in enumerate(cuts):
   j=timeline[q];cue=next((str(a) for a,u,v,_ in cues if u<=q<v),'')
   wri.writerow([n+1,ms(q),q,j,cue,' '.join(x for p,x in [(base,'bild'),(edit,'ljud'),(regi,'regi'),(unknown,'rörelse')] if q in p),round(diff[q],2),ms(n*48+24),ms(n*96+48)])
@@ -53,6 +66,7 @@ with tempfile.TemporaryDirectory() as td:
    out.stdin.write(im.data)
   if n%7==6 or n==len(cuts)-1:cv.imwrite(str(d/f'K{1+n//7:02}.jpg'),sheet[:y+17+H],[cv.IMWRITE_JPEG_QUALITY,90])
  out.stdin.close();assert out.wait()==0
+del frames;temp.close()
 for rate in ['1','0.5']:
  print('Visning',rate,flush=True)
  sp.run(['ffmpeg','-v','error','-stats_period','30','-progress',d/('visning-'+rate+'.log'),'-readrate',rate,'-i',d/'Skarvar.mp4','-f','null','-'],check=True)
