@@ -1,0 +1,1 @@
+För ansiktsarbete i 001, läs [projektets ansiktsminne](../../../../../characters/ANSIKTEN.md) och använd 002 Balkongen som visuell referens. [Regi](Regi/README.md) beskriver hur det här montaget byggs.

@@ -1,0 +1,2 @@
+cd tempo
+ffmpeg -v error -y -ss 65 -i 001-TikTok-Tempo.mp4 -t 28 -filter_complex "[0:v]split[va][vb];[va]trim=start_frame=0:end_frame=188,setpts=PTS-STARTPTS[v1];[vb]trim=start_frame=490:end_frame=663,setpts=PTS-STARTPTS[v2];[0:a]asplit[aa][ab];[aa]atrim=end=7.833333,asetpts=PTS-STARTPTS[a1];[ab]atrim=start=20.416667:end=27.625,asetpts=PTS-STARTPTS[a2];[v1][a1][v2][a2]concat=n=2:v=1:a=1[v][a]" -map '[v]' -map '[a]' -threads 3 -c:v libx264 -preset veryfast -crf 15 -c:a aac -b:a 224k -movflags +faststart Ingrid-Bla.mp4

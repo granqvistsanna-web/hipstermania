@@ -1,0 +1,16 @@
+# Ansiktsminne för Emma och Ingrid
+
+Visuell referens är 002 Balkongen, framför allt [Dela kort](../produktion/002-TikTok-Dela-kort.mp4). Se [jämförelsen i 001](../produktion/04/v11/tiktok/tempo-001/Ljus-001-002.jpg). Måtten nedan är lokala i just 001-riggen. För över proportionerna om koordinatsystemet ändras.
+
+## Ingrid
+
+* Smalt ansikte, ljust hår i hög knut, lång lös hårslinga, små ringar och diskreta fräknar. Behåll papperskorn och en tydlig ytterkant. Håret följer huvudet från nacken.
+* Ögonen sitter något högre och längre isär än i första Flow-montaget. I [ingrid.js](../produktion/04/v11/tiktok/tempo-001/Regi/tempo/ingrid.js) ligger ögongruppen vid (2,6 / −4,3) med skalorna 1,116 och 1,104. Centrum i sidled är −21 och +21,6. Närmaste ögat är lite bredare. Flytta ögonlock och ljusa bryn tillsammans med ögonen. Låt näsa och mun behålla sitt läge.
+* Mörka, tunna övre lock och varm ögonvita. Pupillerna klipps av locken. Spegelvänd blickriktningen lokalt när profilen vänds. Behåll den kantiga B+-näsan, dämpat rosa läppar och den lilla fördröjningen i tungspetsen vid ”blä”.
+* Börja svaret med blicken. Låt ett ögonlock eller ett snett bryn bära den torra reaktionen.
+
+## Emma
+
+* Mörk, rundad page med kort kantig lugg, röda kinder och stora runda bruna glasögon. Håll konturen ren mot grönt och låt hår och bågar följa samma huvudrörelse.
+* [film.py](../produktion/04/v11/tiktok/tempo-001/Regi/film.py) ritar bågarna med centrum ±26, radie 25,7 och linjebredd 4,6. Behåll den korta bryggan, smala ögonlock innanför glasen, små pupiller, fräknar och den lilla vinklade näsan. Låt munnen röra sig under bågarna medan glasen sitter still.
+* I kön står Emma till vänster. När Ingrid riktar sig mot dörren tittar Emma förbi hennes axel bakifrån. På Sejdeln får de mötas med blicken över glasen.
