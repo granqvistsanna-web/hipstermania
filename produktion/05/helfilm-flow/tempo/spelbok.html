@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Hipstermania · Recept för komisk tajming</title>
+<style>
+@font-face{font-family:Bric;src:local("Bricolage Grotesque ExtraBold"),local("BricolageGrotesque-ExtraBold");font-weight:800;font-display:swap}
+@font-face{font-family:Instr;src:local("Instrument Sans Regular"),local("InstrumentSans-Regular"),local("Instrument Sans");font-weight:400;font-display:swap}
+@font-face{font-family:Instr;src:local("Instrument Sans Bold"),local("InstrumentSans-Bold");font-weight:700;font-display:swap}
+:root{--ink:#221528;--dark:#1d1322;--line:#58424e;--pale:#cbbac5;--paper:#fcf3de;--gold:#ffcb6a;--red:#862a40;--green:#20584d;--width:1160px;--pad:clamp(20px,4vw,85px);--head:Bric,"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.48 Instr,"Helvetica Neue",Arial,sans-serif;text-rendering:optimizeLegibility}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;line-height:1.2;touch-action:manipulation}
+button,a{-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #65c5bd;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3,.brand{font-family:var(--head);font-weight:800;line-height:1.02;letter-spacing:-.031em}
+svg{display:block;width:1.28em;height:1.28em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(calc(100% - 2*var(--pad)),var(--width));margin:auto}
+[hidden]{display:none!important}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.135em;text-transform:uppercase;line-height:1.34}
+.num,.time,.stamp{font-variant-numeric:tabular-nums}
+.flex{display:flex;align-items:center;gap:12px}
+.twin{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header .wrap{padding:21px 0 19px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-.045em;text-decoration:none}
+.brand svg{height:23px;width:40px;margin-right:-5px;color:var(--gold)}
+nav{display:flex;align-items:center;gap:clamp(14px,2.1vw,36px);font-size:14px;font-weight:700}
+nav a,.jump{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+nav svg,.jump svg{width:15px;height:15px}
+nav a:last-child{color:var(--gold)}
+nav a:hover,.jump:hover{text-decoration:underline}
+.mast{padding:clamp(25px,4.2vh,54px) 0 clamp(22px,3.8vh,44px);align-items:end}
+h1{font-size:clamp(44px,5.25vw,77px);letter-spacing:-.049em}
+h1 span{color:var(--gold)}
+.mast p{max-width:278px;color:#e3d4d7;font-size:15px;line-height:1.47;padding-bottom:4px}
+.theatre{display:grid;grid-template-columns:minmax(210px,1fr) clamp(252px,min(30vw,56.25vh - 182px),347px) minmax(262px,1.14fr);gap:clamp(30px,4.7vw,72px);align-items:start;padding-bottom:55px}
+.playlist{padding-top:7px}
+.playlist .kicker{color:var(--pale);margin-bottom:13px}
+#chapters{margin:0;padding:0;list-style:none}
+#chapters button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:clamp(48px,6.35vh,64px);padding:10px 12px;border-top:1px solid #523d4a;text-align:left;font-size:16px;font-weight:700}
+#chapters button .num{font-size:13px;color:var(--pale);font-weight:400}
+#chapters button .time{font-size:13px;color:var(--pale);font-weight:400}
+#chapters button:hover{background:#332135}
+#chapters button[aria-current=true]{background:var(--gold);color:var(--ink);border-color:transparent;border-radius:8px}
+#chapters button[aria-current=true] span{color:inherit}
+#chapters li:has([aria-current=true])+li button{border-color:transparent}
+#chapters li:nth-last-child(1){margin-top:22px}
+#chapters li:nth-last-child(1):before{content:"001   /   TOALETTKÖN";display:block;margin-bottom:12px;color:var(--pale);font:700 11px/1.2 Instr,Arial,sans-serif;letter-spacing:.125em}
+.mobile,.only-tiny{display:none}
+.watch{position:relative;max-width:100%;width:100%;justify-self:center}
+.screen{position:relative;isolation:isolate;width:100%;aspect-ratio:9/16;background:#0e0a12;border-radius:15px;overflow:hidden;box-shadow:0 12px 42px -4px #0e05125c}
+video{background:#100c15;display:block;width:100%;height:100%;object-fit:contain}
+#toggle{position:absolute;inset:0;display:grid;align-items:end;justify-items:center;padding:0 0 8%;border-radius:15px}
+#toggle:focus-visible{outline-offset:-4px}
+#toggle span{background:var(--paper);color:var(--ink);display:flex;align-items:center;gap:9px;padding:12px 19px;border-radius:30px;font-weight:700;font-size:15px;box-shadow:0 3px 16px #21112441}
+#toggle:hover span{background:var(--gold)}
+#toggle svg{width:16px;height:16px}
+#toggle[data-state=playing] span{opacity:0}
+#toggle[data-state=paused] span{display:none}
+#toggle[data-state=playing]:focus-visible span{opacity:1}
+.scrub{position:relative;display:flex;align-items:center;padding:5px 0 0;gap:13px}
+input[type=range]{cursor:pointer;width:100%;min-width:40px;margin:0;height:30px;accent-color:var(--gold);appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:50px;background:linear-gradient(to right,var(--gold) var(--pct,0%),#614b59 var(--pct,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:50px;background:linear-gradient(to right,var(--gold) var(--pct,0%),#614b59 var(--pct,0%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--paper);border:0;border-radius:50%;width:13px;height:13px;margin-top:-4.5px}
+input[type=range]::-moz-range-thumb{background:var(--paper);border:0;border-radius:50%;width:13px;height:13px}
+.time{white-space:nowrap}
+#clock{font-size:12px;color:var(--paper)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.tools button,.mobile button{padding:0 6px;min-width:34px;height:38px;display:grid;place-items:center}
+.tools button[aria-pressed=true]{color:var(--gold)}
+#speed{border:1px solid #856870;font-weight:700;font-size:14px;min-width:52px;border-radius:24px;height:32px}
+#speed[aria-pressed=true]{border-color:var(--gold)}
+#play{background:var(--paper);color:var(--ink);border-radius:50%;width:38px;height:38px}
+#play:hover{background:var(--gold);color:var(--ink)}
+#play svg{width:18px}
+.explain{padding-top:7px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:13px;margin:0 0 18px;color:var(--gold)}
+.eyebrow:after{content:"";height:1px;flex:1;background:var(--line)}
+h2{font-size:clamp(33px,3.06vw,45px);text-wrap:balance}
+#lead{font-size:17px;line-height:1.5;margin:16px 0 23px;color:#f5e7db}
+#beats{border-bottom:1px solid var(--line)}
+#beats button{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:baseline;color:var(--paper);line-height:1.36;border-top:1px solid var(--line);width:100%;padding:14px 0;text-align:left;font-size:15px}
+#beats button .stamp{font-weight:700;color:var(--gold);font-size:13px}
+#beats button:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+#beats button[aria-pressed=true] .stamp{background:var(--gold);color:var(--ink);text-align:center;border-radius:4px;padding-block:2px;margin-block:-2px}
+.test{margin:22px 0 14px;padding-left:17px;border-left:3px solid var(--gold)}
+.test .kicker{font-size:11px;color:var(--gold);margin-bottom:7px}
+.test p{font-size:15.5px;color:var(--paper)}
+.jump{font-size:14px;color:var(--pale);font-weight:700;padding:9px 0}
+#err{font-size:14px;margin-top:8px}
+#hall{padding:0 0 36px}
+details{border-block:1px solid var(--line);padding:0}
+summary{display:flex;gap:18px;align-items:center;justify-content:flex-start;cursor:pointer;padding:22px 0;list-style:none;font-family:var(--head);font-weight:800;letter-spacing:-.018em;font-size:22px;line-height:1.17}
+summary::-webkit-details-marker{display:none}
+summary .kicker{color:var(--gold);font-family:Instr,Arial,sans-serif}
+summary svg{margin-left:auto;width:25px;height:25px;color:var(--gold)}
+details[open] summary svg{transform:rotate(45deg)}
+.process{padding:4px 0 32px;display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(3,minmax(110px,1fr));gap:22px}
+.process p{color:#f5e7db;max-width:30ch;margin-bottom:14px}
+.process h3{margin:9px 0 15px;font-size:28px}
+.process a{font-weight:700}
+.process small{display:block;font-size:13px;margin:7px 0 0}
+.process figure{margin:0;min-width:0}
+.process figure :is(img,video){object-fit:contain;display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:8px}
+.process figcaption{font-size:14px;margin-top:8px}
+#prompt{background:var(--paper);color:var(--ink);padding:65px 0 72px}
+#prompt .kicker{color:var(--red)}
+#prompt h2{font-size:clamp(38px,5.2vw,70px);margin:15px 0 25px;letter-spacing:-.045em}
+#prompt a:hover,footer a:hover{color:var(--red)}
+.design{display:grid;grid-template-columns:1fr 1.16fr;gap:8%;align-items:start}
+.choose{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.choose button{background:transparent;border:1px solid #bca88c;border-radius:26px;padding:13px 20px;font-weight:700;font-size:15px}
+.choose button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.choose button[aria-pressed=false]:hover{border-color:var(--ink);color:var(--red)}
+h3{font-size:26px;letter-spacing:-.025em;margin-bottom:13px}
+#one p{margin:12px 0 18px;max-width:50ch}
+#one .jump{color:var(--red)}
+#custom label{display:block;margin:14px 0 4px;font-size:14px;font-weight:700}
+#custom input,#output{background:#fffaf0;color:var(--ink);border:1px solid #b79f83;border-radius:7px;padding:10px 12px;width:100%}
+#custom input::placeholder{color:#7a6a66;opacity:1}
+#custom input:focus-visible,#output:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#custom p{font-size:14px;margin-top:13px;color:#644f51}
+#output{display:block;min-height:300px;height:395px;line-height:1.55;font-size:15px;padding:20px;resize:vertical}
+.outhead{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 10px}
+.outhead label{font-weight:700}
+#wordcount{font-size:13px;color:#6d564f}
+.actions{display:flex;align-items:center;gap:22px;margin-top:18px}
+.actions button{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.actions button:first-child{color:var(--paper);background:var(--red);border-radius:34px;padding:13px 21px}
+.actions button:first-child:hover{background:var(--ink)}
+.actions button:last-child:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+#notice{font-size:14px;color:var(--green);min-height:22px;margin-top:10px}
+footer{padding:26px 0 35px;background:var(--paper);color:var(--ink)}
+footer .wrap{border-top:1px solid #c8b89b;padding-top:22px;font-size:14px}
+footer .flex{gap:21px;flex-wrap:wrap}
+@media(min-width:1051px) and (max-height:870px){
+:root{--width:1100px}
+header .wrap{padding:15px 0}
+.mast{padding:21px 0 23px}.mast h1{font-size:clamp(48px,4.35vw,62px)}
+.theatre{grid-template-columns:minmax(221px,1fr) clamp(241px,calc(56.25vh - 141px),335px) minmax(260px,1.15fr);gap:clamp(30px,4.25vw,68px);padding-bottom:32px}
+#chapters button{min-height:clamp(43px,6.1vh,52px);font-size:15px;padding-block:8px}
+#lead{font-size:16px;margin:13px 0 19px}
+#beats button{padding:12px 0}
+}
+@media(max-width:1050px){
+.theatre{grid-template-columns:minmax(190px,1fr) clamp(239px,min(30vw,56.25vh - 157px),310px) minmax(220px,1.04fr);gap:23px}
+#chapters button{font-size:14px;padding-inline:8px;grid-template-columns:17px 1fr auto;gap:7px}
+#lead{font-size:16px}#beats button{font-size:14px;grid-template-columns:54px auto}
+#beats button .stamp{font-size:12px}
+.mast p{max-width:240px;font-size:14px}
+.design{gap:5%}.choose button{padding:12px 14px}
+}
+@media(max-width:880px){
+.mast{display:block}.mast p{display:none}
+.playlist{display:none}.mobile{display:flex;gap:7px;align-items:center;margin-bottom:20px}
+.mobile select{color:var(--paper);background:#342238;border-radius:7px;border:1px solid #6c5060;font-size:16px;font-weight:700;flex:1;min-width:0;height:46px;padding:0 10px}
+.mobile button{border:1px solid #6c5060;border-radius:50%;height:40px;width:40px}
+.theatre{grid-template-columns:minmax(250px,40%) 1fr;gap:33px;padding-bottom:31px}
+#chapters button{font-size:14px}
+#lead{font-size:16px}.test p{font-size:15px}
+.watch{max-width:327px}
+.brand{font-size:21px}nav{gap:18px}
+.process{grid-template-columns:repeat(3,1fr);gap:14px}
+.process article{grid-column:1/-1}.process p{max-width:66ch}
+.design{grid-template-columns:1fr;gap:19px}
+#one p{max-width:100%}
+#prompt{padding:41px 0}#output{height:310px}
+}
+@media(max-width:640px){
+:root{--pad:20px}header .wrap{padding:16px 0}
+.brand{font-size:19px}.brand svg{width:32px}
+nav{font-size:13px;gap:14px}nav .hide-tiny,nav a:first-child,nav svg{display:none}
+.only-tiny{display:inline}.mast{padding:21px 0 17px}.mast h1{font-size:clamp(36px,10.15vw,49px)}.mast h1 span{white-space:nowrap}
+.theatre{grid-template-columns:1fr;gap:24px}
+.mobile{margin:0 0 15px}
+.watch{width:min(100%,max(213px,calc(56.25svh - 187px)),334px)}
+.explain{padding-top:0}.eyebrow{margin-bottom:12px}
+#lead{margin:12px 0 19px}
+#beats button{font-size:15px;grid-template-columns:63px 1fr;padding-block:15px}
+#beats button .stamp{font-size:13px}
+.process{gap:10px}.process figcaption{font-size:12px}
+summary{font-size:20px;gap:12px}summary .kicker{display:none}
+.choose{gap:7px;flex-wrap:wrap}.choose button{font-size:14px}
+#prompt .actions{gap:15px}.actions button:first-child{padding:14px 15px}.actions button{font-size:14px}
+footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
+}
+@media(max-width:340px){:root{--pad:14px}nav{gap:10px}.brand svg{display:none}.tools button{min-width:30px;padding:1px}.process{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 13l7 7 7-7M12 4v16"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5 20.5 12 6 20.5Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .6 6M4 4v6h6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14m13-14-10 7 10 7Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M4 15V4q0-1 1-1h10"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M3 17v4h18v-4M7 11l5 5 5-5M12 3v13"/></symbol>
+</svg>
+<header id="start"><div class="wrap twin">
+<a class="brand flex" href="#start"><svg viewBox="0 0 48 26" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="12" cy="14" rx="10" ry="11" transform="rotate(13 12 14)"/><ellipse cx="34" cy="12" rx="10" ry="11" transform="rotate(13 34 12)"/></g><g stroke="none" fill="#221528"><ellipse cx="16" cy="14" rx="3.5" ry="5.6"/><ellipse cx="38" cy="12" rx="3.5" ry="5.6"/></g></svg>Hipstermania</a>
+<nav aria-label="Genvägar">
+<a href="../002-TikTok-Tempo-v3.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a href="Hipstermania-recept.pdf"><span class="hide-tiny">Scenblad · </span>PDF<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a href="#prompt"><span class="hide-tiny">Gör en prompt</span><span class="only-tiny">Prompt</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav></div></header>
+<main>
+<section class="wrap" aria-labelledby="book">
+<div class="mast twin">
+<h1 id="book">Låt blicken <span>hinna före.</span></h1>
+<p>Nio scener om komisk tajming. Spela i halvfart eller välj en tid för att se exakt vad som händer.</p>
+</div>
+<noscript>Slå på JavaScript för att spela scenerna. Du kan också läsa <a href="Hipstermania-recept.pdf">PDF-receptet</a> eller öppna <a href="001-prompt.txt">prompten för 001</a>.</noscript>
+<div id="scen" class="mobile">
+<button type="button" id="back" aria-label="Föregående scen"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+<select id="pick" aria-label="Välj scen"></select>
+<button type="button" id="next" aria-label="Nästa scen"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+</div>
+<div class="theatre">
+<aside class="playlist" aria-label="Alla nio scener"><p class="kicker">002 &nbsp; / &nbsp; Balkongen</p><ol id="chapters"></ol></aside>
+<div class="watch" id="player" role="group" aria-label="Scenspelare">
+<div class="screen">
+<video id="film" playsinline preload="metadata" aria-label="Scen med inbränd svensk text"></video>
+<button type="button" id="toggle" aria-label="Spela scen" data-state="first"><span><svg aria-hidden="true"><use href="#i-play"/></svg><b>Spela scen</b></span></button>
+</div>
+<div class="scrub">
+<input id="bar" type="range" min="0" max="96" step="1" value="0" aria-label="Bildruta i scenen"><output id="clock" class="time" for="bar">0:00,00</output>
+</div>
+<div class="tools">
+<button id="play" aria-label="Spela" title="Spela eller pausa (mellanslag)"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+<button id="minus" aria-label="En ruta bakåt" title="En ruta bakåt (vänsterpil)"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+<button id="plus" aria-label="En ruta framåt" title="En ruta framåt (högerpil)"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+<button id="speed" type="button" aria-label="Halvfart" aria-pressed="false" title="Växla mellan helfart och halvfart">1×</button>
+<button id="again" type="button" aria-label="Upprepa scen" aria-pressed="false" title="Upprepa scen"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+<button id="sound" type="button" aria-label="Stäng av ljudet" title="Stäng av ljudet"><svg aria-hidden="true"><use href="#i-speaker"/></svg></button>
+</div>
+<p id="err" role="status" hidden></p>
+</div>
+<article class="explain" aria-live="polite">
+<p class="eyebrow kicker" id="count"></p>
+<h2 id="title"></h2><p id="lead"></p>
+<div id="beats" role="group" aria-label="Visa en särskild bildruta"></div>
+<div class="test"><h3 class="kicker">Pröva i din scen</h3><p id="try"></p></div>
+<a id="whole" class="jump" href="../002-TikTok-Tempo-v3.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+</article>
+</div>
+</section>
+<section class="wrap" id="hall" aria-label="Arbetsgång för nya bifigurer"><details id="more">
+<summary><span class="kicker">Bakom scenen</span> Från två referensbilder till en avbruten vinkning<svg aria-hidden="true"><use href="#i-add"/></svg></summary>
+<div class="process">
+<article>
+<h3>Två som precis kom.</h3>
+<p>Vem av dem fattar först? Rita ett förväntansfullt hej och blicken som får hälsningen att fastna. Håll kläder, paraply och avståndet mellan dem på plats.</p>
+<p>Låt Flow spela vägen mellan bilderna med stilla kamera. Plocka ut ruta 3–70, ta bort det gröna och sätt dem i dörren. Emmas röst får fortsätta.</p>
+<p><a href="../05/helfilm-flow/tempo/hallen-flow/Bildprompter.md">Bildprompter</a> · <a href="../05/helfilm-flow/tempo/hallen-flow/Flow.txt">Flow-prompt</a></p>
+<button class="jump" id="finished">Se hallen i filmen <svg aria-hidden="true"><use href="#i-play"/></svg></button>
+</article>
+<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H01-Hej.png"><img id="h1" width="360" height="640" alt="Mannen i orange mössa och kvinnan med ett rött paraply är på väg att hälsa"></a><figcaption>01 &nbsp; Hej!</figcaption></figure>
+<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H02-Blicken.png"><img id="h2" width="360" height="640" alt="Gästerna utbyter en blick, mannen har handen i fickan"></a><figcaption>02 &nbsp; Blicken</figcaption></figure>
+<figure><video id="take" preload="metadata" muted playsinline controls width="360" height="640" aria-label="Fyra sekunders tyst Flow-tagning framför grön bakgrund"></video><figcaption>03 &nbsp; <a href="../05/helfilm-flow/tempo/hallen-flow/F12-Hallen.mp4">Flow-tagning</a></figcaption></figure>
+</div></details></section>
+<section id="prompt"><div class="wrap">
+<p class="kicker">Från idé till klippning</p>
+<h2>Ta med rytmen.</h2>
+<div class="design">
+<div><div class="choose" role="group" aria-label="Välj prompt">
+<button id="forOne" aria-pressed="true" aria-controls="one">001 · Toalettkön</button>
+<button id="forAny" aria-pressed="false" aria-controls="custom">Eget avsnitt</button>
+</div>
+<article id="one"><h3>Två öl. Ett gemensamt alibi.</h3>
+<p>Från dörren på Pustervik till sista ”Mm” på Sejdeln. Prompten tar med vändpunkterna, vad händerna gör och när vi får se vad som finns på mobilen.</p>
+<p>Tiderna följer originalet av 001. Den befintliga Tempo-versionen finns med som referens. Alla 110 textblock följer med till nästa klippning.</p>
+<a class="jump" href="001-prompt.txt">Öppna prompten som textfil <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+</article>
+<div id="custom" hidden>
+<label for="episode">Avsnitt och titel</label>
+<input id="episode" type="text" placeholder="003 · Avsnittets namn" autocomplete="off">
+<label for="source">Var finns originalet, ljudet och texten?</label>
+<input id="source" type="text" placeholder="produktion/003.mp4 och produktion/003.srt" autocomplete="off">
+<label for="prop">Vad ska återkomma i slutet?</label>
+<input id="prop" type="text" placeholder="Ett föremål, en blick eller ett löfte" autocomplete="off">
+<label for="target">Namn på den nya filmen, utan filändelse</label>
+<input id="target" type="text" placeholder="produktion/003-TikTok-Tempo" autocomplete="off">
+<p>Texten uppdateras medan du skriver. Lämna tredje fältet tomt om du vill välja under arbetet. Uppgifterna stannar i webbläsaren.</p>
+</div></div>
+<div>
+<div class="outhead"><label for="output">Din prompt</label><span id="wordcount"></span></div>
+<textarea id="output" readonly spellcheck="false" aria-describedby="wordcount"></textarea>
+<div class="actions"><button id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg> Kopiera prompt</button>
+<button id="save"><svg aria-hidden="true"><use href="#i-file"/></svg> Spara .txt</button></div>
+<p role="status" id="notice"></p>
+</div></div>
+</div></section>
+</main>
+<footer><div class="wrap twin">
+<strong>Hipstermania &nbsp; / &nbsp; Recept för komisk tajming</strong>
+<div class="flex"><a href="../002-TikTok-Tempo-v3.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
+</div></footer>
+<script id="data" type="application/json">@@FILMER@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {media,hall,mall,p001}=JSON.parse($('data').textContent)
+$('data').remove()
+// Alla tider pekar på källfilmens rutor. Sökningen i utdraget är relativ.
+const scenes=[
+ ['Löftet','Börja mitt i det.',
+ 'Två glödande cigaretter möts. I samma ögonblick ber Emma om ett alibi. På bara fyra sekunder har vi fått en hemlighet och en medbrottsling.',
+ [[5,'Glöden drar blickarna till samma punkt.'],[46,'Nu kommer själva överenskommelsen.'],[80,'Ingrid behöver bara ett ”Mm”.']],
+ 'Lägg en viktig replik över något som redan är i rörelse. Vad kan publiken lista ut utan en förklaring?'],
+ ['Nio gånger','Avbryt ett hej.',
+ 'Emma har hört Johan nio gånger. För gästerna är det första gången. Låt dem komma in med en helt annan tanke än den han vill prata om.',
+ [[989,'Det nionde strecket kommer en aning sent.'],[1031,'En hand är redan på väg upp.'],[1070,'Hon tittar på honom. Han har gömt handen i fickan.']],
+ 'Ge en bifigur ett eget ärende. Se vad som händer om hon är halvvägs igenom det när huvudpersonen avbryter.'],
+ ['Ölburken','Vem håller ölen?',
+ 'Johan behöver båda händerna för luftcitaten. Emma får ta hand om konsekvensen. I klippet ligger hela skämtet mellan två händer.',
+ [[1215,'Första luftcitatet. Fingrarna öppnas inför nästa.'],[1275,'Emma tar tyngden och Johan släpper.'],[1278,'Handleden fortsätter ner tre rutor till.']],
+ 'Se om i halvfart. Lägg handflatan bakom föremålet och tummen framför. Låt handleden ge efter när vikten byter ägare.'],
+ ['Fotot på elvan','Låt publiken leta.',
+ 'Basisten sitter på spårvagnen. Men vem håller i stången bredvid honom? Vi hinner upptäcka den extra armen själva innan Ingrid drar sin slutsats.',
+ [[1407,'På ordet ”elvan” ser vi vagn 315 på linje 11.'],[1514,'Hela fotot syns i 51 rutor. Tummen vilar under bilden.'],[1540,'På ”Vänta” börjar zoomen. Bilden blir sedan allt pixligare.'],[1679,'Hela beviset är en liten triangel.']],
+ 'Testa utan ljud. Se om du hinner upptäcka ledtråden före inzoomningen. Använd samma foto hela vägen.'],
+ ['På gården','Backa ett steg.',
+ 'Ingrid vill helst inte verka som om hon står och väntar. Från andra sidan gården ser vi exakt hur hon står och väntar.',
+ [[1803,'Hon försöker förklara hur det skulle se ut.'],[1850,'I helbild tittar till och med duvan upp.'],[1899,'Låt henne försvara sig utan en ny effekt.']],
+ 'Prova en vid bild mitt i ett bestämt påstående. Kan platsen motsäga personen som pratar?'],
+ ['Tystnaden','Låt henne tänka.',
+ 'Ingrid ställer en kort fråga. Emma behöver lite tid för att välja hur mycket hon tänker erkänna. Här tjänar vi på att behålla pausen.',
+ [[2272,'Stanna på Ingrid genom frågan.'],[2296,'Femton rutor utan text. Tolv av dem på Emma.'],[2301,'Först nu får svaret komma upp.']],
+ 'Göm texten under pausen. Blir blicken tydligare när vi själva hinner gissa svaret?'],
+ ['Fyra minuter','Visa hur det gick.',
+ 'Emma har hittat ett jättebra klipp. Medan hon förklarar hur kort det är får Johan visa hur långt han faktiskt orkade lyssna.',
+ [[2510,'Första trycket startar klippet.'],[2534,'Räknaren har hunnit till 0:01 av 4:00.'],[2543,'Andra trycket. Där tar det slut.']],
+ 'Låt rösten fortsätta och klipp till den som berörs. Får publiken se följden innan meningen är slut?'],
+ ['Den sista','Svara med en gest.',
+ 'Paketet och löftet kommer tillbaka. Det som var något de skulle hålla undan för Johan har blivit något de vill dela med varandra.',
+ [[3434,'En enda kvar. Vi hinner räkna själva.'],[3452,'En fråga medan handen sträcks fram.'],[3510,'Låt båda stanna i bilden genom svaret.']],
+ 'Återanvänd något från första sekunden. Vad har ändrats mellan personerna sedan dess?'],
+ ['Mina. Våra.','Flytta ansvaret.',
+ 'I originalet av 001 finns en vändning på två ord. Det här är råmaterialet för ett nytt grepp. Titta på burkarna, sätt sedan en egen markering för när de ska byta hand.',
+ [[4742,'”Vems är dom?” Låt båda höra frågan.'],[4779,'”Mina.” Emma tar på sig det.'],[4801,'”Våra.” Här kan Ingrid ta över en burk.']],
+ 'Prova två versioner. Låt Ingrid ta burken precis före ordet, sedan precis efter. Vilken får deras vänskap att synas bäst?']
+]
+const vid=$('film'), take=$('take'), toggle=$('toggle'), track=$('bar'), pick=$('pick')
+const two=v=>String(v).padStart(2,'0')
+function timecode(i,precise=true){
+ const cent=Math.round(i*100/24)
+ return Math.floor(cent/6000)+':'+two(Math.floor(cent/100)%60)+(precise?','+two(cent%100):'')
+}
+function videoUrl(data){
+ const raw=atob(data),bytes=new Uint8Array(raw.length)
+ for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j)
+ return URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))
+}
+function icon(button,key,label){
+ button.querySelector('use').setAttribute('href','#i-'+key)
+ if(label)button.setAttribute('aria-label',label)
+}
+function button(text,handler){
+ const el=document.createElement('button')
+ el.type='button'
+ el.textContent=text
+ el.addEventListener('click',handler)
+ return el
+}
+const tabs=[],urls=[]
+let ix=0, frame=0, half=false, pending=null
+const clip=()=>media[ix]
+const end=()=>clip().last-clip().first
+const measured=()=>Math.min(end(),Math.max(0,Math.floor(vid.currentTime*24+.005)))
+const rate=()=>half?.5:1
+function display(n){
+ frame=n
+ track.value=String(n)
+ track.style.setProperty('--pct',(100*n/end())+'%')
+ const stamp=timecode(clip().first+n)
+ $('clock').textContent=stamp
+ track.setAttribute('aria-valuetext','Ruta '+(n+1)+' av '+(end()+1)+', tid '+stamp)
+}
+function pausedLook(state){
+ toggle.dataset.state=state
+ const key=state==='playing'?'pause':state==='ended'?'replay':'play'
+ const title=state==='playing'?'Pausa':state==='ended'?'Spela igen':'Spela scen'
+ icon($('play'),key,title)
+ icon(toggle,key,title)
+ toggle.querySelector('b').textContent=title
+}
+function jump(n,highlight=-1){
+ vid.pause()
+ n=Math.min(end(),Math.max(0,Math.round(n)))
+ if(vid.readyState<1)pending=n
+ else{pending=null;vid.currentTime=(n+.14)/24}
+ display(n)
+ pausedLook('paused')
+ Array.from($('beats').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===highlight)))
+}
+function choose(j){
+ if(j===ix&&urls[j]){jump(0);pausedLook('first');return}
+ if(!Number.isInteger(j)||!scenes[j])return
+ vid.pause();take.pause();pending=null;ix=j
+ const [name,title,lead,beats,exercise]=scenes[j]
+ const m=clip()
+ pick.value=String(j)
+ tabs.forEach((tab,k)=>k===j?tab.setAttribute('aria-current','true'):tab.removeAttribute('aria-current'))
+ $('count').textContent=two(j+1)+' / 09   ·   '+m.label
+ $('title').textContent=title
+ $('lead').textContent=lead
+ $('try').textContent=exercise
+ $('whole').href=m.file
+ $('whole').querySelector('span').textContent=j===8?'Se originalet av 001':'Se hela 002'
+ $('err').hidden=true
+ $('beats').replaceChildren()
+ beats.forEach(([at,what],k)=>{
+  if(at<m.first||at>m.last)throw Error('Tid utanför scen '+(j+1))
+  const b=button('',()=>jump(at-m.first,k))
+  const a=document.createElement('span'),txt=document.createElement('span')
+  a.className='stamp';a.textContent=timecode(at)
+  txt.textContent=what
+  b.append(a,txt)
+  b.setAttribute('aria-pressed','false')
+  b.title='Pausa på ruta '+at+' i filmen'
+  $('beats').append(b)
+ })
+ vid.setAttribute('aria-label',m.label+' · '+name+', svensk text')
+ vid.poster='data:image/jpeg;base64,'+m.poster
+ if(!urls[j])urls[j]=videoUrl(m.film)
+ vid.src=urls[j]
+ vid.defaultPlaybackRate=rate()
+ vid.playbackRate=rate()
+ track.max=String(end())
+ display(0);pausedLook('first')
+}
+async function togglePlay(){
+ if(!vid.paused){vid.pause();return}
+ take.pause()
+ if(vid.ended||frame===end())vid.currentTime=0
+ vid.playbackRate=rate()
+ try{
+  await vid.play()
+ }catch(err){
+  if(err.name!=='AbortError'){
+   $('err').textContent='Kunde inte spela scenen. Öppna hela filmen via länken nedan.'
+   $('err').hidden=false
+  }
+ }
+}
+function tick(){
+ if(vid.paused)return
+ const n=measured()
+ if(n!==frame)display(n)
+ requestAnimationFrame(tick)
+}
+vid.addEventListener('loadedmetadata',()=>{
+ vid.playbackRate=rate()
+ if(pending!==null){vid.currentTime=(pending+.14)/24;pending=null}
+})
+vid.addEventListener('play',()=>{
+ pausedLook('playing')
+ for(const b of $('beats').children)b.setAttribute('aria-pressed','false')
+ requestAnimationFrame(tick)
+})
+vid.addEventListener('pause',()=>{
+ if(!vid.ended&&toggle.dataset.state==='playing'){pausedLook('paused');display(measured())}
+})
+vid.addEventListener('ended',()=>{display(end());pausedLook('ended')})
+vid.addEventListener('error',()=>{
+ $('err').textContent='Förhandsvisningen gick inte att läsa. Öppna hela filmen via länken nedan.'
+ $('err').hidden=false
+})
+for(const el of [toggle,$('play')])el.addEventListener('click',togglePlay)
+$('speed').onclick=()=>{
+ half=!half
+ vid.defaultPlaybackRate=rate()
+ vid.playbackRate=rate()
+ $('speed').setAttribute('aria-pressed',String(half))
+ $('speed').textContent=half?'0,5×':'1×'
+}
+$('sound').onclick=()=>{
+ vid.muted=!vid.muted
+ $('sound').title=vid.muted?'Slå på ljudet':'Stäng av ljudet'
+ icon($('sound'),vid.muted?'mute':'speaker',$('sound').title)
+}
+$('again').onclick=()=>{vid.loop=!vid.loop;$('again').setAttribute('aria-pressed',String(vid.loop))}
+$('minus').onclick=()=>jump(frame-1)
+$('plus').onclick=()=>jump(frame+1)
+track.addEventListener('input',()=>jump(Number(track.value)))
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select,video')||$('prompt').contains(e.target))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();jump(frame+(e.key==='ArrowLeft'?-1:1))
+ }else if(e.key===' '&&!e.target.closest('button,a,summary')){
+  e.preventDefault();togglePlay()
+ }
+})
+scenes.forEach(([name],j)=>{
+ const li=document.createElement('li'),b=button('',()=>choose(j))
+ const a=document.createElement('span'),title=document.createElement('span'),time=document.createElement('span')
+ a.className='num';a.textContent=two(j+1)
+ title.textContent=name;time.className='time';time.textContent=timecode(media[j].first,false)
+ b.append(a,title,time);tabs.push(b)
+ li.append(b);$('chapters').append(li)
+ pick.add(new Option(name,String(j)))
+})
+// På smala skärmar syns tiden redan i spelaren. Ge hela namnet plats.
+const narrowPick=matchMedia('(max-width: 380px)')
+function labelScenes(){
+ scenes.forEach(([name],j)=>{
+  const stamp=narrowPick.matches?'':'   ·   '+timecode(media[j].first,false)
+  pick.options[j].textContent=two(j+1)+'  /  '+name+stamp
+ })
+}
+labelScenes()
+narrowPick.addEventListener('change',labelScenes)
+pick.onchange=()=>choose(Number(pick.value))
+$('back').onclick=()=>choose((ix+scenes.length-1)%scenes.length)
+$('next').onclick=()=>choose((ix+1)%scenes.length)
+$('h1').src='data:image/jpeg;base64,'+hall[0]
+$('h2').src='data:image/jpeg;base64,'+hall[1]
+take.poster=$('h1').src
+$('more').ontoggle=()=>{
+ if($('more').open&&!take.getAttribute('src'))take.src=videoUrl(hall[2])
+ if(!$('more').open)take.pause()
+}
+take.onplay=()=>vid.pause()
+$('finished').onclick=()=>{
+ choose(1)
+ jump(1010-clip().first)
+ $('player').scrollIntoView({block:'center'})
+ togglePlay()
+}
+choose(0)
+let custom=false
+const controls=['episode','source','prop','target'].map($)
+const slots=['[AVSNITT • TITEL]','[ORIGINALFIL, LJUD OCH TEXT]','[FÖREMÅL ELLER HANDLING]','[UTNAMN]']
+function promptText(){
+ let text=p001
+ if(custom){
+  const values=controls.map(field=>field.value.trim())
+  if(!values[2])values[2]='ett föremål eller en handling som redan finns i scenen'
+  values[3]=values[3].replace(/\.(mp4|srt)$/i,'')
+  text=mall.replace(/\[([^\]\n]+)\]/g,(tag)=>values[slots.indexOf(tag)]||tag)
+ }
+ $('output').value=text
+ $('output').scrollTop=0
+ $('wordcount').textContent=text.trim().split(/\s+/).length+' ord'
+ $('notice').textContent=''
+}
+function mode(any){
+ custom=any
+ $('one').hidden=any
+ $('custom').hidden=!any
+ $('forOne').setAttribute('aria-pressed',String(!any))
+ $('forAny').setAttribute('aria-pressed',String(any))
+ promptText()
+}
+$('forOne').onclick=()=>mode(false)
+$('forAny').onclick=()=>mode(true)
+for(const field of controls)field.addEventListener('input',promptText)
+function message(action){
+ $('notice').textContent=action+(custom&&slots.some(s=>$('output').value.includes(s))?' Fyll i de kvarvarande fälten i hakparentes innan du kör prompten.':'')
+}
+$('copy').onclick=async()=>{
+ const out=$('output')
+ try{
+  await navigator.clipboard.writeText(out.value)
+  message('Prompten är kopierad.')
+ }catch(err){
+  out.focus();out.select();out.setSelectionRange(0,out.value.length)
+  let complete=false
+  try{complete=document.execCommand('copy')}catch{}
+  message(complete?'Prompten är kopierad.':'Texten är markerad. Kopiera med ⌘C, Ctrl+C eller mobilens meny.')
+ }
+}
+$('save').onclick=()=>{
+ const tmp=URL.createObjectURL(new Blob([$('output').value+'\n'],{type:'text/plain;charset=utf-8'}))
+ const a=document.createElement('a')
+ let stem=$('episode').value.trim().split(/[\s·]/)[0].replace(/[^\p{Letter}0-9_-]/gu,'').slice(0,30)
+ a.href=tmp
+ a.download=custom?(stem||'Hipstermania')+'-prompt.txt':'001-prompt.txt'
+ document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(tmp),4000)
+ message('Textfilen är klar att spara.')
+}
+mode(false)
+</script></body></html>

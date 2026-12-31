@@ -1,0 +1,59 @@
+#!/bin/bash
+# En helfilm med bibehållen dialog. Tidigare exporter lämnas kvar.
+set -euo pipefail
+cd "$(dirname "$0")"
+unset RANGES FAST OMSLAG DUMP DUMP_FINAL
+case "${1:-}" in
+  --recept) unset D; python3 -B recept.py; exec python3 -B spelbok.py ;;
+  --prov|"") ;;
+  *) echo "Använd bygg.sh [--prov|--recept]" >&2; exit 2 ;;
+esac
+D=$(mktemp -d "${TMPDIR:-/tmp}/Balkongen-Tempo.XXXXXXXX")
+export D DIALOG_002=v3
+echo "Arbetsmapp $D"
+chromium_ready() {
+  node -e "if (!require('node:fs').existsSync(require('playwright').chromium.executablePath())) process.exit(1)" 2>/dev/null
+}
+if ! chromium_ready; then
+  for dir in /tmp/hip29 /tmp/hip411 "$HOME"/.npm/_npx/*; do
+    if [[ -d "$dir/node_modules/playwright" ]] && NODE_PATH="$dir/node_modules" chromium_ready; then
+      export NODE_PATH="$dir/node_modules"
+      break
+    fi
+  done
+  chromium_ready || { echo "Playwright med Chromium krävs." >&2; exit 1; }
+fi
+(
+  cd ../oppning
+  cp spar.json "$D/tracks.json"
+  cp mun-v3.json "$D/mun.json"
+  python3 -B flow_hd.py > "$D/prepare.log"
+  python3 -B ../effekter/mix.py
+  python3 -B mix.py
+  python3 -B omtag.py
+)
+(
+  cd ../dela
+  python3 -B klipp.py
+  python3 -B ljud.py
+)
+python3 -B schema.py > "$D/schema.txt"
+python3 -B kanter.py
+python3 -B mix.py
+OMSLAG=1 node render.cjs still 77
+mv "$D/77.jpg" "$D/Omslag.jpg"
+if [[ "${1:-}" == "--prov" ]]; then
+  node render.cjs still 77 165 435 611 754 977 1188 1232 1260 1435 1506 1661 1872 1907 1924 2047 2245 2466 2735 2833 2998 3159 3241 3304 3456 3815 3886 4065
+  echo "Provbilder, klipplista, ljudmix och SRT finns i $D"
+  exit 0
+fi
+nice -n 6 node render.cjs film 1 2 3 4 5 6 61 62 7 8 81 9 10 11 12 > "$D/start.log" 2>&1 & a=$!
+nice -n 6 node render.cjs film 121 13 14 15 151 16 17 18 19 20 21 22 23 24 25 26 27 28 > "$D/slut.log" 2>&1 & b=$!
+failed=0
+wait "$a" || { tail -30 "$D/start.log" >&2; failed=1; }
+wait "$b" || { tail -30 "$D/slut.log" >&2; failed=1; }
+[[ "$failed" == 0 ]] || exit 1
+python3 -B leverera.py --leverera
+python3 -B kontroll.py
+cp "$D/Omslag.jpg" Omslag.jpg
+echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v3."

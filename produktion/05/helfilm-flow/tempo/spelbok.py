@@ -1,0 +1,71 @@
+"""Gör en lokal, fristående spelbar version av Hipstermanias regirecept."""
+from pathlib import Path
+import base64, json, os, subprocess, tempfile
+here=Path(__file__).resolve().parent
+prod=here.parents[2]
+docs=prod/'recept'
+docs.mkdir(exist_ok=True)
+sources={
+    'T':('002-TikTok-Tempo-v3.mp4','002  /  Helfilmen'),
+    'A':('001.mp4','001  /  Originalet')}
+# Källrutor, inklusive första och exklusive sista. Tredje talet ger affischbilden.
+clips=[('T',0,97,5),('T',966,1078,1035),('T',1171,1287,1278),
+       ('T',1356,1690,1514),('T',1760,1913,1851),('T',2262,2349,2272),
+       ('T',2437,2627,2558),('T',3424,3520,3489),('A',4740,4845,4823)]
+def sec(t):return f'{t/24:.9f}'
+def run(*args):
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*args],check=True)
+def b64(path):return base64.b64encode(path.read_bytes()).decode('ascii')
+def excerpt(tmp,kind,a,b,poster):
+    src,label=sources[kind]
+    src=tmp.parent/src if (tmp.parent/src).is_file() else prod/src
+    tag=tmp/f'{kind}-{a}-{b}-{poster}'
+    mp4=tag.with_suffix('.mp4')
+    jpg=tag.with_suffix('.jpg')
+    if not mp4.exists() or src.stat().st_mtime>mp4.stat().st_mtime:
+        run('-threads','2','-ss',sec(a),'-i',src,'-t',sec(b-a),'-map','0:v:0','-map','0:a:0',
+            '-map_metadata','-1','-vf','scale=468:832:flags=lanczos,setsar=1',
+            '-af','afade=t=in:st=0:d=0.006,afade=t=out:st=%.6f:d=0.009'%((b-a)/24-.009),
+            '-c:v','libx264','-preset','fast','-threads','2','-crf','20','-g','12','-pix_fmt','yuv420p',
+            '-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709','-color_range','tv',
+            '-b:a','112k','-c:a','aac','-ar','48000','-ac','2',
+            '-movie_timescale','48000','-movflags','+faststart',mp4)
+    if not jpg.exists() or src.stat().st_mtime>jpg.stat().st_mtime:
+        run('-threads','2','-ss',sec(poster),'-i',src,'-frames:v','1',
+            '-vf','scale=504:896:flags=lanczos','-q:v','2','-update','1',jpg)
+    meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',mp4]))['streams']
+    assert [s['codec_name'] for s in meta]==['h264','aac']
+    assert int(meta[0]['nb_frames'])==b-a and all(abs(float(s['duration'])-(b-a)/24)<.001 for s in meta)
+    print(label,a,b,b-a,'rutor',mp4.stat().st_size,flush=True)
+    return dict(first=a,last=b-1,label=label,file='../'+src.name,poster=b64(jpg),film=b64(mp4))
+def refs(tmp):
+    # Små förhandsvisningar. Originalen och Flow-klippet ligger kvar
+    # i filmens mapp. Spelboken spelar bara rörelsen, utan provljud.
+    base=here/'hallen-flow'
+    ref=[]
+    for stem in ['H01-Hej','H02-Blicken']:
+        out=tmp/(stem+'.jpg')
+        run('-i',base/(stem+'.png'),'-vf','scale=360:640:flags=lanczos','-q:v','2','-frames:v','1','-update','1',out)
+        ref.append(b64(out))
+    out=tmp/'hallen.mp4'
+    run('-i',base/'F12-Hallen.mp4','-map','0:v:0','-an','-vf','scale=360:640:flags=lanczos,setsar=1',
+        '-threads','2','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',out)
+    return ref+[b64(out)]
+def pack(d):
+    tmp=d/'exempel'
+    tmp.mkdir(exist_ok=True)
+    media=[excerpt(tmp,*part) for part in clips]
+    return media
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory(prefix='HM-recept-') as name:
+        d=Path(os.environ.get('D') or name)
+        media=pack(d)
+        with (here/'spelbok.html').open(encoding='utf-8') as template:
+            payload=dict(media=media,hall=refs(d),p001=(docs/'001-prompt.txt').read_text(encoding='utf-8').strip(),
+                mall=(docs/'grundprompt.txt').read_text(encoding='utf-8').strip())
+            html=template.read()
+            assert html.count('@@FILMER@@')==1
+            html=html.replace('@@FILMER@@',json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
+            dest=(d if os.environ.get('D') else docs)/'Hipstermania.html'
+            dest.write_text(html,encoding='utf-8')
+            print(dest,dest.stat().st_size,'byte')

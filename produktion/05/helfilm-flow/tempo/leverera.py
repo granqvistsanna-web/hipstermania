@@ -1,0 +1,169 @@
+"""Montera 002 Tempo med textkontroll, ljudprov och fullständig avkodning."""
+import argparse, subprocess, wave, collections
+from schema import (np, read, base, prod, order, original, v5, parts, cache, out,
+                    source, cues, json, stamp, subs, rest)
+from export import ff, test, probe, deliver, digest
+from ljud import read as pcm
+
+name='002-TikTok-Tempo-v3'
+target=cache/(name+'.mp4')
+
+def assemble():
+    rows=[]
+    clips=[]
+    for k,n,a,b in parts:
+        clip=cache/f'film{k}.mp4'
+        data=read(f'data{k}.json')
+        info=probe(clip)[0]
+        assert [f['tick'] for f in data]==list(range(a,b)),(k,'tider')
+        assert [f['frame'] for f in data]==order[a:b],(k,'källa')
+        assert len(data)==int(info['nb_frames']) and info['r_frame_rate']=='24/1',info
+        assert (info['width'],info['height'],info['codec_name'])==(1080,1920,'h264')
+        for f in data:
+            i=f['frame']
+            orig=i-40 if i<90 else v5['rows'][i][0] if i<4000 else 3784+i-4000
+            rig={23:21,24:22,25:20,26:23,27:24}.get(n,n)
+            assert f['source']==orig and f['shot']==rig,(i,f['source'],orig,rig,f['shot'])
+            assert all(0<=idx<96 for idx in f['sources'].values())
+            if f.get('take',[None])[0] in ('11','17','32','46') and (i<4000 or 4026<=i<4090):
+                j=i if i<4000 else i-26
+                _,_,_,who,mouth=v5['rows'][j]
+                assert abs(f['mun'+who][0]-mouth[0])<.001,(i,who,f['mun'+who],mouth)
+            if 'text' in f:
+                pt,x0,y0,x1,y1,lines=f['text']
+                assert 1<=len(lines)<=2 and pt>=54,(i,f['text'])
+                assert 72<=x0<x1<=931 and 204<=y0<y1<=409,(i,f['text'])
+                A,B,text=f['cue']
+                assert A<=i<B and ' '.join(lines)==text,(i,lines,text)
+            else:assert 'cue' not in f,i
+        clips.append(f"file '{clip.name}'\nduration {len(data)/24:.9f}\n")
+        rows+=data
+    assert len(rows)==len(set(f['frame'] for f in rows))==len(order)
+    assert np.all(np.diff(source)>0) and sum(np.diff(source)>1)==len(rest)
+    assert len({key for f in rows for key in f['sources']})==17
+    assert {f.get('textfarg') for f in rows if 'text' in f}=={'#fff7e7'}
+    assert {f.get('markering') for f in rows if 'tally' in f}=={'#fff7e7'}
+    assert all(('lugg' in f)==('ringar' in f) for f in rows)
+    for f,g in zip(rows,rows[1:]):
+        if g['frame']!=f['frame']+1 or f['shot']!=g['shot'] or f.get('klipp')!=g.get('klipp'):continue
+        if max(abs(x-y) for x,y in zip(f['view'][:3],g['view'][:3]))>=28:continue
+        for who in 'EI':
+            a,b=f.get(who),g.get(who)
+            if not isinstance(a,list) or not isinstance(b,list) or a[-2]!=b[-2]:continue
+            assert np.hypot(a[0]-b[0],a[1]-b[1])<10,(g['frame'],who,a,b)
+    F={r['frame']:r for r in rows}
+    assert [F[j]['count'] for j in (281,303,321,4000,4018,4025)]==[2,2,2,1,1,1]
+    assert {r['tally'] for r in rows if 'tally' in r}==set(range(10))
+    assert all(F[j]['hallen'][0]==F[j]['sources']['F12']==j-1204 for j in range(1207,1275))
+    assert any('hals' in F[j] for j in range(72,90))
+    assert 'lugg' in F[165] and 'ringar' in F[1435]
+    assert [F[i]['citatFingrar'] for i in [1435,1441,1446]]==[21,29,21]
+    assert F[1506]['handoff'][3:5]==[0,0]
+    assert F[1661]['spar'][3]==F[1668]['spar'][3]==1
+    assert all(F[j]['vagn']==[315,11,'Saltholmen',57] for j in range(1646,1680))
+    assert all('phone' in F[j] for j in range(1847,1926))
+    assert all(F[j]['insta'][1:]==[0,0,42,140] for j in range(1847,1899))
+    assert all(F[j]['ig2014']==[1,0] for j in range(1847,1899))
+    assert all(F[j]['ig2014']==[0,1] for j in range(1910,1926))
+    assert all(F[j]['grepp'][1]>43 for j in range(1847,1898))
+    assert all(F[j+1]['insta'][1]>F[j]['insta'][1] for j in range(1898,1910))
+    assert F[1910]['insta'][1]==1 and 'pixels' not in F[1909]
+    assert F[1925]['pixels']==26 and F[2057]['arm']>F[2037]['arm']
+    assert F[2244]['duva'][1]<F[2238]['duva'][1]
+    assert [F[i]['lyssnat'][:2] for i in (2948,2949,2973,2982,3000)]==[[0,0],[1,0],[1,1],[0,1],[0,1]]
+    assert F[2949]['tryck'][0]==F[2982]['tryck'][0]==1
+    assert max(np.diff([r['rear'] for r in rows if 'rear' in r]))<=3
+    assert [F[j]['sms'] for j in (3384,3399,3455)]==[0,1,2]
+    assert all('kitchen' in F[j] for j in [3506,3862])
+    assert max(F[i]['ansats'][0] for i in range(3755,3816))==20
+    assert F[3783]['ansats'][0]>F[3803]['ansats'][0]<F[3815]['ansats'][0]
+    assert all(F[i]['give']<=F[i+1]['give'] for i in range(3880,3920))
+    for i in range(3854,3866):
+        x,y,u,v,*_=F[i]['jacka']
+        assert (x,y)==(u,v)
+    assert F[3854]['jacka'][1]-F[3865]['jacka'][1]>60
+    assert F[3938]['spricka']<.01 and F[3953]['spricka']>.9 and F[3999]['spricka']<.12
+    assert F[4026]['head3'][1]>190 and F[4095]['head3'][1]<170
+    assert F[4094]['humorI'][1]>6 and F[4094]['humorE'][1]>5
+    with wave.open(str(cache/'Tempo.wav')) as wav:
+        assert wav.getframerate()==48000 and wav.getnchannels()==2
+        assert len(rows)*2000==wav.getnframes()
+    actual=[]
+    for ix,r in enumerate(rows):
+        if 'cue' not in r:continue
+        if actual and actual[-1][3]==r['cue'] and actual[-1][1]==ix:
+            assert r['text'][-1]==actual[-1][2]
+            actual[-1][1]=ix+1
+        else:actual.append([ix,ix+1,r['text'][-1],r['cue']])
+    assert [[a,b,lines] for a,b,lines,_ in actual]==cues
+    assert [(a,b,lines) for a,b,lines in cues]==subs(cache/'Tempo.srt')
+    assert [v[2] for v in cues]==[v[2] for v in original]
+    assert len(cues)==len(read('orden.json'))==89
+    seq=cache/'Tempo.ffconcat'
+    seq.write_text('ffconcat version 1.0\n'+''.join(clips))
+    (cache/'bilder.json').write_text(json.dumps(rows,ensure_ascii=False))
+    count=collections.Counter(f['klipp'] for f in rows if 'klipp' in f)
+    print(len(rows),'rutor',len(parts),'delar',len(cues),'textblock',dict(count),flush=True)
+    return seq
+
+def build(seq):
+    # De färdiga scenerna är BT.709. Låt inte en äldre jpeg-profil ta över.
+    ff('-f','concat','-safe',1,'-i',seq,'-i',cache/'Tempo.wav',
+       '-map','0:v','-map','1:a',
+       '-vf','sidedata=mode=delete:type=ICC_PROFILE,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
+       '-c:v','libx264','-preset','medium','-threads',4,'-crf',18,
+       '-profile:v','high','-level','4.1','-maxrate','13500k','-bufsize','27000k',
+       '-pix_fmt','yuv420p','-g',48,'-c:a','aac','-b:a','224k',
+       '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',
+       '-movie_timescale',48000,'-movflags','+faststart+write_colr','-progress',cache/'kodning.log',
+       '-metadata','title=Hipstermania 002 · Balkongen · Tempo','-metadata:s:a:0','language=swe',target)
+
+def verify():
+    test(target,len(order))
+    # Avkoda AAC. Jämför varje textblocks ljud med dess tagning i förra filmen,
+    # inklusive det första och sista aktiva talet, efter att bilden komprimerats.
+    aac=cache/'kontroll.pcm'
+    ff('-i',target,'-map','0:a:0','-f','f32le','-c:a','pcm_f32le',aac)
+    mixed=np.fromfile(aac,dtype='<f4').reshape(-1,2)
+    assert 0<=len(mixed)-len(order)*2000<1024
+    mixed=mixed[:len(order)*2000].reshape(-1,2000,2)
+    reference=pcm(cache/'Balkongen.wav').reshape(-1,2000,2)
+    master=pcm(cache/'Tempo.wav').reshape(-1,2000,2)
+    missing=set(range(len(base)))-set(source)
+    levels=20*np.log10(1e-8+np.sqrt(np.mean(reference**2,axis=(1,2))))
+    results=[]
+    for n,((a0,b0,script),(a,b,lines)) in enumerate(zip(original,cues),1):
+        kept=source[a:b]
+        removed=sorted(missing.intersection(range(a0,b0)))
+        assert all(levels[t]<-41 for t in removed),(n,removed,levels[removed])
+        assert kept==sorted(set(range(a0,b0))-set(removed))
+        assert lines==script
+        ref=reference[kept].reshape(-1,2).mean(axis=1)
+        dst=mixed[a:b].reshape(-1,2).mean(axis=1)
+        enc=master[a:b].reshape(-1,2).mean(axis=1)
+        sim=float(np.corrcoef(ref,dst)[0,1])
+        encSim=float(np.corrcoef(enc,dst)[0,1])
+        voice=np.flatnonzero(levels[kept]>-32.5)
+        assert len(voice)>0,(n,script)
+        ends=[]
+        for edge in [voice[0],voice[-1]]:
+            sl=slice(2000*edge,2000*(edge+1))
+            ends.append(float(np.corrcoef(ref[sl],dst[sl])[0,1]))
+        assert sim>.964 and encSim>.985 and min(ends)>.77,(n,script,sim,encSim,ends)
+        results.append([n,stamp(a),stamp(b),' '.join(lines),round(sim,5),round(encSim,5),*[round(v,5) for v in ends]])
+    (cache/'verifierat.json').write_text(json.dumps(results,ensure_ascii=False,indent=1))
+    print('Avkodad AAC mot Dela och mot nya mastern. Lägsta likhet per block samt orddelar',
+          [min(x[j] for x in results) for j in (4,5,6,7)],flush=True)
+    aac.unlink()
+if __name__=='__main__':
+    args=argparse.ArgumentParser()
+    args.add_argument('--kontroll',action='store_true')
+    args.add_argument('--leverera',action='store_true')
+    opts=args.parse_args()
+    seq=assemble()
+    if not opts.kontroll:build(seq)
+    verify()
+    if opts.leverera:
+        for path,filename in [(target,target.name),(cache/'Tempo.srt',name+'.srt')]:
+            deliver(path,prod/filename)
+            print(filename,digest(path))

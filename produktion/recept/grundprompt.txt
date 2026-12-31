@@ -1,0 +1,17 @@
+Gör en färdig, rolig och tempofylld helfilm av [AVSNITT • TITEL]. Utgå från [ORIGINALFIL, LJUD OCH TEXT]. Läs produktion/recept/README.md. Se produktion/002-TikTok-Dela-kort.mp4 för tajmingen och produktion/002-TikTok-Tempo-v3.mp4 för hur ett längre samtal hålls levande. Låna rytmen, färgkänslan och blickarna. Hitta skämt som bara kan hända i det nya avsnittet.
+
+Behåll alla inspelade repliker i ordning. Skydda också ”Mm”, skratt, avbrutna ord och pauser som spelar roll. Behåll rösternas hastighet, tonhöjd och karaktär. Låt helfilmens längd följa berättelsen. Gör en separat version och spara originalet.
+
+Börja med att lyssna. Vad vill personerna? Vilken liten lögn, önskan eller motsägelse driver scenen? Vad gör den ena i slutet som den andra förstår utan att säga det? Använd [FÖREMÅL ELLER HANDLING] som en röd tråd om det passar. Finns inget angivet, välj det som redan bär scenen. Börja mitt i en handling och låt sista bilden ge den ny mening.
+
+Låt varje scen ge oss en ny tanke. Visa ansiktet som avslöjar mest, också när det tillhör den som lyssnar. Låt blicken gå först, sedan huvudet och sist handen. Pröva ett snabbt klipp till det vi behöver se, en stilla helbild när någon säger emot sig själv eller en kort spelad minnesbild vid ett citat. Välj det som gör just den repliken roligast. Spara poängen tills vi kan uppfatta den. Ge oss tid att läsa ett sms, se ett grepp och förstå ett pinsamt svar. Visa hela fotot eller skärmen först. Flytta undan tummen. Gå nära först när en blick eller replik avslöjar vad vi ska upptäcka.
+
+Bevara figurernas proportioner, originalrigg, kläder och miljö. Kontrollera årtal och plats mot referensbilder. Välj rätt vy av mobilen och håll fordonets utsida och inredning konsekventa. Använd matt papper, skarpa silhuetter, lokalt varmt ljus och djupa färgade skuggor. Animera ögon, mun, händer och föremål var för sig. Undvik ständig zoom, gung och effekter som upprepar vad vi redan ser. Granska silhuetter, hår och övergången mellan käke, hals och krage när huvudet lutar. Om en ny bifigur behöver en egen Flow-tagning, gör matchande referensbilder av start- och slutposen först. Bestäm exakt vad som förändras mellan dem. Återanvänd bra tagningar.
+
+Låt enstaka läten och klick träffa rätt bildruta. Ge dialogen plats.
+
+Klipp bara tom tid. Håll bild, ljud, mun, text och ljudeffekter på samma tidslinje. Sätt högst två rader svensk text i varmvit fet stil på mörk plommonfärgad botten. Håll alla ord, siffror och räknestreck i samma varmvita ton (#FFF7E7). Markera en poäng genom att tajma textens entré, en paus eller ett svar. Lämna ögon, händer och viktiga föremål fria.
+
+Se hela filmen i mobilstorlek med ljud. Se om den tyst. Lyssna sedan utan bild. Granska alla klipp, munrörelser och överlämningar i halvfart. Jämför varje replik med originalet och rätta det som saknas, dubbleras eller avslöjas för tidigt.
+
+Leverera [UTNAMN].mp4 i stående 1080 × 1920, 24 bilder/s, H.264 och AAC-stereo med inbränd svensk text samt [UTNAMN].srt med samma text och tider. Välj ett ledigt versionsnummer om namnet redan används. Visa hela filmen och berätta kort vad du ändrade och hur du kontrollerade replikerna.
