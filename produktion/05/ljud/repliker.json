@@ -1,0 +1,276 @@
+[
+  {
+    "n": 1,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Du. Om Johan frågar så är dom slut."
+  },
+  {
+    "n": 2,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Mm."
+  },
+  {
+    "n": 3,
+    "roles": [
+      "Emma"
+    ],
+    "text": "För du sa ju det sist och sen öppnade du paketet och visade hur få du hade kvar."
+  },
+  {
+    "n": 4,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Jag trodde han skulle fatta."
+  },
+  {
+    "n": 5,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Alltså helt ärligt, Majas kille får dämpa sig. Jag känner mig typ inte trygg här."
+  },
+  {
+    "n": 6,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Vill du gå?"
+  },
+  {
+    "n": 7,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Nä, jag har ju skitkul. Men det blir alltid såna diskussioner."
+  },
+  {
+    "n": 8,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Och varför fortsätter han säga ”eskimåer” när jag har rättat honom? Asså jag fattar inte. Är det svårt att vara antirasist?"
+  },
+  {
+    "n": 9,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Sista gången gjorde han ju så här."
+  },
+  {
+    "n": 10,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Jag vet. Jag fick hålla hans öl."
+  },
+  {
+    "n": 11,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Har inte basisten svarat än?"
+  },
+  {
+    "n": 12,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Han repar."
+  },
+  {
+    "n": 13,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Nä, dom är ju på väg hit. Maja visade en bild han la upp på Instagram när dom satt på elvan."
+  },
+  {
+    "n": 14,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Jaha."
+  },
+  {
+    "n": 15,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Du hade lajkat den."
+  },
+  {
+    "n": 16,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Jag såg inte att det var på en spårvagn."
+  },
+  {
+    "n": 17,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Skulle jag skippat frågetecknet?"
+  },
+  {
+    "n": 18,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Va?"
+  },
+  {
+    "n": 19,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "”Kommer du till Maja sen?” Det låter ju som att jag undrar."
+  },
+  {
+    "n": 20,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Du undrar ju."
+  },
+  {
+    "n": 21,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Ja, men det vet ju inte han."
+  },
+  {
+    "n": 22,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Vet du vad Maja sa till mig sen? ”Men kan inte du skicka nån länk till honom då? För han tycker ju att du är så himla bra på att förklara.”"
+  },
+  {
+    "n": 23,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Åh, fy fan."
+  },
+  {
+    "n": 24,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Eller hur? Ska jag sitta på min lediga tid och folkbilda en tjugoåttaårig vit cisman för att hon ska få ligga med en feminist?"
+  },
+  {
+    "n": 25,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Vad skickade du?"
+  },
+  {
+    "n": 26,
+    "roles": [
+      "Emma"
+    ],
+    "text": "En grej från Rummet."
+  },
+  {
+    "n": 27,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Och så hittade jag ett jättebra P3-klipp på typ fyra minuter, för hon sa att om det är för långt så blir det att han inte läser."
+  },
+  {
+    "n": 28,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Gud vad du håller på."
+  },
+  {
+    "n": 29,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Ja."
+  },
+  {
+    "n": 30,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Ser du om han har kommit?"
+  },
+  {
+    "n": 31,
+    "roles": [
+      "Johan"
+    ],
+    "text": "Hörrni, har ni en cigg?"
+  },
+  {
+    "n": 32,
+    "roles": [
+      "Emma",
+      "Ingrid"
+    ],
+    "text": "Nä."
+  },
+  {
+    "n": 33,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Nu."
+  },
+  {
+    "n": 34,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Johan!"
+  },
+  {
+    "n": 35,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Eller du, han kan väl komma ut och ta den själv?"
+  },
+  {
+    "n": 36,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Nej."
+  },
+  {
+    "n": 37,
+    "roles": [
+      "Emma"
+    ],
+    "text": "Varsågod."
+  },
+  {
+    "n": 38,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Du!"
+  },
+  {
+    "n": 39,
+    "roles": [
+      "Ingrid"
+    ],
+    "text": "Hälsa."
+  }
+]

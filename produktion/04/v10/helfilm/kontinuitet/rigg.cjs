@@ -27,9 +27,9 @@ function studio(html,root){
   if(f>=3397&&f<3440)c.drawImage(actors.bg,1702,0,42,1080,639.9,0,14,360)`)
  // Håret närmar sig karmen i lyssningsbilden. Burkar och armar följer bålen.
  set('close?431+9*lean:after?270:269','close?445+18*lean:after?270:269')
- // Märket efter dörren följer kinden även ut på gatan och till Sejdeln.
+ // Håll Emmas kind ren även när äldre dörrposer skickar med ett märke.
  set('if(e)emmaHead(head);else ingridHead(head)',
-     'if(e)emmaHead({...head,dust:window.filmFrame>=3936});else ingridHead(head)')
+     'if(e)emmaHead({...head,dust:false});else ingridHead(head)')
  return s
 }
 function door(){

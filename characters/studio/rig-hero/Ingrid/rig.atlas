@@ -1,0 +1,97 @@
+images/legs.png
+size: 459,803
+filter: Linear,Linear
+pma: false
+legs
+bounds: 0,0,459,803
+
+images/torso.png
+size: 408,687
+filter: Linear,Linear
+pma: false
+torso
+bounds: 0,0,408,687
+
+images/head.png
+size: 361,417
+filter: Linear,Linear
+pma: false
+head
+bounds: 0,0,361,417
+
+images/blink.png
+size: 361,417
+filter: Linear,Linear
+pma: false
+blink
+bounds: 0,0,361,417
+
+images/glance.png
+size: 361,417
+filter: Linear,Linear
+pma: false
+glance
+bounds: 0,0,361,417
+
+images/smile.png
+size: 361,417
+filter: Linear,Linear
+pma: false
+smile
+bounds: 0,0,361,417
+
+images/grin.png
+size: 361,417
+filter: Linear,Linear
+pma: false
+grin
+bounds: 0,0,361,417
+
+images/resting.png
+size: 145,609
+filter: Linear,Linear
+pma: false
+resting
+bounds: 0,0,145,609
+
+images/upper.png
+size: 237,167
+filter: Linear,Linear
+pma: false
+upper
+bounds: 0,0,237,167
+
+images/forearm.png
+size: 142,261
+filter: Linear,Linear
+pma: false
+forearm
+bounds: 0,0,142,261
+
+images/hand.png
+size: 111,143
+filter: Linear,Linear
+pma: false
+hand
+bounds: 0,0,111,143
+
+images/point.png
+size: 84,166
+filter: Linear,Linear
+pma: false
+point
+bounds: 0,0,84,166
+
+images/peace.png
+size: 105,166
+filter: Linear,Linear
+pma: false
+peace
+bounds: 0,0,105,166
+
+images/fist.png
+size: 84,92
+filter: Linear,Linear
+pma: false
+fist
+bounds: 0,0,84,92

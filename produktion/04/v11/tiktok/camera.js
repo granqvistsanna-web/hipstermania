@@ -66,7 +66,8 @@
   const [start,x,w,b,end,amount,fx,fy]=shots.findLast(r=>r[0]<=i)
   if(start===1584)i=1584+(window.tick-1584)*46/(46+window.replyHold)
   if(!end)return [start,x,w,b]
-  const dw=w*amount*ease(start,end,i)
+  const scale=window.lugnZoom?.[start]??1
+  const dw=w*amount*scale*ease(start,end,i)
   return [start,x+(fx-.5)*dw,w-dw,b-(1-fy)*dw*16/9]
  }
  kontinuitet.bild=(f,u)=>{

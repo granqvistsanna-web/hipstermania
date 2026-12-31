@@ -11,13 +11,14 @@ function replace(s,a,b){
  if(!s.includes(a))throw Error('Kontrollera Dela vid '+a)
  return s.replace(a,()=>b)
 }
-const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','regi.js','kontur.js','tidslinje.js']
+const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','balkong.js','tidslinje.js']
 const script='\nconst tempoKlipp='+JSON.stringify({...data,still})+';\n'+lib.map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n')
 let core=replace(recipe,' if(process.env.OMSLAG){',' scripts+=nyRegi\n if(process.env.OMSLAG){')
 core=replace(core,'let s=baseServer(code)',`let s=replace(baseServer(code),"path.join(d,'flow',key,ix)","path.join(d,'lager',key,ix)")`)
 core=replace(core,' scripts+=nyRegi',String.raw`
  // Låt ordgränserna styra radbrytningen men använd en enda textfärg.
  scripts=replace(scripts,'const gold=ease(start-2,start+1,i)','')
+ scripts=replace(scripts,' avatarDela(124,20,10)',' metrics.smsKontakt="Basisten"')
  const accent=scripts.slice(scripts.indexOf('  const pos=l.indexOf(mark)'),scripts.indexOf('\n }\n restore()\n metrics.text='))
  if(!accent.includes('c.globalAlpha=gold')||accent.length>750)throw Error('Kontrollera textfärgen')
  scripts=replace(scripts,accent,'')
@@ -29,9 +30,11 @@ core=replace(core,' scripts+=nyRegi',String.raw`
  scripts=replace(scripts,"'#fff2dd7e',3.1","'#fff7e700',3.1")
  scripts=replace(scripts,'metrics.tally=n','metrics.tally=n;metrics.markering="#fff7e7"')
  scripts=replace(scripts,'metrics.text=[size,','metrics.textfarg="#fff7e7";metrics.text=[size,')
- scripts=replace(scripts,'const tiltHead=Math.abs(nod)>=.02',
-    'const tiltHead=Math.abs(nod)>=.02;if(e)halsT(k,j,nod,img)')
- scripts=replace(scripts,"if(e)fill('M129 224L135 206L150 188L175 189L171 216L169 223Z',","if(e&&k===leaning&&j>=22)fill('M129 224L135 206L150 188L175 189L171 216L169 223Z',")
+ const gammalLed=scripts.slice(scripts.indexOf('function bodyDela(k,j,img){'),scripts.indexOf('// 002:s nya ljud är'))
+ if(!gammalLed.includes('const armMask')||gammalLed.length>3500)throw Error('Kontrollera ledmaskerna')
+ scripts=replace(scripts,gammalLed,'function bodyDela(k,j,img){helKroppT(k,j,img)}\n')
+ scripts=replace(scripts,'if(part002===7)fingertoppDela(delFrame)','if(nyIngridT())fingertoppDela(delFrame)')
+ scripts=replace(scripts,'if(part002===8&&t>1364&&t<1383){','if(!nyIngridT()&&part002===8&&t>1364&&t<1383){')
  scripts+=nyRegi`)
 if(!still){
  core=replace(core,'const units=clips.map','const units=partier.map')
@@ -40,7 +43,10 @@ core=replace(core,' if(process.env.DUMP_FINAL)fs.',String.raw`
  // När även exemplet med Emma använder den fristående figuren följer glöden
  // hennes handled på exakt samma sätt som i tagningarna med båda.
  change('if(k===resting){armDela();emberV(cigs[k]','if(k===resting||k===smoking){armDela();emberV(cigs[k]')
- change('if(e){p.contact=1;emmaBody(k,j,cell(k,j)','if(e){p.contact=1;halsT(k,j,0,cell(k,j));emmaBody(k,j,cell(k,j)')
+ change('if(e){p.contact=1;emmaBody(k,j,cell(k,j)','if(e){p.contact=1;metrics.hals=[k,j,0];emmaBody(k,j,cell(k,j)')
+ change("const frameID=k==='F03'&&j>=37?j+17:j","const frameID=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
+ change("activeFrames[k]=k==='F03'&&j>=37?j+17:j","activeFrames[k]=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
+ change(' draw002(start+clock002-original3[part-1][1])',' if(nyIngridT())spelOmtagT(start+clock002-original3[part-1][1]);else draw002(start+clock002-original3[part-1][1])')
  if(process.env.DUMP_FINAL)fs.`)
 if(process.env.FAST){
  // Enbart provkopior. För slutfilmen renderas varje scen i 1080 x 1920.

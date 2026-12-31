@@ -6,12 +6,12 @@ prod=here.parents[2]
 docs=prod/'recept'
 docs.mkdir(exist_ok=True)
 sources={
-    'T':('002-TikTok-Tempo-v3.mp4','002  /  Helfilmen'),
+    'T':('002-TikTok-Tempo-v4.mp4','002  /  Helfilmen'),
     'A':('001.mp4','001  /  Originalet')}
 # Källrutor, inklusive första och exklusive sista. Tredje talet ger affischbilden.
-clips=[('T',0,97,5),('T',966,1078,1035),('T',1171,1287,1278),
+clips=[('T',0,97,5),('T',966,1078,1035),('T',1171,1287,1225),
        ('T',1356,1690,1514),('T',1760,1913,1851),('T',2262,2349,2272),
-       ('T',2437,2627,2558),('T',3424,3520,3489),('A',4740,4845,4823)]
+       ('T',2437,2627,2558),('T',3030,3264,3050),('T',3424,3520,3489),('A',4740,4845,4823)]
 def sec(t):return f'{t/24:.9f}'
 def run(*args):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*args],check=True)
@@ -43,12 +43,12 @@ def refs(tmp):
     # i filmens mapp. Spelboken spelar bara rörelsen, utan provljud.
     base=here/'hallen-flow'
     ref=[]
-    for stem in ['H01-Hej','H02-Blicken']:
+    for stem in ['H03-Hej','H04-Blicken']:
         out=tmp/(stem+'.jpg')
         run('-i',base/(stem+'.png'),'-vf','scale=360:640:flags=lanczos','-q:v','2','-frames:v','1','-update','1',out)
         ref.append(b64(out))
     out=tmp/'hallen.mp4'
-    run('-i',base/'F12-Hallen.mp4','-map','0:v:0','-an','-vf','scale=360:640:flags=lanczos,setsar=1',
+    run('-i',base/'F12-Hallen-omtag.mp4','-map','0:v:0','-an','-vf','scale=360:640:flags=lanczos,setsar=1',
         '-threads','2','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',out)
     return ref+[b64(out)]
 def pack(d):
@@ -62,6 +62,7 @@ if __name__=='__main__':
         media=pack(d)
         with (here/'spelbok.html').open(encoding='utf-8') as template:
             payload=dict(media=media,hall=refs(d),p001=(docs/'001-prompt.txt').read_text(encoding='utf-8').strip(),
+                p002=(docs/'002-pauser.txt').read_text(encoding='utf-8').strip(),
                 mall=(docs/'grundprompt.txt').read_text(encoding='utf-8').strip())
             html=template.read()
             assert html.count('@@FILMER@@')==1

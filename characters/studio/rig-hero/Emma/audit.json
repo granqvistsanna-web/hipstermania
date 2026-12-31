@@ -1,0 +1,113 @@
+{
+  "id": "duo-e-2",
+  "sourceKind": "regions",
+  "parts": {
+    "legs": {
+      "sha256": "54a3b79b2b473b701fac0d9feb75addbe2fb41af096c7ac72a800041e395e308",
+      "left": 762,
+      "top": 1272,
+      "width": 385,
+      "height": 663
+    },
+    "torso": {
+      "sha256": "58c5cb24f1a67c8684ac01de9374e19fb56564e42f5f5fddb127613f054b9bbc",
+      "left": 741,
+      "top": 638,
+      "width": 435,
+      "height": 769
+    },
+    "head": {
+      "sha256": "98559068b8fc2dac408b2fb3a277724ff47ec3ef6c30e62fab014bf58b1faa23",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "blink": {
+      "sha256": "bb635be0e52bf36733de2eb8b1d9ccf68408efdd1f7b8386d36070a5d890bd8e",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "glance": {
+      "sha256": "c6381a5c2b2b617e5189df88b2186d51e51f855f62c4873298bfec38217aa7a7",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "smile": {
+      "sha256": "48ecf6fcc21eaa8b4f2e5a7d7ec7191a804ae296d63dd66352ce6524d5393b20",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "grin": {
+      "sha256": "5e56fa983b34d1748d90bd0a063f77b84e2b7ebe09c639eba4739d0a0d1d8ad1",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "resting": {
+      "sha256": "8de7ad63dd12cba96917faf5a58d37425020979d718d0cc2f39502674b1271c2",
+      "left": 682,
+      "top": 766,
+      "width": 175,
+      "height": 617
+    },
+    "upper": {
+      "sha256": "21ebf2cd3c0fdeff01eccb15acb2c917a2ef5f66bebad4b11bc270ab938b589d",
+      "left": 1024,
+      "top": 710,
+      "width": 224,
+      "height": 161
+    },
+    "forearm": {
+      "sha256": "c2b475e631f5d9bbd04a5916e2010847db80b63fd30f9187ce133d6e9f48e6ee",
+      "left": 1145,
+      "top": 613,
+      "width": 140,
+      "height": 261
+    },
+    "hand": {
+      "sha256": "a65129092f75317cb1572146e28e76884022c50c6a661ce84910bdd436fb2ea8",
+      "left": 1184,
+      "top": 500,
+      "width": 112,
+      "height": 143
+    },
+    "point": {
+      "sha256": "13b2b5792ba7abe277b0ef8aed519ce95b641a31dab884cbd800910defc8d2a7",
+      "left": 1201,
+      "top": 477,
+      "width": 84,
+      "height": 166
+    },
+    "peace": {
+      "sha256": "1eefa45ea8612d1a5da5802d785ac460450c78f2c2daab6a30d5c5c36b03766c",
+      "left": 1201,
+      "top": 477,
+      "width": 105,
+      "height": 166
+    },
+    "fist": {
+      "sha256": "2968dc54b2645b1e25dd89906990059b6d5edc2b4672e6c24c8ddc208150faa7",
+      "left": 1201,
+      "top": 551,
+      "width": 84,
+      "height": 92
+    }
+  },
+  "rigSha256": "cbc0d8e1b3b10445d07451cc46da12cc5b8896f29741325727ec080e41150886",
+  "clipsSha256": "47f92adb80a4e48156eec8efc92da2ffbbcf9c8e81e83a615a244220c2607af6",
+  "atlasSha256": "06c3b88485e6e81a79f8119c0483455695cbd3f5ba8743275639a36d959e5a94",
+  "bundleGuideSha256": "ebc0992406e1b938df3cc47601a4249ec996194e88454f1070d1beb8b700c2cc",
+  "masterSha256": "6ee34079c327fb4e124ec882917ad8e2259c7cc07e9ec599a0d96f74fdfbe7f7",
+  "rest": {
+    "changedPixels": null,
+    "comparison": "Individual canvas layers from the studio."
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "subject": "rig/duo-i-2",
+  "fingerprint": "55ab9e433e87b23daf9c23b44859b8124c4f39bef50eafe3999333937c12e13d",
+  "scans": [
+    {
+      "clip": null,
+      "samples": 1,
+      "duration": 0,
+      "extremeAt": 0,
+      "fastestAt": 0
+    },
+    {
+      "clip": "wave",
+      "samples": 157,
+      "duration": 3,
+      "extremeAt": 1.458333,
+      "fastestAt": 1.645833
+    },
+    {
+      "clip": "point",
+      "samples": 164,
+      "duration": 3,
+      "extremeAt": 1.958333,
+      "fastestAt": 0.812083
+    },
+    {
+      "clip": "peace",
+      "samples": 170,
+      "duration": 3,
+      "extremeAt": 1.5,
+      "fastestAt": 0.166667
+    }
+  ],
+  "issues": [],
+  "pins": 0,
+  "contacts": 6,
+  "spacing": 0,
+  "seams": 13,
+  "separate": 20,
+  "paintedFloor": [
+    "legs"
+  ],
+  "explicitBounds": true,
+  "samples": 492,
+  "missing": [],
+  "status": "reviewed",
+  "pending": 0,
+  "defects": 0,
+  "rounds": [
+    {
+      "round": 1,
+      "reviewer": "self",
+      "challenge": "Placement. Find a missing, doubled or misplaced part. Trace every connection and compare to the source.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Two small open hoop earrings are part of the source art. Buns, collar and sneakers are intact.",
+          "file": "characters/studio/rig-hero/review/i/setup.png",
+          "sha256": "61d553d0d3ff7834f5fe50e9fec4ff05a88ddf496930b3514e05f9cf52603cc9"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 1.458333,
+          "verdict": "clear",
+          "observed": "The wrist stays inside the pale denim cuff through frames 34–36. The raised hand clears the bun.",
+          "file": "characters/studio/rig-hero/review/i/round1.png",
+          "sha256": "226c318af659893ed9755af8110a6942aa808dce3f16d894db840c7279ae9ac8"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 1.958333,
+          "verdict": "clear",
+          "observed": "At 46–48 the index finger is attached. The jacket hem covers the top of the trousers.",
+          "file": "characters/studio/rig-hero/review/i/round1.png",
+          "sha256": "226c318af659893ed9755af8110a6942aa808dce3f16d894db840c7279ae9ac8"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 1.5,
+          "verdict": "clear",
+          "observed": "At frame 36 there is a clean split between two fingers and no overlap with the hair.",
+          "file": "characters/studio/rig-hero/review/i/round1.png",
+          "sha256": "226c318af659893ed9755af8110a6942aa808dce3f16d894db840c7279ae9ac8"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reviewer": "self",
+      "challenge": "Continuity. Inspect the fastest change and its neighbors. Check bends, overlap, left/right swaps and loop seams.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The shoulder seam overlaps the lapel and the relaxed hand sits over the hem.",
+          "file": "characters/studio/rig-hero/review/i/setup.png",
+          "sha256": "61d553d0d3ff7834f5fe50e9fec4ff05a88ddf496930b3514e05f9cf52603cc9"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 1.645833,
+          "verdict": "clear",
+          "observed": "Across 37–41 the forearm reverses without a gap or sideways jump at the elbow.",
+          "file": "characters/studio/rig-hero/review/i/round2.png",
+          "sha256": "743607c02070733d821937419eef709b92929881daafc95f97416de7a43b24a0"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0.812083,
+          "verdict": "clear",
+          "observed": "The fist opens at 20 with a single pointing finger. The cuff remains connected.",
+          "file": "characters/studio/rig-hero/review/i/round2.png",
+          "sha256": "743607c02070733d821937419eef709b92929881daafc95f97416de7a43b24a0"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0.166667,
+          "verdict": "clear",
+          "observed": "The first blink closes at 5. The hoops remain visible in both face drawings and there is no second head.",
+          "file": "characters/studio/rig-hero/review/i/round2.png",
+          "sha256": "743607c02070733d821937419eef709b92929881daafc95f97416de7a43b24a0"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reviewer": "self",
+      "challenge": "Context. Check contact, framing, weight and silhouette at delivery scale against the brief and references.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The sneakers sit on the shared floor. The bun and toes are inside the frame.",
+          "file": "characters/studio/rig-hero/review/i/setup.png",
+          "sha256": "61d553d0d3ff7834f5fe50e9fec4ff05a88ddf496930b3514e05f9cf52603cc9"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Frames 70 through 2 have level shoulders across the wrap and the sneakers do not slide.",
+          "file": "characters/studio/rig-hero/review/i/round3.png",
+          "sha256": "b8b6d3af6f87e39e9ce20b2a03b05fb3264f5f454959c88cf6e264ae38911b5d"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "At the loop boundary both feet remain aligned, and the pointing finger has returned to the open palm.",
+          "file": "characters/studio/rig-hero/review/i/round3.png",
+          "sha256": "b8b6d3af6f87e39e9ce20b2a03b05fb3264f5f454959c88cf6e264ae38911b5d"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The wrist overlaps the denim hem. The bun and fingers stay inside the frame throughout the return.",
+          "file": "characters/studio/rig-hero/review/i/round3.png",
+          "sha256": "b8b6d3af6f87e39e9ce20b2a03b05fb3264f5f454959c88cf6e264ae38911b5d"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "engineVerified": false,
+  "humanApproval": false
+}

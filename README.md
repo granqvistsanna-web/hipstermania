@@ -6,9 +6,23 @@
 
 [**Tempo 3 · Hela 002**](produktion/002-TikTok-Tempo-v3.mp4) · 2 min 26,67 s · [Svensk text](produktion/002-TikTok-Tempo-v3.srt) · [Omslag](produktion/05/helfilm-flow/tempo/Omslag.jpg) · [Före och efter](produktion/05/helfilm-flow/tempo/Justeringar.mp4) · [Regi och kontroll](produktion/05/helfilm-flow/tempo/README.md)
 
+[**Dela · Kortfilm för TikTok**](produktion/002-TikTok-Dela-kort.mp4) · 59,92 s · [Hela avsnittet](produktion/002-TikTok-Dela.mp4) · 2 min 43 s · [Omslag](produktion/002-TikTok-Dela-omslag.jpg) · [Före och efter](produktion/05/helfilm-flow/dela/Fore-efter.mp4) · [Text och tidskoder](produktion/05/helfilm-flow/dela/README.md)
+
+[Se hela TikTok-avsnittet](produktion/002-TikTok-v3.mp4) · 2 min 38 s · 9:16 · [Svensk text](produktion/002-TikTok-v3.srt) · [Nya röster och tidskoder](produktion/05/helfilm-flow/dialog-v3/README.md)
+
+## 001
+
+[Se hela TikTok-avsnittet](produktion/001.mp4) · 3 min 50 s · 9:16 · [Scener och tidskoder](produktion/04/v11/tiktok/README.md)
+
 ## Toalettkön · Polerad animation, Regi 9
 
 [Se helfilmen i 16:9](produktion/04/v9/polering/Toalettkon-polerad.mp4) · [Jämför sju scener i halvfart](produktion/04/v9/polering/Fore-efter.mp4) · [Tidskoder och arbetsfiler](produktion/04/v9/polering/README.md)
+
+## Toalettkön · Regi 7
+
+[Se filmen i 16:9](produktion/04/v6/regi7/Toalettkon-regi7-16x9.mp4) · [Se filmen i 9:16](produktion/04/v6/regi7/Toalettkon-regi7-9x16.mp4) · [Före och efter, 29 s](produktion/04/v6/regi7/Fore-efter.mp4) · [Klippning och tidskoder](produktion/04/v6/regi7/README.md)
+
+Den här klippningen av manus 6 är 3 min 36 s. Efter Ingrids ”ironiskt” hörs Emmas suck direkt. Grannlåset växlar till grönt och publiken får se burkarna strax innan vakten frågar om dem.
 
 ## Toalettkön · Manus 6 · Dörren
 

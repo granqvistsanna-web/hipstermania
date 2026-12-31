@@ -1,5 +1,5 @@
 // En liten balkong i en stor gård. Turen från varma närbilder ut i
-// det kalla regnet ger oss precis samma utsikt som den väntande duvan.
+// det kalla regnet avslöjar också vad som rör sig under balkongen.
 function fonsterradT(x,y,w,h,light,shade){
  save(x,y)
  traT(-11,-9,w+24,h+29,'#12182b','#182538','#475060')
@@ -55,6 +55,7 @@ function husT(t){
  }
  fonsterradT(-100,362,97,181,false,true)
  fonsterradT(543,362,97,181,true,false)
+ rattaT(t)
  // Stuprören har separata, glänsande kanter mot teglet.
  for(let x of [44,504]){
   box(x-1,-155,28,1392,'#0d16259c')
@@ -120,32 +121,53 @@ function rackeT(t){
  }
  nearT(253,570,226,223,'#e28845',.042)
 }
-function duvaT(t){
- // Minsta möjliga motspel. Ett huvud går upp när Emma svarar.
- const turn=gT(39,44,t)
- const [x,y,a,lid]=keyT(t,[0,4,8,7,0],[12,0,5,0,0],[19,4,11,8,0],[23,3,7,5,0],[36,3,7,5,0],[40,1,11,13,1],[44,2,-13,-13,0],[49,1,-8,-6,0],[61,2,-6,-5,0],[68,1,-6,-4,0],[70,2,-5,-3,1],[74,2,-6,-5,0])
- save(104,550,0,.94)
- for(let pos of [-8,6]){
-  line('M'+pos+' -19v17l11 1M'+pos+' -4l-6 4','#c66b52',2.2)
+function rattaT(t){
+ // Råttan tar sig längs plåtlisten under balkongen. Håll de fyra tassarna
+ // kvar på plåten under stödfasen, även när kroppen saktar in för att nosa.
+ const u=t-4*gT(32,37,t)
+ const stop=gT(21,27,u)*(1-gT(39,44,u)),sniff=kT(26,29,30,34,u)+.75*kT(35,37,38,42,u)
+ const x=18+215*gT(0,27,u)+375*gT(39,71,u)
+ const phase=x/31,angle=phase*2*Math.PI
+ const spring=Math.sin(angle*2)*(1-stop)
+ const y=794.2,hip=-14.4+1.23*spring,chin=-13.5-.72*spring-4.1*stop-3*sniff
+ // Reflektion i den våta plåten och kroppens slagskugga.
+ save(x,y)
+ oval(0,1.3,36,2.4,'#080e20b0')
+ oval(-5,3.8,29,1.2,'#9b696c83')
+ // Svansen släpar efter och rätas ut när den får upp farten.
+ const tail=(q)=>-3.1-1.11*Math.sin(angle*.38-q*6)-4*Math.sin(q*7+u*.16)*q-3.8*(1-q)**3
+ for(let k=0;k<24;k++){
+  const a=k/24,b=(k+1)/24
+  line('M'+(-24-62*a)+' '+tail(a)+'L'+(-24-62*b)+' '+tail(b),k<8?'#a16968':'#c7847b',3.3-2.55*a)
  }
- fill('M-16 -29L-63 -15L-62 -11L-26 -13L-56 -3L-28 -5L-9 -16Z','#182439')
- oval(-5,-28,34,21,grad(-19,-35,7,-9,'#516079','#556478','#16273f'),-8)
- save(0,-29,-4+6*turn)
- fill('M-35 3Q-24 -21 9 -10Q15 -4 -5 5Q-16 13 -46 15Z',grad(-10,-19,-10,12,'#6a7a90','#445370','#263650'))
- line('M-19 -9l11 14M-23 -4l10 12','#252841',4)
- line('M-30 -2Q-22 -13 0 -12','#99a8b7',1)
+ function tass(side,fore){
+  const p=(phase+.5*side+(fore?.34:0))%1
+  const lift=Math.max(0,Math.sin((p-.5)*2*Math.PI))*(1-stop)
+  const dx=p<.5?7.75-31*p:-7.75+15.5*gT(.5,1,p)
+  const x=fore?12:-16,v=x+dx+(side?-2:0),h=-1-4*lift
+  const shade=side?'#53323d':'#996063'
+  line('M'+x+' '+(hip+.6)+'q'+(fore?3:6)+' 3 '+(dx*.4)+' 7L'+v+' '+h,shade,3.86)
+  line('M'+v+' '+h+'l5.2 '+(.6-lift),side?'#8a5955':'#e19a87',1.78)
+ }
+ tass(1,1);tass(1,0)
+ save(0,hip,0,1-.028*spring,1+.07*spring)
+ fill('M-28 6C-30 -1 -26 -12 -15 -14C-6 -16 7 -10 17 -8L24 -1Q13 10 -3 9Q-14 11 -28 6Z',grad(-6,-15,-6,9,'#a48777','#7c6265','#534252','#382d42'))
+ line('M-27 0Q-25 -14 -12 -14Q-2 -14 10 -10','#dcb08f',1.26)
+ fill('M-8 7Q5 10 18 -5L22 2Q3 14 -10 8Z','#bf8d78')
  restore()
- save(18+x,-54+y,a)
- fill('M-18 17Q-14 3 -9 -6L11 -5L14 17L4 25L-6 23Z',grad(-17,5,14,9,'#1c2b43','#2f4d57','#582c55'))
- line('M-11 13Q-4 18 2 17','#368e7a',2.3)
- line('M-8 17Q-4 21 7 19','#9c436d',2)
- oval(0,0,13,14,'#323f5a')
- fill('M10 1L25 6L10 8Z','#ebb674')
- oval(11,2,3,2,'#efe5c3')
- oval(4,-2,4.7,4.5*(1-lid)+.2,'#ffc460')
- oval(5.1+turn,-1.7-1.6*turn,2.4,2.8*(1-lid)+.2,inkT)
+ tass(0,1);tass(0,0)
+ oval(-16,hip+1.76,9.3,9.45,grad(-24,hip,-9,hip+1,'#816568','#745762','#584454'),-19)
+ save(17,chin,6-15*stop-9*sniff)
+ oval(.2,-8,4.6,5.1,'#864e53',-32)
+ fill('M-9 -4C-3 -10 6 -11 11 -6L21 1Q20 5 10 6L0 8Q-4 9 -9 3Z',grad(-3,-8,2,7,'#97736d','#805c5a','#c8977e'))
+ oval(-2,-6.8,5.54,6.12,'#cea38e',-31)
+ oval(-2.8,-6.7,3.93,4.21,'#ad6162',-28)
+ oval(9,-3.3,2.37,2.55,'#1b1423')
+ oval(9.7,-4.1,.84,.83,'#fff7dd')
+ line('M16 .4l8 -3M16 1l10 -.12M16 2l8.4 3.8','#ffe0c19e',.58)
+ oval(20.3,1,1.99,1.71,'#230f1b')
  restore();restore()
- metrics.duva=[a,y,lid]
+ metrics.ratta=[x,chin,sniff]
 }
 function vantanT(i){
  spaceT()
@@ -164,7 +186,6 @@ function vantanT(i){
  nearT(327,486,47,63,'#7cbeff',.118)
  rackeT(t)
  canV(271,549,23)
- duvaT(t)
  // Ett stilla lyktljus bakom de kalla dropparna, regn i förgrunden.
  nearT(260,441,310,288,'#ffb25d',.045)
  restore()

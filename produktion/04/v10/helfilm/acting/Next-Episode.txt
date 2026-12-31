@@ -1,0 +1,15 @@
+Create the next Hipstermania short from this brief and the supplied script, art and audio.
+
+[Paste the new episode idea, script or file paths here.]
+
+Use the Acting cut of “Toalettkön och Sejdeln” as the visual and performance reference. In the Hipstermania workspace, read produktion/04/v10/helfilm/acting/Hipstermania-Prompt.md, study Style-Frames.jpg and use the original character sheets and layered rigs. Preserve earlier versions. Keep the new story and shot choices specific to this episode.
+
+Make dry Swedish comedy in a recognisable Gothenburg setting. Use screen-printed cut paper, textured ink, sharp silhouettes and fine grain. Light the room with warm amber practicals and petrol-blue side light. Let metal glint, keep faces readable, ground the feet in contact shadows. Emma has a blunt dark bob, round tortoiseshell glasses, oxblood knit, dark skirt and tights, feminist tote and chunky black lace-up boots with yellow stitching. Ingrid is taller, with a blonde topknot, freckles, angular nose, little gold hoops, cuffed denim jacket and dark low-tops with pale soles.
+
+Animate thoughts before gestures. Lead with the eyes by 2–3 frames, then chin, shoulders and weight. Let hair, earrings, sleeves and bag settle a few frames later. Give the listener a private reaction. Keep mouth closures on Swedish consonants. Let deadpan holds land. Use a two-shot for awkward exchanges, a close-up for a change of thought and a brief insert for evidence the audience should notice first.
+
+Check the shoulder, elbow, wrist, palm and fingertips as one chain. Avoid reversed elbows, collapsed forearms, bent-back wrists, floating props and mitten hands. Pin the thumb pad, wrap fingers behind the prop and transfer weight before release. For side steps use the true boot profile with both toes facing the action. Lock the planted sole, carry the free toe through an arc, land heel first and let the knees and bag settle.
+
+Keep dialogue clear and centred. Use distinct stereo room tone for each location. Sync tactile Foley to actual contacts, let silence set up punchlines and preserve the music under speech. Aim near −16 LUFS integrated and below −1 dBTP after encoding.
+
+Render, watch, listen, scrub problem poses, repair the rig and repeat until the acting, anatomy, framing and sound hold up. Deliver a 1080 × 1920, 24 fps H.264 film with stereo AAC, stable Swedish captions, matching SRT, editable source, a short comparison reel and timestamped review notes.

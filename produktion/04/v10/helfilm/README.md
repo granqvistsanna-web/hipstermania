@@ -1,5 +1,15 @@
 # Toalettkön och Sejdeln · V10
 
+[ICA · axlar och kort i höger hand](ica/Toalettkon-ICA-9x16.mp4) · [Jämför med Acting](ica/Before-After.mp4) · [Bildreferenser](ica/Style-Frames.jpg) · [Recept till nästa film](ica/Hipstermania-Recipe.zip) · [Bygge](ica/README.md)
+
+[Acting · händer, steg och ljud](acting/Toalettkon-Acting-9x16.mp4) · [Jämför med Finish](acting/Before-After.mp4) · [Bildreferenser](acting/Style-Frames.jpg) · [Prompt till nästa film](acting/Hipstermania-Prompt.md) · [Bygge](acting/README.md)
+
+[Finish · bild och ljud](finish/Toalettkon-Finish-9x16.mp4) · [Jämför tio scener](finish/Before-After.mp4) · [Granskning och bygge](finish/README.md)
+
+[Samregi · nya figurer med Samspels regi](samregi/Toalettkon-samregi-9x16.mp4) · [Välj scen](samregi/Scenbilder.html) · [Svensk text](samregi/Toalettkon-samregi.srt) · [Ändringar och bygge](samregi/README.md)
+
+[Samspel · hela filmen](samspel/Toalettkon-samspel-9x16.mp4) · [Dörren och vakten, 51 s](samspel/Dorren-och-vakten.mp4) · [Regi och tidskoder](samspel/README.md)
+
 [Se V10 med justerad bildkontinuitet](kontinuitet/Toalettkon-v10-kontinuitet.mp4) · [Granska 38 scener](kontinuitet/Scenbilder.html) · [Ändringar och tidskoder](kontinuitet/README.md)
 
 [Stående film med svensk text](Toalettkon-v10-9x16.mp4) · [Alla repliker i en MP3](Alla-repliker-v10.mp3) · [Scenbilder](Scenbilder.html) · [Svensk text separat](Toalettkon-v10.srt)

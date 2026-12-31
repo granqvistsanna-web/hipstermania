@@ -1,6 +1,15 @@
 // Lokalt koordinatsystem i Flow-klippet, med origo mitt mellan ögonen.
 function ingridFlow(p,x,y,a,scale){
  S(x,y,a,scale)
+ const toast=ease(477,499,p.j)*(1-ease(510,522,p.j))
+ const grin=ease(485,504,p.j)*(1-ease(507,519,p.j))
+ if(toast>0)p={...p,smile:Math.max(p.smile,toast*9),brow:p.brow-toast*2,blink:Math.max(p.blink,ease(503,506,p.j)*(1-ease(507,510,p.j))),mouth:[grin*5,7+grin*4,1,0]}
+ if(p.j>=5180&&p.j<5324){
+  const turn=ease(5182,5191,p.j)
+  const half=ease(5284,5300,p.j)*(1-ease(5310,5324,p.j))
+  p={...p,look:-.22-.66*turn,down:.25+.64*turn,smile:p.smile+half*2,eyes:.06,offsetLid:.16,brow:p.brow-.85*half}
+ }
+ if(p.j>=5426)p={...p,look:-.87,smile:Math.max(p.smile,4*ease(5444,5462,p.j)),blink:Math.max(p.blink,ease(5438,5442,p.j)*(1-ease(5443,5447,p.j)))}
  c.translate(-15.45,-60.215)
  c.scale(1/1.17,1/1.17)
  c.translate(5,-11)
@@ -65,7 +74,7 @@ function ingridFlow(p,x,y,a,scale){
  const xy=coord(u,v)
  const open=ease(0,3.8,h)
  const w=mix(7.05+.48*(width-6),width*1.09,open)+smile*3.55
- const lift=3.45*smile
+ const lift=3.45*smile+toast*2.4
  S(u,v,-3-1.6*soft)
  const L=-lift*.86,Ry=-lift*1.13-.18
  const t=-h*.39,b=h*.84

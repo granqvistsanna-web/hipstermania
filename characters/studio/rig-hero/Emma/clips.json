@@ -1,0 +1,14 @@
+{
+  "wave": {
+    "duration": 3,
+    "loop": true
+  },
+  "point": {
+    "duration": 3,
+    "loop": true
+  },
+  "peace": {
+    "duration": 3,
+    "loop": true
+  }
+}

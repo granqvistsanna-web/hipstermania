@@ -1,0 +1,62 @@
+﻿ID;Omgång;Person;Start;Slut;Format;Handling;Blickmål;Scenreferens i 001;Användning i 001, ut exkl.
+T00;A;Ingrid;I01;I01;9:16;Ta en liten klunk med vänster hand och sänk igen. Bara slutet behövs i telefonprovet. Använd I01 när burken stannat.;Burkkant → Emma;1383;1325–1386, 1386–1415
+T01;A;Ingrid;I01;I02;9:16;För högerhanden till jackfickan. Låt fingrarna hitta mobilens kant medan vänsterhandens burk står still.;Emma → fickan;1436;1415–1436
+T02;A;Ingrid;I02;I03;9:16;Lyft mobilen ur bröstfickan i en enda båge. Stanna med baksidan mot kameran. Håll slutposen.;Mobilen → Emma;1480;1436–1510
+T03;A;Ingrid;I03;I04;9:16;Sänk telefonen mot fickan men släpp den aldrig. Håll kvar under pausen. Spela bara den fria delen baklänges för omtaget uppåt.;Skärmen → Emma → skärmen;1575;1510–1514, 1514–1548, 1548–1575, 1575–1589, 1589–1627
+T04;A;Ingrid, detalj;H01;H01;16:9;Tryck en gång med tummen vid ”Gillar 1”. Lås telefonen och övriga fingrar. Behåll skärmen tom.;Skärmen fyller bilden;1644;1627–1658
+AE;H;Emma;E01;E01;9:16;Låt vänsterhanden vila genom hela telefonrepliken. Använd samma hållbild för stora delar av samtalet.;Ingrid → mobilen → Ingrid;1550;646–789, 789–928, 1017–1059, 1110–1127, 1222–1325, 1325–1386, 1436–1510, 1548–1575, 1575–1589, 1589–1627, 1658–1741, 1815–1874, 1874–1938, 2065–2145, 2373–2418, 2576–2615, 2891–2916, 2916–2976, 3031–3125, 3260–3280, 3538–3592, 3592–3635
+AI;H;Ingrid;I01;I01;9:16;Vila med öl i vänster hand. Använd före mobilrörelsen och i samtalet.;Emma;1408;626–646, 789–928, 928–1017, 1059–1110, 1127–1222, 1874–1938, 1938–2065, 2183–2236, 2236–2260, 2260–2324, 2324–2359, 2734–2776, 2776–2828, 2828–2858, 3538–3592, 3592–3635
+T05;B;Emma;E02;E03;9:16;Lyft kassen i fållen med båda händerna. Axelbandet sitter kvar.;Över axeln → kassen;79;60–101, 101–127, 127–146
+T06;B;Emma;E03;E04;9:16;Dra fållen nedåt så att precis två burkar blir synliga.;Kassen → Ingrid;207;193–227, 227–241
+T07;B;Emma;E04;E05;9:16;Lyft ut en burk i vardera handen. Låt kassen sjunka tillbaka mot höften.;Burkarna;399;292–345
+T08;B;Ingrid;I05;I05;9:16;Markera den lånade tröjan med en liten huvudböjning. Håll handen på höften.;Emma → tröjan → Emma;345;146–193, 227–241, 241–292, 345–381
+T09;B;Emma + Ingrid;B01;B02;16:9;Lämna över en av två stängda burkar. Ingrid sluter greppet innan Emma släpper. Den andra burken stannar hos Emma.;Samma burk;410;381–434
+T10;B;Emma, detalj;H02;H03;16:9;Dra upp fliken en gång med vinröd ärm. Ingen vätska eller textanimering.;Öppningen;441;434–451
+T11;B;Ingrid, detalj;H04;H05;16:9;Dra upp den andra fliken en gång. Frilägg hela manschetten.;Öppningen;461;451–476
+T45;B;Emma + Ingrid;B05;B05;16:9;För ihop två öppna burkar till en enda lätt skål och sära på dem. Lås grepp och rem.;Burkarna → varandra;502;476–520
+T12;B;Emma;E01;E01;9:16;Vänd vänster handflata uppåt en gång och sänk den. Behåll högerhandens burk och kassen.;Ingrid;536;520–626, 2734–2776, 2828–2858, 3522–3538
+T13;B;Emma;E01;E01;9:16;Lyft och vinkla burken till underläppens plan, ta en klunk och sänk. Lämna ansiktsytan tom.;Burkkant → Ingrid;2161;2145–2183
+T14;B;Ingrid;I03;I01;9:16;Stoppa ned mobilen helt i bröstfickan. Släpp när fickan bär den och dra undan handen.;Mobilen → Emma;1794;1741–1793
+T15;B;Ingrid;I01;I01;9:16;För två fingrar mot mungipan och dra bort dem. Lägg själva grimasen lokalt.;Emma → bort;1799;1793–1815
+T16;B;Emma;E01;E01;9:16;Lyft den fria handen bredvid kinden, håll kort och sänk. Lämna avstånd till glasögonen.;Ingrid;2213;2183–2236, 2260–2324
+T17;C;Ingrid;I07;I07;9:16;Knacka lätt en gång med vänster hand. Höger hand håller burken. Behåll knogen i bild.;Lås → dörr;2440;2427–2500
+T18;C;Ingrid;I07;I08;9:16;Flytta burken från höger till vänster hand. Båda greppen ska synas samtidigt en kort stund.;Burken → dörren;2537;2515–2558
+T19;C;Ingrid;I08;I08;9:16;Gör två korta knackningar med höger knoge i en sammanhängande gest. Vänster håller burken lågt. Återanvänd vid nästa dubbelknackning.;Dörren;2621;2615–2734, 2858–2891
+AH;H;Ingrid;I06;I06;9:16;Vila med öl i höger hand före frågan om två knackningar. Byt sida i befintlig motbild.;Emma → dörr;3003;2916–2976, 2976–3031, 3125–3260, 3260–3280
+T20;C;Emma;E01;E01;9:16;Vrid huvudet mot killen bakom axeln och tillbaka. Håll kassen och burken still.;Ingrid → Glasögonen → Ingrid;3252;3125–3260
+T21;C;Glasögonen;G01;G01;9:16;Luta lite framåt, nicka en gång och räta på kroppen. Armarna nere hela tiden.;Emma → golvet;3201;3125–3260
+T22;C;Ingrid;I07;I09;9:16;Visa två fingrar med vänster hand. Lås burken i höger hand.;Dörren;3300;3280–3327
+T23;C;Ingrid, detalj;H06;H06;16:9;Tryck ned handtaget en gång och följ fjädringen tillbaka. Använd samma tagning två gånger.;Handtaget;3343;3327–3367
+T24;C;Emma;E01;E06;9:16;Leta med vänster hand i kassen. Håll ölen i höger hand.;Kassen;3384;3367–3407
+T25;C;Emma;E06;E07;9:16;Lyft ett enda läppbalsam mellan tumme och fingrar. Sänk samma väg med greppet kvar.;Stiftet → Ingrid;3453;3407–3522
+T26;D;Kepsen;K01;K02;9:16;Visa kortet från vänster. Behåll samma keps, mönstrade ärm och ryggsäck.;Ingrid → kortet;3612;3538–3592, 3592–3635
+T27;D;Kepsen + Ingrid;P01;P02;16:9;Låt Ingrids högerhand gripa motsatt kortkant. Kepsen öppnar fingrarna sist. En enda röd kortskiva.;Kortet → varandra;3650;3635–3682
+AK;H;Kepsen;K03;K03;9:16;Vänta med tom hand när Ingrid har fått kortet.;Kortet;4124;4117–4131, 4149–4191
+AC;H;Ingrid;I10;I10;9:16;Visa kort och kvarvarande öl tillsammans. Matcha greppet i P02.;Kortet → Kepsen;3650;3635–3682
+T28;D;Ingrid + Emma;H07;H08;16:9;Ingrid lämnar över sin öl. Emma tar nedtill innan Ingrid släpper upptill. Bara den överlämnade burken i detaljen.;Burken;3705;3682–3737
+T29;D;Ingrid;I11;I12;9:16;För kortet mot springan, håll det mellan tumme och fingrar. Dörren läggs till lokalt.;Springan;3793;3737–3761, 3761–3784, 3784–3811, 3874–3919, 4054–4117, 4332–4406
+T30;D;Glasögonen;G01;G02;9:16;Lyft pekfingret en gång för rådet om vinkeln.;Ingrid;3834;3811–3874
+T31;D;Glasögonen;G02;G03;9:16;Sänk fingret mot kragen och vänd undan huvudet.;Ingrid → åt sidan;3929;3919–3940, 4287–4317
+T32;D;Ingrid;I12;I13;9:16;Vinkla upp kortet ett litet steg runt samma hörn. Pausa.;Kortets kant;3956;3940–3957
+T33;D;Ingrid;I13;I14;9:16;Vinkla upp det ytterligare lite. Håll kvar det nya läget.;Springan;3956;3957–3977, 4030–4054
+T34;D;Emma;E08;E08;9:16;Luta örat mot dörren, lyssna och räta på dig. Håll isär båda öppna burkarna.;Dörren → Ingrid;3997;3784–3811, 3874–3919, 3977–4030, 4054–4117, 4332–4406, 4506–4522, 4607–4648, 4775–4796
+T35;D;Emma;E09;E10;9:16;Lyft ett knä och frys före sparken. Håll båda burkarna upprätta. Använd samma tagning för kängorna.;Dörren;4178;4117–4131, 4131–4149, 4149–4191
+T36;D;Ingrid;I15;I16;9:16;Lyft ett knä i egen takt. Behåll kortet vid bröstet, ingen spark.;Dörren → vakten;4178;4117–4131, 4149–4191
+T37;D;Vakten;V02;V03;9:16;Ta ett enda steg in i förgrunden från vänster. Radio och sladd följer rocken.;De lyfta benen;4190;4149–4191
+T38;D;Vakten;V01;V01;9:16;Sänk huvudet ett par grader mot ölen och lyft det igen. Använd stilla ändrutor under övriga repliker.;Tjejerna → burkarna → tjejerna;4562;4191–4287, 4317–4332, 4406–4506, 4522–4607, 4648–4704, 4738–4775, 4845–4882, 4927–4951, 5040–5072, 5141–5180
+T39;D;Emma + Ingrid;B03;B04;16:9;På ”Våra” tar Ingrid med vänster hand upptill på burken i Emmas högerhand. Båda håller innan Emma släpper. Emmas andra öl ligger kvar.;Burk → varandra → vakten;4827;4816–4845
+AV;H;Emma;E11;E11;9:16;Behåll vänsterhandens burk och remmen. Låt ansiktet bära försvaret.;Vakten;4902;4882–4927, 4951–5040, 5072–5141
+AM;H;Mustaschen;M01;M01;9:16;En gemensam vilobild för alla utsnitt i kön. Behåll egen silhuett bredvid Glasögonen.;Glasögonen → vakten;4300;60–101, 3538–3592, 3592–3635, 3811–3874, 4287–4317
+T40;E;Rökarna;R01;R01;16:9;Liten viktförskjutning när dörren öppnas. Två cigaretter, inga bloss eller rökeffekter i källan.;Entrén;27;0–60
+T41;E;Dörrhållaren + gästen;R02;R03;16:9;Ett samordnat steg vid entrén. Dörrhållaren backar när gästen går in. Låt handen följa dörrens bana.;Varandra → entrén;27;0–60
+AR;H;Entrésilhuetter;R04;R04;16:9;En gruppbild bakom öppningen. Låt dörren avtäcka personerna.;In mot lokalen;45;0–60
+AB;H;Publiksilhuetter;R05;R05;16:9;En mörk rad bakom vakten. Återanvänd bakom varje vaktbild där kön syns.;Mot scenen;4250;4191–4287, 4317–4332, 4406–4506, 4522–4607, 4648–4704, 4738–4775, 4845–4882, 4927–4951, 5040–5072, 5141–5180
+T42;E;Emma;U01;U01;9:16;Gå en hel stegcykel med jackan på och handen om remmen. Båda fötter i bild.;Framåt → Ingrid;5201;5180–5260
+T43;E;Ingrid;U02;U02;9:16;Gå en hel stegcykel med fria händer. Håll avstånd till Emmas stegfas.;Emma → framåt;5201;5180–5260, 5260–5324
+T44;E;Emma;U03;U03;9:16;Gör en kort markering med fria handen på ”hellre hem” under en gångcykel. Samma jacka och väska.;Ingrid;5298;5260–5324
+AS;H;Emma;S01;S01;9:16;Sitt med handen om sejdeln, sänk blicken. Ingen ölburk.;Ingrid → glaset;5399;5324–5517
+AT;H;Ingrid;S02;S02;9:16;Sitt still med det andra glaset och svara med ansiktsriggen.;Emma → glaset;5399;5324–5517
+AU;H;Mannen vid fönstret;S03;S03;9:16;Håll ryggposen bakom fönstret. Låt bilen och övriga effekter ligga kvar lokalt.;Väggen;5475;5324–5517
+AI0;H;Ingrid;I05;I05;9:16;Vila med handen vid höften före burkarna. Håll startposen ur T08.;Emma;148;60–101
+AG;H;Glasögonen;G01;G01;9:16;Håll startposen ur T21 där han väntar i kön.;Framåt;79;60–101, 3538–3592, 3592–3635, 4117–4131, 4149–4191
+AN;H;Ingrid;I17;I17;9:16;Vila utan kort eller burk. Låt armen börja sträckas fram strax före ”Våra”.;Vakten → Emma;4816;4704–4738, 4796–4816

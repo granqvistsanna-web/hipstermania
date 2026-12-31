@@ -1,0 +1,171 @@
+{
+  "subject": "rig/duo-e-2",
+  "fingerprint": "0ad1e4192ca90a80309b7d42d319e9a24f00bd15c191ff13a1d8fb49a5ee295a",
+  "scans": [
+    {
+      "clip": null,
+      "samples": 1,
+      "duration": 0,
+      "extremeAt": 0,
+      "fastestAt": 0
+    },
+    {
+      "clip": "wave",
+      "samples": 157,
+      "duration": 3,
+      "extremeAt": 0.333333,
+      "fastestAt": 0.5625
+    },
+    {
+      "clip": "point",
+      "samples": 164,
+      "duration": 3,
+      "extremeAt": 1.708333,
+      "fastestAt": 0.562083
+    },
+    {
+      "clip": "peace",
+      "samples": 170,
+      "duration": 3,
+      "extremeAt": 1.5,
+      "fastestAt": 0.166667
+    }
+  ],
+  "issues": [],
+  "pins": 0,
+  "contacts": 6,
+  "spacing": 0,
+  "seams": 13,
+  "separate": 20,
+  "paintedFloor": [
+    "legs"
+  ],
+  "explicitBounds": true,
+  "samples": 492,
+  "missing": [],
+  "status": "reviewed",
+  "pending": 0,
+  "defects": 0,
+  "rounds": [
+    {
+      "round": 1,
+      "reviewer": "self",
+      "challenge": "Placement. Find a missing, doubled or misplaced part. Trace every connection and compare to the source.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Emma wears the original red knit and glasses. Both hands meet their cuffs.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": "44dde1f0bb7257348b773303da2318f0a78326cc734b35771ee7e7a7675cf456"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.333333,
+          "verdict": "clear",
+          "observed": "Frames 7–9 show the blink opening as the wrist turns. No doubled lenses.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": "0421fc0f4197cdd49355eb1a66d56cec18d0be756e6d347bdd12af7270aba8f1"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 1.708333,
+          "verdict": "clear",
+          "observed": "At frame 41 the index extends past the cuff. The revised head angle leaves room above the sleeve.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": "0421fc0f4197cdd49355eb1a66d56cec18d0be756e6d347bdd12af7270aba8f1"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 1.5,
+          "verdict": "clear",
+          "observed": "Frames 35–37 show the V clearly separated from the hair and both fingers stay connected.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": "0421fc0f4197cdd49355eb1a66d56cec18d0be756e6d347bdd12af7270aba8f1"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reviewer": "self",
+      "challenge": "Continuity. Inspect the fastest change and its neighbors. Check bends, overlap, left/right swaps and loop seams.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The lower hairline sits over the neck, and the forward sleeve overlaps the shoulder.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": "44dde1f0bb7257348b773303da2318f0a78326cc734b35771ee7e7a7675cf456"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.5625,
+          "verdict": "clear",
+          "observed": "The elbow leads the wrist from 12 to 16. The fingers stay on the same side of the palm.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": "b31ca8ef5586b602a26295b00900242a83bed67fc916d5f08e91af59e065f8c1"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0.562083,
+          "verdict": "clear",
+          "observed": "Frames 13–14 change the fist to a single index. No duplicate outline at the elbow.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": "b31ca8ef5586b602a26295b00900242a83bed67fc916d5f08e91af59e065f8c1"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0.166667,
+          "verdict": "clear",
+          "observed": "The palm folds into the fist at frame 6 while the elbow lowers. No detached pixels at the cuff.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": "b31ca8ef5586b602a26295b00900242a83bed67fc916d5f08e91af59e065f8c1"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reviewer": "self",
+      "challenge": "Context. Check contact, framing, weight and silhouette at delivery scale against the brief and references.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The boot soles share a baseline and the far hand covers the skirt edge.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": "44dde1f0bb7257348b773303da2318f0a78326cc734b35771ee7e7a7675cf456"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The raised hand returns to the same angle across 70–2. The boots remain fixed.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": "e525862a34762e86ead70b31e9314bc765eb9af54bf6c04f1ae23553078036d3"
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The initial palm and the shoulder align at the cut from 71 to 0. No cropping at full extension.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": "e525862a34762e86ead70b31e9314bc765eb9af54bf6c04f1ae23553078036d3"
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The leg positions do not change as the torso returns. The resting wrist stays on the skirt.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": "e525862a34762e86ead70b31e9314bc765eb9af54bf6c04f1ae23553078036d3"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "engineVerified": false,
+  "humanApproval": false
+}

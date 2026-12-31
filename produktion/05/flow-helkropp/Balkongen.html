@@ -1,0 +1,35 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balkongen · Flow</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f1e7;color:#302328;margin:0;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:30px 4vw}header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(38px,5vw,70px)/1.07 Georgia;letter-spacing:-.04em}h2{font-size:clamp(29px,3vw,42px);margin:10px 0}small,b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#923f35}a{color:#70352e}nav{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0}button,.action,select{cursor:pointer;background:#fffcf6;border:1px solid #d5c9b9;color:inherit;border-radius:6px;padding:11px 15px;font:600 14px system-ui;text-decoration:none}
+button:hover,.action:hover{border-color:#873b32}button[aria-pressed=true],.action,.copy{background:#572934;color:white;border-color:#572934}section{display:grid;grid-template-columns: minmax(230px, .75fr) minmax(0,2fr);gap:20px;align-items:start}aside{display:grid;gap:4px}aside button{text-align:left;display:flex;align-items:center;gap:12px;padding:12px 10px;border:none;background:transparent}aside button:hover{background:#e8dfd3}aside button[aria-pressed=true]{background:#572934}button span{font:12px monospace;opacity:.8}
+article{background:#fffdf9;border:1px solid #dfd6c9;border-radius:12px;padding:clamp(14px,2.1vw,30px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}figure{margin:0;min-width:0}img,video{display:block;width:100%;border-radius:5px}figure img{height:clamp(165px,22vw,276px);object-fit:contain;background:#eeeae2}figure.wide img{height:auto;aspect-ratio:16/9}figcaption{font-size:13px;overflow-wrap:anywhere;margin-top:6px}figcaption strong{display:block}textarea{display:block;width:100%;resize:vertical;font:14px/1.6 system-ui;border:1px solid #ddd1c2;border-radius:5px;background:#faf7f0;color:inherit;padding:12px;margin:10px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}details,footer{margin-top:20px;font-size:14px}summary{cursor:pointer;color:#72342a}.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.shot{display:grid;grid-template-columns: minmax(125px,25%) 1fr;gap:18px;border-top:1px solid #d9cdbf;padding:14px 0;align-items:center}.shot p{font-size:15px}.shot h3{margin:4px 0;font-size:17px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:14px}.clips video{aspect-ratio:9/16;background:#221d23}.clips p{font-size:14px}select{display:none}footer{border-top:1px solid #d5c9b9;padding:16px 0}footer a{margin-right:20px}
+@media(max-width:750px){section{display:block}aside{display:none}select{display:block;width:100%;margin-bottom:10px}.shot{grid-template-columns:1fr}main{padding-top:15px}nav button{padding:9px}.pair{gap:7px}}
+</style>
+<main><header><div><small>Hipstermania &nbsp; / &nbsp; 05 &nbsp; / &nbsp; 24 b/s</small><h1>Balkongen</h1></div><a class="action" target="_blank" rel="noopener" href="https://flow.google.com/project/0b4ad7a0-8324-4f88-8ad4-5e8551c51ae3">Öppna Google Flow ↗</a></header>
+<p style="margin-top:14px">Alla kroppar och händer kommer från Flow i den planerade versionen. Ansikten, hår, sms, väder och glöd läggs på efteråt.</p>
+<nav></nav><p style="margin-bottom:18px"><a href="prov/Tre-Flow-klipp.mp4">Se de tre nya råklippen · 12 s</a></p><div id="view"></div>
+<footer><a href="Klipplista.csv">Klipplista i rutor</a><a href="Bildprompter.md">Bildprompter</a><a href="prompter/">Flow-prompter</a> 18 bilder uppladdade · 3 nya videor klara · 8 återstår</footer></main>
+<script src="plan.js"></script><script>
+const view=document.querySelector('#view'),modes=['Tagningar · 3 av 11 klara','Tidigare klipp · 5','Hela filmen','Reserver · 3']
+const link=(s)=>'<a href="scener/'+s+'.jpg"><img alt="Bild '+s+'" loading="lazy" src="scener/'+s+'.jpg"></a>'
+const time=f=>[Math.floor(f/1440),Math.floor(f/24)%60,f%24].map(i=>String(i).padStart(2,'0')).join(':')
+function pose(k,label,wide){
+return '<figure class="'+(wide?'wide':'')+'"><a href="poser/'+k+'.png"><img alt="'+label+' '+k+'" src="poser/'+k+'.png"></a><figcaption><strong>'+label+' · '+k+'</strong>'+data.names[k]+'</figcaption></figure>'
+}
+const tests={F01:'F01-Gloden',F02:'F02-Fimpar',F11:'F11-Overlamning'}
+function show(m=0,j=0){
+document.querySelector('nav').innerHTML=modes.map((n,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===m)+'">'+n+'</button>').join('')
+if(m===1){view.innerHTML='<div class="clips">'+data.clips.map(n=>'<div><video controls playsinline muted preload="metadata" src="klipp/'+n+'.mp4"></video><h3>'+n+'</h3><p>Bild '+data.rows.filter(r=>r[3].includes(n)).map(r=>r[0]).join(' · ')+'</p></div>').join('')+'</div>';return}
+if(m===2){view.innerHTML='<p>Referensrutor från den tidigare helfilmen. Tiden anges i minuter, sekunder och bildrutor. Utpunkten ingår inte.</p>'+data.rows.map(([id,a,b,t,n])=>'<div class="shot">'+link(id)+'<div><small>Bild '+(id==='16'?'16b':id)+' &nbsp; / &nbsp; '+time(a)+' – '+time(b)+'</small><h3>'+t+'</h3><p>'+n+'</p></div></div>').join('');return}
+const list=data.takes.filter(t=>t.id.startsWith(m===0?'F':'B')),t=list[j],wide=t.ratio==='16:9'
+view.innerHTML='<section><aside>'+list.map((x,i)=>'<button onclick="show('+m+','+i+')" aria-pressed="'+(i===j)+'"><span>'+x.id+(tests[x.id]?' ✓':'')+'</span>'+x.name+'</button>').join('')+'</aside><select aria-label="Välj tagning" onchange="show('+m+',Number(this.value))">'+list.map((x,i)=>'<option value="'+i+'" '+(i===j?'selected':'')+'>'+x.id+' · '+x.name+'</option>').join('')+'</select><article><small>'+t.id+' &nbsp; / &nbsp; Bild '+t.scene.map(s=>s==='16'?'16b':s).join(' · ')+'</small><h2>'+t.name+'</h2><p>'+t.note+'</p>'+(tests[t.id]?'<video style="max-height:330px;margin-top:12px;background:#291e24" src="prov/'+tests[t.id]+'.mp4" muted playsinline controls preload="metadata"></video><small>Flow-original · 360p · 4 s</small>':'')+'<div class="pair">'+pose(t.a,'Start',wide)+pose(t.b,t.a===t.b?'Slut · samma bild':'Slut',wide)+'</div><div class="row"><b>Bildrutor · '+t.ratio+' · 4 s · ×1</b><button class="copy">Kopiera prompt</button></div><textarea aria-label="Flow-prompt" rows="6" readonly>'+t.prompt+'</textarea><details><summary>Visa tidigare filmrutor som referens</summary><div class="strip">'+t.scene.map(link).join('')+'</div></details></article></section>'
+const btn=view.querySelector('.copy'),box=view.querySelector('textarea')
+btn.onclick=async()=>{try{await navigator.clipboard.writeText(box.value);btn.textContent='Kopierad'}catch{box.select();btn.textContent=document.execCommand('copy')?'Kopierad':'Tryck ⌘C'}}
+}
+show()
+</script></html>

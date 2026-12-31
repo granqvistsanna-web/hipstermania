@@ -1,0 +1,30 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Balkongen – Hipstermania</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faeedb;color:#2b1520;font:16px/1.36 Arial,sans-serif}
+main{width:min(94%, 1020px, 104vh);margin:18px auto}header,nav,section{display:flex;align-items:center;gap:12px}header{justify-content:space-between;border-bottom:1px solid;padding-bottom:10px;margin-bottom:12px}h1,h2{font:700 29px Georgia;margin:0}h2{font-size:21px}b,a,small{font:bold 12px Arial;letter-spacing:1px;color:#96312c}a{text-decoration:none}img{display:block;width:100%;aspect-ratio:16/9}button{border:none;background:#2b1520;color:#faeedb;padding:10px 15px;cursor:pointer;font:bold 14px Arial;border-radius:4px}button:hover,button[aria-current=true],#run{background:#9e312c}button:disabled{opacity:.42;cursor:default}#run{min-width:94px}nav{gap:7px;margin:12px 0}#clock{font-variant-numeric:tabular-nums;margin-left:auto}input{width:100%;min-width:40px;accent-color:#96312c}section{margin-top:13px}p{margin:.5em 0;min-height:44px}#strip{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:18px 0}#strip button{position:relative;padding:0;border-radius:0}#strip b{position:absolute;bottom:0;left:0;padding:3px 4px;color:#fff4de;background:#29151bdd;font-size:10px}#strip button[aria-current=true]{outline:3px solid #aa382f;outline-offset:1px}small{display:block;margin-bottom:3px}#hero{background:black}#clock{white-space:nowrap;font-size:14px}
+@media(max-width:620px){main{margin:10px auto}#strip{grid-template-columns:repeat(4,1fr)}h1{font-size:24px}button{padding:10px}nav{flex-wrap:wrap}input{order:6;flex-basis:100%}#clock{font-size:12px}small{font-size:10px}p{min-height:68px;font-size:15px}}
+</style>
+<main><header><div><small>HIPSTERMANIA &nbsp; / &nbsp; SCEN 5</small><h1>Balkongen</h1></div><a href="Balkongen.pdf">Bildmanus ↗</a></header>
+<img id="hero" alt=""><nav><button id="back" aria-label="Föregående ruta">←</button><button id="run">Spela</button><button id="next" aria-label="Nästa ruta">→</button><input id="seek" type="range" min="0" max="130" step="0.1" value="0" aria-label="Tid"><span id="clock"></span></nav>
+<section><b id="num"></b><h2 id="ttl"></h2></section><p id="desc"></p>
+<small>24 RUTOR &nbsp; / &nbsp; TYST PROVVISNING</small><div id="strip"></div></main>
+<script>
+const frames=##DATA##;
+const sec=s=>+s.slice(0,2)*60 + +s.slice(3),get=id=>document.getElementById(id);
+let i=-1,t=0,origin,playing=false,anim;
+for(const [k,f] of frames.entries()){
+ let b=document.createElement('button');b.title=f.title;b.innerHTML='<img alt="" src="rutor/'+f.idx+'.png"><b>'+f.idx+'</b>';b.setAttribute('aria-label',f.idx+' '+f.title);b.onclick=()=>jump(k);get('strip').append(b)
+}
+function draw(v){
+ t=Math.min(130,Math.max(0,v));let j=frames.findIndex(f=>t<sec(f.end));if(j<0)j=23;
+ if(j!==i){i=j;const f=frames[i];get('hero').src='rutor/'+f.idx+'.png';get('hero').alt=f.title;get('ttl').textContent=f.title;get('num').textContent=f.seq+' / '+f.idx;get('desc').textContent=f.desc;[...get('strip').children].forEach((el,k)=>el.setAttribute('aria-current',k===i));get('back').disabled=i===0;get('next').disabled=i===23}
+ get('hero').style.filter=t===130?'brightness(0)':'none';get('seek').value=t;get('clock').textContent=new Date(1000*t).toISOString().slice(14,19)+' / 02:10';
+}
+function stop(){playing=false;cancelAnimationFrame(anim);get('run').textContent=t===130?'Spela om':'Spela'}
+function jump(k){draw(sec(frames[Math.max(0,Math.min(23,k))].start));stop()}
+function tick(){draw((performance.now()-origin)/1000);if(t>=130)stop();else anim=requestAnimationFrame(tick)}
+get('run').onclick=()=>{if(playing)return stop();if(t>=130)t=0;playing=true;origin=performance.now()-t*1000;get('run').textContent='Pausa';tick()}
+get('seek').oninput=e=>{draw(+e.target.value);stop()};get('next').onclick=()=>jump(i+1);get('back').onclick=()=>jump(i-1)
+onkeydown=e=>{if(e.target.type==='range')return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')get('run').click();else jump(i+(e.key==='ArrowRight'?1:-1))}}
+draw(0)
+</script></html>

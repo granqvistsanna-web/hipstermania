@@ -1,11 +1,12 @@
 """Montera 002 Tempo med textkontroll, ljudprov och fullständig avkodning."""
 import argparse, subprocess, wave, collections
 from schema import (np, read, base, prod, order, original, v5, parts, cache, out,
-                    source, cues, json, stamp, subs, rest)
+                    source, cues, json, stamp, subs, rest, first, last, repfirst, replast, kalltid)
+from mix import ref_omtag
 from export import ff, test, probe, deliver, digest
 from ljud import read as pcm
 
-name='002-TikTok-Tempo-v3'
+name='002-TikTok-Tempo-v4'
 target=cache/(name+'.mp4')
 
 def assemble():
@@ -57,8 +58,21 @@ def assemble():
     assert all(F[j]['hallen'][0]==F[j]['sources']['F12']==j-1204 for j in range(1207,1275))
     assert any('hals' in F[j] for j in range(72,90))
     assert 'lugg' in F[165] and 'ringar' in F[1435]
-    assert [F[i]['citatFingrar'] for i in [1435,1441,1446]]==[21,29,21]
-    assert F[1506]['handoff'][3:5]==[0,0]
+    assert [F[i]['citatFingrar'] for i in [1445,1451,1467]]==[21,29,21]
+    assert not any('handoff' in f for f in rows)
+    tagning=read('tempo.json')['omtag']
+    for key,a,b,poses in [('ingridNy',first,last,tagning['mouth']),
+                           ('repar',repfirst,replast,tagning['repar']['mouth'])]:
+        assert [f['tick'] for f in rows if key in f]==list(range(a,b))
+        assert [f[key] for f in rows[a:b]]==[[k,*m[:4]] for k,m in enumerate(poses)]
+        assert all(f['munI'][0]==f[key][1] for f in rows[a:b])
+    assert all(f['sources']['F03']==f['citatFingrar'] for f in rows if 'citatFingrar' in f)
+    guests=read('gaster.json')
+    assert [g['j'] for g in guests]==list(range(96))
+    for g in guests:
+        assert len(g['noses'])==2 and all(len(p)==3 for p in g['noses'])
+        assert all(p[0][0]<p[1][0]>p[2][0] and p[0][1]<p[1][1]<p[2][1] for p in g['noses'])
+        assert .74<g['hat'][-1]<1.26
     assert F[1661]['spar'][3]==F[1668]['spar'][3]==1
     assert all(F[j]['vagn']==[315,11,'Saltholmen',57] for j in range(1646,1680))
     assert all('phone' in F[j] for j in range(1847,1926))
@@ -69,7 +83,18 @@ def assemble():
     assert all(F[j+1]['insta'][1]>F[j]['insta'][1] for j in range(1898,1910))
     assert F[1910]['insta'][1]==1 and 'pixels' not in F[1909]
     assert F[1925]['pixels']==26 and F[2057]['arm']>F[2037]['arm']
-    assert F[2244]['duva'][1]<F[2238]['duva'][1]
+    assert not any('duva' in f for f in rows)
+    assert F[2205]['ratta'][0]<F[2227]['ratta'][0]==F[2238]['ratta'][0]<F[2262]['ratta'][0]
+    assert F[2228]['ratta'][2]>.9
+    assert all(f.get('smsKontakt')=='Basisten' for f in rows if f['shot'] in (4,19))
+    assert F[3242]['dorr'][0]==0 and F[3257]['dorr'][0]>180
+    assert all(F[i]['dorr'][3]==F[i]['dorr'][4] for i in range(3242,3324))
+    assert F[3313]['dorr'][-1]==1 and 'text' not in F[3313]
+    assert F[3320]['dorr'][0]>F[3321]['dorr'][0]>F[3322]['dorr'][0]==0
+    assert [f['tick'] for f in rows if f.get('knack',[0,0])[1]]==[3050,3056]
+    assert [f['knack'][0] for f in rows if 'knack' in f]==list(range(22))
+    assert F[3572]['sources']['F09']==F[3584]['sources']['F09']==95
+    assert F[3572]['knack'][4]<F[3584]['knack'][4] and F[3592]['knack'][2]<F[3584]['knack'][2]
     assert [F[i]['lyssnat'][:2] for i in (2948,2949,2973,2982,3000)]==[[0,0],[1,0],[1,1],[0,1],[0,1]]
     assert F[2949]['tryck'][0]==F[2982]['tryck'][0]==1
     assert max(np.diff([r['rear'] for r in rows if 'rear' in r]))<=3
@@ -97,7 +122,7 @@ def assemble():
         else:actual.append([ix,ix+1,r['text'][-1],r['cue']])
     assert [[a,b,lines] for a,b,lines,_ in actual]==cues
     assert [(a,b,lines) for a,b,lines in cues]==subs(cache/'Tempo.srt')
-    assert [v[2] for v in cues]==[v[2] for v in original]
+    assert [i for i in range(1,len(cues)+1) if kalltid(i)[0]!='Dela']==[31,32,33,34,36]
     assert len(cues)==len(read('orden.json'))==89
     seq=cache/'Tempo.ffconcat'
     seq.write_text('ffconcat version 1.0\n'+''.join(clips))
@@ -120,7 +145,7 @@ def build(seq):
 
 def verify():
     test(target,len(order))
-    # Avkoda AAC. Jämför varje textblocks ljud med dess tagning i förra filmen,
+    # Avkoda AAC. Jämför varje textblocks ljud med den använda tagningen,
     # inklusive det första och sista aktiva talet, efter att bilden komprimerats.
     aac=cache/'kontroll.pcm'
     ff('-i',target,'-map','0:a:0','-f','f32le','-c:a','pcm_f32le',aac)
@@ -131,19 +156,30 @@ def verify():
     master=pcm(cache/'Tempo.wav').reshape(-1,2000,2)
     missing=set(range(len(base)))-set(source)
     levels=20*np.log10(1e-8+np.sqrt(np.mean(reference**2,axis=(1,2))))
+    fresh=ref_omtag()
     results=[]
     for n,((a0,b0,script),(a,b,lines)) in enumerate(zip(original,cues),1):
-        kept=source[a:b]
-        removed=sorted(missing.intersection(range(a0,b0)))
-        assert all(levels[t]<-41 for t in removed),(n,removed,levels[removed])
-        assert kept==sorted(set(range(a0,b0))-set(removed))
-        assert lines==script
-        ref=reference[kept].reshape(-1,2).mean(axis=1)
+        take,left,right=kalltid(n)
+        if n in fresh:
+            ref_audio=fresh[n]
+            assert take.startswith('Ingrid 1') and len(ref_audio)==b-a==right-left
+        else:
+            assert lines==script and take=='Dela'
+            if n==35:assert np.max(levels[right:b0])<-41
+            if n==76:
+                # Därefter börjar bara klicket i dörren som flyttas fem rutor.
+                assert base[right]==3313 and np.max(levels[right:right+3])<-41
+            kept=source[a:b]
+            removed=sorted(missing.intersection(range(left,right)))
+            assert all(levels[t]<-41 for t in removed),(n,removed,levels[removed])
+            assert kept==sorted(set(range(left,right))-set(removed))
+            ref_audio=reference[kept]
+        ref=ref_audio.reshape(-1,2).mean(axis=1)
         dst=mixed[a:b].reshape(-1,2).mean(axis=1)
         enc=master[a:b].reshape(-1,2).mean(axis=1)
         sim=float(np.corrcoef(ref,dst)[0,1])
         encSim=float(np.corrcoef(enc,dst)[0,1])
-        voice=np.flatnonzero(levels[kept]>-32.5)
+        voice=np.flatnonzero(20*np.log10(1e-8+np.sqrt(np.mean(ref_audio**2,axis=(1,2))))>-32.5)
         assert len(voice)>0,(n,script)
         ends=[]
         for edge in [voice[0],voice[-1]]:
@@ -152,7 +188,7 @@ def verify():
         assert sim>.964 and encSim>.985 and min(ends)>.77,(n,script,sim,encSim,ends)
         results.append([n,stamp(a),stamp(b),' '.join(lines),round(sim,5),round(encSim,5),*[round(v,5) for v in ends]])
     (cache/'verifierat.json').write_text(json.dumps(results,ensure_ascii=False,indent=1))
-    print('Avkodad AAC mot Dela och mot nya mastern. Lägsta likhet per block samt orddelar',
+    print('Avkodad AAC mot respektive tagning och mot nya mastern. Lägsta likhet per block samt orddelar',
           [min(x[j] for x in results) for j in (4,5,6,7)],flush=True)
     aac.unlink()
 if __name__=='__main__':

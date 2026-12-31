@@ -1,0 +1,339 @@
+{
+ "skip": 12,
+ "splice": 2568,
+ "names": [
+  "Glöden",
+  "Om Johan frågar",
+  "Två kvar",
+  "Skickat 00.18",
+  "Vill du gå?",
+  "Diskussionen",
+  "Citationstecknen",
+  "Hans öl",
+  "Bilden från elvan",
+  "Samma burk",
+  "Frågetecknet",
+  "Det vet ju inte han",
+  "Så bra på att förklara",
+  "Vad skickade du?",
+  "P3-klippet",
+  "Rundeln",
+  "I kör",
+  "Leendet",
+  "Svaret",
+  "I köket",
+  "Johan!",
+  "Pedalen",
+  "Varsågod",
+  "Hälsa"
+ ],
+ "cuts": [
+  0,
+  72,
+  168,
+  360,
+  432,
+  576,
+  840,
+  919,
+  1080,
+  1272,
+  1368,
+  1571,
+  1676,
+  1894,
+  2147,
+  2420,
+  2540,
+  2612,
+  2672,
+  2768,
+  2840,
+  2872,
+  3132,
+  3179,
+  3252
+ ],
+ "subs": [
+  [
+   73,
+   129,
+   "Du. Om Johan frågar så är dom slut."
+  ],
+  [
+   138,
+   160,
+   "Mm."
+  ],
+  [
+   169,
+   197,
+   "För du sa ju det sist"
+  ],
+  [
+   197,
+   276,
+   "och sen öppnade du paketet och\nvisade hur få du hade kvar."
+  ],
+  [
+   290,
+   328,
+   "Ja, jag trodde att han skulle fatta."
+  ],
+  [
+   432,
+   488,
+   "Alltså helt ärligt, Majas\nkille får dämpa sig."
+  ],
+  [
+   488,
+   541,
+   "Jag känner mig typ inte trygg här."
+  ],
+  [
+   551,
+   573,
+   "Vill du gå?"
+  ],
+  [
+   576,
+   615,
+   "Nä, jag har ju skitkul."
+  ],
+  [
+   615,
+   661,
+   "Men det blir alltid såna diskussioner."
+  ],
+  [
+   664,
+   761,
+   "Och varför fortsätter han säga\n”eskimåer” när jag har rättat honom?"
+  ],
+  [
+   761,
+   796,
+   "Asså jag fattar inte."
+  ],
+  [
+   796,
+   846,
+   "Är det svårt att vara antirasist?"
+  ],
+  [
+   851,
+   905,
+   "Sista gången gjorde han ju så här."
+  ],
+  [
+   923,
+   964,
+   "Jag vet. Jag fick hålla hans öl."
+  ],
+  [
+   988,
+   1026,
+   "Har inte basisten svarat än?"
+  ],
+  [
+   1038,
+   1070,
+   "Ja, han repar."
+  ],
+  [
+   1080,
+   1124,
+   "Nä, dom är ju på väg hit."
+  ],
+  [
+   1124,
+   1174,
+   "Maja visade en bild han\nla upp på Instagram"
+  ],
+  [
+   1174,
+   1207,
+   "när dom satt på elvan."
+  ],
+  [
+   1213,
+   1236,
+   "Aha."
+  ],
+  [
+   1246,
+   1276,
+   "Du hade lajkat den."
+  ],
+  [
+   1282,
+   1335,
+   "Ja, jag såg inte att dom var\npå en spårvagn."
+  ],
+  [
+   1374,
+   1435,
+   "Åh, skulle jag skippat frågetecknet?"
+  ],
+  [
+   1438,
+   1454,
+   "Va?"
+  ],
+  [
+   1454,
+   1494,
+   "”Kommer du till Maja sen?”"
+  ],
+  [
+   1494,
+   1572,
+   "Det låter ju som att jag undrar\ntyp jättegärna."
+  ],
+  [
+   1574,
+   1597,
+   "Du undrar ju."
+  ],
+  [
+   1607,
+   1651,
+   "Ja, men det vet ju inte han."
+  ],
+  [
+   1678,
+   1715,
+   "Vet du vad Maja sa till mig sen?"
+  ],
+  [
+   1715,
+   1774,
+   "”Men kan inte du skicka\nnån länk till honom då?"
+  ],
+  [
+   1774,
+   1846,
+   "För han tycker ju att du är så\nhimla bra på att förklara.”"
+  ],
+  [
+   1859,
+   1885,
+   "Åh, fy fan."
+  ],
+  [
+   1901,
+   1928,
+   "Eller hur?"
+  ],
+  [
+   1928,
+   1971,
+   "Ska jag sitta på min lediga tid"
+  ],
+  [
+   1971,
+   2032,
+   "och folkbilda en\ntjugoåttaårig vit cisman"
+  ],
+  [
+   2032,
+   2085,
+   "för att hon ska få\nligga med en feminist?"
+  ],
+  [
+   2087,
+   2114,
+   "Vad skickade du?"
+  ],
+  [
+   2114,
+   2147,
+   "En grej från Rummet."
+  ],
+  [
+   2170,
+   2222,
+   "Och så hittade jag\nett jättebra P3-klipp"
+  ],
+  [
+   2222,
+   2250,
+   "på typ fyra minuter,"
+  ],
+  [
+   2250,
+   2294,
+   "för hon sa att om det är för långt"
+  ],
+  [
+   2294,
+   2332,
+   "så blir det att han inte läser."
+  ],
+  [
+   2349,
+   2380,
+   "Gud vad du håller på."
+  ],
+  [
+   2395,
+   2417,
+   "Ja."
+  ],
+  [
+   2464,
+   2496,
+   "Ser du om han har kommit?"
+  ],
+  [
+   2555,
+   2583,
+   "Hörrni, har ni en cigg?"
+  ],
+  [
+   2588,
+   2610,
+   "Nä."
+  ],
+  [
+   2655,
+   2677,
+   "Nu."
+  ],
+  [
+   2846,
+   2868,
+   "Johan!"
+  ],
+  [
+   2883,
+   2943,
+   "Eller du, han kan väl\nkomma ut och ta den själv?"
+  ],
+  [
+   2961,
+   3024,
+   "Nä, han skulle bara hämta\nsin pedal och dra."
+  ],
+  [
+   3026,
+   3067,
+   "Han ville ha en cigg for the road."
+  ],
+  [
+   3133,
+   3155,
+   "Varsågod."
+  ],
+  [
+   3183,
+   3205,
+   "Du?"
+  ],
+  [
+   3232,
+   3245,
+   "Hälsa."
+  ]
+ ]
+}

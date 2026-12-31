@@ -120,7 +120,7 @@ window.mobil=(()=>{
   const top=c.getTransform().inverse().transformPoint({x:0,y:0}).y
   if(window.kontinuitet){
    if(reverse||top>-150){c.restore();texture(c);return}
-   c.translate(352,-118);c.rotate(-.021);c.scale(.875,.875)
+   c.translate(352,window.kontinuitet.signY?.()??-118);c.rotate(-.021);c.scale(.875,.875)
   }else{
    const signY=top<=-106?Math.min(-53,Math.max(-86,top+65)):-86
    if((window.regi>=1966&&window.regi<1997)||(window.regi>=5670&&window.regi<5707)||top>-148||f>=3614&&f<3657||f>=4253&&f<4397||f>=4644&&f<4681||f>=3787&&f<=3874||f>=4148&&f<4178){c.restore();texture(c);return}

@@ -15,6 +15,7 @@ function edit(before,after){
  html=html.replace(before,()=>after)
 }
 const captions=require(path.join(root,'renders/helfilm10',process.env.TAJT==='1'?'tajt':'','text.json'))
+if(process.env.SAMREGI==='1')require('./samregi/text.cjs')(captions)
 const wide=false
 // Injicera den stående kameran före bakgrundspasset, efter ordinarie zoom.
 // Ändringarna gäller bara för den här renderingen.

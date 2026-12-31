@@ -1,0 +1,43 @@
+{
+ "pass": false,
+ "kind": "move",
+ "hero": "emma",
+ "checks": [
+  {
+   "id": "errors",
+   "value": 0,
+   "limit": {
+    "equals": 0
+   },
+   "pass": true,
+   "note": "runtime errors during capture"
+  },
+  {
+   "id": "seamMeanAbsDiff",
+   "value": 8.205805139053663,
+   "limit": {
+    "max": 0.5
+   },
+   "pass": false,
+   "note": "unlit last frame against first: back at rest"
+  },
+  {
+   "id": "holeMaxAreaPx",
+   "value": 4,
+   "limit": {
+    "max": 12
+   },
+   "pass": true,
+   "note": "largest background region enclosed by the figure"
+  },
+  {
+   "id": "boxOverflowUnits",
+   "value": 0,
+   "limit": {
+    "max": 0
+   },
+   "pass": true,
+   "note": "box overflow"
+  }
+ ]
+}

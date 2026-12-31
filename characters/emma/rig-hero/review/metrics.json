@@ -1,0 +1,26 @@
+{
+  "char": "emma",
+  "clip": "wave",
+  "torch": "off",
+  "runtime": "spine-core 4.2.121 + Canvas2D",
+  "fps": 24,
+  "viewport": [
+    720,
+    1080
+  ],
+  "scale": {
+    "pxPerSkeletonUnit": 0.6
+  },
+  "errors": [],
+  "pictureBox": {
+    "overflowUnits": 0
+  },
+  "bootDriftPx": 0,
+  "holes": {
+    "maxAreaPx": 4
+  },
+  "seam": {
+    "meanAbsDiff": 0.0
+  },
+  "bootMaxMeanAbsDiff": 0.0
+}

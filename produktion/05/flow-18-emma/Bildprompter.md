@@ -1,0 +1,21 @@
+# Emma · Bild 18
+
+De två poserna skapades med det inbyggda bildverktyget ImageGen. Använd [Flow.txt](Flow.txt) för videon. I [Google Flow](https://flow.google.com/) väljer du bildrutor till video, stående 9:16, Veo 3.1 Lite, 4 sekunder, en variant. Lägg [A](Emma-18-A-start.png) först och [B](Emma-18-B-slut.png) sist. Låt hela bildytan vara med i båda. Den liggande filmens utsnitt görs i Codex efteråt.
+
+## Startpose A
+
+Underlag i ordning från projektroten
+
+1. characters/emma/sheets/01-Modell.png
+2. produktion/05/bildmanus/rutor/18.png
+
+Create ONE single clean animation production cel, a vertical portrait 9:16 greenscreen still. Use reference 1 (the character model sheet) for the EXACT shape language, features of hair, proportions and hands of the short adult woman Emma, especially the second standing pose from left in the upper row. Use reference 2 (the scene) for the slightly chin-up attitude of the LEFT woman, her dark wine burgundy sweater and warm muted coral skin. Isolate Emma alone. Important changes for the compositing rig: Her face is a totally EMPTY smooth flat coral paper cutout from fringe to chin. Completely blank. NO spectacles, NO facial features of any kind, NO eyes, eyebrows, nose, lips, mouth, cheeks, freckles or marks. Keep the beautiful original dark aubergine trapezoid bob hair with broad flared silhouette, sharp choppy irregular geometric triangle bangs and tiny notches at the ends. Preserve the distinctive large head and compact proportions of the model sheet. 
+She stands still, essentially upright, relaxed, in a slight 3/4 view facing screen RIGHT, head turned a little more to screen right with chin slightly raised towards a taller friend offscreen right. Her hair hem is nearly horizontal. Her shoulders are relaxed, BOTH arms hanging down naturally with both empty hands FULLY VISIBLE alongside the front of her thighs, fingers relaxed together, exactly like the sheet, simple coral rounded tapered paper hands with subtle finger separation lines and small thumbs. Dark burgundy sweater, ribbed crewneck, ribbed cuffs, ribbed hem, black charcoal short skirt, opaque black tights. No bag, no strap, no props, no accessories. 
+Portrait 9:16 framing from just above hair to just ABOVE KNEES, including the entire skirt, both hands and some black tights. Hips centered horizontally at 46% canvas width, leave green space to her right for a later lean. Crisp graphic flat paper collage with delicate mottled paper grain on the figure alone, original muted colors, no strokes, no 3d, no rim light. Perfectly uniform bright pure chroma green #00FF00 background fills the entire canvas behind her. No gradient, shadow, floor, reflected green, grain on background, text, frame or other figures. No sheet or panels. One isolated faceless character only.
+
+## Slutpose B
+
+Underlag från Emma-18-A-start.png. Riktningen kommer från bild 08.
+
+Edit this exact animation cel for the ending drawing of a very small lean. Preserve the identical portrait canvas, camera, scale and framing. Same faceless Emma, same untouched solid green screen. Make ONE controlled pose change: with her hips stationary, she leans her upper body gently toward SCREEN RIGHT and dips her head slightly to look down toward something offscreen lower right. Pivot the upper torso clockwise by just 8 degrees about the middle of the sweater hem. Bring the center of her bob haircut rightwards from 40% to roughly 54% of image width and down by 3% of image height. Angle the head gently clockwise about 13 degrees, chin a little down. Her head stays in the same three-quarter view. The whole sculpted bob and angular bangs rotate as one unchanged shape, same size. BOTH hands still hang relaxed exactly where they are next to her skirt, the arms just follow the shifted shoulders, no gesture. 
+Keep the entire lower third of the picture exactly locked and unchanged in place: identical two hands, fingers, cuffs, hem, skirt, thighs, bottom crop. Do not recenter or zoom. Her coral face must stay completely featureless as in the original, an uninterrupted empty shape. Absolutely no marks, eyes, glasses, nose, mouth or accessories. Preserve the precise paper textures, shapes, original colors, sweater ribbing, cuff and sleeve details and completely uniform chroma green background. One character only, no added objects or text.

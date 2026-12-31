@@ -1,0 +1,326 @@
+[
+ {
+  "file": "../../flow-18-emma/prov/Flow-original.mp4",
+  "sha256": "9858e98cbdd796e394f140a354c0900a4c8967ce116f6799b0e3550d9541b631",
+  "download": "Paper_cutout_figure_leaning_right_e97e9f6a.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-balkongen/klipp/Emma-bloss.mp4",
+  "sha256": "3dc3a70818a314e367988f968aed0fe05ec064ef26216cf96251dbc638cce327",
+  "download": "06_+_15_·_Emma_da734b22.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-balkongen/klipp/Emma-lutning.mp4",
+  "sha256": "9858e98cbdd796e394f140a354c0900a4c8967ce116f6799b0e3550d9541b631",
+  "download": "Paper_cutout_figure_leaning_right_e97e9f6a.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-balkongen/klipp/Emma-paket.mp4",
+  "sha256": "4de2be01c22e28d394dcebb1979819fb6fba46a239575811eb67311b77c6e8e2",
+  "download": "02–03_·_Emma_·_Öppnar_b070eab1.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-balkongen/klipp/Ingrid-mobil.mp4",
+  "sha256": "b2d38365a247d87acd5e1fd081587febc9f5e4ddb6df0af1eb15c08c2603def8",
+  "download": "18_·_Ingrid_·_Lyfter_edf67780.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-balkongen/klipp/Ingrid-rokpaus.mp4",
+  "sha256": "a9598bea3c73e5f7b8ff891af91a859df3c745e10424393c74e330c330ad3cf7",
+  "download": "05–09_·_Ingrid_·_Mobil_d54a4ef0.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F01-Gloden.mp4",
+  "sha256": "44ef28ce2e2df8603a4b1edc696c85eabb0ce40c53003b4f1df4f60beb99114a",
+  "download": "01_·_Ingrid_·_För_fe814153.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F02-Fimpar.mp4",
+  "sha256": "c0ee7fd8d3f5e5f2ce81a3942989a71a010a5441979ab994a6a5cfecb70d979a",
+  "download": "10_+_16_·_Emma_deaeffa6.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F03-07-Ingrid-Citationstecken.mp4",
+  "sha256": "2342dd61e08e9795e23dfb04820f1fc674168e9de6a58ad715bc500c49f6fa6a",
+  "download": "F03_·_07_·_Ingrid_cc3661b2.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F03-T2-07-Ingrid-Citationstecken.mp4",
+  "sha256": "198071b5bf24f49030b4045fd21a062a3831d85613a8c8b86cb4dd1e5b24916c",
+  "download": "F03_T2_·_07_·_56014f5e.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F04-04-11-19-Ingrid-Tumme.mp4",
+  "sha256": "6e9998f6a0c9f57498aa05e3d6e6aa496fb0b4591e6ba620eaec62daa7804f5a",
+  "download": "F04_·_04_+_11_85461ffa.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F05-13-Emma-Handen-mot-brostet.mp4",
+  "sha256": "d31854b5bbfa7f141b72c4d487cca517cb9c9e4b33d9c22e1b9ea3fb7f361d70",
+  "download": "F05_·_13_·_Emma_84b4d0f6.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F06-16b-Ingrid-Emma-Torka-rutan.mp4",
+  "sha256": "0af7e91563efea19181ce91c7a78596a0a4ded51964f8152c71a02547bf964fd",
+  "download": "F06_·_16b_·_Ingrid_c905e925.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F06-T2-16b-Ingrid-Emma-Torka-rutan.mp4",
+  "sha256": "8c435554a24303c2de1691dd06ef65050897cf0d40b2cfdca3c4f68974a87256",
+  "download": "F06_T2_·_16b_·_2da6b368.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F07-17-Ingrid-Vandning.mp4",
+  "sha256": "d55e9db9d4aec59dbb1f7da6ec9ad22a8b6d0842eaa0212eb6ac5e029a035cfd",
+  "download": "F07_·_17_·_Ingrid_577742af.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F08-17-22b-Johan-Handflata.mp4",
+  "sha256": "baaa7afa8b58b20c8ea2de6a63e3066e3ea0c17e700227b240db7117c0d6e4e1",
+  "download": "F08_·_17_+_22b_4afd2305.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F09-20-22d-Basisten-Johan-Koket.mp4",
+  "sha256": "ff05e3bebe5e2808035c417f2ed7c3c6cd041970e92c364e0533218e732b8b1c",
+  "download": "F09_·_20_+_22d_4d905378.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F10-21-22-Emma-Racker-fram-ciggen.mp4",
+  "sha256": "1df9ce5ef6955c8f6e9c28ca50743246a1042b674757f77b18fe7d0ba7531623",
+  "download": "F10_·_21_+_22_d33f008e.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F10-T2-21-22-Emma-Racker-fram-ciggen.mp4",
+  "sha256": "deee48dc8a291ae531aa1fad29db6126fe65ebadcddfaebcccc7054f5da715d7",
+  "download": "F10_T2_·_21_+_7bd26657.mp4",
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/F11-Overlamning.mp4",
+  "sha256": "c241f998c7d0bca571c4fd062480e69493f8a548d9cd98bc3be844601fd7053c",
+  "download": "23_·_Emma_och_Johan_be352e30.mp4",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F03-T2-07-Ingrid-Citationstecken-klipp-79r-alfa.mov",
+  "sha256": "88ed5ff9f39925f87ba85f7fbac60c517c81afcbf3456a2f41f89024050d0cbf",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "79"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F04-04-11-19-Ingrid-Tumme-alfa.mov",
+  "sha256": "5d328ac29052efdb4f7d4ad84124fbf1a9becec5741a2e424c9c744e9a4e40e8",
+  "download": null,
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F05-13-Emma-Handen-mot-brostet-alfa.mov",
+  "sha256": "671c6f3e9cf9a04610240692b1c2bbab5d10c9e9d6e209425a27575a34855d85",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F06-T2-16b-Ingrid-Emma-Torka-rutan-alfa.mov",
+  "sha256": "e5c1cc32e968261e76a5c49927203f6d187430f8f79d0ee8c3af27cdb9462a22",
+  "download": null,
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F09-20-22d-Basisten-Johan-Koket-alfa.mov",
+  "sha256": "384351acfdee34dbd75543f0d58992178be4165700106b5fff0e336495810be1",
+  "download": null,
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../../flow-helkropp/prov/alfa-omgang-02/F10-T2-21-22-Emma-Racker-fram-ciggen-spetskorrigerad-alfa.mov",
+  "sha256": "2a59819a02594ba138b305fee5c0bd157be243b57a3d5429202a69102d9728a8",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/Emma-bloss.mov",
+  "sha256": "20002ef9b0d71fb4fcc1c23ccbe0e168437e9741257b9b148c2459e85e909782",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/Emma-lutning.mov",
+  "sha256": "02469eb5812629ccf5cb1a2768f08ca846cf6e34207d6475d8188d5301b658a0",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/Emma-paket.mov",
+  "sha256": "eb1ba193d45163d46822f235e002f85b1daf33cafa249e312d7121a6bf4b9f47",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/F01.mov",
+  "sha256": "5bd8e07626885170cb211e95ab08af03333aa0ec73e2ab3916f8822ef5e0a701",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/F02.mov",
+  "sha256": "fbe1625162ab944b37d5d765d1eb9a9e58c7bb3a0e5509cecc7fc64cb5f97523",
+  "download": null,
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/F07.mov",
+  "sha256": "8889b0fc6f1513c3cf22db4a5a28c64056939d482be356db3bee0b443298fcba",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/F08.mov",
+  "sha256": "80a958969fe78b12ee23a9a4e40d4f11c30b5be5d070094f073044c9e0bbad36",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/F11.mov",
+  "sha256": "a6e7f26601c714a06b3fd86300b81cc57391ed924484d08d3c4f6942ae84bb10",
+  "download": null,
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/Ingrid-mobil.mov",
+  "sha256": "40aa2aa20e76f85b1f75d388098b981761e4c5c8bb2825d1fa7886b8adec7af4",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ },
+ {
+  "file": "../frilagt/Ingrid-rokpaus.mov",
+  "sha256": "e67c6652a28a94c57902c309995bd782a641c1924f19db65067fd205e60aff5b",
+  "download": null,
+  "width": 360,
+  "height": 640,
+  "r_frame_rate": "24/1",
+  "nb_frames": "96"
+ }
+]

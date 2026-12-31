@@ -1,0 +1,367 @@
+{
+  "fps": 24,
+  "sample_rate": 48000,
+  "frames": 3120,
+  "clips": [
+    {
+      "n": 1,
+      "role": "Emma",
+      "file": "repliker/01-Emma.mp3",
+      "start_sample": 144289,
+      "end_sample_exclusive": 251065,
+      "voice_frame": 73,
+      "text": "Du. Om Johan frågar så är dom slut."
+    },
+    {
+      "n": 2,
+      "role": "Ingrid",
+      "file": "repliker/02-Ingrid.mp3",
+      "start_sample": 272400,
+      "end_sample_exclusive": 299780,
+      "voice_frame": 138,
+      "text": "Mm."
+    },
+    {
+      "n": 3,
+      "role": "Emma",
+      "file": "repliker/03-Emma.mp3",
+      "start_sample": 334400,
+      "end_sample_exclusive": 544325,
+      "voice_frame": 169,
+      "text": "För du sa ju det sist och sen öppnade du paketet och visade hur få du hade kvar."
+    },
+    {
+      "n": 4,
+      "role": "Ingrid",
+      "file": "repliker/04-Ingrid.mp3",
+      "start_sample": 576400,
+      "end_sample_exclusive": 636132,
+      "voice_frame": 290,
+      "text": "Jag trodde han skulle fatta."
+    },
+    {
+      "n": 5,
+      "role": "Emma",
+      "file": "repliker/05-Emma.mp3",
+      "start_sample": 860400,
+      "end_sample_exclusive": 1075916,
+      "voice_frame": 432,
+      "text": "Alltså helt ärligt, Majas kille får dämpa sig. Jag känner mig typ inte trygg här."
+    },
+    {
+      "n": 6,
+      "role": "Ingrid",
+      "file": "repliker/06-Ingrid.mp3",
+      "start_sample": 1098400,
+      "end_sample_exclusive": 1135061,
+      "voice_frame": 551,
+      "text": "Vill du gå?"
+    },
+    {
+      "n": 7,
+      "role": "Emma",
+      "file": "repliker/07-Emma.mp3",
+      "start_sample": 1148400,
+      "end_sample_exclusive": 1314391,
+      "voice_frame": 576,
+      "text": "Nä, jag har ju skitkul. Men det blir alltid såna diskussioner."
+    },
+    {
+      "n": 8,
+      "role": "Emma",
+      "file": "repliker/08-Emma.mp3",
+      "start_sample": 1324400,
+      "end_sample_exclusive": 1684035,
+      "voice_frame": 664,
+      "text": "Och varför fortsätter han säga ”eskimåer” när jag har rättat honom? Asså jag fattar inte. Är det svårt att vara antirasist?"
+    },
+    {
+      "n": 9,
+      "role": "Ingrid",
+      "file": "repliker/09-Ingrid.mp3",
+      "start_sample": 1708400,
+      "end_sample_exclusive": 1789061,
+      "voice_frame": 856,
+      "text": "Sista gången gjorde han ju så här."
+    },
+    {
+      "n": 10,
+      "role": "Emma",
+      "file": "repliker/10-Emma.mp3",
+      "start_sample": 1842400,
+      "end_sample_exclusive": 1920603,
+      "voice_frame": 923,
+      "text": "Jag vet. Jag fick hålla hans öl."
+    },
+    {
+      "n": 11,
+      "role": "Emma",
+      "file": "repliker/11-Emma.mp3",
+      "start_sample": 1972400,
+      "end_sample_exclusive": 2044015,
+      "voice_frame": 988,
+      "text": "Har inte basisten svarat än?"
+    },
+    {
+      "n": 12,
+      "role": "Ingrid",
+      "file": "repliker/12-Ingrid.mp3",
+      "start_sample": 2072400,
+      "end_sample_exclusive": 2119616,
+      "voice_frame": 1038,
+      "text": "Han repar."
+    },
+    {
+      "n": 13,
+      "role": "Emma",
+      "file": "repliker/13-Emma.mp3",
+      "start_sample": 2156400,
+      "end_sample_exclusive": 2406369,
+      "voice_frame": 1080,
+      "text": "Nä, dom är ju på väg hit. Maja visade en bild han la upp på Instagram när dom satt på elvan."
+    },
+    {
+      "n": 14,
+      "role": "Ingrid",
+      "file": "repliker/14-Ingrid.mp3",
+      "start_sample": 2422400,
+      "end_sample_exclusive": 2454394,
+      "voice_frame": 1213,
+      "text": "Jaha."
+    },
+    {
+      "n": 15,
+      "role": "Emma",
+      "file": "repliker/15-Emma.mp3",
+      "start_sample": 2488400,
+      "end_sample_exclusive": 2544315,
+      "voice_frame": 1246,
+      "text": "Du hade lajkat den."
+    },
+    {
+      "n": 16,
+      "role": "Ingrid",
+      "file": "repliker/16-Ingrid.mp3",
+      "start_sample": 2560400,
+      "end_sample_exclusive": 2641007,
+      "voice_frame": 1282,
+      "text": "Jag såg inte att det var på en spårvagn."
+    },
+    {
+      "n": 17,
+      "role": "Ingrid",
+      "file": "repliker/17-Ingrid.mp3",
+      "start_sample": 2732400,
+      "end_sample_exclusive": 2811169,
+      "voice_frame": 1368,
+      "text": "Skulle jag skippat frågetecknet?"
+    },
+    {
+      "n": 18,
+      "role": "Emma",
+      "file": "repliker/18-Emma.mp3",
+      "start_sample": 2818400,
+      "end_sample_exclusive": 2838818,
+      "voice_frame": 1411,
+      "text": "Va?"
+    },
+    {
+      "n": 19,
+      "role": "Ingrid",
+      "file": "repliker/19-Ingrid.mp3",
+      "start_sample": 2853795,
+      "end_sample_exclusive": 3002021,
+      "voice_frame": 1427,
+      "text": "”Kommer du till Maja sen?” Det låter ju som att jag undrar."
+    },
+    {
+      "n": 20,
+      "role": "Emma",
+      "file": "repliker/20-Emma.mp3",
+      "start_sample": 3008400,
+      "end_sample_exclusive": 3050980,
+      "voice_frame": 1506,
+      "text": "Du undrar ju."
+    },
+    {
+      "n": 21,
+      "role": "Ingrid",
+      "file": "repliker/21-Ingrid.mp3",
+      "start_sample": 3074400,
+      "end_sample_exclusive": 3127683,
+      "voice_frame": 1539,
+      "text": "Ja, men det vet ju inte han."
+    },
+    {
+      "n": 22,
+      "role": "Emma",
+      "file": "repliker/22-Emma.mp3",
+      "start_sample": 3216400,
+      "end_sample_exclusive": 3548651,
+      "voice_frame": 1610,
+      "text": "Vet du vad Maja sa till mig sen? ”Men kan inte du skicka nån länk till honom då? För han tycker ju att du är så himla bra på att förklara.”"
+    },
+    {
+      "n": 23,
+      "role": "Ingrid",
+      "file": "repliker/23-Ingrid.mp3",
+      "start_sample": 3578400,
+      "end_sample_exclusive": 3626670,
+      "voice_frame": 1791,
+      "text": "Åh, fy fan."
+    },
+    {
+      "n": 24,
+      "role": "Emma",
+      "file": "repliker/24-Emma.mp3",
+      "start_sample": 3663558,
+      "end_sample_exclusive": 4026440,
+      "voice_frame": 1833,
+      "text": "Eller hur? Ska jag sitta på min lediga tid och folkbilda en tjugoåttaårig vit cisman för att hon ska få ligga med en feminist?"
+    },
+    {
+      "n": 25,
+      "role": "Ingrid",
+      "file": "repliker/25-Ingrid.mp3",
+      "start_sample": 4034400,
+      "end_sample_exclusive": 4086148,
+      "voice_frame": 2019,
+      "text": "Vad skickade du?"
+    },
+    {
+      "n": 26,
+      "role": "Emma",
+      "file": "repliker/26-Emma.mp3",
+      "start_sample": 4088400,
+      "end_sample_exclusive": 4150313,
+      "voice_frame": 2046,
+      "text": "En grej från Rummet."
+    },
+    {
+      "n": 27,
+      "role": "Emma",
+      "file": "repliker/27-Emma.mp3",
+      "start_sample": 4200400,
+      "end_sample_exclusive": 4521606,
+      "voice_frame": 2102,
+      "text": "Och så hittade jag ett jättebra P3-klipp på typ fyra minuter, för hon sa att om det är för långt så blir det att han inte läser."
+    },
+    {
+      "n": 28,
+      "role": "Ingrid",
+      "file": "repliker/28-Ingrid.mp3",
+      "start_sample": 4558400,
+      "end_sample_exclusive": 4617251,
+      "voice_frame": 2281,
+      "text": "Gud vad du håller på."
+    },
+    {
+      "n": 29,
+      "role": "Emma",
+      "file": "repliker/29-Emma.mp3",
+      "start_sample": 4650400,
+      "end_sample_exclusive": 4671943,
+      "voice_frame": 2327,
+      "text": "Ja."
+    },
+    {
+      "n": 30,
+      "role": "Ingrid",
+      "file": "repliker/30-Ingrid.mp3",
+      "start_sample": 4788400,
+      "end_sample_exclusive": 4848829,
+      "voice_frame": 2396,
+      "text": "Ser du om han har kommit?"
+    },
+    {
+      "n": 31,
+      "role": "Johan",
+      "file": "repliker/31-Johan.mp3",
+      "start_sample": 4970400,
+      "end_sample_exclusive": 5022284,
+      "voice_frame": 2487,
+      "text": "Hörrni, har ni en cigg?"
+    },
+    {
+      "n": 32,
+      "role": "Emma",
+      "file": "repliker/32-Emma.mp3",
+      "start_sample": 5038790,
+      "end_sample_exclusive": 5058018,
+      "voice_frame": 2520,
+      "text": "Nä."
+    },
+    {
+      "n": 32,
+      "role": "Ingrid",
+      "file": "repliker/32-Ingrid.mp3",
+      "start_sample": 5036400,
+      "end_sample_exclusive": 5062328,
+      "voice_frame": 2520,
+      "text": "Nä."
+    },
+    {
+      "n": 33,
+      "role": "Ingrid",
+      "file": "repliker/33-Ingrid.mp3",
+      "start_sample": 5194400,
+      "end_sample_exclusive": 5228968,
+      "voice_frame": 2599,
+      "text": "Nu."
+    },
+    {
+      "n": 34,
+      "role": "Emma",
+      "file": "repliker/34-Emma.mp3",
+      "start_sample": 5579736,
+      "end_sample_exclusive": 5615720,
+      "voice_frame": 2790,
+      "text": "Johan!"
+    },
+    {
+      "n": 35,
+      "role": "Emma",
+      "file": "repliker/35-Emma.mp3",
+      "start_sample": 5730400,
+      "end_sample_exclusive": 5846392,
+      "voice_frame": 2867,
+      "text": "Eller du, han kan väl komma ut och ta den själv?"
+    },
+    {
+      "n": 36,
+      "role": "Ingrid",
+      "file": "repliker/36-Ingrid.mp3",
+      "start_sample": 5868400,
+      "end_sample_exclusive": 5890438,
+      "voice_frame": 2936,
+      "text": "Nej."
+    },
+    {
+      "n": 37,
+      "role": "Emma",
+      "file": "repliker/37-Emma.mp3",
+      "start_sample": 5998400,
+      "end_sample_exclusive": 6035948,
+      "voice_frame": 3001,
+      "text": "Varsågod."
+    },
+    {
+      "n": 38,
+      "role": "Ingrid",
+      "file": "repliker/38-Ingrid.mp3",
+      "start_sample": 6099496,
+      "end_sample_exclusive": 6124820,
+      "voice_frame": 3051,
+      "text": "Du!"
+    },
+    {
+      "n": 39,
+      "role": "Ingrid",
+      "file": "repliker/39-Ingrid.mp3",
+      "start_sample": 6196400,
+      "end_sample_exclusive": 6235347,
+      "voice_frame": 3100,
+      "text": "Hälsa."
+    }
+  ]
+}

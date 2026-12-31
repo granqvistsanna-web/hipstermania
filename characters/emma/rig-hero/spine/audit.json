@@ -1,0 +1,71 @@
+{
+  "id": "emma-wave-v2",
+  "sourceKind": "regions",
+  "parts": {
+    "boots": {
+      "sha256": "54a3b79b2b473b701fac0d9feb75addbe2fb41af096c7ac72a800041e395e308",
+      "left": 762,
+      "top": 1272,
+      "width": 385,
+      "height": 663
+    },
+    "torso": {
+      "sha256": "58c5cb24f1a67c8684ac01de9374e19fb56564e42f5f5fddb127613f054b9bbc",
+      "left": 741,
+      "top": 638,
+      "width": 435,
+      "height": 769
+    },
+    "head": {
+      "sha256": "98559068b8fc2dac408b2fb3a277724ff47ec3ef6c30e62fab014bf58b1faa23",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "blink": {
+      "sha256": "bb635be0e52bf36733de2eb8b1d9ccf68408efdd1f7b8386d36070a5d890bd8e",
+      "left": 723,
+      "top": 418,
+      "width": 405,
+      "height": 308
+    },
+    "resting": {
+      "sha256": "8de7ad63dd12cba96917faf5a58d37425020979d718d0cc2f39502674b1271c2",
+      "left": 682,
+      "top": 766,
+      "width": 175,
+      "height": 617
+    },
+    "upper": {
+      "sha256": "21ebf2cd3c0fdeff01eccb15acb2c917a2ef5f66bebad4b11bc270ab938b589d",
+      "left": 1024,
+      "top": 710,
+      "width": 224,
+      "height": 161
+    },
+    "forearm": {
+      "sha256": "c2b475e631f5d9bbd04a5916e2010847db80b63fd30f9187ce133d6e9f48e6ee",
+      "left": 1145,
+      "top": 613,
+      "width": 140,
+      "height": 261
+    },
+    "hand": {
+      "sha256": "a65129092f75317cb1572146e28e76884022c50c6a661ce84910bdd436fb2ea8",
+      "left": 1184,
+      "top": 500,
+      "width": 112,
+      "height": 143
+    }
+  },
+  "rigSha256": "3b8088bf71f127f6b9a9acc714863af712c5b10b4732a0ebd496493a709debab",
+  "clipsSha256": "c1f88a201e275b53474d0d4340debb4642e43fcd394620146a9e64f661875153",
+  "atlasSha256": "a1366445c2ada20eca9643459386178ac5dff5aa431b39cfeb91ced2be69f9cc",
+  "bundleGuideSha256": "852c7a5bbcd01b8345fa433a582e3e3e00bd1ce6b323a1d58a611b8b1d1be38a",
+  "masterSha256": "6ee34079c327fb4e124ec882917ad8e2259c7cc07e9ec599a0d96f74fdfbe7f7",
+  "rest": {
+    "changedPixels": null,
+    "comparison": "Individual canvas layers from the studio."
+  }
+}

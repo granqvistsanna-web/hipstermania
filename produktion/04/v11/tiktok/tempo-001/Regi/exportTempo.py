@@ -1,22 +1,28 @@
+from effects import fx
 from light import finish
-from tempoFlow import single
+from tempoFlow import single,placed,props
 from typotempo import title,timeline,dest,N
 import cv2 as cv,numpy as np,subprocess as sp,sys,time
 cv.setNumThreads(2)
 def paint(q):
  j=timeline[q];im=finish(single(j),j)
  z,x,y=1,.5,.5
- for a,b,r,u,v in [(0,48,1.17,.60,.56),(60,101,1.04,.5,.5),(121,146,1.1,.5,.81),(193,227,1.14,.5,.74),(1223,1296,1.12,.5,.42),(1815,1851,1.13,.5,.44),(2027,2065,1.08,.5,.43),(2660,2689,1.13,.5,.44),(2922,2976,1.09,.5,.5),(3473,3501,1.29,.98,.64),(3840,3874,1.09,.52,.45),(4117,4131,1.12,.5,.65),(4149,4191,1.12,.5,.65),(5362,5418,1.09,.5,.61),(5426,5483,1.15,.5,.61)]:
+ for a,b,r,u,v in [(0,48,1.17,.60,.56),(60,101,1.04,.5,.5),(121,146,1.1,.5,.81),(193,227,1.14,.5,.74),(1174,1296,1.10,.5,.42),(1815,1874,1.10,.5,.44),(2027,2065,1.08,.5,.43),(2615,2689,1.08,.5,.44),(2922,2976,1.09,.5,.5),(3473,3501,2.50,.81,.634),(3840,3874,1.09,.52,.45),(4117,4131,1.12,.5,.65),(4149,4191,1.12,.5,.65)]:
   if a<=j<b:
    z,x,y=r,u,v
-   if a in (0,1223):
+   if a in (0,1174,2615):
     t=(j-a)/(b-a);z=1+(r-1)*t*t*(3-2*t)
+ if 480<=j<520:
+  u=min(1,(j-480)/24);z=1+.15*u*u*(3-2*u);x,y=.50,.56
+ if 5324<=j<5483:
+  u=(q-dest(5324))/134;z=1+.125*u*u*(3-2*u);x,y=.5,.6
  h,w=im.shape[:2]
  if z!=1:
   sc=1080*z/w
   im=cv.warpAffine(im,np.float32([[sc,0,1080*(1-z)*x],[0,sc,1920*(1-z)*y]]),(1080,1920),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
  elif w!=1080:im=cv.resize(im,(1080,1920),interpolation=cv.INTER_CUBIC)
- return title(im,q)
+ props.cans(im,j,placed)
+ return title(fx(im,j),q)
 if __name__=='__main__':
  u,v=map(int,sys.argv[1:])
  start=time.time()

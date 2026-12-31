@@ -1,4 +1,4 @@
-"""Skapa 002:s alfakanaler till omtag 2. Inget ingrepp i originaltagningarna.
+"""Skapa 002:s alfakanaler till Tempo 4. Inget ingrepp i originaltagningarna.
 
 Kantslätning görs i tagningens koordinater, före kamerarörelse. Ändra bara
 täckningen i en tunn remsa. Hudens, tygets och hårets tryckstruktur ligger kvar.
@@ -43,14 +43,12 @@ def portrait(k,j,frame):
     alpha=contour(f[:,:,3],2.08 if k in ('F07','F06') else 1.91)
     feather(f,alpha)
     if k in ('Emma-bloss','Emma-paket','F05','F10','Emma-lutning'):
-        # Den tecknade halsen sluter tätt mot polokragen. Skydda handen,
-        # luggen och den ursprungliga silhuetten när Emma lutar sig framåt.
+        # Låt hals, haka och krage ligga kvar i samma kontinuerliga alfakanal.
+        # Täck bara flimmer på konturen. Bevara jackans övriga tyg och grepp.
         if k!='Emma-lutning' or j<22:
-            for y in range(430,454):
-                x0=round(269-.526*(y-429))
-                x1=round(344-.28*(y-429))
-                f[y,234:x0,3]=0
-                f[y,x1:359,3]=0
+            neck=f[421:460,234:360,3]
+            neck[:]=contour(neck,1.58)
+        return
     if k not in ('F01','Ingrid-rokpaus','F03','Ingrid-mobil','F07'):return
     if k=='F07':return
     tj=(j if j<37 else max(36,j-17)) if k=='F03' else j
@@ -106,7 +104,7 @@ def portrait(k,j,frame):
 def hall():
     # F12 skapades i 720p med grön bakgrund. Beräkna alfavärdet ur
     # färgöverskottet och dra av reflekterat grönt vid ullens kant.
-    folder=dest/'F12'
+    folder=dest/'F12-bas'
     with subprocess.Popen(['ffmpeg','-nostdin','-v','error','-threads','2','-i',root/'hallen-flow'/'F12-Hallen.mp4','-filter_threads','1','-an','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE) as p:
         for i in range(96):
             im=np.frombuffer(p.stdout.read(720*1280*3),np.uint8).reshape((1280,720,3))
@@ -121,7 +119,7 @@ def hall():
             feather(f,a)
             emit(folder,i,f)
         assert not p.stdout.read(1) and p.wait()==0
-    print('F12',len(list(folder.iterdir())),'rutor',flush=True)
+    print('F12-bas',len(list(folder.iterdir())),'rutor',flush=True)
 def instagram():
     # Oändrade referenser. Endast ordmärket och den nedre menyremsan
     # läses sedan ut av projektorn i instagram.js.

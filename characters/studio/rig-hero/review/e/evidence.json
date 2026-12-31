@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "subject": "rig/duo-e-2",
+  "fingerprint": "0ad1e4192ca90a80309b7d42d319e9a24f00bd15c191ff13a1d8fb49a5ee295a",
+  "rounds": [
+    {
+      "round": 1,
+      "reviewer": "self",
+      "challenge": "Placement. Find a missing, doubled or misplaced part. Trace every connection and compare to the source.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Emma wears the original red knit and glasses. Both hands meet their cuffs.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": ""
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.333333,
+          "verdict": "clear",
+          "observed": "Frames 7\u20139 show the blink opening as the wrist turns. No doubled lenses.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": ""
+        },
+        {
+          "clip": "point",
+          "inspectAt": 1.708333,
+          "verdict": "clear",
+          "observed": "At frame 41 the index extends past the cuff. The revised head angle leaves room above the sleeve.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": ""
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 1.5,
+          "verdict": "clear",
+          "observed": "Frames 35\u201337 show the V clearly separated from the hair and both fingers stay connected.",
+          "file": "characters/studio/rig-hero/review/e/round1.png",
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reviewer": "self",
+      "challenge": "Continuity. Inspect the fastest change and its neighbors. Check bends, overlap, left/right swaps and loop seams.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The lower hairline sits over the neck, and the forward sleeve overlaps the shoulder.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": ""
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.5625,
+          "verdict": "clear",
+          "observed": "The elbow leads the wrist from 12 to 16. The fingers stay on the same side of the palm.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": ""
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0.562083,
+          "verdict": "clear",
+          "observed": "Frames 13\u201314 change the fist to a single index. No duplicate outline at the elbow.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": ""
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0.166667,
+          "verdict": "clear",
+          "observed": "The palm folds into the fist at frame 6 while the elbow lowers. No detached pixels at the cuff.",
+          "file": "characters/studio/rig-hero/review/e/round2.png",
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reviewer": "self",
+      "challenge": "Context. Check contact, framing, weight and silhouette at delivery scale against the brief and references.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The boot soles share a baseline and the far hand covers the skirt edge.",
+          "file": "characters/studio/rig-hero/review/e/setup.png",
+          "sha256": ""
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The raised hand returns to the same angle across 70\u20132. The boots remain fixed.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": ""
+        },
+        {
+          "clip": "point",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The initial palm and the shoulder align at the cut from 71 to 0. No cropping at full extension.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": ""
+        },
+        {
+          "clip": "peace",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The leg positions do not change as the torso returns. The resting wrist stays on the skirt.",
+          "file": "characters/studio/rig-hero/review/e/round3.png",
+          "sha256": ""
+        }
+      ]
+    }
+  ]
+}

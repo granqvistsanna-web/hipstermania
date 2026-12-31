@@ -26,6 +26,53 @@ def klipp():
         dst+=env*(gain*bed-dst)
     return data,track
 
+def omtag(track):
+    # Samma regn och inspelningsavstånd som i omtag 5. Ersätt sammanhängande
+    # från en tyst ruta till nästa. Även det gamla klirret försvinner.
+    import ljud
+    x=ingrid()
+    start=first*sp
+    end=(last+6)*sp
+    new=pcm(here/'../oppning/Balkongton.wav')[:end-start].copy()
+    new[:len(x)]+=x[:,None]
+    for ch,delay in enumerate((765,1132)):
+        new[delay:delay+len(x),ch]+=.029*x
+    old=track[start:end]
+    w=ljud.smooth(np.arange(len(new)),0,2352)
+    old+=(new-old)*(w*w[::-1])[:,None]
+    # Tidigare Ingrid 1-tagning. Börja under klippet till Ingrids närbild.
+    reply=repar()
+    old=track[repfirst*sp:replast*sp]
+    room=pcm(here/'../oppning/Balkongton.wav')[50*sp:(50+replast-repfirst)*sp]*.83
+    assert len(room)==len(old)==len(reply)
+    room+=reply[:,None]
+    for ch,delay in enumerate((765,1132)):
+        room[delay:,ch]+=.029*reply[:-delay]
+    w=ljud.smooth(np.arange(len(old)),0,1480)
+    old+=(room-old)*(w*w[::-1])[:,None]
+    # Två röster i kör, +2,6 dB precis över ansatsen och vokalen. Lämna
+    # avstånd till dörrslaget så att reaktionen först får en egen tystnad.
+    a=out[3300]*sp
+    b=out[3313]*sp
+    u=ljud.smooth(np.arange(b-a),0,1660)
+    track[a:b]*=1+(10**(2.6/20)-1)*(u*u[::-1])[:,None]
+    # Flytta slutblecket till det nya mötet med karmen (fem bilder).
+    a=out[3315]*sp
+    b=out[3321]*sp
+    door=track[a:b].copy()
+    tone=pcm(here/'../oppning/Balkongton.wav')[:sp*5]*.46
+    assert len(door)==6*sp
+    seg=track[a:a+11*sp]
+    dst=np.concatenate([tone,door])
+    u=ljud.smooth(np.arange(len(seg)),0,720)
+    seg+=(dst-seg)*(u*u[::-1])[:,None]
+
+def ref_omtag():
+    def stereo(x):return np.repeat(x.reshape(-1,sp,1),2,axis=2)
+    voice=stereo(ingrid())
+    return {**{n:voice[a:b] for n,(a,b,_) in revised.items()},
+            36:stereo(repar())[cues[35][0]-repfirst:cues[35][1]-repfirst]}
+
 def effects(track):
     # Hänvisningarna nedan är till den tecknade bilden, före omklippningen.
     # Återanvänd Dela-studions torra foley för papper, tyg, metall och mekanik.
@@ -72,12 +119,11 @@ def effects(track):
     brush(1232,.41,250,2310,.046,.16)
     brush(1250,.19,164,831,.029,-.19)
     brush(1253,.352,356,2260,.037,-.3)
-    # Fångsten ligger på klirret i grundmixen. Två små droppar följer efter.
-    brush(1485,.264,230,1520,.029,.27)
-    for i,level in [(1508,.041),(1510.7,.023)]:
-        t=ljud.ticks(.065)
-        y=np.sin(2*np.pi*734*(t+12*t**2))*np.exp(-t/.015)*ljud.smooth(t,0,.002)
-        ljud.mix(frame(i),y,level,-.16)
+    # Luftcitaten sitter på två olika stavelser i Ingrids nya tagning.
+    for i in [1445,1467]:
+        tap(i,924,.047,-.36,.017,1.05)
+        tap(i+.31,1050,.039,.34,.016,1.13)
+    brush(1481,.32,164,1710,.036,.16)
     # Elvan. Två klockslag finns redan i grundmixen. Behåll stråket av regn
     # i stereo och låt hjulskarvarna gå från höger till vänster.
     room(1646,1.406,64,365,.062,.36)
@@ -87,6 +133,11 @@ def effects(track):
         for offset in (0,1.48):
             tap(i+offset,174,.043,pan,.068,.34)
     brush(1674,.276,259,2274,.044,-.23)
+    # Ge n-ljudet i ”elvan” plats när rälsen skramlar. Bara de nya
+    # hjul- och regnljuden duckas. De båda plingen hör till grundmixen.
+    foley=layer[out[1665]*sp:out[1676]*sp]
+    duck=ljud.smooth(np.arange(len(foley)),0,3.8*sp)
+    foley*=1-.51*(duck*duck[::-1])[:,None]
     tap(1908.3,714,.034,.15,.019,1.25)
     tap(1914.3,704,.041,.14,.02,1.22)
     brush(2036,.151,371,2263,.032,.13)
@@ -95,13 +146,6 @@ def effects(track):
     room(2199,2.85,780,5200,.023,.47)
     room(2200,2.85,92,671,.021,-.45,.03)
     brush(2237,.198,120,949,.034,.01)
-    # En enda kort, låg duvkuttring när hon tittar upp.
-    t=ljud.ticks(.408)
-    air=ljud.hiss(t,268,559)
-    phase=2*np.pi*(361*t-128*t**2+.081*np.sin(80*t))
-    env=np.sin(t/t[-1]*np.pi)**1.44*(.73+.27*np.sin(t*82))
-    bird=env*(np.sin(phase)+.29*np.sin(2.07*phase)+.56*air)
-    ljud.mix(frame(2241.65),bird,.0092,-.38)
     # Handen på bröstet, en rodnad tystnad och Johans ena sekund av tålamod.
     brush(2365,.6,183,1810,.029,-.23)
     tap(2381,157,.036,-.1,.023,1.83)
@@ -124,6 +168,25 @@ def effects(track):
     brush(3165,.48,640,2810,.045,.086)
     brush(3180,.532,438,2571,.039,-.05)
     brush(3194,.392,368,2506,.034,.07)
+    # Två torra knogar på samma ruta. Stommen, det korta knogljudet och
+    # glastonens högre partialer klingar av olika fort. Den andra är ivrigare.
+    brush(3564,.244,240,2010,.024,-.15)
+    for i,lev,pan,hz in [(3572,.163,-.17,191),(3584,.142,-.12,198)]:
+        t=ljud.ticks(.206)
+        # En ruta ger ett bredare, dovare ljud än ett dricksglas. Låt det
+        # korta anslaget exciteras av knogen och låt karmen ta efterklangen.
+        modes=sum(s*np.sin(2*np.pi*f*t+phi)*np.exp(-t/d) for f,s,d,phi in
+                  [(hz*.68,1.27,.024,.1),(hz,.73,.027,1.1),(274,.62,.019,.4),
+                   (322,.46,.017,.1),(411,.43,.018,1.25),(709,.25,.015,2.1),
+                   (1011,.22,.019,.3),(1781,.10,.018,.56),(2263,.12,.021,1.2)])
+        skin=ljud.hiss(t,460,4430)
+        knock=(modes+2.35*skin*np.exp(-t/.0054)+.44*skin*np.exp(-t/.022))*ljud.smooth(t,0,.00115)
+        ljud.mix(frame(i),knock,lev,pan)
+        ljud.mix(frame(i)+.51,knock,.109*lev,-pan)
+    brush(3589,.207,221,1574,.021,-.11)
+    # Det sista lilla stoppet när dörrbladet är öppet.
+    tap(3257,131,.071,.28,.044,.74)
+    tap(3688,146,.044,.21,.038,.66)
     # Skydda starka konsonanter även om någon byter tagning i framtiden.
     active=np.abs(track).max(axis=1)
     headroom=np.clip((.891-active)/np.maximum(1e-5,np.abs(layer).max(axis=1)),0,1)
@@ -132,6 +195,7 @@ def effects(track):
 
 def save():
     src,track=klipp()
+    omtag(track)
     layer=effects(track)
     audio=track+layer
     assert np.isfinite(audio).all()
@@ -141,16 +205,21 @@ def save():
     new=pcm(cache/'Tempo.wav').reshape(-1,sp,2)
     original_audio=src.reshape(-1,sp,2)
     check=[]
+    fresh=ref_omtag()
     for number,((oldA,oldB,lines),(a,b,newlines)) in enumerate(zip(original,cues),1):
-        assert lines==newlines and oldA<=source[a]<=source[b-1]<oldB
-        ref=original_audio[source[a:b]]
+        if number in fresh:
+            assert kalltid(number)[0].startswith('Ingrid 1')
+            ref=fresh[number]
+        else:
+            assert lines==newlines and oldA<=source[a]<=source[b-1]<oldB
+            ref=original_audio[source[a:b]]
         part=new[a:b]
         active=np.std(ref,axis=(1,2))>.018
         strength=np.sqrt(np.mean(part**2))
         corr=np.corrcoef(ref.ravel(),part.ravel())[0,1]
         loud=int(active.sum())
-        assert corr>.965 and loud>=1,(number,lines,corr,loud)
-        check.append([number,oldA,oldB,a,b,loud,round(corr,6),' '.join(lines)])
+        assert corr>.965 and loud>=1,(number,newlines,corr,loud)
+        check.append([number,oldA,oldB,a,b,loud,round(corr,6),' '.join(newlines)])
     (cache/'orden.json').write_text(json.dumps(check,ensure_ascii=False,indent=1))
     print(len(check),'textblock',len(track)/sr,'sekunder, lägsta korrelation',min(j[6] for j in check),flush=True)
     stats=measure(cache/'Tempo.wav')

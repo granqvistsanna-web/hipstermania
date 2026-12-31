@@ -15,7 +15,7 @@ temp=None if os.environ.get('D') else tempfile.TemporaryDirectory(prefix='HM-sce
 cache=Path(os.environ['D'])/'foto' if temp is None else Path(temp.name)
 cache.mkdir(exist_ok=True)
 dest=cache.parent/'Hipstermania-recept.pdf' if os.environ.get('D') else docs/'Hipstermania-recept.pdf'
-videos={'T':root/'002-TikTok-Tempo-v3.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
+videos={'T':root/'002-TikTok-Tempo-v4.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
 if os.environ.get('D') and (cache.parent/videos['T'].name).exists():
     videos['T']=cache.parent/videos['T'].name
 fonts=Path(os.environ.get('HM_FONT',Path.home()/'Library/Fonts'))
@@ -154,31 +154,31 @@ txt(M,721,'3 på Ingrid','bold',11.2,red)
 txt(M+3*(w+4),721,'12 på Emma','bold',11.2,teal)
 para(M,752,'Frågan försvinner 1:35,25. Nästa text börjar 1:35,88. I en kort paus kan publiken hinna gissa svaret. Testa med ljud innan du kortar den.',B,'med',12.4,16.3,ink,775)
 finish()
-# 3. Visuell nedbrytning av greppet.
-start(3,'Ge föremålet tyngd','02   /   KROPP OCH FÖREMÅL')
-head('Ge föremålet tyngd.','Ingrid visar hur Johan gjorde luftcitat med båda händerna. Då måste någon annan hålla ölen. Klipp till Emma precis när hon får ta emot den.')
-small(M,194,'002    /    ”JAG FICK HÅLLA HANS ÖL.”')
+# 3. Låt betoning, fingrar och minspel dela klocka.
+start(3,'Låt fingrarna citera','02   /   RÖST OCH GEST')
+head('Låt fingrarna citera.','Ingrid visar hur Johan sa ett enda ord. Låt oss först se gesten, sedan hur lite hon själv förstår av den. Frågan blir roligare när hon har slutat härma.')
+small(M,194,'002    /    ”VAD BETYDER ENS DET?”')
 for j,(code,time0,label,detail) in enumerate([
-    ('T1255','0:52,29','Förbered','Handen är på väg.'),
-    ('T1275','0:53,13','Ta emot','Hon tar tyngden. Han släpper.'),
-    ('T1278','0:53,25','Ge efter','Handleden sjunker tre rutor till.'),
-    ('T1283','0:53,46','Landa','Burken är stilla. Dropparna fortsätter.')]):
+    ('T1225','0:51,04','Böj','Första slaget på ordet.'),
+    ('T1231','0:51,29','Öppna','Fingrarna fjädrar upp igen.'),
+    ('T1236','0:51,50','Böj igen','Det andra slaget fullbordar citatet.'),
+    ('T1272','0:53,00','Fråga','Nu spelar ögonbrynen resten.')]):
     w=(B-27)/4;x=M+j*(w+9)
     b=shot(code,x,211,w)
     txt(x,b+19,time0,'bold',10.7,red)
     txt(x,b+41,label,'title',17,ink)
     para(x,b+60,detail,w-5,'txt',11.4,14,ink,524)
 line(M,536,R,536,border)
-step(M,569,'01','Låt blicken visa vägen.','Prova att flytta ögonen tre till fem rutor före huvudet. Låt armen börja först när vi förstår vad personen tänker göra.',B,617,12.4)
-step(M,649,'02','Bygg greppet i delar.','Lägg handflatan bakom föremålet och tummen framför. Lås greppet under rörelsen. Rotera underarmen runt armbågen.',B,697,12.4)
-step(M,729,'03','Lyssna efter kontakten.','Lägg klirret där tyngden byter hand. Se rörelsen en gång till utan ljud. Burken ska fortfarande kännas tung.',B,778,12.4)
+step(M,569,'01','Lyssna efter betoningen.','Markera de två slagen när du lyssnar på rösten. Visa hela gesten mellan dem. Här går det elva rutor från första böjningen till den andra.',B,617,12.4)
+step(M,649,'02','Låt resten av kroppen hjälpa till.','Börja i blicken. Låt armbågarna leda när händerna går upp. Håll sedan axlarna lugna så att publiken ser vad fingrarna gör.',B,697,12.4)
+step(M,729,'03','Flytta rytmen till fönstret.','Vid 2:07,08 och 2:07,33 träffar knogarna glaset. Låt handen studsa tillbaka. Johan blinkar och lutar sig fram. Se om du förstår varför även utan ljud.',B,778,12.4)
 finish()
 # 4. Tre bildpar med varsin dramatisk funktion.
 start(4,'Vem är roligast just nu?','03   /   KAMERA OCH BERÄTTELSE',True)
 head('Vem är roligast just nu?','Rösten kan fortsätta över ett bildbyte. Gå dit en ny tanke blir synlig. Här är tre sätt att hålla ett längre samtal levande.',37)
 for j,(left,right,mark,title,body,verb) in enumerate([
     ('T1035','T1064','0:43   /   HALLEN','Följ den som lyssnar.','Vinkningen stannar av. Hon tittar på honom. Han stoppar ner handen i fickan. Rita de två lägena först och låt Flow fylla i rörelsen.','Behåll berättarens röst över minnet.'),
-    ('T1803','T1851','1:15   /   GÅRDEN','Backa på motsägelsen.','Ingrid vill inte verka som om hon står och väntar. Från gården ser vi exakt hur hon står och väntar. På svaret lyfter till och med duvan blicken.','Pröva en helbild när någon förnekar något.'),
+    ('T1803','T1851','1:15   /   GÅRDEN','Backa på motsägelsen.','Ingrid vill inte verka som om hon står och väntar. Från gården ser vi exakt hur hon står och väntar. En råtta stannar och nosar på plåtlisten.','Pröva en helbild när någon förnekar något.'),
     ('T2517','T2558','1:45   /   MOBILEN','Visa hur det gick.','Emma förklarar hur kort klippet är. Låt Johan starta klippet och pausa vid 0:01 av 4:00. Nu kommer poängen medan hon fortfarande pratar.','Ge ögat tid att läsa båda tiderna.')]):
     y=188+j*199
     for m,code in enumerate([left,right]):shot(code,M+m*105,y,97,5)

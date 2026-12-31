@@ -1,0 +1,126 @@
+{
+  "source": "characters/studio/Karaktarsstudio.html · Emma, Vinka, Efter, frame 39",
+  "pivots": {
+    "root": [
+      954.6197159080871,
+      1924.3811087369486
+    ],
+    "boots": [
+      954.6197159080871,
+      1421.8811087369486
+    ],
+    "torso": [
+      954.6197159080871,
+      1199.3811087369486
+    ],
+    "head": [
+      930.9,
+      702.5
+    ],
+    "resting": [
+      814.0707607340897,
+      809.9363186821341
+    ],
+    "upper": [
+      1081.2171085837745,
+      770.3679095917986
+    ],
+    "forearm": [
+      1202.025,
+      817.5
+    ],
+    "hand": [
+      1236.9,
+      612.5
+    ]
+  },
+  "review": {
+    "bounds": [
+      -954.6197159080871,
+      -123.61889126305141,
+      1093.380284091913,
+      1924.3811087369486
+    ],
+    "floor": {
+      "slots": [
+        "boots"
+      ],
+      "y": 0,
+      "tolerance": 1
+    },
+    "swaps": [
+      [
+        "head",
+        "blink"
+      ]
+    ],
+    "separate": [
+      [
+        "hand",
+        "head"
+      ],
+      [
+        "hand",
+        "blink"
+      ]
+    ],
+    "contacts": [
+      {
+        "clip": "wave",
+        "bone": "boots",
+        "point": [
+          -78,
+          -502.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "wave",
+        "bone": "boots",
+        "point": [
+          78,
+          -502.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      }
+    ],
+    "seams": [
+      {
+        "a": "boots",
+        "b": "torso",
+        "bone": "torso",
+        "radius": 180
+      },
+      {
+        "a": "torso",
+        "b": "resting",
+        "bone": "resting",
+        "radius": 50
+      },
+      {
+        "a": "torso",
+        "b": "upper",
+        "bone": "upper",
+        "radius": 60
+      },
+      {
+        "a": "upper",
+        "b": "forearm",
+        "bone": "forearm",
+        "radius": 50
+      },
+      {
+        "a": "forearm",
+        "b": "hand",
+        "bone": "hand",
+        "radius": 40
+      }
+    ]
+  }
+}

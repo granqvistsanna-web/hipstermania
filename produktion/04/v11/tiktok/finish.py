@@ -4,6 +4,8 @@ from pathlib import Path
 from edit import WORK, CUTS, RATE,FPS,frames,file,master,sample,segments
 from captions import subtitles,write
 
+EPISODE = '001'
+
 # Utdragen följer precis samma bildklocka och stereomix som helfilmen.
 EXCERPTS={
     'Kortet':(3510,3965),
@@ -57,7 +59,7 @@ def assemble(cut,preview,sound):
     else:
         count=frames(cut)
         audio=['-i',sound/(cut+'.wav')]
-        title='Toalettkön och Sejdeln' if cut=='Helfilm'else 'Toalettkön'
+        title=EPISODE if cut=='Helfilm' else 'Toalettkön'
     temp=output.with_suffix('.partial.mp4')
     sp.run(['ffmpeg','-hide_banner','-v','warning','-y','-f','concat','-safe','1','-i',script,
         *audio,'-map','0:v:0','-map','1:a:0','-map_metadata','-1',
@@ -67,7 +69,7 @@ def assemble(cut,preview,sound):
         '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
         '-video_track_timescale','24000','-movie_timescale','352800',
         '-c:a','aac','-b:a','256k','-ac','2','-ar',str(RATE),'-metadata:s:a:0','language=swe',
-        '-metadata','title='+title,'-metadata','artist=Hipstermania','-metadata','album=Hipstermania 04',
+        '-metadata','title='+title,'-metadata','artist=Hipstermania','-metadata','album=Hipstermania '+EPISODE,
         '-movflags','+faststart+write_colr',temp],check=True)
     v,a=probe(temp)
     assert int(v['nb_frames'])==count

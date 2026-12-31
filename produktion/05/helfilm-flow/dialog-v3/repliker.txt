@@ -1,0 +1,46 @@
+01 E 1.21 4.29 Du, om Johan frågar så är dom slut.
+02 I 1.24 1.86 Mm.
+03 E 5.31 11.12 För sist sa du att dom var slut.|7.01 Och sen öppnade du paketet och ba|8.66 ”Kolla, jag har bara två kvar.”
+04 I 3.23 6.56 Ja, jag trodde han skulle fatta|4.71 att man inte tar nåns sista cigg.
+05 E 12.55 13.33 Men du hade ju två?
+06 I 7.85 9.24 Ja, en var ju till dig.
+07 E 14.85 19.19 Alltså, Johan får dämpa sig.|17.58 Jag känner mig typ inte trygg här.
+08 I 10.55 11.14 Vill du gå?
+09 E 20.60 22.58 Nä, alltså jag har skitkul!
+10 E 23.97 32.27 Jag sa bara ”Dom i filmen|25.56 kallar sig själva för inuiter.”|27.98 Och han ba ”Jaha,|29.53 så nu får man inte säga ’eskimåer’ heller?”
+11 E 34.60 43.59 Och nu har han sagt det typ nio gånger|36.69 bara för att förklara att han aldrig skulle säga det.|39.48 Asså jag fattar inte.|41.27 Är det så jävla svårt att vara antirasist?
+12 I 13.09 15.03 Fast sista gången gjorde han ju så här.
+13 E 45.30 47.43 Jag vet. Jag fick hålla hans öl.
+14 E 48.82 50.32 Har inte basisten svarat än?
+15 I 16.74 17.55 Han repar.
+16 E 51.82 54.14 Nä, han la ju precis upp en bild från elvan.
+17 I 18.86 19.45 Jaha.
+18 E 55.41 57.65 På Instagram. Du har lajkat den.
+19 I 20.78 22.39 Ja, jag såg inte att det var en spårvagn.
+20 I 23.49 25.25 Vänta. Är inte det där hans ex?
+21 E 59.13 61.17 Men Ingrid, man ser ju bara en arm.
+22 I 26.60 28.52 Nej, men jag känner igen den tatueringen.
+23 I 31.15 33.73 Åh, jag skulle nog inte frågat om han kommer hit.
+24 E 62.59 63.26 Varför då?
+25 I 36.06 38.54 Det låter ju som att jag står här|37.41 och väntar på honom, typ.
+26 E 64.67 66.13 Du står ju här och väntar på honom.
+27 I 39.88 41.00 Ja, men det vet ju inte han.
+28 E 68.10 74.30 Och vet du vad Maja sa till mig sen?|69.77 ”Kan inte du skicka nån länk till Johan?|72.05 Han tycker du är så himla bra på att förklara.”
+29 I 42.43 43.14 Åh, fy fan.
+30 E 75.51 82.43 Ska jag sitta på min lediga tid|77.45 och folkbilda en tjugoåttaårig vit cisman|80.25 för att hon ska få ligga med en feminist?
+31 I 44.19 44.94 Vad skickade du då?
+32 E 83.73 85.09 Ja, men en grej från Rummet.
+33 E 86.11 93.72 Och så hittade jag faktiskt ett jättebra P3-klipp|88.91 på typ fyra minuter,|90.48 för hon sa att om det är för långt|92.12 så blir det att han inte läser.
+34 I 46.46 47.51 Gud vad du håller på.
+35 E 95.22 95.59 Ja.
+36 I 48.78 49.96 Ser du om han har kommit?
+37 J 1.06 2.64 Hörrni, har ni en cigg?
+38 E 97.37 97.77 Nej!
+38 I 51.13 51.54 Nej!
+39 I 53.04 53.38 Nu.
+40 E 99.18 99.83 Johan!
+41 E 100.85 103.69 Du, han kan väl komma ut och ta den själv?
+42 J 4.04 9.30 Nä, han skulle bara hämta sin pedal och dra.|7.23 Han ville ha en cigg for the road.
+43 E 105.34 105.87 Varsågod.
+44 I 54.90 55.40 Du!
+45 I 56.57 57.36 Hälsa.

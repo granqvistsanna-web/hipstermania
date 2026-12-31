@@ -39,13 +39,16 @@ def draw(img,role,i,x,y,z,ang,side):
  def line(coords,c,t=2):cv.polylines(img,[np.int32([pt(*q) for q in coords])],False,c,max(1,round(z*t)),cv.LINE_AA)
  def oval(u,v,rx,ry,c,t=-1):cv.ellipse(img,pt(u,v),(max(1,round(rx*z)),max(1,round(ry*z))),ang,0,360,c,-1 if t<0 else max(1,round(z*t)),cv.LINE_AA)
  brown=(35,31,76);ink=(26,16,37);glass=(28,38,95);white=(193,235,255);e=role=='E'
+ joy=float(np.interp(i,[512,519,531,540,545,556],[0,.25,.68,1,.96,0])) if e else 0
  for j in [-1,1]:
   u=j*(26 if e else 15);v=0;ey=1-blink
   if e:
    oval(u,0,25.7,25.7,glass,4.6);line([(u+j*24,-2),(u+j*31,-2)],glass,5)
-   line([(u-13,-15),(u-3,-18),(u+8,-17)],brown,2.4)
-   if ey>.15:oval(u+look*7,4+down*2,2.6,4.5*ey,ink)
-   line([(u-23,1),(u+23,1)],brown,2)
+   line([(u-13,-15-joy*2),(u-3,-18-joy*3),(u+8,-17-joy*1.8)],brown,2.4)
+   if ey>.15 and not (joy>.5 and 539<=i<=543):oval(u+look*7,4+down*2,2.6,4.5*ey,ink)
+   if joy>.5 and 539<=i<=543:
+    line([(u-12,4),(u-7,1),(u,-.5),(u+6,.2),(u+11,3)],brown,2.75)
+   else:line([(u-23,1),(u+23,1)],brown,2)
   else:
    if ey>.15:
     oval(u,2,10,3.8*ey,white);oval(u+look*6,1+down*1.6,2.7,3.3*ey,ink)
@@ -57,7 +60,18 @@ def draw(img,role,i,x,y,z,ang,side):
  else:
   line([(-6*side,7),(-24*side,29),(-13*side,28)],(82,112,203),1.6);mx,my=-4*side,42
  lip=(58,19,165) if e else (101,55,156)
- if h<.75:
+ if joy>.04 and h<.75:
+  a=np.linspace(-1,1,25)
+  u=mx+(6+7.8*joy)*a
+  top=my+1-joy*2.7-(1+4*joy)*a*a-.85*a*joy
+  low=top+(1-a*a)*joy*8
+  def band(hi,lo,col):
+   cv.fillPoly(img,[np.int32([pt(s,t)for s,t in zip(u,hi)]+[pt(s,t)for s,t in zip(u[::-1],lo[::-1])])],col,cv.LINE_AA)
+  band(top-1.6,low+1.6,lip)
+  if joy>.22:
+   band(top,low,ink)
+   band(top,top+(low-top)*.48,white)
+ elif h<.75:
   line([(mx-6,my-smile*.3),(mx,my+1),(mx+6,my-smile*.3)],lip,2.7)
  else:
   oval(mx,my,mw+2,h+2,lip);oval(mx,my,mw,h,ink)

@@ -1,0 +1,66 @@
+{
+  "pass1": [
+    {
+      "file": "Toalettkon-bildmesh-16x9.mp4",
+      "sha256": "d10ded13195b6566951f2cd915a933e63f6c34a56a3761e46ff4d281fd681b0c",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "72603c68f7883b1f74342960f5711a093bca87842191566adc27e8efad6e33c8",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 24.05,
+      "peak_change": 49.13,
+      "exact_repeats": 8
+    },
+    {
+      "file": "Toalettkon-bildmesh-9x16.mp4",
+      "sha256": "107e9d111e63dd893c9785fb01c1a4e6f43b7634b1a9c69d6f3884a4ceee8723",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "e90847b1592436053333af5398f9725db746ac4b78b550bf5e0c7563c7b5158b",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 10570,
+      "min_contrast": 15.02,
+      "peak_change": 51.59,
+      "exact_repeats": 15
+    }
+  ],
+  "pass2": [
+    {
+      "file": "Toalettkon-bildmesh-16x9.mp4",
+      "sha256": "d10ded13195b6566951f2cd915a933e63f6c34a56a3761e46ff4d281fd681b0c",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "72603c68f7883b1f74342960f5711a093bca87842191566adc27e8efad6e33c8",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 24.05,
+      "peak_change": 49.13,
+      "exact_repeats": 8
+    },
+    {
+      "file": "Toalettkon-bildmesh-9x16.mp4",
+      "sha256": "107e9d111e63dd893c9785fb01c1a4e6f43b7634b1a9c69d6f3884a4ceee8723",
+      "audio": "SHA256=cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "picture": "e90847b1592436053333af5398f9725db746ac4b78b550bf5e0c7563c7b5158b",
+      "range": [
+        0,
+        5284
+      ],
+      "frames": 5285,
+      "analysis_frames": 5285,
+      "min_contrast": 15.02,
+      "peak_change": 51.59,
+      "exact_repeats": 15
+    }
+  ]
+}

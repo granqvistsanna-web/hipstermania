@@ -1,3 +1,6 @@
+import props
+placed={}
+from paper import finish_hair
 from light import paintlight,room
 from sheet import *
 import film as f
@@ -46,14 +49,21 @@ def matte(k,t):
  # Rensa gröna kanter även längs Emmas mörka hår, utan att färga om burkar och kläder.
  excess=cv.subtract(g,cv.max(b,r))
  a=np.clip((excess.astype('float32')-12)/151,0,1)
- a*=np.clip((g.astype('float32')-52)/117,0,1)
+ # Slots är också grön. Nyckla enbart skärmen och dess antialiasade kant.
+ outer=cv.dilate(((g>173)&(excess>94)).astype('uint8'),np.ones((9,9),np.uint8))
+ a*=np.clip((g.astype('float32')-52)/117,0,1)*outer
  edge=cv.dilate(a,None)
  a=cv.GaussianBlur(cv.addWeighted(a,.68,edge,.32,0),(3,3),.56)
  detail=cv.addWeighted(z,1.26,cv.GaussianBlur(z,(5,5),1.2),-.26,0)
  c=detail.astype('float32')
  halo=cv.dilate(edge,None)>.015
  c[:,:,1]=np.where(halo,np.minimum(c[:,:,1],.46*c[:,:,0]+.54*c[:,:,2]),c[:,:,1])
- c=paintlight(c,a,k);c*=1-a[:,:,None]
+ c=paintlight(c,a,k);finish_hair(c,k,z)
+ props.prepare(k,t,z,a,c)
+ if k=='T28':
+  x,mask,inside=props.handoff(z,t,0,0,0)
+  a[inside]=1-mask[inside]
+ c*=1-a[:,:,None]
  return cv.convertScaleAbs(np.dstack((c,a*255)))
 def blend(bg,k,t,z,dx,dy):
  img=matte(k,t)
@@ -89,7 +99,9 @@ def male(bg,r,i,x,y,z,angle,j):
  gaze,down,blink,brow=.65,0,0,0
  if r=='V':
   gaze,down,_,_,brow=extra.get((i,'guard'),[0,0,-.26,.1,0,0,0])[2:]
-  if 4522<=j<4550:down=ramp(j,4522,1.55,4548,0)
+  if 4470<=j<4550:
+   eye=ramp(j,4470,0,4483,1,4525,1,4546,0)
+   gaze=.32*gaze-.62*eye;down=1.55*eye
   blink=max(0,1-min(abs(j-m) for m in [4219,4456,4548,4676,4852,4935,5090,5169])/2)
   h,w=extra.get((i,'mouth'),[0,0,'V',0,6])[3:5]
   line([(-32,-13-brow),(31,-13-brow)],6)
@@ -105,6 +117,26 @@ def male(bg,r,i,x,y,z,angle,j):
    who,m=f.lips[i];h,w=(m or [0,6])[:2] if who=='K' else (0,6)
   else:
    h,w=(caps.get(i) or [0,6])[:2];blink=max(0,1-abs(j-3574)/2)
+  if r=='G':
+   # Ett fäste vid örat, fria bryn och näsrygg under glasen.
+   if 3811<=j<3874:gaze=-.74;blink=max(0,1-abs(j-3833)/2)
+   if 3919<=j<3940:gaze=ramp(j,3919,-.85,3924,-.78,3929,.94);blink=max(0,1-abs(j-3926)/2)
+   for a in (-17.6,17.6):
+    oval(a,0,16.3,16.3,ink,2.85)
+    tilt=1.35 if a<0 else -1.35
+    lift=2.3 if a<0 and 3811<=j<3874 else 0
+    line([(a-8,-20+tilt-lift),(a-1,-21-lift),(a+7,-20-tilt-lift)],2.3,brown)
+    line([(a-10,.6),(a,1.2+blink),(a+10,.6)],1.9)
+    if blink<.82:oval(a+gaze*5,3.8,2.05,3.45*(1-blink))
+   line([(-3,-1),(3,-1)],2.35)
+   line([(-34,-2),(-48,-6)],2.65)
+   line([(0,12),(6,21),(1,23)],2.1,brown)
+   mx,my=4,34
+   if h<.7:line([(mx-6,my+.5),(mx,my),(mx+6,my-1 if j>=3927 else my+.5)],2.3)
+   else:
+    oval(mx,my,w,h)
+    if h>2.5:oval(mx,my-h*.55,w*.65,.8,paper)
+   return
   for a in [-18,18]:
    if r=='G':oval(a,0,17,17,ink,3)
    line([(a-10,-9),(a+7,-12)],2.6,brown)
@@ -149,43 +181,44 @@ def pop(img,j):
    cv.line(img,(t,b),(round(t+dx*65),round(b+dy*65)),(199,244,255),9-2*k,cv.LINE_AA)
   else:cv.circle(img,(t,b),max(1,8-k),(208,242,255),-1,cv.LINE_AA)
  return img
+seated=json.load(open('seated-flow.json'))
+@functools.lru_cache(maxsize=2)
+def seat_video(k):
+ return cv.VideoCapture('../../flow-001/Sejdeln/Sejdeln-'+k+'.mp4')
+
+@functools.lru_cache(maxsize=1)
+def still_pub():
+ cap=cv.VideoCapture('../../flow-001/Sejdeln/Sejdeln-A.mp4')
+ ok,z=cap.read();cap.release();assert ok
+ return z
+
 def sejdeln(j):
- # Ansiktena på Flow-huvudena följer samma klocka som de sittande kropparna.
  i=round(C[j][0],4)
- bg=cv.resize(cv.imread('slut0/j%d.jpg'%j),(W,H),interpolation=cv.INTER_AREA)
- collar=cv.resize(cv.imread('slut/j%d.jpg'%j),(W,H),interpolation=cv.INTER_AREA)
- for e in [True,False]:
-  key=('Emma-' if e else 'Ingrid-')+('vila' if j<5362 or j>=5426 else ('tal' if e else 'lyssna'))
-  t=j-(5324 if j<5362 else 5362 if j<5426 else 5426)
-  x,y,a,m=xy[key][t]
-  # Följ den befintliga kamerans åkning och halsens andning under överlappet.
-  x0=275 if e else 795
-  x1=250 if e else 823
-  u=ramp(j,5324,0,5334,.1,5345,.39,5362,.86,5374,1)
-  neck=(x0+u*(x1-x0))*2/3
-  Y=((1039 if e else 995)+49*u+3*math.sin(j*.105+(1 if e else -1)))*2/3
-  left,right=round(neck-37),round(neck+37)
-  bg[round(Y-23):round(Y+14),left:right]=collar[round(Y-23):round(Y+14),left:right]
-  z=(1+.085*u)*(1.032 if e else 1.14)
-  dx=neck-174*z
-  dy=Y-(193 if e else 199)*z
-  lay=matte('pub/'+key,t)
-  # Rör inte de tecknade glasen, kragarna eller fingrarna.
-  n=round(Y+14)
-  part=bg[:n]
-  mat=cv.warpAffine(lay[:416 if e else 424],np.float32([[z/2,0,dx],[0,z/2,dy]]),(W,n),borderValue=(0,0,0,255))
-  b,g,r,al=cv.split(mat)
-  ink=cv.add(cv.multiply(part,cv.merge([al]*3),scale=1/255),cv.merge([b,g,r]))
-  fade=29 if e else 19
-  part[:-fade]=ink[:-fade]
-  part[-fade:,:left]=ink[-fade:,:left]
-  part[-fade:,right:]=ink[-fade:,right:]
-  for h in range(1,fade+1):
-   u=h/fade
-   part[-h]=cv.addWeighted(ink[-h],u,part[-h],1-u,0)
-  X=x*z+dx;Y=y*z+dy
-  if e:f.draw(bg,'E',i,X,Y,z,a,1)
-  else:ingrid(bg,j,X+z,Y-3.1*z,z,a+1.3,False)
+ if j<5426:key,t='A',j-5324 if j<5346 else 22+j-5362
+ else:key,t='A',77
+ cap=seat_video(key)
+ if round(cap.get(cv.CAP_PROP_POS_FRAMES))!=t:cap.set(cv.CAP_PROP_POS_FRAMES,t)
+ ok,bg=cap.read()
+ assert ok and bg.shape[:2]==(1280,720)
+ right=still_pub()
+ bg[408:506,458:]=right[408:506,458:]
+ bg[506:,389:]=right[506:,389:]
+
+ if j>=5362:
+  native=cv.resize(cv.imread('slut0/j%d.jpg'%j),(W,H),interpolation=cv.INTER_AREA)
+  s=.914
+  v=cv.warpAffine(native,np.float32([[s,0,(1-s)*360],[0,s,(1-s)*513]]),(W,H))
+  y,x=np.mgrid[200:506,187:530]
+  mask=np.clip(np.minimum(np.minimum(x-187,529-x),np.minimum(y-200,505-y))/5,0,1)*min(1,(j-5361)/5)
+  part=bg[200:506,187:530]
+  b,g,r=cv.split(part.astype('int16'))
+  mask[(y>408)&(g>b+49)&(r>145)]=0
+  part[:]=part+(v[200:506,187:530].astype('float32')-part)*mask[:,:,None]
+ # Ingrid sitter stilla från första till sista bild. Emmas tagning och riggens blickar lever.
+ xe,ye,ae,_,xi,yi,ai,_=seated[key][t]
+ xi,yi,ai,_=seated['A'][0][4:]
+ f.draw(bg,'E',i,xe+3,ye+2,1.032,ae,1)
+ ingrid(bg,j,xi-3,yi+3,1.14,ai+1.3,False)
  return bg
 
 def single(j):
@@ -211,7 +244,7 @@ def single(j):
  reaction=589<=j<626 or 867<=j<891 or 1296<=j<1325 or 2201<=j<2236
  reverse=1174<=j<1223 or 1987<=j<2027 or 2689<=j<2734
  if 60<=j<101:view(3538)
- if 2734<=j<3125:
+ if 2734<=j<3160:
   if 2858<=j<2891:view(2870)
   elif 2776<=j<2828 or 2976<=j<3031:view(2788)
   elif 2891<=j<2916 or 3031<=j<3090:
@@ -221,10 +254,24 @@ def single(j):
   else:view(2746)
  if reaction:view(662)
  if reverse:view(1053)
- if 737<=j<807:view(825)
+ if 1174<=j<1296:view(1053)
+ if 737<=j<807 or 1874<=j<1938 or 2260<=j<2324:view(3538)
  if 825<=j<867:view(682)
  if 1539<=j<1627:view(1584)
+ if 3407<=j<3538:view(3395)
+ if 3811<=j<3874:bg=getbg(round(C[3811][0]))
+ if 2373<=j<2417:
+  # Sammanhållen halvbild av Emma. Plats för både axel och väska.
+  cx,ww,by=223,281,411;s=W/ww
+  bg=plate(2385).copy() if 2385 in ids else getbg(2385)
  if 4775<=j<4845:view(4804)
+ if 3160<=j<3260:
+  # Panorera över samma kakel. Flytta kameran, inte Emmas kropp.
+  u=ramp(j,3160,0,3173,.12,3196,.94,3204,1)
+  cx+=96*u
+  bg=cv.warpAffine(bg,np.float32([[1,0,-96*u*s],[0,1,0]]),(W,H),borderMode=cv.BORDER_REFLECT_101)
+ if 2201<=j<2260:view(662)
+ if 1741<=j<1815:view(1753)
  bg=room(bg,j)
  if 3737<=j<4117 and 'T29' in shots[j] or ('T32' in shots[j] or 'T33' in shots[j]):
   seam=round(W/2+(562-cx)*s)
@@ -241,7 +288,16 @@ def single(j):
     world=(.684,175,119,256 if pair else 216,157) if r=='E' else (.767,166,143,403 if pair else 441,132)
    sc,px,py,wx,wy=world
    z=s*sc;dx=W/2+s*(wx-cx)-px*z;dy=H+s*(wy-by)-py*z
+  # När kortet vinklas in bakom dörrkarmen ska hörnet försvinna in i springan.
+  edge=round(W/2+(562-cx)*s)+1 if k in ('T29','T32','T33') and 3737<=j<4117 else W
+  edge=min(W,max(0,edge))
+  if edge<W:jamb=bg[:,edge:].copy()
   blend(bg,k,t,z,dx,dy)
+  if edge<W:bg[:,edge:]=jamb
+  if k in ('T28','T34','T26','T27','T29','T32','T33') or (k=='T25' and 3473<=j<3501):
+   placed.update(j=j,key=k,t=t,screen=(z,dx,dy),edge=edge)
+   if k=='T28':placed['hand']=props.handoff(cel(k,t),t,z,dx,dy)[:2]
+   elif k in ('T25','T34'):placed['mask']=props.skin(cel(k,t))
   for role in r:
    if k in ('T05','T06','T07','T09','T45'):
     x,y,ang=f.track(frame(k,t),role,k,t)
@@ -250,7 +306,8 @@ def single(j):
    if motion(k,t):x,y,ang,m=centre(k,t,*xy[k][0])
    if k in ['T30','T31']:
     l,b=skinData[k][t][0][1:3]
-    x,y=l+67,b+53
+    x,y=l+63,b+46
+    if k=='T31' and t>40:x-=ramp(t,40,0,71,7,95,11)
    X=x*z+dx;Y=y*z+dy;Z=z*m
    if not (-100*Z<X<W+100*Z and -80*Z<Y<H+80*Z):continue
    if role in 'GKV':
@@ -263,6 +320,8 @@ def single(j):
    if mask:
     old=bg.copy()
    if role=='I':
+    if k=='T43':
+     X+=4.4*Z;Y-=6.15*Z;Z*=.965
     if 1793<=j<1815:ang+=ramp(j,1793,0,1802,4,1806,-5,1814,0)
     ingrid(bg,j,X+(-1 if rev else 1)*Z,Y-3.1*Z,Z,ang+(-1.3 if rev else 1.3),rev)
    else:
@@ -282,8 +341,31 @@ def single(j):
      if cv.contourArea(cnt)>750:cv.drawContours(oc,[cnt],-1,1,-1)
     clip=cv.warpAffine(oc,np.float32([[z,0,dx],[0,z,dy]]),(W,H),flags=cv.INTER_NEAREST)
     cv.copyTo(old,clip,bg)
+ # Kö bakom Emma. Samma väntande person får sin egen reaktion först vid nicken.
+ def queue():
+  if not (101<=j<2734 or 3407<=j<3538):return
+  if ww>425:return
+  if 1627<=j<1658 or 2427<=j<2558 or 2615<=j<2689 or 3367<=j<3407:return
+  left=cx-ww*.5
+  if left>212:return
+  # Behåll lite luft mellan hakor och låt axlar överlappa i djupet.
+  tx=168 if ww>310 else 111
+  if 2373<=j<2417:tx=92
+  base=bg.copy()
+
+  add('T21',0,'G',(.54,182,124,tx,101))
+  band=min(W,round((tx+83-left)*s))
+  if band>0:
+   part=bg[:,:band]
+   far=cv.GaussianBlur(part,(9,9),2.1)
+   cv.addWeighted(far,.71,base[:,:band],.29,-3,part)
+ queue()
  def a(u,v):return ramp(j,u,0,min(u+95,v-1),95)
- def E(k='tal',world=None):add('Emma-'+k,(j-646)%96,'E',world)
+ def E(k='tal',world=None):
+  # Samma lyssningsrörelse fortsätter genom de två kamerorna.
+  if 1174<=j<1296:k='lyssna'
+  if 2734<=j<3160:add('Emma-tal',(j-3160)%96,'E',world)
+  else:add('Emma-'+k,(j-646)%96,'E',world)
  def I(k='tal',world=None):add('Ingrid-'+k,(j-928)%96,'I',world)
  def knocks(k,t,wx=450):
   # Ge dörrens kant samma position som knogarna vid anslaget.
@@ -310,8 +392,8 @@ def single(j):
  if reaction:I('lyssna')
  elif reverse:E('lyssna')
  elif j<381:
-  if j<146:add('T05',ramp(j,60,0,100,41,121,54,145,95),'E',(.68,175,119,252 if j<101 else 216,157))
-  if 193<=j<241:add('T06',ramp(j,193,21,222,77,240,95),'E')
+  if j<146:add('T05',ramp(j,60,0,100,38,121,39,145,79),'E',(.68,175,119,252 if j<101 else 216,157))
+  if 193<=j<241:add('T06',ramp(j,193,9,222,77,240,95),'E')
   if 292<=j<345:add('T07',ramp(j,292,0,323,57,344,83),'E')
   if j<101 or 146<=j<193 or 227<=j<292 or j>=345:
    t=0 if j<345 else ramp(j,345,22,352,43,360,51,375,88)
@@ -334,7 +416,7 @@ def single(j):
   if j<1415:add('T00',ramp(j,1325,0,1370,47,1386,73,1396,95),'I')
   elif j<1436:add('T01',a(1415,1436),'I')
   elif j<1510:add('T02',a(1436,1510),'I')
-  else:add('T03',ramp(j,1514,0,1557,95,1592,95,1621,0),'I')
+  else:add('T03',ramp(j,1510,0,1546,63,1592,63,1625,0),'I')
  elif j<1658:phone(bg,j)
  elif j<1741:E()
  elif j<1763:add('T03',a(1741,1763),'I')
@@ -347,26 +429,29 @@ def single(j):
  elif j<2359:
   if 'T16' in shots[j]:add('T16',ramp(j,2183,0,2235,45,2260,47,2323,95),'E')
   I('lyssna')
- elif j<2427:E()
+ elif j<2427:add('T12',j-2373,'E',(.68,175,119,216,157))
  elif j<2500:knocks('T17',ramp(j,2427,13,2440,34,2454,53,2496,95),432)
  elif j<2558:knocks('T18',a(2515,2558),432)
  elif j<2615:E()
  elif j<2734:knocks('T19',ramp(j,2615,22,2621,35,2629,59,2656,95),463)
- elif j<3125:
+ elif j<3160:
   # Samma överlapp från knackning till viskning. Kameran byter utsnitt, inte fötterna.
+  if cx-ww*.5<215:
+   add('T21',0,'G',(.64,182,124,172,80))
   E('tal',(.65,175,119,346,146))
   t=ramp(j,2858,10,2870,35,2880,59,2890,80,2905,95) if j>=2858 else 0
   knocks('T19',t,463)
  elif j<3260:
-  add('T21',ramp(j,3194,0,3208,37,3238,85,3259,95),'G',(.64,182,124,76,80))
-  I('lyssna')
-  add('T20',ramp(j,3226,0,3253,33,3259,39),'E')
+  add('T21',ramp(j,3194,0,3208,37,3238,85,3259,95),'G',(.64,182,124,172,80))
+  # Håll Ingrid vänd mot dörren genom åkningen. Emma vrider sig först när hon hör killen.
+  add('T20',ramp(j,3226,0,3253,33,3259,39),'E',(.65,175,119,346,146))
+  if j<3195:knocks('T19',95,463)
  elif j<3280:E('vila');I('vila')
  elif j<3327:knocks('T22',a(3280,3327),462)
  elif j<3367:raise AssertionError(j)
  elif j<3407:add('T24',a(3367,3407),'E',screen=(4.6,-146,-1025))
- elif j<3522:add('T25',ramp(j,3407,0,3461,72,3483,95),'E',(.69,175,119,211,154))
- elif j<3538:add('T12',a(3522,3538),'E')
+ elif j<3538:
+  add('T25',ramp(j,3407,0,3463,80,3502,95,3537,16),'E',(.69,175,119,211,154))
  elif j<3635:
   E('lyssna',(.71,175,119,277,148));I('tal',(.79,166,143,438,126))
   add('T26',ramp(j,3559,0,3592,33,3626,95),'K',(.78,182,154,106,200))
@@ -374,9 +459,11 @@ def single(j):
  elif j<3737:add('T28',a(3682,3737),screen=(2.68,-492,146))
  elif j<3784:card('T29',a(3737,3784))
  elif j<3811 or 3874<=j<3919 or 4054<=j<4117:
-  two(0,261,158);card('T29',95)
- elif j<3874:add('T30',a(3811,3874),'G',(.97,184,124,398,138))
- elif j<3940:add('T31',a(3919,3940),'G',(.97,184,124,398,138))
+  two(0,261,158)
+  if j>=4054:card('T33',95)
+  else:card('T29',95)
+ elif j<3874:add('T30',a(3811,3874),'G',(.97,184,124,398,100))
+ elif j<3940:add('T31',a(3919,3940),'G',(.97,184,124,398,100))
  elif j<3957:card('T32',a(3940,3957))
  elif j<3977:card('T33',a(3957,3977))
  elif j<4030:two(a(3977,4030),457,166)
@@ -394,7 +481,7 @@ def single(j):
    add('T38',t,'V',(.89,184,94,324,121))
   elif j<4317:add('T31',95,'G',(.95,184,124,393,167))
   elif j<4406:two(0,263,154);card('T29',0,449)
-  elif j<4522:add('T34',0,'E',screen=(6.65,-828,-980))
+  elif j<4522:add('T34',0,'E',screen=(6.35,-790,-858))
   elif j<4648:two(0,292,154)
   elif j<4738:add('T08',0,'I')
   elif j<4775:two(0,211,154)
@@ -402,7 +489,7 @@ def single(j):
   else:add('T39',95,'E',(1.23,218,78,213 if j in range(4951,5040) else 289,154))
  else:
   z=2.68 if j<5260 else 2.94
-  u=(j-5180)%96
+  u=(j-5180-(28 if j>=5220 else 0)-(12 if j>=5272 else 0))%96
   add('T43',u,'I',screen=(z,528-166*z,620-105*z))
-  add('T42' if j<5260 else 'T44',(j-5180) if j<5260 else a(5272,5324),'E',screen=(z,198-185*z,744-76*z))
+  add('T42' if j<5260 else 'T44',u if j<5260 else a(5272,5324),'E',screen=(z,198-185*z,744-76*z))
  return bg

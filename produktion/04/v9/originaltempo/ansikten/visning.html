@@ -1,0 +1,58 @@
+<style>
+ dialog{padding:clamp(10px,2vw,24px);border:1px solid #674848;border-radius:10px}
+ dialog video{max-height:70vh;background:#100e10;margin:0}
+ .rad{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ header.rad{justify-content:space-between;margin-bottom:12px}
+ footer.rad{margin-top:14px}
+ .rad button{padding:7px 12px;color:#ffe4cc;border:1px solid #755451;border-radius:5px;font-size:15px}
+ .rad button:hover,.rad button:focus-visible{background:#523237}
+ output{font:14px ui-monospace,monospace;color:#edb17b;margin-right:auto}
+ @media(max-width:570px){output{flex-basis:100%}.rad{gap:7px}.rad button{font-size:14px}}
+</style>
+<dialog aria-labelledby="name">
+ <header class="rad"><b id="name"></b><button autofocus onclick="d.close()">Stäng ×</button></header>
+ <video aria-label="Toalettkön 04" controls playsinline preload="metadata" src="Toalettkon-04.mp4"></video>
+ <footer class="rad">
+  <output id="tid" aria-live="off"></output>
+  <button onclick="step(-1)">← Föregående ruta</button>
+  <button onclick="step(1)">Nästa ruta →</button>
+ </footer>
+</dialog>
+<script>
+ const d=document.querySelector('dialog'), v=d.querySelector('video')
+ const stamp=document.getElementById('tid'),heading=document.getElementById('name')
+ const pad=n=>String(n).padStart(2,'0')
+ let start=0, raf=0
+ const frame=()=>Math.min(6026,Math.max(0,Math.floor(v.currentTime*24+1e-5)))
+ function refresh(){
+  const n=frame()
+  stamp.value=pad(Math.floor(n/1440))+':'+pad(Math.floor(n/24)%60)+' · Ruta '+n
+ }
+ function tick(){
+  refresh()
+  if(d.open&&!v.paused)raf=requestAnimationFrame(tick)
+ }
+ function playAt(n,b){
+  heading.textContent=b.querySelector('small').textContent+' · '+b.querySelector('b').textContent
+  start=Math.max(0,n-17)
+  d.showModal()
+  if(v.readyState)v.currentTime=start/24
+  else v.onloadedmetadata=()=>{v.currentTime=start/24;v.onloadedmetadata=null}
+  v.play().catch(refresh)
+ }
+ function step(delta){
+  v.pause()
+  v.currentTime=(Math.max(0,Math.min(6026,frame()+delta))+.5)/24
+  refresh()
+ }
+ v.onplaying=()=>{cancelAnimationFrame(raf);tick()}
+ v.onpause=v.onseeked=refresh
+ d.onclose=()=>{cancelAnimationFrame(raf);v.pause()}
+ d.addEventListener('keydown',e=>{
+  if(e.target===v||e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();step(e.key==='ArrowRight'?1:-1)
+  }
+ })
+</script>
+</html>

@@ -117,6 +117,24 @@ function spelareT(i){
  restore()
  metrics.lyssnat=[alive?1:0,secs,click]
 }
+function rumBakgrundT(t){
+ box(-40,-80,658,1160,grad(0,-24,0,972,'#321b2c','#a25639','#884235','#5d2635','#231f30'))
+ for(let x=45;x<700;x+=134){
+  box(x-51,0,6,611,'#52202f36')
+  fill('M'+(x+2)+' 100l35 78l-42 99l-51 -93Z','#f0a54811')
+ }
+ box(0,581,584,37,'#401f2b');box(0,580,570,11,'#823836')
+ fill('M-34 943L-10 -81L198 -40L184 992Z',grad(-44,541,174,548,'#101d2d','#22404d','#192c3d'))
+ line('M156 -71L145 972','#0e14278f',24)
+ line('M169 -71L158 972','#a75d43ad',9)
+ nearT(132,264,394,332,'#ffb251',.6)
+ const r=seed(7)
+ for(let j=0;j<20;j++){
+  const sz=7+22*r()
+  const x=r()*565+7*Math.sin(t*.09+j),y=93+761*r()
+  oval(x,y,sz,sz,'#ffe89912');nearT(x,y,sz*1.7,sz*1.7,'#ffae46',.2)
+ }
+}
 function p3T(i){
  spaceT()
  const t=i-2910
@@ -124,7 +142,7 @@ function p3T(i){
  const giveUp=gT(2996,3015)
  const pressure=kT(2947,2949,2950,2953)+kT(2980,2982,2983,2986)
  const [x,y,a,z]=keyT(i,[2910,235,547,-8,1.016],[2918,248,536,-5.7,1.042],[2938,248,532,-6.8,1.048],[2946,241,554,-6,1.133],[2965,237,544,-4.9,1.184],[2979,247,574,-5.1,1.177],[2986,248,573,-5.6,1.192],[2999,246,575,-5.2,1.192],[3014,271,652,4.2,1.09])
- olBakgrundT(t)
+ rumBakgrundT(t)
  box(0,0,540,960,'#1513266e')
  nearT(113,225,171,221,'#f9a858',.56)
  save(x+2*Math.cos(.09*t)-3*pressure,y+2.35*Math.sin(.126*t)+6*pressure,a+1.23*pressure,z)

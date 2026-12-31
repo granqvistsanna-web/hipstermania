@@ -1,0 +1,109 @@
+{
+  "subject": "rig/emma-wave-v2",
+  "fingerprint": "353d8d97740b33e80a57e3e5fc766805ef8ca47d5b55f45418b09a7461d527bb",
+  "scans": [
+    {
+      "clip": null,
+      "samples": 1,
+      "duration": 0,
+      "extremeAt": 0,
+      "fastestAt": 0
+    },
+    {
+      "clip": "wave",
+      "samples": 151,
+      "duration": 3,
+      "extremeAt": 0.333333,
+      "fastestAt": 0.5625
+    }
+  ],
+  "issues": [],
+  "pins": 0,
+  "contacts": 2,
+  "spacing": 0,
+  "seams": 5,
+  "separate": 2,
+  "paintedFloor": [
+    "boots"
+  ],
+  "explicitBounds": true,
+  "samples": 152,
+  "missing": [],
+  "status": "reviewed",
+  "pending": 0,
+  "defects": 0,
+  "rounds": [
+    {
+      "round": 1,
+      "reviewer": "self",
+      "challenge": "Placement. Find a missing, doubled or misplaced part. Trace every connection and compare to the source.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The raised palm and curled thumb reproduce the studio pose. The sleeve meets the shoulder and the glasses stay over the freckles.",
+          "file": "characters/emma/rig-hero/review/setup2.png",
+          "sha256": "e73e789337ecccd3d4ea3c36c8d23c79743151f3d274b524c4d0bbaa663e4cab"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.333333,
+          "verdict": "clear",
+          "observed": "At frame 8 the eyes close behind the same rims. The thumb and wrist remain on the cuff and the elbow has a continuous outer edge.",
+          "file": "characters/emma/rig-hero/review/detail.png",
+          "sha256": "e946b3a77e22810cfd02f14363e7a662657ed8ef330f6edc5578bb79e117cc0c"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reviewer": "self",
+      "challenge": "Continuity. Inspect the fastest change and its neighbors. Check bends, overlap, left/right swaps and loop seams.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Frame 0 shows one pair of glasses, an unbroken neck and a single cuff under the hand. The red knit overlaps at the upper arm.",
+          "file": "characters/emma/rig-hero/review/detail.png",
+          "sha256": "e946b3a77e22810cfd02f14363e7a662657ed8ef330f6edc5578bb79e117cc0c"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0.5625,
+          "verdict": "clear",
+          "observed": "Frames 12 through 16 show the forearm rotating upright and the hand following. No shoulder separation. The blink resolves on frame 9.",
+          "file": "characters/emma/rig-hero/review/motion.png",
+          "sha256": "1ff29120029eb0d6154b98ae743a865b2c25b7b62f03dc44abfbaa8317d39435"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reviewer": "self",
+      "challenge": "Context. Check contact, framing, weight and silhouette at delivery scale against the brief and references.",
+      "checks": [
+        {
+          "clip": null,
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "Both lace-up boots sit on the same baseline. The skirt hem covers the top of both legs and the raised palm is inside the crop.",
+          "file": "characters/emma/rig-hero/review/setup2.png",
+          "sha256": "e73e789337ecccd3d4ea3c36c8d23c79743151f3d274b524c4d0bbaa663e4cab"
+        },
+        {
+          "clip": "wave",
+          "inspectAt": 0,
+          "verdict": "clear",
+          "observed": "The stance stays fixed across 69–71 and 0–2. The relaxed hand overlaps the skirt at the lean and the raised hand clears the hair throughout both swings.",
+          "file": "characters/emma/rig-hero/review/contact.png",
+          "sha256": "4611292aaca081595eafcd69f1a19287e77ae208b62da565c3694c4342b482c0"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "engineVerified": false,
+  "humanApproval": false
+}

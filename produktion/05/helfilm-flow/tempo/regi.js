@@ -6,6 +6,7 @@ roomKeys[13][2]=roomKeys[14][2]=594
 roomKeys[13][3]=roomKeys[14][3]=107
 const gamlaVyn=view3
 view3=function(n,t){
+ if(nyIngridT())return citatKameraT()
  const v=gamlaVyn(n,t),i=delFrame
  const push=(x,w,y,amt,s=v)=>[mix(s[0],x,amt),mix(s[1],w,amt),mix(s[2],y,amt),s[3]]
  switch(n){
@@ -29,9 +30,7 @@ view3=function(n,t){
    if(i>=1288&&i<1319)return [294,365,-101,'E']
    if(i>=1324)return push(302,299,-47,gT(1334,1368),[294,342,-74,'E'])
    return v
-  case 7:return push(550,331,-112,kT(1426,1434,1447,1454))
   case 8:
-   if(i<1486)return [272,401,-139,'E']
    if(i>=1526&&i<1571)return push(423,443,-151,gT(1529,1560),[430,489,-192])
    if(i>=1579)return [549,362,-152,'I']
    return v
@@ -80,32 +79,6 @@ view3=function(n,t){
    return v
   default:return v
  }
-}
-// Påståendet är Emmas. Ingrid får reagera först när påståendet blir personligt.
-// Två luftcitat, med en verklig öppning av fingrarna mellan slagen.
-const talareT=flowActor
-flowActor=function(id,k,j,...args){
- if(k==='F03'&&part002===7){
-  j=Math.round(keyT(delFrame,[1391,0],[1429,14],[1432,16],[1435,21],[1437,23],[1440,28],[1442,29],[1446,21],[1447,21],[1451,30])[0])
-  metrics.citatFingrar=j
- }
- talareT(id,k,j,...args)
-}
-fingertoppDela=function(i){
- const strike=kT(1432,1435,1436,1439)+kT(1443,1446,1447,1450)
- if(strike<=0)return
- for(let side of [-1,1]){
-  const x=side<0?122:916
-  save(x,1023,-17*side)
-  for(const a of [-1,0,1]){
-   save(0,0,25*a)
-   const start=-46-(1-strike)*48
-   fill('M-3 '+start+'l-3 '+(-(a?34:51)*strike)+'h13l-6 '+((a?34:51)*strike)+'Z','#ffde98')
-   restore()
-  }
-  restore()
- }
- metrics.klick=strike
 }
 const gamlaKroppar=playHands
 playHands=function(){
@@ -255,7 +228,6 @@ finish002=function(t){
  const i=delFrame
  if(i>=969&&i<1054)return citatT(i)
  if(i>=1207&&i<1275)return valkomnaT(i)
- if(i>=1486&&i<1518)return hansOlT(i)
  if(i>=1646&&i<1680)return elvanT(i)
  if(i>=2037&&i<2058)return tatueringT(i)
  if(i>=2199&&i<2273)return vantanT(i)

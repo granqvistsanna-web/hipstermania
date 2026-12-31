@@ -1,12 +1,14 @@
-// Jämför samma bildrutor ur den första och den senaste Tempo-klippningen.
+// Jämför samma bildrutor ur den föregående och den senaste Tempo-klippningen.
 // Utgå från de färdiga originalscenerna och en enda synkron ljudmix.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {execFileSync}=require('node:child_process')
 const {chromium}=require('playwright')
 const d=path.resolve(process.env.D),file=s=>path.join(d,s)
-const name='Justeringar.mp4',copy=path.join(__dirname,name)
-const previous=path.resolve(__dirname,'../../../002-TikTok-Tempo.mp4')
-const cuts=[[0,97],[966,1078],[1171,1232],[1356,1690]]
+const name='Justeringar-v4.mp4',copy=path.join(__dirname,name)
+const earlier='002-TikTok-Tempo-v3.mp4'
+const previous=fs.existsSync(file(earlier))?file(earlier):path.resolve(__dirname,'../../..',earlier)
+// Jämför bilder med samma dialog. Ingrids ändrade repliker visas separat.
+const cuts=[[0,97],[403,453],[966,1078],[1805,1905],[2740,2822],[2869,2958],[3030,3264]]
 const count=cuts.reduce((n,[a,b])=>n+b-a,0)
 const probe=name=>JSON.parse(execFileSync('ffprobe',['-v','error','-of','json','-show_streams',name])).streams
 const ff=(...args)=>execFileSync('ffmpeg',['-v','error','-nostdin','-y',...args],{stdio:['ignore','inherit','inherit']})
@@ -19,7 +21,7 @@ async function label(){
    const ctx=c.getContext('2d')
    ctx.fillStyle='#211527';ctx.fillRect(0,0,c.width,c.height)
    ctx.textBaseline='middle'
-   for(const [x,small,big] of [[0,'FÖRE','Tempo 1'],[720,'EFTER','Tempo 3']]){
+   for(const [x,small,big] of [[0,'TIDIGARE BILD','Tempo 3'],[720,'NY BILD OCH LJUD','Tempo 4']]){
     ctx.textAlign='left';ctx.fillStyle='#fff7e7'
     ctx.font='bold 23px "Helvetica Neue", Arial, sans-serif'
     ctx.letterSpacing='2.4px'

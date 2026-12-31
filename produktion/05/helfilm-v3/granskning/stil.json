@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "method": "visual-v1",
+  "candidate": {
+    "type": "image",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1080,
+    "format": "yuvj420p",
+    "sha256": "f03e24595c30d3ded36be8467f242caa701f6f90507cc8ad229b70bd73c069f9"
+  },
+  "crop": [
+    1165,
+    215,
+    412,
+    351
+  ],
+  "minScore": 0,
+  "minConfidence": 0,
+  "registered": false,
+  "pass": true,
+  "results": [
+    {
+      "id": "toalettkon-v11c-ingrid",
+      "role": "style",
+      "sha256": "9c271544af8cd9c9b7c4273d1cded38b3226af802b7718b06b0b9151ca796419",
+      "similarity": 38.29,
+      "confidence": {
+        "score": 75,
+        "band": "medium",
+        "reasons": [
+          {
+            "reason": "palette and detail cannot establish stylistic identity",
+            "penalty": 25
+          }
+        ]
+      },
+      "identicalFile": false,
+      "metrics": {
+        "palette": 14.71,
+        "detail": 82.09
+      },
+      "pass": true
+    }
+  ],
+  "reviewRequired": true,
+  "note": "Pass covers requested thresholds only. Confidence grades the evidence for these measurements. Inspect subject, pose and style by eye.",
+  "report": "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/.rig-hero/reports/d13c1572-4f2e-4406-96b8-fa68cf7c9342.json"
+}

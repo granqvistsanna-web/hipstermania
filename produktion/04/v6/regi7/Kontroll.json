@@ -1,0 +1,16 @@
+{
+  "w": {
+    "frames": 5187,
+    "rerendered": 637,
+    "mean": 3.501,
+    "worst": 4.311,
+    "at": 4025
+  },
+  "p": {
+    "frames": 5187,
+    "rerendered": 772,
+    "mean": 0.611,
+    "worst": 3.291,
+    "at": 1628
+  }
+}

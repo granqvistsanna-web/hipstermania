@@ -1,5 +1,35 @@
 # Gästerna i hallen · 002
 
+## Tempo 4 · Ansikten och mössa
+
+[H03 · Hälsningen](H03-Hej.png) · [H04 · Blicken](H04-Blicken.png) · [Korrigerat klipp](F12-Hallen-omtag.mp4) · [Färdig scen i helfilmen](../../../../002-TikTok-Tempo-v4.mp4#t=42.08)
+
+Teckna en enda öppen näsvinkel per ansikte. Håll ytterkonturen från tinning till käke ren i den här vinkeln. Varianten med en utskjutande profilnäsa används när ansiktet är helt i profil. Låt det stickade uppviket ligga tätt längs pannan och bakom örat. Jämför gästerna med [Mustaschen](../../../../../characters/biroller/sheets/04-Mustaschen.png) och [Kepsen](../../../../../characters/biroller/sheets/01-Kepsen.png).
+
+H03 och H04 är reviderade referenser gjorda i ImageGen. Hälsningen i filmen kommer från [den befintliga Flow-tagningen](F12-Hallen.mp4). I [hallspar.py](../hallspar.py) följer vi kinderna och mössan i alla 96 rutor. [hallrigg.cjs](../hallrigg.cjs) ritar om näsorna och lägger det nya uppviket från H03 på rätt plats. [hallprov.cjs](../hallprov.cjs) visar resultatet på grönt. Filmens frilagda gäster kommer från samma rutor. Ingen ny Flow-generering behövs för att bygga filmen.
+
+### H03 · Hej
+
+Edit the FIRST image to produce a corrected animation reference, one single portrait 9:16 start frame. Work on the exact FIRST drawing. Two adult party guests on one flat pure green background in the same hand-cut and printed coloured-paper Scandinavian cartoon. Make the following local corrections:
+
+BOTH FACES. Two eyes are visible on each person, in a three-quarter view. Give BOTH faces an uninterrupted, softly rounded outer contour from temple to jaw. Trim away the pointing bit of skin that sticks out to the RIGHT at nose level. No notch or peak whatsoever on either cheek. The man's smooth oval cheek meets green. The woman's smooth oval cheek meets her dark hair. Each person has exactly ONE nose, completely INSIDE the face, centered between their two eyes, like the three-quarter views in the SECOND and THIRD reference sheets. Draw this as a very small open angle of two joined thin dark burnt-sienna pen strokes: down and a little right, then back left a short distance. It resembles a slender right-pointing bent line ‘>’. All paper around and inside the angle is the SAME skin tone as the cheek. No filled triangle, no patch of shadow, no 3D nose, no duplicate, no projection from the outline. Leave a clearly visible band of skin between that tiny line and the edge of each face. Match the noses of the people in the middle and bottom of the model sheets. Use those sheets only for the single nose line, ignore their clothes, hats and setting.
+
+HAT. Make his existing burnt-orange ribbed knit beanie fit snugly ON his head. Its rounded dome follows his skull closely like a soft short watch cap. Round away the tall pointed peak. The rib knit cuff is slightly curved, tucked tight around both temples, down against the top of his visible ear at the back, just above his eyebrows in front. Keep the little tan triangle patch on the cuff. No floating air gap, no overhanging shelf, no extra cap or peak.
+
+Keep the rest as close to image 1 as possible: exact identities, age, original complexion, tiny freckles, half-lidded eyes looking screen RIGHT, slight friendly smiles, slim angular black moustache, her gold hoop and hairpins, paper fibres and matte shapes. No changes to clothing, colors, hands, closed burgundy umbrella, poses, positions, proportions or scale. Same green chroma background to every edge. One full-bleed illustration in the composition of the first image, NO panels, extra characters, caption, floor, shadows on green, or borders.
+
+### H04 · Blicken
+
+Make the matching END FRAME for this exact animation shot, a restrained, awkward comic reaction. Edit the supplied drawing narrowly. Same single vertical 9:16 piece of artwork. Lock the camera, scale, framing, paper, palette, shadows, outfit, hat, silhouettes and positions. The two adult friends have just heard something painfully out of place. One glance, total silence.
+
+On the LEFT the taller man's near hand has fully withdrawn INTO the existing diagonal slit pocket of his own olive coat. Keep that elbow a little bent, sleeve ends at the pocket opening, both his hands now invisible and inside both pockets. He loses the smile, mouth now a very short straight dark dash below the same moustache. Eyelids lift a little, small black pupils glance DOWN and to screen RIGHT toward his shorter companion in an awkward, slightly worried sidelong look. Inner ends of his eyebrows go up a little.
+
+On the RIGHT the woman is giving him a flat, dry side-eye. Shift both her pupils conspicuously toward screen LEFT and slightly UP to look AT the man, ONE eyebrow raised, the other in its original low position, replace her red smile with a very small CLOSED straight red mouth, no smile. Keep her face the same size, NO head turn. Her grip on the same closed dark red umbrella, pose, coat, gold hoop, hairpins, scarf must not change.
+
+Both faces retain the identical smooth curved UNBROKEN outer cheek silhouette from temple to jaw. Each nose stays a single tiny thin open angle made of two reddish-brown strokes, well INSIDE the face, exactly like the supplied image. No point on either outline, no filled triangle, no second nose. His exact same snug orange round knit beanie curves down behind the ear, sits firmly against his head, same size, same cuff and small patch. All clothing unchanged. Keep both adults in precisely the same location and scale and the uniform vivid flat green chroma background to all edges, no ground or shadows. Original matte cut-paper print texture. Only one image, no extra objects, lettering or frames.
+
+## Tidigare referenser till Flow
+
 Startbilden utgår från en helbild och en närbild av gästerna i den första Tempo-klippningen. Slutbilden utgår från startbilden. Båda är gjorda med ImageGen. [Rörelse i Flow](Flow.txt)
 
 ## H01 · Hälsningen

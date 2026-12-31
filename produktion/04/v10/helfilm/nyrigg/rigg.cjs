@@ -13,8 +13,8 @@ function edit(src,from,to){
  if(!src.includes(from))throw Error('Saknar filmankare '+from)
  return src.replace(from,()=>to)
 }
-function studio(html,root){
- let src=ingrid.style(emma.style(base.studio(html,root)))
+function studio(html,root,parent=base){
+ let src=ingrid.style(emma.style(parent.studio(html,root)))
  const set=(a,b)=>{src=edit(src,a,b)}
  set('lips(p,x,y,.68,a)',"lips({...p,lipstick:'red'},x,y,.68,a)")
  set('lips(p,0,0,.64,2*y)',"lips({...p,lipstick:'pink'},0,0,.64,2*y)")
@@ -114,8 +114,8 @@ async function installShoes(page){
   }
  })()`})
 }
-function door(){
- let s=base.door()
+function door(parent=base){
+ let s=parent.door()
  s=edit(s,"front?'#382337':'#271d2f'","front?'#201c24':'#131216'")
  const start=s.indexOf("    path('M-20 -34L17 -33"),end=s.indexOf('    R()',start)
  if(start<0||end<0)throw Error('Saknar steget')

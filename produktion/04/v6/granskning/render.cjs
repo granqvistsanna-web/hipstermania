@@ -17,12 +17,20 @@ const captions=read(dir+'/Toalettkon-v6.srt').trim().split(/\r?\n\r?\n/).map(s=>
   return Math.round((h*3600+m*60+s+ms/1000)*24)
  }),words.join('\n')]
 })
-const here=work+'/'+name
+const ingrid=process.argv.includes('--ingrid1')
+const here=(ingrid?root+'/renders/ingrid1':work)+'/'+name
 fs.mkdirSync(here,{recursive:true})
 let html=read(studio)
 function edit(before,after){
  if(!html.includes(before))throw Error('Saknas i '+path.basename(studio)+' '+before)
  html=html.replace(before,()=>after)
+}
+if(ingrid){
+ const {env,peaks}=JSON.parse(read(root+'/renders/ingrid1/mun.json'))
+ edit('const poses=lines.map(speak)',`
+  lines[12].env=${JSON.stringify(env)}
+  soundPeaks[13]=${JSON.stringify(peaks)}
+  const poses=lines.map(speak)`)
 }
 // Injicera den stående kameran före bakgrundspasset, efter ordinarie zoom.
 // Ändringarna gäller bara för den här renderingen.
@@ -110,9 +118,9 @@ async function run(){
   }
   if(mode!=='film')throw Error('Välj prov eller film')
   const sound=work+'/fore/Toalettkon-v6.mp4'
-  const patches=process.env.PATCHES&&JSON.parse(process.env.PATCHES)
+  const patches=ingrid?(wide?[[1648,1890]]:[[1800,1896]]):process.env.PATCHES&&JSON.parse(process.env.PATCHES)
   const indices=patches?.flatMap(([a,b])=>Array.from({length:b-a},(_,j)=>a+j))
-  const from=wide?3614:0
+  const from=wide&&!indices?3614:0
   const tmp=here+(patches?'/partial.mp4':'/mobil.mp4')
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','-','-i',sound,
    ...(wide?['-map','0:v','-c:v','libx264','-threads','4','-preset','veryfast','-crf','15','-pix_fmt','yuv420p']:['-map','0:v','-map','1:a','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1',
@@ -121,7 +129,7 @@ async function run(){
   const done=once(ff,'exit')
   const pool=wide?[p]:[p,await setup(browser)]
   try{
-   const end=wide?4508:(indices?.length||count)
+   const end=indices?.length||(wide?4508:count)
    for(let i=from;i<end;i+=pool.length*3){
     const batch=await Promise.all(pool.map((page,j)=>page.evaluate(ids=>ids.map(pic),Array.from({length:Math.max(0,Math.min(3,end-i-j*3))},(_,k)=>indices?.[i+j*3+k]??(i+j*3+k)))))
     for(const jpg of batch.flat())if(!ff.stdin.write(Buffer.from(jpg,'base64')))await once(ff.stdin,'drain')
@@ -130,7 +138,7 @@ async function run(){
   }finally{ff.stdin.end()}
   if((await done)[0])throw Error('FFmpeg')
   const n=execFileSync('ffprobe',['-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',tmp],{encoding:'utf8'})
-  if(parseInt(n)!==(wide?894:(indices?.length||count)))throw Error('Fel antal rutor '+n)
+  if(parseInt(n)!==(indices?.length||(wide?894:count)))throw Error('Fel antal rutor '+n)
   fs.renameSync(tmp,here+(patches?'/patch.mp4':'/film.mp4'))
  }finally{await browser.close()}
 }

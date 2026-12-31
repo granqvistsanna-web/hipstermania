@@ -1,0 +1,406 @@
+{
+  "exports": {
+    "Toalettkon-v6.mp4": {
+      "file": "d55d5146cf7f1467a68237e231de3f00a04881b006d981ba5a637cd05582c75c",
+      "source": "bf98b0b05c83f38d689a6547b7bd2e444bcf6c5445b038ab562b4edab307ea6f",
+      "frames": 5285,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "audio": "cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "video": "cd57797a961922e17d1bf0d5f0e8bd76ef059d6f057e11600cf9302a4e04753a",
+      "cps": 17.86,
+      "rechecked": true,
+      "min_std_dev_until_fade": 27.028,
+      "hard_cut_candidates": [
+        96,
+        137,
+        163,
+        229,
+        288,
+        389,
+        460,
+        572,
+        614,
+        861,
+        1021,
+        1224,
+        1283,
+        1406,
+        1731,
+        2009,
+        2080,
+        2147,
+        2246,
+        2305,
+        2360,
+        2434,
+        2443,
+        2519,
+        2555,
+        2602,
+        2762,
+        2875,
+        3092,
+        3209,
+        3249,
+        3315,
+        3397,
+        3489,
+        3614,
+        3657,
+        3710,
+        3764,
+        3787,
+        3810,
+        3865,
+        3952,
+        4022,
+        4050,
+        4123,
+        4147,
+        4184,
+        4265,
+        4303,
+        4368,
+        4398,
+        4433,
+        4508,
+        4750,
+        4789,
+        4857,
+        4899,
+        4936,
+        4985,
+        5009,
+        5098,
+        5130,
+        5217
+      ]
+    },
+    "Toalettkon-v6-9x16.mp4": {
+      "file": "2f646b6a47845b94fff80f1b7a5d90a37baa06ddf07847647f877ba33dadc700",
+      "source": "cde41440f4035b59bdcd0608868d3b59c0387561ae44e69fc6a975d9ae025dd9",
+      "frames": 5285,
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "audio": "cc2332a4f32cef3db5c956893bd86bc8cce7fe77736a889df765c29666f04142",
+      "rechecked": true,
+      "min_std_dev_until_fade": 18.883,
+      "hard_cut_candidates": [
+        96,
+        137,
+        163,
+        181,
+        229,
+        288,
+        328,
+        389,
+        460,
+        503,
+        572,
+        589,
+        614,
+        677,
+        800,
+        825,
+        940,
+        1063,
+        1224,
+        1261,
+        1406,
+        1510,
+        1586,
+        1648,
+        1731,
+        1890,
+        2009,
+        2080,
+        2195,
+        2246,
+        2305,
+        2360,
+        2434,
+        2443,
+        2519,
+        2555,
+        2739,
+        2762,
+        2875,
+        2905,
+        3018,
+        3092,
+        3209,
+        3249,
+        3315,
+        3397,
+        3440,
+        3489,
+        3614,
+        3657,
+        3710,
+        3764,
+        3787,
+        3810,
+        3865,
+        3952,
+        4022,
+        4050,
+        4123,
+        4147,
+        4184,
+        4265,
+        4368,
+        4398,
+        4433,
+        4508,
+        4652,
+        4750,
+        4789,
+        4857,
+        4899,
+        4936,
+        4985,
+        5009,
+        5098,
+        5130,
+        5217
+      ]
+    }
+  },
+  "rig": {
+    "height": 3230,
+    "red": 1760,
+    "blue": 1718,
+    "both": 6,
+    "ETab": 6,
+    "ITab": 6,
+    "toast": 63,
+    "sip": 15,
+    "phone": 197,
+    "knock": 4,
+    "sharedCard": 6,
+    "sharedBeer": 7,
+    "card": 1,
+    "doorCard": 353,
+    "blick": 1,
+    "huvud": 1,
+    "arms": 15798,
+    "frames": 5285
+  },
+  "playback": [
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 1,
+      "callbacks": 4334,
+      "id": "A",
+      "rate": 1,
+      "sound": true,
+      "elapsed": 221.30340000009537,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 1,
+      "callbacks": 4968,
+      "id": "B",
+      "rate": 1,
+      "sound": false,
+      "elapsed": 220.35080000019073,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 1,
+      "callbacks": 5285,
+      "id": "half",
+      "rate": 0.5,
+      "sound": false,
+      "elapsed": 440.8308000001907,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 2,
+      "callbacks": 4701,
+      "id": "A",
+      "rate": 1,
+      "sound": true,
+      "elapsed": 221.42689999961854,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 2,
+      "callbacks": 4235,
+      "id": "B",
+      "rate": 1,
+      "sound": false,
+      "elapsed": 220.31439999961853,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6-9x16.mp4",
+      "run": 2,
+      "callbacks": 5285,
+      "id": "half",
+      "rate": 0.5,
+      "sound": false,
+      "elapsed": 440.8592000002861,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 1,
+      "callbacks": 4656,
+      "id": "A",
+      "rate": 1,
+      "sound": true,
+      "elapsed": 221.25590000009538,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 1,
+      "callbacks": 4189,
+      "id": "B",
+      "rate": 1,
+      "sound": false,
+      "elapsed": 220.3547000002861,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 1,
+      "callbacks": 5285,
+      "id": "half",
+      "rate": 0.5,
+      "sound": false,
+      "elapsed": 440.86259999990466,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 2,
+      "callbacks": 4403,
+      "id": "A",
+      "rate": 1,
+      "sound": true,
+      "elapsed": 222.13040000009536,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 2,
+      "callbacks": 4204,
+      "id": "B",
+      "rate": 1,
+      "sound": false,
+      "elapsed": 220.3447999997139,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    },
+    {
+      "file": "Toalettkon-v6.mp4",
+      "run": 2,
+      "callbacks": 5285,
+      "id": "half",
+      "rate": 0.5,
+      "sound": false,
+      "elapsed": 441.4732000002861,
+      "totalVideoFrames": 5285,
+      "droppedVideoFrames": 0,
+      "played": [
+        [
+          0,
+          220.208333
+        ]
+      ]
+    }
+  ],
+  "review_ranges": [
+    0,
+    5284
+  ]
+}

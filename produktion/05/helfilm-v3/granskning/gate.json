@@ -1,0 +1,25 @@
+{
+ "pass": true,
+ "kind": "move",
+ "hero": "Emma",
+ "checks": [
+  {
+   "id": "errors",
+   "value": 0,
+   "limit": {
+    "equals": 0
+   },
+   "pass": true,
+   "note": "runtime errors during capture"
+  },
+  {
+   "id": "holeMaxAreaPx",
+   "value": 9,
+   "limit": {
+    "max": 12
+   },
+   "pass": true,
+   "note": "largest background region enclosed by the figure"
+  }
+ ]
+}

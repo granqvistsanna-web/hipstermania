@@ -1,28 +1,4 @@
-// Hakan rör sig i huvudets koordinater. De båda nedersta punkterna stannar
-// vid tröjans halsringning även när Emma tar ett bloss eller lägger huvudet på sned.
-const halsTonT=new WeakMap()
-function halsT(k,j,nod,img){
- if(k===leaning&&j>=22)return
- let ton=halsTonT.get(img)
- if(!ton){
-  const rgb=img.getContext('2d').getImageData(299,447,9,10).data
-  let r=0,g=0,b=0
-  for(let i=0;i<rgb.length;i+=4){r+=rgb[i];g+=rgb[i+1];b+=rgb[i+2]}
-  ton=[r/90,g/90,b/90].map(Math.round)
-  halsTonT.set(img,ton)
- }
- const shade=(s)=>'rgb('+ton.map(t=>t+s).join(',')+')'
- const v=(x,y)=>{
-  const [a,b]=spin(x-162,y-206,nod*degree)
-  return [a+162,b+206]
- }
- const [l,h]=v(134.7,213.9),[r,kant]=v(174.2,212.2)
- const [p,q]=v(138.7,204.6),[u,z]=v(176.7,204.6)
- const path='M126.55 227.75Q129.8 222.1 '+l+' '+h+'L'+p+' '+q+'L'+u+' '+z+'L'+r+' '+kant+
-    'Q171.5 222.2 170.4 227.6Q154 243 126.55 227.75Z'
- fill(path,grad(129,222,174,217,shade(-3),shade(0),shade(0)))
- metrics.hals=[l,h,r,kant,nod]
-}
+// Hår och örhängen sitter på samma huvudled som ansiktsriggen.
 const luggForeT=fringe002
 let papperHarT
 function pappersfiberT(){

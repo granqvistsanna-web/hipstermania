@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bild 07 · Balkongen · Jämför</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101823;color:#f6e5d2;font:16px/1.45 system-ui,sans-serif}
+main{width:min(95vw,1650px);margin:4vh auto}header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between}h1{font:400 clamp(24px,3vw,42px)/1.15 Georgia,serif;margin:6px 0 0}
+small{font-size:12px;color:#dfac7b;text-transform:uppercase;letter-spacing:.13em}
+button,select{cursor:pointer;background:#243244;color:inherit;border:none;border-radius:4px;padding:.66em .95em;font:500 14px system-ui}
+button:hover,select:hover{background:#37475c}button[aria-pressed=true],#play{background:#f0bb86;color:#241e20}button:focus-visible,select:focus-visible{outline:2px solid #ffc684}
+video{display:block;width:100%;margin:22px auto 0;background:#0a1018;max-height:65vh;aspect-ratio:2560/832;cursor:pointer}
+input{accent-color:#eaa96c;cursor:pointer;width:100%;margin:17px 0}output{font:14px ui-monospace,monospace;color:#f1ceab}
+footer{padding-top:20px;margin-top:22px;border-top:1px solid #344050;font-size:14px;color:#a6b6c8}
+a{color:#eabb8e;text-underline-offset:4px}#msg{color:#f7b685}#play{min-width:76px}#when{margin-left:auto}
+@media(max-width:730px){main{margin:16px auto}nav{margin-top:10px}button,select{font-size:13px;padding:8px}#when{margin:8px 0}video{margin-top:14px}}
+</style>
+<main>
+<header><div><small>Hipstermania &nbsp; / &nbsp; Balkongen &nbsp; / &nbsp; 07</small><h1>Citattecknen</h1></div>
+<nav aria-label="Visning"><button data-mode="Jamforelse" aria-pressed="true">Sida vid sida</button><button data-mode="V2" aria-pressed="false">V2</button><button data-mode="Mesh" aria-pressed="false">Mesh</button></nav>
+</header>
+<video src="07-Jamforelse.mp4" playsinline preload="auto" loop></video>
+<input type="range" min="0" max="78" step="1" value="0" aria-label="Lokal bildruta">
+<div class="row"><button id="play">Spela</button><button id="prev" aria-label="Föregående ruta">−1</button><button id="next" aria-label="Nästa ruta">+1</button>
+<select aria-label="Hastighet"><option value="1">1 ×</option><option value="0.5">½ ×</option><option value="0.25">¼ ×</option></select>
+<button id="loop" aria-pressed="true">Loop</button><button id="mute">Tysta</button><button id="zoom">Helskärm</button>
+<output id="when"></output></div>
+<footer><div class="row"><button data-frame="0">Mobilen</button><button data-frame="46">Mungipan</button><button data-frame="59">Citatet</button><button data-frame="73">Blicken</button></div>
+<a href="../bildmanus/rutor/07.png" target="_blank">Öppna storyboardrutan ↗</a></footer>
+<p id="msg"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),slider=$('input'),speed=$('select')
+let index=0,mode='Jamforelse'
+function show(n){
+ index=Math.max(0,Math.min(78,n));slider.value=index
+ $('output').textContent='Ruta '+String(index).padStart(2,'0')+' / 78   ·   Filmruta '+(840+index)
+}
+function jump(n){v.pause();show(n);v.currentTime=(index+.24)/24}
+function toggle(){if(v.paused){if(index===78)jump(0);v.play()}else v.pause()}
+v.onplay=()=>$('#play').textContent='Pausa'
+v.onpause=()=>$('#play').textContent='Spela'
+v.onended=()=>show(78)
+v.onerror=()=>$('#msg').textContent='Öppna spelaren i samma mapp som de tre MP4-filerna.'
+v.onclick=$('#play').onclick=toggle
+slider.oninput=()=>jump(+slider.value)
+speed.onchange=()=>v.playbackRate=+speed.value
+$('#loop').onclick=()=>{$('#loop').setAttribute('aria-pressed',v.loop=!v.loop)}
+$('#mute').onclick=()=>{v.muted=!v.muted;$('#mute').textContent=v.muted?'Ljud på':'Tysta'}
+$('#zoom').onclick=()=>v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen()
+$('#next').onclick=()=>jump(index+1);$('#prev').onclick=()=>jump(index-1)
+for(let b of document.querySelectorAll('[data-frame]'))b.onclick=()=>jump(+b.dataset.frame)
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+ if(mode===b.dataset.mode)return
+ mode=b.dataset.mode
+ const resume=!v.paused,n=index
+ v.pause()
+ document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ v.style.aspectRatio=mode==='Jamforelse'?'2560/832':'16/9'
+ v.onloadedmetadata=()=>{v.onloadedmetadata=null;v.playbackRate=+speed.value;jump(n);if(resume)v.play()}
+ v.src='07-'+mode+'.mp4'
+}
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(index+(e.key==='ArrowRight'?1:-1))}
+}
+function tick(){if(!v.paused&&!v.seeking)show(Math.floor(v.currentTime*24));requestAnimationFrame(tick)}
+show(0);tick()
+</script>
+</html>

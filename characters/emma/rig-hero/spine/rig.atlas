@@ -1,0 +1,55 @@
+images/boots.png
+size: 385,663
+filter: Linear,Linear
+pma: false
+boots
+bounds: 0,0,385,663
+
+images/torso.png
+size: 435,769
+filter: Linear,Linear
+pma: false
+torso
+bounds: 0,0,435,769
+
+images/head.png
+size: 405,308
+filter: Linear,Linear
+pma: false
+head
+bounds: 0,0,405,308
+
+images/blink.png
+size: 405,308
+filter: Linear,Linear
+pma: false
+blink
+bounds: 0,0,405,308
+
+images/resting.png
+size: 175,617
+filter: Linear,Linear
+pma: false
+resting
+bounds: 0,0,175,617
+
+images/upper.png
+size: 224,161
+filter: Linear,Linear
+pma: false
+upper
+bounds: 0,0,224,161
+
+images/forearm.png
+size: 140,261
+filter: Linear,Linear
+pma: false
+forearm
+bounds: 0,0,140,261
+
+images/hand.png
+size: 112,143
+filter: Linear,Linear
+pma: false
+hand
+bounds: 0,0,112,143

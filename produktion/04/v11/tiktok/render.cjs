@@ -23,8 +23,18 @@ const phoneInsert=!args.length||args.some(range=>{
 const selfies=phoneInsert&&['emma','johan'].map(name=>
   [name,'data:image/png;base64,'+fs.readFileSync(__dirname+'/selfies/'+name+'.png','base64')])
 let html
+const calm=process.env.LUGN==='1'
+function dialogue(src){
+  if(!calm)return src
+  // De två gamla handgesterna är knutna till andra repliker i V11.
+  // Behåll gesten efter klunken men vila under citatet och ”Aha”.
+  const {change}=require('./source.cjs')
+  src=change(src,'if(k>=584&&k<=665)a.free=four(k,r,a)','if(k>=584&&k<=665&&audioFrame<825)a.free=four(k,r,a)')
+  return change(src,'if(k>=1421&&k<=1508)a.free=aside(k,r,a)',
+    'if(k>=1421&&k<=1508&&audioFrame>=1950)a.free=aside(k,r,a)')
+}
 const custom={
-  studio:src=>(html??=adapt.patch(rig,src,root,mode==='look')),
+  studio:src=>(html??=dialogue(adapt.patch(rig,src,root,mode==='look'))),
   pub:src=>adapt.pub(rig.pub(src)),
   async install(page){
     page.on('pageerror',err=>{throw err})
@@ -36,6 +46,7 @@ const custom={
     await rig.installShoes(page)
     await rig.install(page,root)
     for(const file of ['acting','listener','tote','hands','contacts','knack','offer','camera'])await page.addScriptTag({path:__dirname+'/'+file+'.js'})
+    if(calm)await page.addScriptTag({path:__dirname+'/lugn.js'})
     if(selfies)await page.evaluate(async images=>{
       cut11.selfies={}
       await Promise.all(images.map(async ([name,src])=>{

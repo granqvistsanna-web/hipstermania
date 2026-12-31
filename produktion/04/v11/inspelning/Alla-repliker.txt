@@ -1,0 +1,252 @@
+HIPSTERMANIA  /  TOALETTKÖN  /  V11 + SEJDELN
+76 repliker och 2 röstljud i manusordning
+
+Läs bara texten under rollnamnet. Spela in 22a och 31a som separata ljud.
+Emma pratar fort, även när hon försöker låta avslappnad.
+Ingrid har sällan bråttom att svara. Ordningsvakten är trött.
+
+4A. Burkarna
+
+01  INGRID
+Vi kan väl köpa öl i baren?
+
+02  EMMA
+Asså, jag är pank, Ingrid.
+
+03  INGRID
+Du köpte en tröja för niohundra i torsdags.
+
+04  EMMA
+Ja, som du har på dig.
+
+05  INGRID
+Just det.
+
+
+4B. Socialliberal
+
+06  EMMA
+Hallå, var du tvungen att gilla hans svar på min kommentar?
+
+07  INGRID
+Vems svar?
+
+08  EMMA
+Majas kille. Jag skrev ju på eventet att dom hade bokat fyra indieband och inte en enda tjej. Och då svarar han ”Tråkigt att du känner så”.
+
+09  EMMA
+Och så lajkar du det.
+
+10  INGRID
+Men det var ju mer en sån… ironisk lajk.
+
+11  EMMA
+Hur ska folk veta det?
+
+12  INGRID
+Jag gillade ju båda dina kommentarer.
+
+13  EMMA
+Mm.
+
+14  INGRID
+Till och med den där jättelånga om att du saknade en intersektionell analys.
+
+15  EMMA
+Jag hade typ hundra likes. Han hade en.
+
+16  EMMA
+Och den var från dig. Min bästa kompis. Är inte det lite weird?
+
+17  INGRID
+Jag kan ta bort den.
+
+18  EMMA
+Nej, gud. Jag kan ju inte sitta här och bestämma vad du får gilla på Facebook.
+
+19  EMMA
+Vänta.
+
+20  EMMA
+Du får ju gärna ta bort den.
+
+21  EMMA
+Sa inte Maja förresten att han var socialdemokrat?
+
+22  INGRID
+Nä, socialliberal.
+
+22a  INGRID  [För två fingrar till munnen och klöks till.]
+
+23  EMMA
+Aha… Och Maja som röstade på Fi i EU-valet.
+
+24  INGRID
+Hur fan får man upp den när en kille precis har sagt ”jag är socialliberal”?
+
+25  EMMA
+Jag tror dom har jättebra sex. Har du sett hur dom hånglar?
+
+26  EMMA
+Han säger det säkert i sängen också.
+
+27  INGRID
+Men blä.
+
+28  EMMA
+Som en krydda, typ.
+
+29  INGRID
+Sluta.
+
+
+4C. Dörren
+
+30  EMMA
+Du, har den där varit låst hela tiden?
+
+31  INGRID
+Hallå? Det är kö.
+
+31a  TJEJ I KÖN  [Suckar högt bakom Emma och Ingrid.]
+
+32  INGRID
+Knarkar dom där inne, eller?
+
+33  EMMA
+Hur lång tid tar det att dra en lina?
+
+34  INGRID
+Hallå?! Vissa av oss känner faktiskt basisten i bandet som ska spela nu.
+
+35  EMMA
+Känner och känner.
+
+36  INGRID
+Han har sovit hos mig tre gånger.
+
+37  EMMA
+Ni hälsar ju inte.
+
+38  EMMA  [tyst]
+Ingrid. Tänk om hen har kollapsat?
+
+39  INGRID  [genast allvarlig]
+Shit.
+
+40  EMMA
+Tänk om det är en överdos? Eller en panikattack? Var det inte väldigt mycket ångest i luften under förbandet?
+
+41  KILLE I KÖN  [bakom dem, uppriktigt]
+Verkligen…
+
+42  INGRID  [mjukt]
+Kan du knacka två gånger om du lever?
+
+43  INGRID
+Har du typ en hårnål eller nåt?
+
+44  EMMA  [gräver i kassen]
+Eh… Jag har en halv påse mandlar och Försvarets läppbalsam.
+
+45  INGRID  [bakåt i kön]
+Är det nån som har nåt man kan få upp låset med?
+
+46  TJEJ I KÖN
+Funkar det med ett sånt här?
+
+47  INGRID
+Genialt. Emma, håll min öl. Och lyssna efter andetag.
+
+48  KILLE I KÖN
+Du måste vinkla det uppåt!
+
+49  INGRID  [över axeln]
+Tack, vi klarar oss galant.
+
+50  EMMA  [med örat mot dörren]
+Du gör det jättebra, Ingrid.
+
+51  EMMA
+Jag hör ingenting. Det är helt tyst.
+
+52  INGRID  [lågt, bestämt]
+Okej. Vi sparkar in den. På tre.
+
+53  INGRID
+Ett…
+
+54  INGRID  [vakten avbryter före tre]
+Två…
+
+55  ORDNINGSVAKT  [utanför bild]
+Hallå! Vad gör ni?
+
+56  ORDNINGSVAKT
+Den är ur funktion. Låset hakade upp sig för en timme sen.
+
+57  EMMA
+Vi… vi trodde nån hade kollapsat.
+
+58  ORDNINGSVAKT
+Ingen har kollapsat. Använd dom andra toaletterna.
+
+
+4F. Ölen
+
+59  ORDNINGSVAKT
+Var har ni fått ölen ifrån?
+
+60  EMMA
+Eh… baren?
+
+61  ORDNINGSVAKT
+Vi säljer inte Mariestads på burk.
+
+62  INGRID
+Vad konstigt.
+
+63  ORDNINGSVAKT
+Vems är dom?
+
+64  EMMA
+Mina.
+
+65  INGRID
+Våra.
+
+66  ORDNINGSVAKT
+Ni får följa med mig.
+
+67  EMMA
+Men vi försökte ju hjälpa nån?
+
+68  ORDNINGSVAKT  [efter ”hjälpa nån?”]
+Mm.
+
+69  EMMA
+Alltså, det hade faktiskt kunnat ligga en död människa där inne.
+
+70  ORDNINGSVAKT  [efter ”där inne.”]
+Mm.
+
+71  EMMA
+Och då hade vi varit dom enda som gjorde nåt.
+
+72  ORDNINGSVAKT
+Jackorna också.
+
+
+4G. Sejdeln
+
+73  INGRID  [på väg från Pustervik]
+Jaha, Sejdeln då?
+
+74  EMMA
+Alltså, jag går hellre hem än att gå till Sejdeln.
+
+75  EMMA  [vid fönsterbordet på Sejdeln]
+Alltså, det är ändå mysigt här.
+
+76  INGRID
+Mm.

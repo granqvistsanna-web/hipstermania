@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv, io, itertools
 from schema import (np, read, base, prod, order, original, cache, here,
-                    source, cues, stamp, subs, rest)
+                    source, cues, stamp, subs, rest, kalltid)
 from leverera import name
 from export import digest
 
@@ -24,11 +24,12 @@ def verify():
     assert info['rutor']==len(order) and info['storlek']==target.stat().st_size
     stats=read('verifierat.json')
     assert len(stats)==len(cues)==len(original)==89
-    lines=[['Nr','Dela in','Dela ut','Tempo in','Tempo ut','Svensk text','Likhet med Dela','Likhet med ljudmaster']]
+    lines=[['Nr','Källa in','Källa ut','Tempo in','Tempo ut','Svensk text','Likhet med källa','Likhet med ljudmaster','Ljudkälla']]
     for j,((a0,b0,lines0),(a,b,lines1),checked) in enumerate(zip(original,cues,stats),1):
-        assert lines0==lines1 and checked[:4]==[j,stamp(a),stamp(b),' '.join(lines1)]
+        take,a0,b0=kalltid(j)
+        assert checked[:4]==[j,stamp(a),stamp(b),' '.join(lines1)]
         assert checked[4]>.964 and checked[5]>.985
-        lines.append([j,stamp(a0),stamp(b0),*checked[1:4],*[str(x).replace('.',',') for x in checked[4:6]]])
+        lines.append([j,stamp(a0),stamp(b0),*checked[1:4],*[str(x).replace('.',',') for x in checked[4:6]],take])
     pauses=[['Nr','Dela från','Dela till (exkl.)','Ny skarv i Tempo','Dela ruta från','Dela ruta till (exkl.)','Antal rutor','Tid i ms']]
     for j,k in enumerate(np.flatnonzero(np.diff(source)>1),1):
         a,b=source[k]+1,source[k+1]

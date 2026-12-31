@@ -1,0 +1,288 @@
+{
+  "source": "characters/studio/Karaktarsstudio.html · Ingrid, Vinka, Efter, frame 39",
+  "pivots": {
+    "root": [
+      973.6117897252218,
+      1988.2026238073445
+    ],
+    "legs": [
+      973.6117897252218,
+      1420.7026238073445
+    ],
+    "torso": [
+      973.6117897252218,
+      1238.2026238073445
+    ],
+    "head": [
+      930.9,
+      702.5
+    ],
+    "resting": [
+      811.8519742842952,
+      806.7572715218872
+    ],
+    "upper": [
+      1083.4024170504395,
+      758.2170807236569
+    ],
+    "forearm": [
+      1222.5,
+      817.5
+    ],
+    "hand": [
+      1260,
+      612.5
+    ]
+  },
+  "review": {
+    "bounds": [
+      -973.6117897252218,
+      -59.79737619265552,
+      1074.3882102747782,
+      1988.2026238073445
+    ],
+    "floor": {
+      "slots": [
+        "legs"
+      ],
+      "y": 0,
+      "tolerance": 1
+    },
+    "separate": [
+      [
+        "hand",
+        "head"
+      ],
+      [
+        "hand",
+        "blink"
+      ],
+      [
+        "hand",
+        "glance"
+      ],
+      [
+        "hand",
+        "smile"
+      ],
+      [
+        "hand",
+        "grin"
+      ],
+      [
+        "point",
+        "head"
+      ],
+      [
+        "point",
+        "blink"
+      ],
+      [
+        "point",
+        "glance"
+      ],
+      [
+        "point",
+        "smile"
+      ],
+      [
+        "point",
+        "grin"
+      ],
+      [
+        "peace",
+        "head"
+      ],
+      [
+        "peace",
+        "blink"
+      ],
+      [
+        "peace",
+        "glance"
+      ],
+      [
+        "peace",
+        "smile"
+      ],
+      [
+        "peace",
+        "grin"
+      ],
+      [
+        "fist",
+        "head"
+      ],
+      [
+        "fist",
+        "blink"
+      ],
+      [
+        "fist",
+        "glance"
+      ],
+      [
+        "fist",
+        "smile"
+      ],
+      [
+        "fist",
+        "grin"
+      ]
+    ],
+    "contacts": [
+      {
+        "clip": "wave",
+        "bone": "legs",
+        "point": [
+          -120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "wave",
+        "bone": "legs",
+        "point": [
+          120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "point",
+        "bone": "legs",
+        "point": [
+          -120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "point",
+        "bone": "legs",
+        "point": [
+          120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "peace",
+        "bone": "legs",
+        "point": [
+          -120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      },
+      {
+        "clip": "peace",
+        "bone": "legs",
+        "point": [
+          120,
+          -567.5
+        ],
+        "from": 0,
+        "to": 3,
+        "floor": 0,
+        "tolerance": 0.5
+      }
+    ],
+    "seams": [
+      {
+        "a": "legs",
+        "b": "torso",
+        "bone": "torso",
+        "radius": 180
+      },
+      {
+        "a": "torso",
+        "b": "resting",
+        "bone": "resting",
+        "radius": 50
+      },
+      {
+        "a": "torso",
+        "b": "upper",
+        "bone": "upper",
+        "radius": 60
+      },
+      {
+        "a": "upper",
+        "b": "forearm",
+        "bone": "forearm",
+        "radius": 50
+      },
+      {
+        "a": "forearm",
+        "b": "hand",
+        "bone": "hand",
+        "radius": 40
+      },
+      {
+        "a": "forearm",
+        "b": "point",
+        "bone": "hand",
+        "radius": 40
+      },
+      {
+        "a": "forearm",
+        "b": "peace",
+        "bone": "hand",
+        "radius": 40
+      },
+      {
+        "a": "forearm",
+        "b": "fist",
+        "bone": "hand",
+        "radius": 40
+      },
+      {
+        "a": "torso",
+        "b": "head",
+        "bone": "head",
+        "radius": 45
+      },
+      {
+        "a": "torso",
+        "b": "blink",
+        "bone": "head",
+        "radius": 45
+      },
+      {
+        "a": "torso",
+        "b": "glance",
+        "bone": "head",
+        "radius": 45
+      },
+      {
+        "a": "torso",
+        "b": "smile",
+        "bone": "head",
+        "radius": 45
+      },
+      {
+        "a": "torso",
+        "b": "grin",
+        "bone": "head",
+        "radius": 45
+      }
+    ]
+  }
+}

@@ -46,7 +46,7 @@ h1 span{color:var(--gold)}
 .playlist{padding-top:7px}
 .playlist .kicker{color:var(--pale);margin-bottom:13px}
 #chapters{margin:0;padding:0;list-style:none}
-#chapters button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:clamp(48px,6.35vh,64px);padding:10px 12px;border-top:1px solid #523d4a;text-align:left;font-size:16px;font-weight:700}
+#chapters button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:clamp(43px,5.63vh,58px);padding:10px 12px;border-top:1px solid #523d4a;text-align:left;font-size:16px;font-weight:700}
 #chapters button .num{font-size:13px;color:var(--pale);font-weight:400}
 #chapters button .time{font-size:13px;color:var(--pale);font-weight:400}
 #chapters button:hover{background:#332135}
@@ -118,13 +118,13 @@ details[open] summary svg{transform:rotate(45deg)}
 #prompt h2{font-size:clamp(38px,5.2vw,70px);margin:15px 0 25px;letter-spacing:-.045em}
 #prompt a:hover,footer a:hover{color:var(--red)}
 .design{display:grid;grid-template-columns:1fr 1.16fr;gap:8%;align-items:start}
-.choose{display:flex;align-items:center;gap:8px;margin-bottom:24px}
-.choose button{background:transparent;border:1px solid #bca88c;border-radius:26px;padding:13px 20px;font-weight:700;font-size:15px}
+.choose{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.choose button{background:transparent;border:1px solid #bca88c;border-radius:26px;padding:12px 14px;font-weight:700;font-size:15px}
 .choose button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .choose button[aria-pressed=false]:hover{border-color:var(--ink);color:var(--red)}
 h3{font-size:26px;letter-spacing:-.025em;margin-bottom:13px}
-#one p{margin:12px 0 18px;max-width:50ch}
-#one .jump{color:var(--red)}
+#one p,#twoPrompt p{margin:12px 0 18px;max-width:50ch}
+#one .jump,#twoPrompt .jump{color:var(--red)}
 #custom label{display:block;margin:14px 0 4px;font-size:14px;font-weight:700}
 #custom input,#output{background:#fffaf0;color:var(--ink);border:1px solid #b79f83;border-radius:7px;padding:10px 12px;width:100%}
 #custom input::placeholder{color:#7a6a66;opacity:1}
@@ -148,7 +148,7 @@ footer .flex{gap:21px;flex-wrap:wrap}
 header .wrap{padding:15px 0}
 .mast{padding:21px 0 23px}.mast h1{font-size:clamp(48px,4.35vw,62px)}
 .theatre{grid-template-columns:minmax(221px,1fr) clamp(241px,calc(56.25vh - 141px),335px) minmax(260px,1.15fr);gap:clamp(30px,4.25vw,68px);padding-bottom:32px}
-#chapters button{min-height:clamp(43px,6.1vh,52px);font-size:15px;padding-block:8px}
+#chapters button{min-height:clamp(39px,5.45vh,48px);font-size:15px;padding-block:8px}
 #lead{font-size:16px;margin:13px 0 19px}
 #beats button{padding:12px 0}
 }
@@ -173,7 +173,7 @@ header .wrap{padding:15px 0}
 .process{grid-template-columns:repeat(3,1fr);gap:14px}
 .process article{grid-column:1/-1}.process p{max-width:66ch}
 .design{grid-template-columns:1fr;gap:19px}
-#one p{max-width:100%}
+#one p,#twoPrompt p{max-width:100%}
 #prompt{padding:41px 0}#output{height:310px}
 }
 @media(max-width:640px){
@@ -215,7 +215,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <header id="start"><div class="wrap twin">
 <a class="brand flex" href="#start"><svg viewBox="0 0 48 26" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="12" cy="14" rx="10" ry="11" transform="rotate(13 12 14)"/><ellipse cx="34" cy="12" rx="10" ry="11" transform="rotate(13 34 12)"/></g><g stroke="none" fill="#221528"><ellipse cx="16" cy="14" rx="3.5" ry="5.6"/><ellipse cx="38" cy="12" rx="3.5" ry="5.6"/></g></svg>Hipstermania</a>
 <nav aria-label="Genvägar">
-<a href="../002-TikTok-Tempo-v3.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a href="../002-TikTok-Tempo-v4.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="Hipstermania-recept.pdf"><span class="hide-tiny">Scenblad · </span>PDF<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="#prompt"><span class="hide-tiny">Gör en prompt</span><span class="only-tiny">Prompt</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
 </nav></div></header>
@@ -223,7 +223,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <section class="wrap" aria-labelledby="book">
 <div class="mast twin">
 <h1 id="book">Låt blicken <span>hinna före.</span></h1>
-<p>Nio scener om komisk tajming. Spela i halvfart eller välj en tid för att se exakt vad som händer.</p>
+<p>Tio scener om komisk tajming. Spela i halvfart eller välj en tid för att se exakt vad som händer.</p>
 </div>
 <noscript>Slå på JavaScript för att spela scenerna. Du kan också läsa <a href="Hipstermania-recept.pdf">PDF-receptet</a> eller öppna <a href="001-prompt.txt">prompten för 001</a>.</noscript>
 <div id="scen" class="mobile">
@@ -232,7 +232,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <button type="button" id="next" aria-label="Nästa scen"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <div class="theatre">
-<aside class="playlist" aria-label="Alla nio scener"><p class="kicker">002 &nbsp; / &nbsp; Balkongen</p><ol id="chapters"></ol></aside>
+<aside class="playlist" aria-label="Alla tio scener"><p class="kicker">002 &nbsp; / &nbsp; Balkongen</p><ol id="chapters"></ol></aside>
 <div class="watch" id="player" role="group" aria-label="Scenspelare">
 <div class="screen">
 <video id="film" playsinline preload="metadata" aria-label="Scen med inbränd svensk text"></video>
@@ -256,7 +256,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <h2 id="title"></h2><p id="lead"></p>
 <div id="beats" role="group" aria-label="Visa en särskild bildruta"></div>
 <div class="test"><h3 class="kicker">Pröva i din scen</h3><p id="try"></p></div>
-<a id="whole" class="jump" href="../002-TikTok-Tempo-v3.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a id="whole" class="jump" href="../002-TikTok-Tempo-v4.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 </div>
 </section>
@@ -266,13 +266,13 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <article>
 <h3>Två som precis kom.</h3>
 <p>Vem av dem fattar först? Rita ett förväntansfullt hej och blicken som får hälsningen att fastna. Håll kläder, paraply och avståndet mellan dem på plats.</p>
-<p>Låt Flow spela vägen mellan bilderna med stilla kamera. Plocka ut ruta 3–70, ta bort det gröna och sätt dem i dörren. Emmas röst får fortsätta.</p>
+<p>Vi behöll vinkningen från Flow och följde huvudena ruta för ruta. Med de nya referenserna fick varje gäst en enkel näsvinkel och mössan sitter kvar. I filmen syns ruta 3–70.</p>
 <p><a href="../05/helfilm-flow/tempo/hallen-flow/Bildprompter.md">Bildprompter</a> · <a href="../05/helfilm-flow/tempo/hallen-flow/Flow.txt">Flow-prompt</a></p>
 <button class="jump" id="finished">Se hallen i filmen <svg aria-hidden="true"><use href="#i-play"/></svg></button>
 </article>
-<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H01-Hej.png"><img id="h1" width="360" height="640" alt="Mannen i orange mössa och kvinnan med ett rött paraply är på väg att hälsa"></a><figcaption>01 &nbsp; Hej!</figcaption></figure>
-<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H02-Blicken.png"><img id="h2" width="360" height="640" alt="Gästerna utbyter en blick, mannen har handen i fickan"></a><figcaption>02 &nbsp; Blicken</figcaption></figure>
-<figure><video id="take" preload="metadata" muted playsinline controls width="360" height="640" aria-label="Fyra sekunders tyst Flow-tagning framför grön bakgrund"></video><figcaption>03 &nbsp; <a href="../05/helfilm-flow/tempo/hallen-flow/F12-Hallen.mp4">Flow-tagning</a></figcaption></figure>
+<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H03-Hej.png"><img id="h1" width="360" height="640" alt="Mannen i orange mössa och kvinnan med ett rött paraply är på väg att hälsa"></a><figcaption>01 &nbsp; Hej!</figcaption></figure>
+<figure><a href="../05/helfilm-flow/tempo/hallen-flow/H04-Blicken.png"><img id="h2" width="360" height="640" alt="Gästerna utbyter en blick, mannen har handen i fickan"></a><figcaption>02 &nbsp; Blicken</figcaption></figure>
+<figure><video id="take" preload="metadata" muted playsinline controls width="360" height="640" aria-label="Fyra sekunders korrigerad Flow-tagning framför grön bakgrund"></video><figcaption>03 &nbsp; <a href="../05/helfilm-flow/tempo/hallen-flow/F12-Hallen-omtag.mp4">Rörelsen</a></figcaption></figure>
 </div></details></section>
 <section id="prompt"><div class="wrap">
 <p class="kicker">Från idé till klippning</p>
@@ -280,12 +280,18 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <div class="design">
 <div><div class="choose" role="group" aria-label="Välj prompt">
 <button id="forOne" aria-pressed="true" aria-controls="one">001 · Toalettkön</button>
+<button id="forTwo" aria-pressed="false" aria-controls="twoPrompt">002 · Pauser</button>
 <button id="forAny" aria-pressed="false" aria-controls="custom">Eget avsnitt</button>
 </div>
 <article id="one"><h3>Två öl. Ett gemensamt alibi.</h3>
 <p>Från dörren på Pustervik till sista ”Mm” på Sejdeln. Prompten tar med vändpunkterna, vad händerna gör och när vi får se vad som finns på mobilen.</p>
 <p>Tiderna följer originalet av 001. Den befintliga Tempo-versionen finns med som referens. Alla 110 textblock följer med till nästa klippning.</p>
 <a class="jump" href="001-prompt.txt">Öppna prompten som textfil <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+</article>
+<article id="twoPrompt" hidden><h3>Var hinner man skratta?</h3>
+<p>Öppna en ny session med 002 och klistra in prompten. Lyssna först på replikerna. Prova sedan några få rutor extra på de ställen där en blick eller ett svar behöver få landa.</p>
+<p>Du får korta jämförelser med båda versionerna i vanlig hastighet. Helfilmen ligger kvar tills du har valt.</p>
+<a class="jump" href="002-pauser.txt">Öppna prompten som textfil <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 <div id="custom" hidden>
 <label for="episode">Avsnitt och titel</label>
@@ -309,13 +315,13 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 </main>
 <footer><div class="wrap twin">
 <strong>Hipstermania &nbsp; / &nbsp; Recept för komisk tajming</strong>
-<div class="flex"><a href="../002-TikTok-Tempo-v3.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
+<div class="flex"><a href="../002-TikTok-Tempo-v4.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
 </div></footer>
 <script id="data" type="application/json">@@FILMER@@</script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
-const {media,hall,mall,p001}=JSON.parse($('data').textContent)
+const {media,hall,mall,p001,p002}=JSON.parse($('data').textContent)
 $('data').remove()
 // Alla tider pekar på källfilmens rutor. Sökningen i utdraget är relativ.
 const scenes=[
@@ -327,17 +333,17 @@ const scenes=[
  'Emma har hört Johan nio gånger. För gästerna är det första gången. Låt dem komma in med en helt annan tanke än den han vill prata om.',
  [[989,'Det nionde strecket kommer en aning sent.'],[1031,'En hand är redan på väg upp.'],[1070,'Hon tittar på honom. Han har gömt handen i fickan.']],
  'Ge en bifigur ett eget ärende. Se vad som händer om hon är halvvägs igenom det när huvudpersonen avbryter.'],
- ['Ölburken','Vem håller ölen?',
- 'Johan behöver båda händerna för luftcitaten. Emma får ta hand om konsekvensen. I klippet ligger hela skämtet mellan två händer.',
- [[1215,'Första luftcitatet. Fingrarna öppnas inför nästa.'],[1275,'Emma tar tyngden och Johan släpper.'],[1278,'Handleden fortsätter ner tre rutor till.']],
- 'Se om i halvfart. Lägg handflatan bakom föremålet och tummen framför. Låt handleden ge efter när vikten byter ägare.'],
+ ['Luftcitaten','Härma med händerna.',
+ 'Ingrid härmar hur Johan sa ett enda ord. Först ser vi båda händerna. Sedan får ansiktet ställa frågan som blivit hängande i luften.',
+ [[1225,'Fingrarna böjs på första slaget.'],[1231,'De fjädrar upp så vi hinner se det andra.'],[1236,'Elva rutor efter det första slaget kommer nästa.'],[1272,'”Vad betyder ens det?” Nu spelar ögonbrynen resten.']],
+ 'Titta i halvfart utan ljud. Kan du se vilka stavelser som betonas? Lyssna sedan i normal hastighet och justera fingrarna mot rösten.'],
  ['Fotot på elvan','Låt publiken leta.',
  'Basisten sitter på spårvagnen. Men vem håller i stången bredvid honom? Vi hinner upptäcka den extra armen själva innan Ingrid drar sin slutsats.',
  [[1407,'På ordet ”elvan” ser vi vagn 315 på linje 11.'],[1514,'Hela fotot syns i 51 rutor. Tummen vilar under bilden.'],[1540,'På ”Vänta” börjar zoomen. Bilden blir sedan allt pixligare.'],[1679,'Hela beviset är en liten triangel.']],
  'Testa utan ljud. Se om du hinner upptäcka ledtråden före inzoomningen. Använd samma foto hela vägen.'],
  ['På gården','Backa ett steg.',
  'Ingrid vill helst inte verka som om hon står och väntar. Från andra sidan gården ser vi exakt hur hon står och väntar.',
- [[1803,'Hon försöker förklara hur det skulle se ut.'],[1850,'I helbild tittar till och med duvan upp.'],[1899,'Låt henne försvara sig utan en ny effekt.']],
+ [[1803,'Hon försöker förklara hur det skulle se ut.'],[1850,'På plåtlisten stannar en råtta och nosar.'],[1899,'Låt henne försvara sig utan en ny effekt.']],
  'Prova en vid bild mitt i ett bestämt påstående. Kan platsen motsäga personen som pratar?'],
  ['Tystnaden','Låt henne tänka.',
  'Ingrid ställer en kort fråga. Emma behöver lite tid för att välja hur mycket hon tänker erkänna. Här tjänar vi på att behålla pausen.',
@@ -347,6 +353,10 @@ const scenes=[
  'Emma har hittat ett jättebra klipp. Medan hon förklarar hur kort det är får Johan visa hur långt han faktiskt orkade lyssna.',
  [[2510,'Första trycket startar klippet.'],[2534,'Räknaren har hunnit till 0:01 av 4:00.'],[2543,'Andra trycket. Där tar det slut.']],
  'Låt rösten fortsätta och klipp till den som berörs. Får publiken se följden innan meningen är slut?'],
+ ['På rutan','Ropa tillbaka Johan.',
+ 'Emma håller redan i både paket och cigg. Hon får ropa, Ingrid får knacka och Johan får visa att de äntligen har hans uppmärksamhet.',
+ [[3039,'Emma ropar. Ingrid tittar redan mot köket.'],[3050,'Första knackningen. Knogarna möter sin spegelbild.'],[3056,'En kvarts sekund senare kommer nästa.'],[3064,'Johan lutar sig fram. Nu kan Emma fortsätta.']],
+ 'Ge personerna varsin del av en handling. Titta utan ljud. Om du ändå förstår vem som vill vad har blicken och rörelsen gjort sitt.'],
  ['Den sista','Svara med en gest.',
  'Paketet och löftet kommer tillbaka. Det som var något de skulle hålla undan för Johan har blivit något de vill dela med varandra.',
  [[3434,'En enda kvar. Vi hinner räkna själva.'],[3452,'En fråga medan handen sträcks fram.'],[3510,'Låt båda stanna i bilden genom svaret.']],
@@ -417,12 +427,12 @@ function choose(j){
  const m=clip()
  pick.value=String(j)
  tabs.forEach((tab,k)=>k===j?tab.setAttribute('aria-current','true'):tab.removeAttribute('aria-current'))
- $('count').textContent=two(j+1)+' / 09   ·   '+m.label
+ $('count').textContent=two(j+1)+' / '+two(scenes.length)+'   ·   '+m.label
  $('title').textContent=title
  $('lead').textContent=lead
  $('try').textContent=exercise
  $('whole').href=m.file
- $('whole').querySelector('span').textContent=j===8?'Se originalet av 001':'Se hela 002'
+ $('whole').querySelector('span').textContent=j===scenes.length-1?'Se originalet av 001':'Se hela 002'
  $('err').hidden=true
  $('beats').replaceChildren()
  beats.forEach(([at,what],k)=>{
@@ -544,11 +554,11 @@ $('finished').onclick=()=>{
  togglePlay()
 }
 choose(0)
-let custom=false
+let custom=false,pacing=false
 const controls=['episode','source','prop','target'].map($)
 const slots=['[AVSNITT • TITEL]','[ORIGINALFIL, LJUD OCH TEXT]','[FÖREMÅL ELLER HANDLING]','[UTNAMN]']
 function promptText(){
- let text=p001
+ let text=pacing?p002:p001
  if(custom){
   const values=controls.map(field=>field.value.trim())
   if(!values[2])values[2]='ett föremål eller en handling som redan finns i scenen'
@@ -560,15 +570,19 @@ function promptText(){
  $('wordcount').textContent=text.trim().split(/\s+/).length+' ord'
  $('notice').textContent=''
 }
-function mode(any){
+function mode(any,pace=false){
  custom=any
- $('one').hidden=any
+ pacing=pace
+ $('twoPrompt').hidden=!pace
+ $('forTwo').setAttribute('aria-pressed',String(pace))
+ $('one').hidden=any||pace
  $('custom').hidden=!any
- $('forOne').setAttribute('aria-pressed',String(!any))
+ $('forOne').setAttribute('aria-pressed',String(!any&&!pace))
  $('forAny').setAttribute('aria-pressed',String(any))
  promptText()
 }
 $('forOne').onclick=()=>mode(false)
+$('forTwo').onclick=()=>mode(false,true)
 $('forAny').onclick=()=>mode(true)
 for(const field of controls)field.addEventListener('input',promptText)
 function message(action){
@@ -591,7 +605,7 @@ $('save').onclick=()=>{
  const a=document.createElement('a')
  let stem=$('episode').value.trim().split(/[\s·]/)[0].replace(/[^\p{Letter}0-9_-]/gu,'').slice(0,30)
  a.href=tmp
- a.download=custom?(stem||'Hipstermania')+'-prompt.txt':'001-prompt.txt'
+ a.download=custom?(stem||'Hipstermania')+'-prompt.txt':pacing?'002-pauser.txt':'001-prompt.txt'
  document.body.appendChild(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(tmp),4000)
  message('Textfilen är klar att spara.')

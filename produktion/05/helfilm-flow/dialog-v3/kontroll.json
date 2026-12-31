@@ -1,0 +1,28 @@
+{
+  "frames": 3784,
+  "lines": 45,
+  "captions": 64,
+  "font_px": [
+    61,
+    62
+  ],
+  "turn": {
+    "from": 3019,
+    "to": 3073,
+    "reverse_steps": 0
+  },
+  "Emma": {
+    "offset_frames": 0,
+    "correlation": 0.8884
+  },
+  "Ingrid": {
+    "offset_frames": 0,
+    "correlation": 0.9206
+  },
+  "Johan": {
+    "offset_frames": 0,
+    "correlation": 0.9166
+  },
+  "audio_cc": 0.999627,
+  "duration": 157.666667
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toalettkön · Regi och klippning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f1e6;color:#30202a;font:16px/1.49 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{width:min(94%,1340px);margin:0 auto;padding:24px 0}
+header,footer,.bar,.opts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-top:4px solid;padding:10px 0 15px}
+small,.kicker,footer{font:bold 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;margin:0;line-height:1.04}
+h1{font-size:clamp(39px,4.7vw,74px)}
+h2{font-size:clamp(26px,2.4vw,36px);margin-top:7px}
+.lead{display:grid;grid-template-columns:1fr 1.65fr;gap:30px;align-items:center;border-bottom:1px solid;padding:5px 0 22px}
+.lead p{font:clamp(18px,1.52vw,22px)/1.34 Georgia,serif;margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(314px,1fr);gap:3.4%;margin:22px 0 28px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0;text-align:left}
+button:focus-visible{outline:3px solid #ac4d16;outline-offset:2px}
+.bar{margin-bottom:10px;font-size:14px;font-weight:bold}
+.opts{gap:0}
+.opts button{padding:5px 11px;border:1px solid}
+.opts button+button{border-left:0}
+.opts button[aria-pressed=true],#play{background:#34212f;color:#fff4e3;border-color:#34212f}
+.stage{display:grid;place-items:center;aspect-ratio:16/9;background:#221a23}
+video{width:100%;height:100%;max-height:min(46vh,525px);aspect-ratio:16/9;object-fit:contain;display:block}
+.stage{max-height:min(46vh,525px);width:100%}
+.stage.tall{aspect-ratio:auto}
+.tall video{height:min(55vh,600px);max-height:none;aspect-ratio:9/16;width:auto;max-width:100%}
+.stage.tall{max-height:none}
+#play{padding:8px 14px}
+#play:hover,.opts button:hover{background:#7d2c37;color:white}
+.note{padding:19px 0 0}
+.kicker,.hot{color:#932f36}
+.note p{max-width:77ch;margin:10px 0}
+#test{border-left:3px solid #a93c3d;padding-left:13px}
+nav h3{margin:3px 0 13px;font-size:16px}
+nav button{display:grid;grid-template-columns:54px 1fr 12px;gap:8px;width:100%;border-top:1px solid #c0b4a8;padding:12px 9px;align-items:baseline;font-weight:550;line-height:1.2}
+nav button:hover{background:#efe1d0}
+nav button[aria-current=true]{background:#7d2c37;color:white;border-color:#7d2c37}
+nav button[aria-current=true] .hot{color:#ffd7a3}
+time,#clock{font:14px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+nav p{font-size:14px}
+footer{border-top:1px solid;padding:13px 0;letter-spacing:.04em;font-size:11px}
+a{color:inherit}
+@media(max-width:850px){.grid,.lead{display:block}.lead p{margin-top:12px}nav{margin-top:26px}.bar{font-size:13px}.opts button{padding:6px 9px}.note p{font-size:16px}main{width:92%}.tall video{height:48vh}header small{font-size:10px}}
+</style>
+<main>
+<header><small>Hipstermania &nbsp; / &nbsp; Manus 6</small><small>Regi och klippning &nbsp; · &nbsp; 03:40</small></header>
+<div class="lead"><h1>Toalettkön</h1><p>Emma vill att hennes bästa kompis ska stå på hennes sida. Till slut står de där tillsammans med varsitt knä i luften. Och Emma har båda ölburkarna.</p></div>
+<div class="grid">
+<section id="viewer">
+<div class="bar"><div class="opts"><button id="w" aria-pressed="true">16:9</button><button id="p" aria-pressed="false">9:16</button></div><span id="clock"></span><button id="play">▶ &nbsp; Spela avsnitt</button></div>
+<div class="stage"><video id="film" playsinline controls preload="auto" aria-label="Toalettkön, vald scen"></video></div>
+<div class="note" aria-live="polite"><div class="kicker" id="tag"></div><h2 id="heading"></h2><p id="seen"></p><p id="test"></p></div>
+</section>
+<nav aria-label="Välj ett avsnitt"><h3>Regi i tolv ögonblick</h3><div id="list"></div><p><b class="hot">◆</b> Börja med de här tre. Välj ett avsnitt för att se bilden. Växla format för att jämföra samma ögonblick.</p></nav>
+</div>
+<footer><span>Slutkontroll v6 &nbsp; / &nbsp; 24 bilder per sekund</span><span>Öppna hela filmen &nbsp; <a href="slutkontroll/Toalettkon-v6.mp4">16:9</a> &nbsp; <a href="slutkontroll/Toalettkon-v6-9x16.mp4">9:16</a></span></footer>
+</main>
+<script>
+const notes=[
+[4,12.3,9.95,'Kassen och hemligheten','Bildmotiv',
+'Emmas enda blick över axeln räcker. I närbilden sticker två gröna SLOTS upp över den vita knytnäven på kassen. På några sekunder vet vi både vem hon vill vara och vad hon smugglar in.',
+'Spara just den här kompositionen som förlaga för vaktens upptäckt. Låt det röda i tröjan, de två gröna burkarna och mellanrummet mellan dem kännas igen.'],
+[23.75,33.3,26.83,'Skålen före anklagelsen','Komisk rytm',
+'Två burkar öppnas i följd. Skålen ger dem ett kort ögonblick av samförstånd innan Emma drar efter andan och säger ”Asså”. Det tvära bytet är roligt i sig.',
+'Behåll pausen. Prova att låta Emmas leende försvinna precis före Ingrids, så att vi under några bilder vet att Ingrid är på väg att få en utskällning.'],
+[44.29,58.8,53.95,'När försvaret blir värre','Klippning',
+'Ingrid förklarar ironin tre gånger innan hon råkar förolämpa Emma igen med ”det jättelånga”. I tvåbilden hinner Emma börja le åt ”båda dina”. I mobilen ser vi bara Ingrid när leendet dör.',
+'Prova att klippa bort ”Det var ju konstigt skrivet. Alltså, på ett roligt sätt typ” vid 00:47–00:51. Gå från ”ironiskt” till sucken. Behåll leendet och låt det falla på ”jättelånga”, även i mobilen.'],
+[58.79,68.65,62.2,'Vem fick den enda liken?','Vänskapen',
+'Den stora siffran är 86. Det som gör ont är vem som gav honom den enda. I 9:16 kommer Ingrid tillbaka i bild en bit in i ”min bästa kompis”.',
+'Ta in båda redan på ”Från dig” vid 01:01,7. Låt Ingrid titta bort först och sedan ta sin klunk. Låt Emma fortsätta titta på henne. Spara den här blicken till ögonblicket före sparken.',true],
+[68.65,79.8,72.9,'När de blir ett lag igen','Ljus och spel',
+'Mobilens kalla ljus över Ingrids ansikte är en fin kontrast till det röda scenljuset. Emma byter ämne nästan direkt när Ingrid erbjuder sig att ta bort sin like.',
+'Låt ett litet tryck med tummen och en kort ändring i skärmljuset visa att Ingrid gör det. Låt henne sedan söka Emmas blick på ”socialliberal”. Behåll den snabba gesten mot munnen.'],
+[94.75,106.45,97.3,'Varför just den dörren?','Dramaturgi',
+'Vi hör ett klick och ser kön röra sig. I liggande helbild har alla tre dörrarna röda markeringar. När Emma undrar om det varit låst hela tiden måste vi själva lista ut vilken dörr hon menar.',
+'Låt ett annat lås slå om till grönt på klicket vid 01:36. Låt hjärtat och det röda låset på deras dörr vara stilla. Följ Emmas blick dit. Behåll den andra närbilden på hjärtat efter ”Det är kö”.',true],
+[114,121,116.8,'När oron blir äkta','Ansikten och ljud',
+'Emma och Ingrid kommer ovanligt nära varandra när Emma viskar ”Tänk om…”. Deras huvuden fyller bilden. Det är första gången deras oro känns gemensam.',
+'Prova att sänka sorlet en aning mellan de två ”tänk om”. Låt Ingrid sluta röra sig och öppna ögonen bara lite på ”svimmat”. Det räcker för att skilja oron från den vanliga skepsisen.'],
+[128.8,141.55,133.95,'Vem kom ut ur båset?','Rummet',
+'Efter ”om du lever” hörs ett ljud och vi klipper till tjejen i basker framför en grön dörr. Ett ögonblick kan hon läsas som svaret från personen de söker.',
+'Visa henne i en kort vidare bild med dörren bredvid på glänt och hjärtdörren fortfarande stängd. Gå sedan nära på ”andra terminen”. Hennes högtidliga hand på bröstet förtjänar hela bilden.'],
+[153.65,168.75,168.42,'Hon följer faktiskt rådet','Rekvisita',
+'”Håll min öl” ger Emma båda burkarna. Sedan avfärdar Ingrid killens råd och vinklar ändå upp kortet i två steg. Kortets röda kant möter en mörkgrön karm där springan är svår att urskilja.',
+'Gör springan tydligare med en tunn skugga precis över kortets hörn. Låt hörnet sitta fast medan handleden vrids. Behåll de två små klicken efter ”nu”. Då kan publiken se skämtet även utan ljud.'],
+[172.5,184.75,177.12,'Två knän och ett nej','Rörelse',
+'De tar sats som ett par och vakten går rakt in i deras stora hjälteögonblick. I helbilden syns både de lyfta knäna och hur Emma omsorgsfullt håller undan ölen.',
+'Låt Ingrid möta Emmas blick och ge en knappt synlig nick före första steget bakåt. Där får ”min bästa kompis” sitt svar. Behåll avbrottet mitt i sparken och killarnas reaktion på ”ur funktion”.'],
+[191.55,199.54,193.5,'Ge publiken ett försprång','Avslöjandet',
+'Vakten är på väg bort. Han vänder sig om och frågar om ölen. Vi ser ryggarna på Emma och Ingrid och får vänta till ”baren?” innan vi ser burkarna igen.',
+'Prova ett klipp på 8–12 rutor i pausen runt 03:13, strax före frågan. Visa de två burkarna mot Emmas röda tröja i samma utsnitt som i öppningen. Låt publiken hinna tänka ”åh nej”. Behåll pausen före ”baren?”.',true],
+[201.45,220.208,203.96,'Emmas svar utan en replik','Mobilbild och slut',
+'Efter Ingrids ”Vad konstigt” blänger Emma på henne vid 03:24. Den stående bilden stannar på Ingrid. Senare hävdar Emma att de är de enda som skulle ha gjort något, fortfarande med en öl i varje hand.',
+'Använd en tvåbild i 9:16 från 03:22,4 till 03:24,1. Behåll båda burkarna i bild. Låt sedan vaktens två ”Mm” och ”Jackorna också” avsluta diskussionen i samma torra ton.']
+];
+const el=id=>document.getElementById(id), v=el('film')
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
+let current=0, stop=0, portrait=false, target=0
+const buttons=notes.map(([a,b,t,title,,,,star],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<time>'+fmt(a)+'</time><span>'+title+'</span>'+(star?'<span class="hot" aria-label="Prioriterad">◆</span>':'')
+ btn.onclick=()=>{choose(i);if(matchMedia('(max-width:850px)').matches)el('viewer').scrollIntoView()}
+ el('list').append(btn)
+ return btn
+})
+function seek(t){target=t;if(v.readyState>=1)v.currentTime=t}
+function choose(i){
+ current=i;stop=0;v.pause()
+ const [a,b,t,title,tag,seen,test]=notes[i]
+ buttons.forEach((btn,j)=>btn.setAttribute('aria-current',j===i))
+ el('tag').textContent=String(i+1).padStart(2,'0')+'  /  '+tag
+ el('clock').textContent=fmt(a)+'–'+fmt(Math.round(b))
+ el('heading').textContent=title
+ el('seen').textContent=seen
+ el('test').textContent=test
+ seek(t)
+}
+function format(p){
+ if(v.getAttribute('src')&&portrait===p)return
+ const resume=!v.paused
+ if(v.readyState>=1)target=v.currentTime
+ v.pause();portrait=p
+ el('w').setAttribute('aria-pressed',!p);el('p').setAttribute('aria-pressed',p)
+ v.parentElement.classList.toggle('tall',p)
+ v.src='slutkontroll/Toalettkon-v6'+(p?'-9x16':'')+'.mp4'
+ if(resume)v.play().catch(()=>{})
+}
+v.onloadedmetadata=()=>{v.currentTime=target}
+v.onerror=()=>{el('clock').textContent='Öppna sidan lokalt i Safari eller Chrome med mappen slutkontroll intill.'}
+el('w').onclick=()=>format(false)
+el('p').onclick=()=>format(true)
+el('play').onclick=()=>{stop=notes[current][1];seek(notes[current][0]);v.play().catch(()=>{})}
+function untilEnd(){if(v.paused)return;if(stop&&v.currentTime>=stop){v.pause();stop=0;return}requestAnimationFrame(untilEnd)}
+v.onplay=()=>requestAnimationFrame(untilEnd)
+v.onended=()=>{stop=0}
+choose(3);format(false)
+</script>
+</html>

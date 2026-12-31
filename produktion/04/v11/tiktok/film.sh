@@ -17,3 +17,5 @@ python3 -B "$d/finish.py"
 python3 -B "$d/finish.py" Kortet Pakommen Telefonen Knackningarna Vara
 node "$d/stills.cjs"
 python3 -B "$d/qa.py"
+python3 -B "$d/lugn.py"
+python3 -B "$d/avsnitt.py"

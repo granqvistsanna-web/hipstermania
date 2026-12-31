@@ -39,11 +39,14 @@ fi
 )
 python3 -B schema.py > "$D/schema.txt"
 python3 -B kanter.py
+python3 -B hallspar.py
+node hallrigg.cjs
+node hallprov.cjs
 python3 -B mix.py
 OMSLAG=1 node render.cjs still 77
 mv "$D/77.jpg" "$D/Omslag.jpg"
 if [[ "${1:-}" == "--prov" ]]; then
-  node render.cjs still 77 165 435 611 754 977 1188 1232 1260 1435 1506 1661 1872 1907 1924 2047 2245 2466 2735 2833 2998 3159 3241 3304 3456 3815 3886 4065
+  node render.cjs still 77 165 435 611 754 977 1188 1232 1260 1445 1467 1506 1595 1661 1872 1907 1924 2047 2245 2466 2735 2833 2998 3159 3241 3263 3304 3313 3456 3572 3584 3744 3815 3886 4065
   echo "Provbilder, klipplista, ljudmix och SRT finns i $D"
   exit 0
 fi
@@ -56,4 +59,5 @@ wait "$b" || { tail -30 "$D/slut.log" >&2; failed=1; }
 python3 -B leverera.py --leverera
 python3 -B kontroll.py
 cp "$D/Omslag.jpg" Omslag.jpg
-echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v3."
+cp "$D/F12-Hallen-omtag.mp4" hallen-flow/
+echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v4."

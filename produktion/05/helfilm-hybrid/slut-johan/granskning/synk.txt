@@ -1,0 +1,11 @@
+Kontroll av 132 bildrutor. B, M, P, pauser, vokaler, s, f och rundning godkända.
+Oförändrade PCM-sampel före och efter den nya ljudfilen.
+Hipstermania-Balkongen.mp4 fras 1 förskjutning 0 sampel, korrelation 0.97771
+Hipstermania-Balkongen.mp4 fras 2 förskjutning 0 sampel, korrelation 0.98722
+Hipstermania-Balkongen-textad.mp4 fras 1 förskjutning 0 sampel, korrelation 0.97771
+Hipstermania-Balkongen-textad.mp4 fras 2 förskjutning 0 sampel, korrelation 0.98722
+Balkongen-5C.mp4 fras 1 förskjutning 0 sampel, korrelation 0.97766
+Balkongen-5C.mp4 fras 2 förskjutning 0 sampel, korrelation 0.98727
+Johan-36.mp4 fras 1 förskjutning 0 sampel, korrelation 0.97768
+Johan-36.mp4 fras 2 förskjutning 0 sampel, korrelation 0.98722
+Endast rutor 2876 till 3007 ändrade mot föregående 5C. Utdragets alla 712 bildrutor är identiska med mastern.

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "method": "visual-v1",
+  "candidate": {
+    "type": "image",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1080,
+    "format": "yuvj420p",
+    "sha256": "d37c8dad5b5b97b146d48eb38cf91a7e9ee20374889616e4ea43d19e3f2691a7"
+  },
+  "crop": [
+    991,
+    398,
+    809,
+    586
+  ],
+  "minScore": 0,
+  "minConfidence": 0,
+  "registered": false,
+  "pass": true,
+  "results": [
+    {
+      "id": "balkong07-citat",
+      "role": "pose",
+      "sha256": "5c06649b79865583fcb3f8d4814914742b66faba6078240bbab594d1d4bd8e42",
+      "similarity": 81.81,
+      "confidence": {
+        "score": 65,
+        "band": "medium",
+        "reasons": [
+          {
+            "reason": "short side under 256 px",
+            "penalty": 20
+          },
+          {
+            "reason": "opaque canvases include the background",
+            "penalty": 15
+          }
+        ]
+      },
+      "identicalFile": false,
+      "metrics": {
+        "edges": 77.4,
+        "layout": 97.28
+      },
+      "pass": true
+    }
+  ],
+  "reviewRequired": true,
+  "note": "Pass covers requested thresholds only. Confidence grades the evidence for these measurements. Inspect subject, pose and style by eye.",
+  "report": "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/.rig-hero/reports/0d052347-ef65-488f-864e-163dd057a861.json"
+}

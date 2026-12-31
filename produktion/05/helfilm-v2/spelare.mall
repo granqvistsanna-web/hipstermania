@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipstermania · Balkongen · V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111923;color:#f6e8d2;font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1512px;margin:auto;padding:2vh 3vw}header,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}h1{font:500 clamp(23px,3vw,37px) Georgia,serif;margin:0}small,a{color:#e6b07f}small{text-transform:uppercase;letter-spacing:.14em;font-size:12px}section{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:24px}video{display:block;width:100%;aspect-ratio:16/9;background:#080d13}nav{overflow:auto;max-height:calc(min(52vw,720px) + 35px);scrollbar-color:#556275 transparent}button,select{background:#263544;border:none;color:inherit;padding:9px 13px;border-radius:4px;font:inherit;cursor:pointer}button:hover,select:hover{background:#465974}button:focus-visible,select:focus-visible{outline:2px solid #ffc977}button[aria-current=true],#play{background:#efbf8c;color:#271c21}nav button{display:flex;gap:11px;width:100%;text-align:left;align-items:baseline;margin:0 0 3px;padding:8px 11px;background:transparent}nav b,nav time,output{font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums}nav time{opacity:.68;margin-left:auto}nav span{font-size:14px}input{width:100%;margin:16px 0;accent-color:#e8a36e}.bar{gap:7px}.bar output{margin-left:auto}p{font-size:14px;color:#b9c5d0}#current{font:21px Georgia;margin:20px 0 5px}a{text-underline-offset:4px}#err{color:#fdac95} @media(max-width:900px){section{display:block}nav{max-height:320px}main{padding:14px}.bar output{margin:4px}small{font-size:10px}button,select{font-size:14px}}
+</style>
+<main><header><div><small>Hipstermania &nbsp; / &nbsp; Scen 05 &nbsp; / &nbsp; <span id="version">Version 2</span></small><h1>Balkongen</h1></div><a href="Kontaktkarta.jpg">Alla 24 bilder</a></header>
+<section><div><video playsinline preload="auto" src="Hipstermania-Balkongen.mp4"></video>
+<input type="range" min="0" step="1" value="0" aria-label="Bildruta">
+<div class="bar"><button id="play">Spela</button><button id="back" title="Föregående bildruta">−1</button><button id="next" title="Nästa bildruta">+1</button>
+<select aria-label="Hastighet" id="speed"><option value="1">1 ×</option><option value="0.5">½ ×</option></select>
+<button id="mute">Tysta</button><button id="cc">Text av</button><button id="swap" title="Byt film på samma ruta">Visa V1</button><button id="full">Helskärm</button><output></output></div>
+<div id="current"></div><p>Mellanslag spelar och pausar. ← och → stegar en ruta. Skift och pil byter bild. Byt version för att jämföra samma ruta. Tidskoden visar minuter, sekunder och rutor vid 24 b/s.</p><div id="err"></div></div>
+<nav aria-label="Bilder"></nav></section></main>
+<script>
+const {cuts,names}=__DATA__, $=q=>document.querySelector(q), v=$('video'),slider=$('input'),end=cuts.at(-1),pad=n=>String(n).padStart(2,'0'),stamp=f=>pad(Math.floor(f/1440))+':'+pad(Math.floor(f/24)%60)
+slider.max=end-1
+let frame=0,shot=-1,cc=false,rate=1,original=false
+$('#swap').hidden=end!==3108
+function show(f){
+ frame=Math.min(end-1,Math.max(0,f));slider.value=frame
+ $('output').textContent=stamp(frame)+':'+pad(frame%24)+'  ·  '+frame+' / '+(end-1)
+ const i=cuts.findIndex(t=>t>frame)-1
+ if(i!==shot){
+  shot=i
+  buttons.forEach((b,k)=>b.setAttribute('aria-current',k===i))
+  const nav=$('nav'),btn=buttons[i]
+  const y=btn.getBoundingClientRect().top-nav.getBoundingClientRect().top
+  if(y<0||y+btn.offsetHeight>nav.clientHeight)nav.scrollTop+=y-nav.clientHeight*.38
+  $('#current').textContent=pad(i+1)+'   '+names[i]
+ }
+}
+function go(f){v.pause();show(f);v.currentTime=(frame+.3)/24}
+const buttons=names.map((s,i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+pad(i+1)+'</b><span>'+s+'</span><time>'+stamp(cuts[i])+'</time>';b.onclick=()=>go(cuts[i]);$('nav').append(b);return b
+})
+function toggle(){if(v.paused){if(frame===end-1)go(0);v.play().catch(e=>$('#err').textContent=e.message)}else v.pause()}
+v.onclick=$('#play').onclick=toggle
+v.onplay=()=>$('#play').textContent='Pausa';v.onpause=()=>$('#play').textContent='Spela'
+v.onended=()=>show(end-1)
+v.onerror=()=>$('#err').textContent=original?'Första versionen finns i syskonmappen helfilm. Tryck Visa V2 för att gå tillbaka.':'Kontrollera att båda MP4-filerna finns bredvid spelaren och öppna i Safari eller Chrome.'
+$('#back').onclick=()=>go(frame-1);$('#next').onclick=()=>go(frame+1)
+slider.oninput=()=>go(+slider.value)
+$('#speed').onchange=e=>v.playbackRate=rate=+e.target.value
+$('#full').onclick=()=>v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen()
+$('#mute').onclick=()=>{v.muted=!v.muted;$('#mute').textContent=v.muted?'Ljud på':'Tysta'}
+$('#cc').onclick=()=>{cc=!cc;loadFilm()}
+$('#swap').onclick=()=>{original=!original;loadFilm()}
+function loadFilm(){
+ const was=!v.paused,f=frame;v.pause()
+ $('#version').textContent=original?'Version 1':'Version 2'
+ $('#swap').textContent=original?'Visa V2':'Visa V1'
+ $('#err').textContent=''
+ $('#cc').textContent=cc?'Text på':'Text av'
+ v.onloadedmetadata=()=>{v.playbackRate=rate;go(f);if(was)v.play();v.onloadedmetadata=null}
+ v.src=(original?'../helfilm/':'')+'Hipstermania-Balkongen'+(cc?'-textad':'')+'.mp4'
+}
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;go(e.shiftKey?cuts[Math.max(0,Math.min(23,shot+d))]:frame+d)}
+}
+function tick(){if(!v.paused&&!v.seeking)show(Math.floor(v.currentTime*24+.0001));requestAnimationFrame(tick)}
+show(0);tick()
+</script></html>
