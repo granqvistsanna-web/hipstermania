@@ -1,10 +1,10 @@
 # Hipstermania
 
-[**Recept för komisk tajming · Spela scener i halvfart**](produktion/recept/Hipstermania.html) · [PDF med scenblad](produktion/recept/Hipstermania-recept.pdf) · [Metod](produktion/recept/README.md) · [Grundprompt](produktion/recept/grundprompt.txt) · [Prompt för 001](produktion/recept/001-prompt.txt)
+[**Recept för komisk tajming · Spela scener i halvfart**](produktion/recept/Hipstermania.html) · [PDF med scenblad](produktion/recept/Hipstermania-recept.pdf) · [Metod](produktion/recept/README.md) · [Grundprompt](produktion/recept/grundprompt.txt) · [Prompt för 001](produktion/recept/001-prompt.txt) · [Pauser i 002](produktion/recept/002-pauser.txt)
 
 ## 002 · Balkongen
 
-[**Tempo 3 · Hela 002**](produktion/002-TikTok-Tempo-v3.mp4) · 2 min 26,67 s · [Svensk text](produktion/002-TikTok-Tempo-v3.srt) · [Omslag](produktion/05/helfilm-flow/tempo/Omslag.jpg) · [Före och efter](produktion/05/helfilm-flow/tempo/Justeringar.mp4) · [Regi och kontroll](produktion/05/helfilm-flow/tempo/README.md)
+[**Tempo 4 · Hela 002**](produktion/002-TikTok-Tempo-v4.mp4) · 2 min 26,67 s · [Svensk text](produktion/002-TikTok-Tempo-v4.srt) · [Omslag](produktion/05/helfilm-flow/tempo/Omslag.jpg) · [Före och efter](produktion/05/helfilm-flow/tempo/Justeringar-v4.mp4) · [Regi och kontroll](produktion/05/helfilm-flow/tempo/README.md)
 
 [**Dela · Kortfilm för TikTok**](produktion/002-TikTok-Dela-kort.mp4) · 59,92 s · [Hela avsnittet](produktion/002-TikTok-Dela.mp4) · 2 min 43 s · [Omslag](produktion/002-TikTok-Dela-omslag.jpg) · [Före och efter](produktion/05/helfilm-flow/dela/Fore-efter.mp4) · [Text och tidskoder](produktion/05/helfilm-flow/dela/README.md)
 
