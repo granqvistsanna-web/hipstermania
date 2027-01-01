@@ -46,15 +46,15 @@ h1 span{color:var(--gold)}
 .playlist{padding-top:7px}
 .playlist .kicker{color:var(--pale);margin-bottom:13px}
 #chapters{margin:0;padding:0;list-style:none}
-#chapters button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:clamp(41px,5.01vh,52px);padding:10px 12px;border-top:1px solid #523d4a;text-align:left;font-size:16px;font-weight:700}
+#chapters button{display:grid;width:100%;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;min-height:clamp(36px,4.35vh,46px);padding:7px 12px;border-top:1px solid #523d4a;text-align:left;font-size:16px;font-weight:700}
 #chapters button .num{font-size:13px;color:var(--pale);font-weight:400}
 #chapters button .time{font-size:13px;color:var(--pale);font-weight:400}
 #chapters button:hover{background:#332135}
 #chapters button[aria-current=true]{background:var(--gold);color:var(--ink);border-color:transparent;border-radius:8px}
 #chapters button[aria-current=true] span{color:inherit}
 #chapters li:has([aria-current=true])+li button{border-color:transparent}
-#chapters li:nth-last-child(1){margin-top:22px}
-#chapters li:nth-last-child(1):before{content:"001   /   TOALETTKÖN";display:block;margin-bottom:12px;color:var(--pale);font:700 11px/1.2 Instr,Arial,sans-serif;letter-spacing:.125em}
+#chapters li.newEpisode{margin-top:14px}
+#chapters li.newEpisode:before{content:"001   /   TOALETTKÖN";display:block;margin-bottom:12px;color:var(--pale);font:700 11px/1.2 Instr,Arial,sans-serif;letter-spacing:.125em}
 .mobile,.only-tiny{display:none}
 .watch{position:relative;max-width:100%;width:100%;justify-self:center}
 .screen{position:relative;isolation:isolate;width:100%;aspect-ratio:9/16;background:#0e0a12;border-radius:15px;overflow:hidden;box-shadow:0 12px 42px -4px #0e05125c}
@@ -148,7 +148,7 @@ footer .flex{gap:21px;flex-wrap:wrap}
 header .wrap{padding:15px 0}
 .mast{padding:21px 0 23px}.mast h1{font-size:clamp(48px,4.35vw,62px)}
 .theatre{grid-template-columns:minmax(221px,1fr) clamp(241px,calc(56.25vh - 141px),335px) minmax(260px,1.15fr);gap:clamp(30px,4.25vw,68px);padding-bottom:32px}
-#chapters button{min-height:clamp(36px,4.96vh,45px);font-size:15px;padding-block:8px}
+#chapters button{min-height:clamp(31px,4.2vh,37px);font-size:15px;padding-block:5px}
 #lead{font-size:16px;margin:13px 0 19px}
 #beats button{padding:12px 0}
 }
@@ -215,7 +215,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <header id="start"><div class="wrap twin">
 <a class="brand flex" href="#start"><svg viewBox="0 0 48 26" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="12" cy="14" rx="10" ry="11" transform="rotate(13 12 14)"/><ellipse cx="34" cy="12" rx="10" ry="11" transform="rotate(13 34 12)"/></g><g stroke="none" fill="#221528"><ellipse cx="16" cy="14" rx="3.5" ry="5.6"/><ellipse cx="38" cy="12" rx="3.5" ry="5.6"/></g></svg>Hipstermania</a>
 <nav aria-label="Genvägar">
-<a href="../002-TikTok-Tempo-v8.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a href="../002-TikTok-Tempo-v8-polerad.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="Hipstermania-recept.pdf"><span class="hide-tiny">Scenblad · </span>PDF<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="#prompt"><span class="hide-tiny">Gör en prompt</span><span class="only-tiny">Prompt</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
 </nav></div></header>
@@ -223,7 +223,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <section class="wrap" aria-labelledby="book">
 <div class="mast twin">
 <h1 id="book">Låt blicken <span>hinna före.</span></h1>
-<p>Elva scener om komisk tajming. Spela i halvfart eller välj en tid för att se exakt vad som händer.</p>
+<p>Fjorton scener ur Balkongen och Toalettkön. Spela i halvfart eller välj en tid och se vem som hinner fatta först.</p>
 </div>
 <noscript>Slå på JavaScript för att spela scenerna. Du kan också läsa <a href="Hipstermania-recept.pdf">PDF-receptet</a> eller öppna <a href="001-prompt.txt">prompten för 001</a>.</noscript>
 <div id="scen" class="mobile">
@@ -232,7 +232,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <button type="button" id="next" aria-label="Nästa scen"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <div class="theatre">
-<aside class="playlist" aria-label="Alla elva scener"><p class="kicker">002 &nbsp; / &nbsp; Balkongen</p><ol id="chapters"></ol></aside>
+<aside class="playlist" aria-label="Alla fjorton scener"><p class="kicker">002 &nbsp; / &nbsp; Balkongen</p><ol id="chapters"></ol></aside>
 <div class="watch" id="player" role="group" aria-label="Scenspelare">
 <div class="screen">
 <video id="film" playsinline preload="metadata" aria-label="Scen med inbränd svensk text"></video>
@@ -256,7 +256,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <h2 id="title"></h2><p id="lead"></p>
 <div id="beats" role="group" aria-label="Visa en särskild bildruta"></div>
 <div class="test"><h3 class="kicker">Pröva i din scen</h3><p id="try"></p></div>
-<a id="whole" class="jump" href="../002-TikTok-Tempo-v8.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a id="whole" class="jump" href="../002-TikTok-Tempo-v8-polerad.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 </div>
 </section>
@@ -266,7 +266,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <article>
 <h3>Två som precis kom.</h3>
 <p>Vem av dem fattar först? Rita ett förväntansfullt hej och blicken som får hälsningen att fastna. Håll kläder, paraply och avståndet mellan dem på plats.</p>
-<p>Vi behöll vinkningen från Flow och följde huvudena ruta för ruta. Med de nya referenserna fick varje gäst en enkel näsvinkel och mössan sitter kvar. I filmen syns ruta 3–70.</p>
+<p>För nya tagningar gör vi greppen tomma och lägger till rekvisitan i kod. Här behöll vi vinkningen från Flow och följde huvudena ruta för ruta. Med de nya referenserna fick varje gäst en enkel näsvinkel och mössan sitter kvar. I filmen syns ruta 3–70.</p>
 <p><a href="../05/helfilm-flow/tempo/hallen-flow/Bildprompter.md">Bildprompter</a> · <a href="../05/helfilm-flow/tempo/hallen-flow/Flow.txt">Flow-prompt</a></p>
 <button class="jump" id="finished">Se hallen i filmen <svg aria-hidden="true"><use href="#i-play"/></svg></button>
 </article>
@@ -285,7 +285,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 </div>
 <article id="one"><h3>Två öl. Ett gemensamt alibi.</h3>
 <p>Från dörren på Pustervik till sista ”Mm” på Sejdeln. Prompten tar med vändpunkterna, vad händerna gör och när vi får se vad som finns på mobilen.</p>
-<p>Tiderna följer originalet av 001. Den befintliga Tempo-versionen finns med som referens. Alla 110 textblock följer med till nästa klippning.</p>
+<p>Spela scenerna ur polerade Tempo 4. Prompten skiljer originalets källtider från den färdiga klippningen och bevarar alla 110 textblock.</p>
 <a class="jump" href="001-prompt.txt">Öppna prompten som textfil <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 <article id="twoPrompt" hidden><h3>Var hinner man skratta?</h3>
@@ -315,7 +315,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 </main>
 <footer><div class="wrap twin">
 <strong>Hipstermania &nbsp; / &nbsp; Recept för komisk tajming</strong>
-<div class="flex"><a href="../002-TikTok-Tempo-v8.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
+<div class="flex"><a href="../001-TikTok-Tempo-v4-polerad.mp4">Hela 001</a><a href="../002-TikTok-Tempo-v8-polerad.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
 </div></footer>
 <script id="data" type="application/json">@@FILMER@@</script>
 <script>
@@ -365,10 +365,22 @@ const scenes=[
  'Paketet och löftet kommer tillbaka. Det som var något de skulle hålla undan för Johan har blivit något de vill dela med varandra.',
  [[3362,'En enda kvar. Vi hinner räkna själva.'],[3377,'Emma ser ner i asken och börjar fråga.'],[3435,'Emma och Ingrid besvarar varandras leenden.']],
  'Hela armen och greppet följer samma Flow-tagning. Titta på asken, sedan på blickarna. Vad har ändrats sedan öppningen?'],
+ ['86 mot 1','Låt siffran skvallra.',
+ 'Emma säger ”typ hundra”. Räknaren stannar på 86. Nästa siffra gör det plötsligt väldigt lätt att gissa vem som har gillat hans svar.',
+ [[1122,'86. Låt oss göra den första jämförelsen själva.'],[1131,'”Han hade en.” Den gamla siffran är borta.'],[1140,'En ensam etta på samma plats.'],[1153,'Klipp till Ingrid när Emma säger ”dig”.']],
+ 'Stäng av ljudet och följ blicken från siffran till Ingrid. Prova att ta bort räknaren en gång. Vad går förlorat?'],
+ ['På tre','Avbryt mitt i steget.',
+ 'De har bestämt sig för att sparka in dörren. När vakten hinner fram har båda redan lyft var sitt ben. Hela deras plan ryms i den frusna rörelsen.',
+ [[3745,'”Vi sparkar in den.” Kortet är fortfarande i handen.'],[3769,'På ”Ett” ser vi båda från topp till tå.'],[3795,'”Två”. Nu är båda fötterna i luften.'],[3813,'En blå axel bryter in innan vi får höra ”Tre”.']],
+ 'Prova att klippa direkt till vakten på hans första ord. Gå sedan tillbaka och låt oss se vad han avbryter. Jämför med vinkningen i hallen i 002.'],
  ['Mina. Våra.','Flytta ansvaret.',
- 'I originalet av 001 finns en vändning på två ord. Det här är råmaterialet för ett nytt grepp. Titta på burkarna, sätt sedan en egen markering för när de ska byta hand.',
- [[4742,'”Vems är dom?” Låt båda höra frågan.'],[4779,'”Mina.” Emma tar på sig det.'],[4801,'”Våra.” Här kan Ingrid ta över en burk.']],
- 'Prova två versioner. Låt Ingrid ta burken precis före ordet, sedan precis efter. Vilken får deras vänskap att synas bäst?']
+ 'Emma håller båda burkarna när Ingrid säger ”Våra”. Först därefter sträcker Ingrid ut handen. Vi får se vad hennes svar kostar.',
+ [[4422,'”Mina.” Båda burkarna är hos Emma.'],[4444,'”Våra.” Händerna är fortfarande isär.'],[4464,'Nu möts händerna kring samma burk.'],[4480,'En var. Båda är kvar i bild.']],
+ 'Täck över texten. Följ enbart burken från hand till hand. Ser du vem som bestämmer sig och när? Jämför med den sista ciggen i 002.'],
+ ['Sejdeln','Hoppa över beslutet.',
+ 'Emma går hellre hem än till Sejdeln. Nästa bild ger oss hela förhandlingen gratis. De sitter redan där med varsin öl.',
+ [[4878,'Håll kvar båda utanför Pustervik genom vägran.'],[4930,'Glasen står redan på bordet. Ingen ny text än.'],[4950,'”Det är ändå mysigt här.” Låt dem sitta kvar.'],[5010,'”Mm.” Ge blicken tid att avsluta.']],
+ 'Leta efter en scen där någon säger tvärsäkert vad hon tänker göra. Vilken enda bild skulle kunna få oss att förstå att hon ändrade sig?']
 ]
 const vid=$('film'), take=$('take'), toggle=$('toggle'), track=$('bar'), pick=$('pick')
 const two=v=>String(v).padStart(2,'0')
@@ -436,7 +448,7 @@ function choose(j){
  $('lead').textContent=lead
  $('try').textContent=exercise
  $('whole').href=m.file
- $('whole').querySelector('span').textContent=j===scenes.length-1?'Se originalet av 001':'Se hela 002'
+ $('whole').querySelector('span').textContent='Se hela '+m.label.slice(0,3)
  $('err').hidden=true
  $('beats').replaceChildren()
  beats.forEach(([at,what],k)=>{
@@ -524,6 +536,7 @@ document.addEventListener('keydown',e=>{
 scenes.forEach(([name],j)=>{
  const li=document.createElement('li'),b=button('',()=>choose(j))
  const a=document.createElement('span'),title=document.createElement('span'),time=document.createElement('span')
+ if(j && media[j].file!==media[j-1].file)li.className='newEpisode'
  a.className='num';a.textContent=two(j+1)
  title.textContent=name;time.className='time';time.textContent=timecode(media[j].first,false)
  b.append(a,title,time);tabs.push(b)
@@ -557,7 +570,14 @@ $('finished').onclick=()=>{
  $('player').scrollIntoView({block:'center'})
  togglePlay()
 }
-choose(0)
+function linkedScene(){
+ const hit=/^#scen-(\d+)$/.exec(location.hash)
+ if(!hit||!scenes[Number(hit[1])-1])return false
+ choose(Number(hit[1])-1)
+ return true
+}
+if(!linkedScene())choose(0)
+window.addEventListener('hashchange',()=>{if(linkedScene())$('player').scrollIntoView({block:'center'})})
 let custom=false,pacing=false
 const controls=['episode','source','prop','target'].map($)
 const slots=['[AVSNITT • TITEL]','[ORIGINALFIL, LJUD OCH TEXT]','[FÖREMÅL ELLER HANDLING]','[UTNAMN]']

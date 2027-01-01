@@ -4,7 +4,11 @@
 
 [Spela scener i halvfart och fyll i din prompt](Hipstermania.html) · [Illustrerat recept och ifyllbart scenblad](Hipstermania-recept.pdf) · [Kopiera grundprompten](grundprompt.txt) · [Färdig prompt för 001](001-prompt.txt) · [Granska pauserna i 002](002-pauser.txt)
 
-Se först [002 på 59,92 sekunder](../002-TikTok-Dela-kort.mp4). Se sedan [samma historia i helformat](../002-TikTok-Tempo-v8.mp4). Låna rytmen från kortfilmen och utseendet på texten från den senaste helfilmen. Se hur ett löfte kan bära hela berättelsen. I helfilmen får även utvikningarna en egen liten poäng. [Svensk text](../002-TikTok-Tempo-v8.srt) · [Byggfiler och kontroll](../05/helfilm-flow/tempo/README.md)
+**Utgå från de färdiga filmerna.** [001 · Toalettkön, Tempo 4 polerad](../001-TikTok-Tempo-v4-polerad.mp4) ([SRT](../001-TikTok-Tempo-v4-polerad.srt)) och [002 · Balkongen, Tempo 8 polerad](../002-TikTok-Tempo-v8-polerad.mp4) ([SRT](../002-TikTok-Tempo-v8-polerad.srt)) är referenserna för klippning, mimik och färg. [Kortversionen av 002](../002-TikTok-Dela-kort.mp4) visar hur samma löfte kan bära en minut.
+
+**Börja med två slut.** Spela [Mina. Våra.](Hipstermania.html#scen-13) och [Den sista](Hipstermania.html#scen-10) i spelboken. I kön säger Ingrid ”Våra” innan hon tar burken. På balkongen ser vi den sista ciggen innan Emma föreslår att de ska dela. Testa med ljud och sedan tyst. När går det upp för oss att den ena ställer upp för den andra?
+
+Spelboken innehåller 14 scener. Tiderna i guiden avser helfilmerna ovan vid 24 bilder/s. Tiden efter kommat anges i hundradelar av en sekund. Bildrutorna räknas från noll i respektive film. [Regi i 001](../04/v11/tiktok/tempo-001/Effekter-v4/README.md) · [Regi i 002](../05/helfilm-flow/tempo/README.md)
 
 ## Börja här
 
@@ -20,7 +24,7 @@ Se först [002 på 59,92 sekunder](../002-TikTok-Dela-kort.mp4). Se sedan [samma
 
 I **002** lovar Emma och Ingrid att ciggen är slut om Johan frågar. När han väl frågar svarar de i kör. Ett sms förändrar vem ciggen är till. Den sista frågan, ”Ska vi dela på den sista?”, gör något så litet som en cigarett till en vänskapsgest.
 
-I **001** kommer två öl in i kön som ett problem och slutar som ett gemensamt ansvar. ”Mina.” blir ”Våra.” i samma ögonblick som Ingrid tar över en burk. Den rörelsen är värd mer tid än ännu ett klipp mellan ansikten.
+I **001** kommer två öl in i kön som ett problem och slutar som ett gemensamt ansvar. På ”Mina.” håller Emma två burkar. På ”Våra.” håller hon fortfarande två. Först sedan tar Ingrid över den ena. Den rörelsen är värd mer tid än ännu ett klipp mellan ansikten.
 
 Skriv en egen rad innan du börjar. **De säger _____. Publiken ser _____. På slutet gör de _____.** Om du inte hittar en motsägelse, pröva vad en person vet som den andra ännu inte har förstått.
 
@@ -48,10 +52,17 @@ Använd det som hör hemma i avsnittet. Om samma replik redan är rolig i ett an
 
 **Bifiguren** måste vilja något eget. Gästerna vill hälsa, killen i kön vill vara med och vakten vill förstå vem som äger burkarna. Låt dem hinna börja, förstå och ändra sig.
 
+### Från grovklipp till färdig gest
+
+1. **Försök med det som finns.** Lägg rösten under tre bilder som visar ansats, kontakt och reaktion. Spela upp i normal fart. Om en blick räcker, låt armen vila. Om plagget och handen redan fungerar ihop, behåll hela tagningen som i slutet av 002.
+2. **Planera bara den rörelse som saknas.** Ta sista användbara posen som utgångspunkt. Lås kamera, kläder och proportioner. Använd Flow enbart för kropp och gester mot jämn greenscreen, med tom ansiktsyta och tomma grepp. Bygg miljö, kö, kamera, ljus, text och rekvisita i kod. I 001 användes fyra sekunder vid 360p för tagningarna. Hämta högsta tillgängliga kvalitet för montage. De två befintliga pubtagningarna i 001 har redan en miljö i bilden.
+3. **Prova greppet i tre rutor.** På ruta 4444 i 001 håller Emma två burkar. På 4464 möts händerna kring den ena och på 4480 håller de varsin. Låt givarens hand styra burken fram till kontakten. Matcha läget i mottagarens hand innan den tar över. Lägg fingrarna framför etiketten. Titta efter hopp i vinkel, storlek och höjd. Spela sedan hela rörelsen i hel- och halvfart.
+4. **Lägg på [originalriggen](../../characters/ANSIKTEN.md).** Följ blicken genom klippet. Hår och örhängen följer huvudet. Behåll de slutna leendena utan synliga tänder. Granska käke mot krage och axel mot armbåge i en lutning. Kontrollera friläggningen mot både ljus och mörk bakgrund, särskilt i håret och mellan fingrarna.
+
 ### När en bifigur behöver en egen tagning
 
 1. **Rita två lägen innan du animerar.** [Hej](../05/helfilm-flow/tempo/hallen-flow/H03-Hej.png) fångar två gäster som precis kommit. [Blicken](../05/helfilm-flow/tempo/hallen-flow/H04-Blicken.png) visar hur hälsningen slutade. Stäm av kläder, storlek, höger och vänster, händer, blickmål och paraply mellan bilderna.
-2. **Beskriv vägen mellan bilderna.** Någon vinkar, hejdar sig och stoppar handen i fickan. Den andra hinner ge honom en blick. Be om stilla kamera, oförändrade proportioner och en bakgrund som går lätt att ta bort. Låt båda spela i samma tagning när samspelet bär skämtet. Här finns [bildprompterna](../05/helfilm-flow/tempo/hallen-flow/Bildprompter.md) och [rörelseprompten](../05/helfilm-flow/tempo/hallen-flow/Flow.txt).
+2. **Beskriv vägen mellan bilderna.** Någon vinkar, hejdar sig och stoppar handen i fickan. Den andra hinner ge honom en blick. Be om stilla kamera, oförändrade proportioner och jämn greenscreen. Använd tomma händer och lägg till exempelvis paraplyet i kod. Följande länkar visar hur hallscenen gjordes i 002. Låt båda spela i samma tagning när samspelet bär skämtet. Här finns [bildprompterna](../05/helfilm-flow/tempo/hallen-flow/Bildprompter.md) och [rörelseprompten](../05/helfilm-flow/tempo/hallen-flow/Flow.txt).
 3. **Välj de bästa rutorna.** [Den korrigerade Flow-tagningen](../05/helfilm-flow/tempo/hallen-flow/F12-Hallen-omtag.mp4) är fyra sekunder. Vi använder ruta 3–70 av 96, räknat från noll. Frilägg paret, kontrollera mössan och fingrarna mot den riktiga dörren, lägg in Johan och låt kameran gå nära först när gästerna fattar. Behåll berättarens röst. Stäng av råklippets ljud. Kontrollera näsans silhuett och tecknade linje tillsammans. Här behöll vi rörelsen från F12 och följde huvudena med mössan och en enda näsvinkel per person.
 4. **Titta efter en förändring som går att läsa utan ljud.** Om båda reagerar precis samtidigt, prova att låta den ena hinna se den andras rörelse. Om den redan finns i en tidigare tagning, använd den.
 
@@ -126,18 +137,20 @@ Kontrollera alltid texten på en riktig mobil med spelarens knappar, beskrivning
 4. Spara större musikinslag till en tydlig perspektivförändring. Lyssna även på varianten med bara dialog och rum. Använd befintligt material med rättigheter eller eget ljud.
 5. Kontrollera den komprimerade filmen på låg volym och i mono. För den här serien är ungefär −16 till −17 LUFS integrerat och en sann topp under −1 dBTP en användbar utgångspunkt. Lyssna alltid på ordsluten.
 
-## 6. Flytta metoden till nästa film
+## 6. Välj ett grepp för nästa scen
 
-| Det som fungerar i 002 | Motsvarighet att prova i 001 |
-| --- | --- |
-| Paketet gör att vi kan räkna själva. | Visa först hela Instagramvyn från 2014, sedan 86 och 1 efter ”typ hundra”. Ge publiken en chans att jämföra. |
-| Ingrid börjar skriva tre frågetecken och raderar dem. | Håll tummen still över Johans enda lajk. Ta bort den när Emma väl ber om det. |
-| De två som just har kommit får en kort egen historia. | Killen i kön nickar med och upptäcker att Emma har sett det. |
-| Ingrids hand avslöjar vad hon tänker göra. | Vänta tills killen tittar bort. Först då vinklar hon kortet. |
-| Den sista ciggen blir en vänskapsgest. | Stanna på händerna och båda ansiktena genom ”Mina.” och ”Våra.” |
-| Slutbilden ändrar öppningens betydelse. | Klipp från vägran att gå till Sejdeln till att de redan sitter där. Spara sista ”Mm”. |
+| När du vill att publiken ska … | I 001 · Toalettkön | I 002 · Balkongen | Prova i nästa avsnitt |
+| --- | --- | --- | --- |
+| … upptäcka en överdrift | [0:46,75](Hipstermania.html#scen-11). Emma säger ”typ hundra”. Vi ser 86. På 0:47,50 står där en ensam etta. | [1:41,92](Hipstermania.html#scen-7). Johan har hunnit till 0:01 av 4:00. | Visa det exakta talet där ögat redan är. Klipp till den som siffran avslöjar. |
+| … fylla i det som aldrig händer | [2:38,13](Hipstermania.html#scen-12). Båda har lyft benet. Vaktens axel hinner in före ”Tre”. | [0:42,96](Hipstermania.html#scen-2). En gäst börjar vinka och gömmer sedan handen i fickan. | Visa hela den påbörjade rörelsen. Håll kvar på den som blir avbruten genom första ordet. |
+| … förstå ett beslut | [3:05,17](Hipstermania.html#scen-13). Ordet kommer före överlämningen. Vid 3:06,67 håller de varsin burk. | [2:20,08](Hipstermania.html#scen-10). Vi kan räkna den sista ciggen före frågan. | Pröva saken före repliken och sedan tvärtom. Välj den ordning som låter publiken förstå mest själv. |
+| … se att någon säger emot sig själv | [3:23,08](Hipstermania.html#scen-14). Emma vägrar gå till Sejdeln. Vid 3:25,42 sitter de redan där. | [1:17,13](Hipstermania.html#scen-5). Från gården syns det hur Ingrid står och väntar. | Hoppa över förhandlingen eller byt till en bild där hela situationen syns. Låt det korta svaret avsluta. |
 
-[Se originalet 001](../001.mp4) · [Jämför med 001 Tempo](../001-TikTok-Tempo.mp4) · [Kopiera hela 001-prompten](001-prompt.txt) · [Hitta originaltagningarna](../04/v11/tiktok/README.md)
+**Om scenen känns seg.** Spela samma replik med och utan inklippet. Om båda bilderna säger samma sak, behåll den där vi bäst ser nästa tanke. Om poängen passerar för fort, flytta först textens entré eller låna 2–6 rutor från en närliggande stilla bild. Jämför samma in- och utgång i normal fart med originalrösten. En tom textrad säger inget om hur lång tystnaden är.
+
+**Om effekten tar över.** Släck den och se om du fortfarande kan följa blicken. I 001 räcker en etta för att vända anklagelsen mot Ingrid. I 002 räcker en pausad spelare för att vi ska förstå hur långt Johan lyssnade. Ta bort det som upprepar skämtet. Spara rörelse, ljus och ljud till det ögonblick då något ändras.
+
+[Spela de 14 scenerna](Hipstermania.html) · [Källfilm för 001](../001.mp4) · [Prompt för 001](001-prompt.txt) · [Pröva pauser i 002](002-pauser.txt)
 
 ## 7. Kopiera ett scenblad per vändning
 
@@ -166,6 +179,7 @@ Vilka rutor kan försvinna utan att något går förlorat?  __
 - [ ] **Bara ljud.** Följ den låsta repliklistan. Lyssna på varje skarv före och efter. Stäm av namn, inandningar, både första och sista stavelsen och varje kort svar.
 - [ ] **Bara bild.** Ser du vem som vill vad? Hinner du räkna, läsa och förstå? Granska grepp i halvfart. Leta efter flytande föremål, dubbla fingrar, hackiga hårkanter, glipor vid halsen, avklippta ärmar och lampor som ser ut att sitta på någons huvud.
 - [ ] **Hela filmen med ljud.** Se den utan att pausa i stående mobilstorlek. Skriv upp när uppmärksamheten vandrar. Kontrollera först om en reaktion eller ett bildbyte saknas. Prova om och se sedan hela stycket igen.
+- [ ] **Figurer och kontinuitet.** Jämför en närbild och en helbild mot färgproven. Följ föremålet genom varje klipp. Stäm av blick, hår, grepp, antal och hand före och efter. Vid en ren färgändring ska bildantal, ljud och SRT vara oförändrade.
 - [ ] **Slutfilen.** Kontrollera start, slut, format, ljudnivå, synk och att filen går att spela till sista bildrutan. Jämför inbränd text med SRT och båda med originalet. Spara projekt, original och ny export separat.
 
 **Leverans för serien** är normalt en stående MP4 i 1080 × 1920 med 24 bilder/s, H.264, AAC-stereo och en svensk SRT. Vid 48 kHz motsvarar en ruta 2 000 sampel per kanal. Vid andra frekvenser räknar du varje klippgräns från tidslinjens början och avrundar först där, så att avrundningsfel inte samlas på hög.

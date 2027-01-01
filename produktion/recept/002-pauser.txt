@@ -1,6 +1,6 @@
 Se över pauserna i Hipstermania 002, Balkongen. Jag gillar hur snabb filmen är. Hitta de få ställen där en replik, en blick eller ett skämt skulle bli roligare med lite mer andrum. Behåll drivet i resten.
 
-Utgå från produktion/002-TikTok-Tempo-v8.mp4 med matchande SRT. Se kortfilmen produktion/002-TikTok-Dela-kort.mp4 för rytmen. Läs produktion/05/helfilm-flow/tempo/README.md, Repliker.tsv, Pauser.tsv och schema.py. Dela är användbar för att höra bortklippt luft. Version 8 är facit för dialogen och bilderna. Skydda särskilt Ingrids tre tagningar, gästerna, den röda asken, råttan, den gamla Instagramvyn, Johans reaktion och de två knackningarna.
+Utgå från produktion/002-TikTok-Tempo-v8-polerad.mp4 med matchande SRT. Se kortfilmen produktion/002-TikTok-Dela-kort.mp4 för rytmen. Läs produktion/05/helfilm-flow/tempo/README.md, Repliker.tsv, Pauser.tsv och schema.py. Dela är användbar för att höra bortklippt luft. Polerade version 8 är facit för dialogen och bilderna. Skydda särskilt Ingrids tre tagningar, gästerna, den röda asken, råttan, den gamla Instagramvyn, Johans reaktion och de två knackningarna.
 
 Se hela filmen i normal hastighet utan att pausa. Anteckna var du själv skulle vilja hinna skratta, upptäcka något eller höra ett svar färdigt. Lyssna sedan med släckt bild. Mät från sista hörbara stavelsen eller andetaget till nästa ansats. Mellanrum mellan textblock är bara en ledtråd. Titta därefter utan ljud och skilj en spelad paus från en tom bild. Vid 24 bilder/s är 3 rutor 125 ms och 6 rutor en kvarts sekund.
 

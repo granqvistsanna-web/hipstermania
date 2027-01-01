@@ -15,7 +15,7 @@ temp=None if os.environ.get('D') else tempfile.TemporaryDirectory(prefix='HM-sce
 cache=Path(os.environ['D'])/'foto' if temp is None else Path(temp.name)
 cache.mkdir(exist_ok=True)
 dest=cache.parent/'Hipstermania-recept.pdf' if os.environ.get('D') else docs/'Hipstermania-recept.pdf'
-videos={'T':root/'002-TikTok-Tempo-v8.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001.mp4'}
+videos={'T':root/'002-TikTok-Tempo-v8-polerad.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001-TikTok-Tempo-v4-polerad.mp4'}
 if os.environ.get('D') and (cache.parent/videos['T'].name).exists():
     videos['T']=cache.parent/videos['T'].name
 fonts=Path(os.environ.get('HM_FONT',Path.home()/'Library/Fonts'))
@@ -107,7 +107,7 @@ def start(n,title,category,dark=False):
     line(M,54,R,54,border)
     line(M,794,R,794,border)
     small(M,815,'RECEPT FÖR KOMISK TAJMING',sub)
-    txt(R,816,'%02d   /   08'%n,'bold',10.3,accent,'r')
+    txt(R,816,'%02d   /   09'%n,'bold',10.3,accent,'r')
 def finish():c.showPage()
 def head(s,lead,sz=39):
     txt(M,106,s,'head',sz,fg,cap=B)
@@ -120,7 +120,7 @@ def step(x,y,num,title,body,w,limit,sz=13):
 start(1,'Låt blicken hinna före','REGI   /   ANIMATION   /   KLIPPNING',True)
 txt(M-2,129,'Låt blicken','head',70,linen,cap=B)
 txt(M-2,193,'hinna före.','head',70,ochre,cap=B)
-para(M,229,'Så får en hel dialog samma driv som en kortfilm. Behåll replikerna och låt det roliga hända medan någon pratar.',B-9,'med',16,21.5,paper,254)
+para(M,229,'Toalettkön och Balkongen. Behåll rösterna och låt det roliga hända medan någon pratar.',B-9,'med',16,21.5,paper,254)
 sw=(B-20)/3
 for j,(code,mark,title) in enumerate([('T5','00:00','Löftet'),('T333','00:14','Invändningen'),('T3414','02:22','Vänskapen')]):
     x=M+j*(sw+10)
@@ -218,10 +218,10 @@ head('Ljus, text och ljud.','Se till att det ögat söker är lättast att hitta
 w=191;shot('T1407',M,186,w)
 x=M+w+23
 small(x,199,'002    /    ELVAN I REGNET')
-txt(x,227,'Låt platsen lysa.','title',21,ink)
-para(x,249,'Utgå från ett foto av vagnen. Behåll de två täta lyktorna och de tre rutorna fram. Låt det blå och gräddvita fånga ljuset från gatlyktorna.',R-x,'txt',12.4,16.4,ink,319)
+txt(x,227,'Polerade figurer.','title',21,ink)
+para(x,249,'Dämpa kornet på figurerna. Behåll fräknar, matta kanter och miljöns korn. Låt det varma ljuset möta blå skuggor. Se huden och håret på sidan 7.',R-x,'txt',12.4,16.4,ink,319)
 txt(x,343,'En färg på alla ord.','title',18.5,ink,cap=R-x)
-para(x,365,'Välj högst två rader. I 1080 × 1920 ligger textens mitt vid x 501 och y 302. Börja med Helvetica Neue Bold i 65–77 px. Sätt alla ord och räknestreck i samma varmvita ton.',R-x,'txt',12.4,16.4,ink,436)
+para(x,365,'Välj högst två rader. I 002 ligger textens mitt vid x 501 och y 302. Börja med Helvetica Neue Bold i 65–77 px. Sätt alla ord och räknestreck i samma varmvita ton.',R-x,'txt',12.4,16.4,ink,436)
 rect(x,451,R-x,55,'#1B1020',8)
 txt(x+(R-x)/2,485,'en bild från elvan.','bold',21,'#FFF7E7','c')
 for j,(col,title,code) in enumerate([('#FFF7E7','Text','FFF7E7'),('#FFCB6A','Lampljus','FFCB6A'),('#1B1020','Textplatta','1B1020'),('#162637','Natt','162637')]):
@@ -237,27 +237,43 @@ para(M,666,'Vid 1:56,50 får basistens sms en änglakör. Låt plinget höras ge
 rect(M,729,B,44,blue,6)
 txt(M+15,756,'1080 × 1920     /     24 bilder/s     /     H.264     /     AAC-stereo     /     Svensk SRT','bold',12.3,linen,cap=B-26)
 finish()
-# 7. Flytta principen till föremål som redan finns i nästa avsnitt.
-start(7,'Från balkong till kö','06   /   001  •  TOALETTKÖN')
-head('Från balkong till kö.','De här bilderna är ur originalfilmen 001.mp4. Prova att låta tre små handrörelser avslöja vad Emma och Ingrid egentligen menar.')
-small(M,194,'TRE REGIFÖRSLAG FÖR 001')
+# 7. En replik kan få sitt svar flera rutor senare.
+start(7,'Mina. Våra.','06   /   001  •  TOALETTKÖN')
+head('Mina. Våra.','Emma tar på sig skulden. Ingrid delar den. Håll kvar båda i bild så att vi hinner se hur en replik blir ett beslut.')
+small(M,194,'001    /    TEMPO 4 POLERAD    /    BILDEN EFTER ORDET')
 for j,(code,mark,title,body) in enumerate([
-    ('A1632','1:08,00','Lajken','Emma säger ”typ hundra”. Visa 86 mot 1. Vänta med trycket tills Emma ber Ingrid ta bort lajken.'),
-    ('A3917','2:43,21','Kortet','Ingrid har avfärdat ett råd. Vänta tills killen tittar bort. Låt henne sedan vinkla upp kortet i två små steg.'),
-    ('A4823','3:20,96','Burken','Stanna på båda genom ”Mina.” och ”Våra.” Låt Ingrid ta över en av burkarna. Nu är de två om att ta smällen.')]):
+    ('A4444','3:05,17   /   4444','Ordet','Ingrid säger ”Våra”. Emma håller fortfarande båda burkarna. Låt oss hinna undra om Ingrid menar det.'),
+    ('A4464','3:06,00   /   4464','Greppet','Händerna möts kring en burk. Följ kanten med fingrarna. Emma kan släppa så fort Ingrid håller.'),
+    ('A4480','3:06,67   /   4480','En var','Nu syns svaret även utan ljud. Klipp tillbaka till vakten först när vi sett båda med varsin öl.')]):
     w=(B-24)/3;x=M+j*(w+12)
     b=shot(code,x,208,w)
     txt(x,b+22,mark,'bold',10.9,red)
     txt(x,b+47,title,'title',19.4,ink)
     para(x,b+68,body,w-1,'txt',11.7,15.2,ink,637)
 line(M,645,R,645,border)
-small(M,670,'GE SISTA BILDEN ETT JOBB')
-para(M,699,'”Jag går hellre hem än att gå till Sejdeln.”',B,'title',20,24,ink,706)
-para(M,724,'Klipp direkt till att de sitter där med varsin öl. Håll kvar genom sista ”Mm”. Låt en nöjd blick göra resten.',B,'med',12.4,16,ink,748)
-txt(M,773,'Hela regiförslaget finns i 001-prompt.txt i mappen recept.','bold',11.6,teal,cap=B)
+small(M,670,'JÄMFÖR MED ASKEN I 002    /    2:20,08')
+para(M,699,'Vad delar de egentligen?',B,'title',20,24,ink,706)
+para(M,724,'Vi ser att det bara finns en cigg kvar innan Emma frågar om de ska dela. I kön kommer ordet först. På balkongen ser vi föremålet först.',B,'med',12.4,16,ink,748)
+txt(M,773,'Prova båda ordningarna i nästa scen. När förstår vi vad vänskapen kostar?','bold',11.6,teal,cap=B)
 finish()
-# 8. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
-start(8,'Ditt scenblad','07   /   KOPIERA PER SCEN')
+# 8. Samma beslut i två olika filmer.
+start(8,'Från kö till balkong','07   /   001  +  002  •  REGI',True)
+head('Från kö till balkong.','Tre sätt att låta publiken komma på skämtet. Välj ett som passar repliken. Prova först med två stillbilder och rösten kvar.')
+for j,(left,right,mark,title,body,verb) in enumerate([
+    ('A1122','T2446','001   0:46,75     /     002   1:41,92','Låt oss räkna.','”Typ hundra” visar sig vara 86. Ett jättebra klipp på fyra minuter får en sekund av Johan. Visa siffran där vi redan tittar. Ge oss sedan en blick att läsa.','Hinner du läsa siffran på mobilen?'),
+    ('A3795','T1035','001   2:38,13     /     002   0:43,13','Avbryt en rörelse.','Två lyfta ben väntar på ”Tre”. En hand är på väg upp för att vinka. Låt oss förstå vad de tänker göra innan någon kommer emellan.','Behåll både handen och den som ser den.'),
+    ('A4950','T1851','001   3:26,25     /     002   1:17,13','Låt platsen svara.','Efter vägran att gå till Sejdeln står glasen redan på bordet. Från gården ser vi hur Ingrid väntar. Klipp förbi beslutet eller backa tills vi ser hela situationen.','Vilken förklaring kan bilden ersätta?')]):
+    y=188+j*199
+    for m,code in enumerate([left,right]):shot(code,M+m*105,y,97,5)
+    x=M+225
+    small(x,y+15,mark,ochre)
+    txt(x,y+44,title,'title',19.1,linen,cap=R-x)
+    para(x,y+67,body,R-x,'txt',12.15,16.3,linen,y+131)
+    para(x,y+156,verb,R-x,'bold',11.7,14,ochre,y+172)
+    if j<2:line(M,y+185,R,y+185,border)
+finish()
+# 9. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
+start(9,'Ditt scenblad','08   /   KOPIERA PER SCEN')
 head('Ditt scenblad.','Gör en kopia per vändning. Fyll i den här sidan i en PDF-läsare eller skriv ut den. Börja med den exakta repliken och det vi ska upptäcka.')
 def field(name,label,x,top,w,h=32,lines=False,info=None):
     txt(x,top,label,'bold',11.6,ink,cap=w)
