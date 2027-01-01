@@ -23,9 +23,13 @@ const sample=fs.readFileSync(dir+'/../../flow/fem/v2/publik.cjs','utf8')
 const {resting}=new Function(sample.slice(sample.indexOf('let seed'),sample.indexOf(';(async()=>'))+';return {resting}')()
 ;(async()=>{
  await save('emma-held','<g transform="translate(75 120) rotate(6) scale(.93 .9)">'+back(true)+'</g>',150,240)
- for(const key of ['clean','text'])await save('phone-'+key,display(key==='text'))
- const screen=display(true).split('<g clip-path="url(#window)">')[1].split('</g></g>')[0]
- const cell=resting(378,1436,58,true)
- const surface='<g transform="scale(.121 .119)" clip-path="url(#window)">'+screen+'</g>'
- await save('cell0lit',grad+cell.replace(/<path d="M-47 -82.*?(?=<rect x="-13")/,surface))
+ await save('phone-clean',display(false))
+ for(const key of ['first','text']){
+  const content=display(key)
+  await save('phone-'+key,content)
+  const screen=content.split('<g clip-path="url(#window)">')[1].split('</g></g>')[0]
+  const cell=resting(378,1436,58,true)
+  const surface='<g transform="scale(.121 .119)" clip-path="url(#window)">'+screen+'</g>'
+  await save(key==='first'?'cell0lit':'cell0bothlit',grad+cell.replace(/<path d="M-47 -82.*?(?=<rect x="-13")/,surface))
+ }
 })().catch(err=>{console.error(err);process.exitCode=1})

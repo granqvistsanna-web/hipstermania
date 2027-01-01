@@ -3,7 +3,7 @@
 [Hela filmen med text](003-Lista.mp4)  
 [Utan text](003-Lista-utan-text.mp4)  
 [Undertexter](003-Lista.srt)  
-[Manus med uppdaterat sms](Manus.txt)  
+[Manus med två sms från Anton](Manus.txt)\
 [Introt](Intro.mp4)  
 [Slutet från 1:57,292](Slutet.mp4)  
 [Smakprov med tre reaktioner](Smakprov.mp4)  
@@ -12,7 +12,7 @@
 
 Huvudfilmen och utdragen använder [version B av Ingrid](Balkongen/README.md). Hon har Balkongens ansiktsdrag, smalare kinder och en något längre haka. [Föregående film](Gest/003-Lista.mp4) finns kvar med samma spårning och high five.
 
-Manuset har ett [nytt sms från Anton](../../../Plan.md#antons-sms-i-slutscenen) inför nästa export. I filmen frågar han fortfarande om Emma känner Alexandra.
+[Se slutprovet med Antons två sms](Balkongen/Tva-sms.mp4). I huvudfilmen frågar han fortfarande bara om Emma känner Alexandra.
 
 Emma och Ingrid andas i olika takt. Små bubblor stiger genom ölen, ljus passerar utanför fönstret och tre ansiktsreaktioner följer dialogen. [Versionen före geständringarna](Kvallslys/003-Lista.mp4) och [första tempoklippningen](Arkiv/Tempo-1702/003-Lista.mp4) finns kvar.
 

@@ -407,7 +407,7 @@ def plate(i):return cv.imread(str(work/f'platta{i}.png'),-1)
 # 002 har samma mittpunkt för en och två rader. Ingen vertikal entré.
 CAPTION_Y=302
 def subtitle(img,n):
- if f.sms(n):return f.phone(True)
+ if f.sms(n):return f.message_screen(n)
  idx=tags.get(b.pos[n])
  if idx:paste(img,plate(idx),0,CAPTION_Y-140)
  return img

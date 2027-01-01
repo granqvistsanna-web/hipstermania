@@ -254,10 +254,18 @@ def fizz(b,t,toast=False):
   part[:]=blend(part,np.full_like(part,[177,237,255]),mask.astype('f')/255)
 @lru_cache(None)
 def phone(show):
- return finish(asset_cache('phone-text' if show else 'phone-clean')[:,:,:3])
+ return finish(asset_cache('phone-first' if show=='first' else 'phone-text' if show else 'phone-clean')[:,:,:3])
 reactions={'Sms':'Sms'}
 def sms(n):return shots[shot(n)]=='Sms'
-def letter(b,n):return phone(True) if sms(n) else b
+def message_phase(n):
+ # Låt det första sms:et stå ensamt i 33 rutor innan nästa notis tonar in.
+ return min(3,max(0,n-starts[shot(n)]-32))
+def message_screen(n):
+ phase=message_phase(n)
+ if phase==0:return phone('first')
+ if phase==3:return phone(True)
+ return cv.addWeighted(phone('first'),1-phase/3,phone(True),phase/3,0)
+def letter(b,n):return message_screen(n) if sms(n) else b
 rects={'Par':None,'Nära':(83,188,918),'Fia':(486,248,594),'Ingrid':(486,248,594),'I':(513,248,558),'Emma':(0,313,603),'E':(62,382,522),'Pek':(0,259,603),'Hand':(0,281,567)}
 @lru_cache(None)
 def five_layers():
@@ -348,6 +356,7 @@ def render(n,polish=figurton.polish):
  hand=49.25<=t<83.65
  holding=round(12.15*24)<=n<round(35.9*24)
  lit='held' if holding else 'buzz' if 0<=t-121.32<.62 else 'lit' if t>=121.32 else 'dark'
+ if lit=='lit' and n>=starts[shots.index('Sms')] and (temp/'cell0bothlit.png').exists():lit='bothlit'
  il='buzz' if 0<=t-117.28<.62 else 'lit' if t>=117.28 else 'dark'
  use_palm=resting(t) and solo!=2
  b=(new_desk if use_palm else interior)(hand,solo,lit,il).copy()

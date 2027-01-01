@@ -4,6 +4,7 @@ out=code.parent
 def token(n):
  k=shot(n);name=shots[k];t=source(n)/24
  if name=='Svart':return k
+ if name=='Sms':return k,message_phase(n)
  if name in ('Par','Nära','Gata','Axel','Du','Intill','Skratt','Hand','Pek','Fem'):return n+10000
  return (k,act(n,0),act(n,1),t>=117.29,t>=121.33,sms(n),min(12,n-starts[k]) if name in reactions else 0)
 def enc(file):

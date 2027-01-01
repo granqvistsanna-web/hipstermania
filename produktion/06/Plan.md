@@ -5,9 +5,15 @@
 
 ## Antons sms i slutscenen
 
-I [scen 6C](flow/lista-v9/Tempo/Manus.txt) skriver Anton ”du, kan du fixa lista åt mig på rio?” Emma hinner le åt hans namn innan hon läser frågan. Ingrid säger fortfarande ”Åh, en fråga! Äntligen.”
+I [scen 6C](flow/lista-v9/Tempo/Manus.txt) får Emma två sms från Anton.
 
-Den exporterade filmen med Ingrid B visar ännu ”du, visst känner du alexandra på rio?” Vid nästa export följer båda mobilbilderna det nya manuset. Kontrollera lästiden före Ingrids replik.
+> du kände väl alexandra
+
+> kan du fixa lista?
+
+[Se slutprovet med båda sms:en](flow/lista-v9/Tempo/Balkongen/Tva-sms.mp4). Det första sms:et står ensamt i 33 bildrutor. Nästa notis kommer under den första. Ingrid säger fortfarande ”Åh, en fråga! Äntligen.”
+
+Den exporterade huvudfilmen med Ingrid B visar ännu ”du, visst känner du alexandra på rio?”
 
 ## Omtag längre fram för 003
 

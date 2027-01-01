@@ -14,8 +14,13 @@ sys.argv[1:]=[str(work)]
 sys.path[:0]=[str(src/'kod'),str(episode.parent)]
 from characterlook import polish
 assert polish
-for cmd,tool,test in [('node','grafik.cjs','text/sub73.png'),('node',str(base/'mobil.cjs'),'prickar.ok'),('python3',str(base/'mix.py'),'ingrid-mix.ok'),('node',str(base/'text.cjs'),'ingrid-text.ok')]:
- if not (work/test).exists():
+for cmd,tool,test in [('node','grafik.cjs','text/sub73.png'),('node',str(base/'mobil.cjs'),'tva-sms.ok'),('python3',str(base/'mix.py'),'ingrid-mix.ok'),('node',str(base/'text.cjs'),'ingrid-text.ok')]:
+ marker=work/test
+ refresh=not marker.exists()
+ if test=='tva-sms.ok' and not refresh:
+  sources=[base/'mobil.cjs',src/'kod/sms.cjs',src/'manus-v9.txt',base/'Emma-bakgrund.png']
+  refresh=any(p.stat().st_mtime>marker.stat().st_mtime for p in sources)
+ if refresh:
   subprocess.run([cmd,tool,str(work)]+([json.dumps(changes)] if test=="ingrid-text.ok" else []),cwd=src/'kod',check=True)
   if test.endswith('.ok'):(work/test).touch()
 import film as f

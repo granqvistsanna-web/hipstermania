@@ -23,6 +23,8 @@ for name in ['003-Lista.mp4','003-Lista-utan-text.mp4']:
     for i,(start,end) in enumerate(zip(cuts,cuts[1:])):
         assert (a[start:end]!=b[start:end])==(i in changed),(name,i,start,end)
     if name=='003-Lista.mp4':
+        if '--nytt-sms' in sys.argv:
+            assert hashes(qa.packets(out/'Tva-sms.mp4','v'))==hashes(b[2958:])
         assert hashes(qa.packets(out/'Smakprov.mp4','v'))==hashes(b[:251]+b[2184:2254]+b[2760:2894])
         for clip,start,end in [('Intro',0,251),('Slutet',2815,3242),
                                ('Emma',2640,2760),
