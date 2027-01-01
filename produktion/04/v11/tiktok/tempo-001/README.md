@@ -1,5 +1,33 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 14 · Finklippets närhet
+
+[Hela filmen](../../../../001-TikTok-Tempo-v14-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v14-polerad.srt)
+
+Samma längd, ljud och text som Tempo 13. **”Vi måste in nu.” vid 2:35,04 har fortfarande tillfällig datorröst.**
+
+* 0:13 till 0:15 och 3:06 till 3:09. Överlämningarna står som i [finklippet](../001-Finklipp/README.md): Emma ur sin egen tagning och Ingrid ur skåltagningen T45, flyttade mot varandra. Ingrid tar burken med vänster hand.
+* 0:16 till 0:18. Skålen. Tagningens två halvor skiljs i det gröna mellanrummet och flyttas ihop till samma ögonavstånd som vid överlämningen. Burkarna möts utan utsträckta armar. Tagningens tecknade gnistor ovanför Ingrids lock är borttagna.
+* 1:56 till 2:02. En enda bakgrundsbild genom hela åkningen. Skylten sitter kvar ovanför texten, kameran följer Emma och Ingrid i sidled, och killen lutar sig in i tagningens egen takt.
+* Ingen tagning spelas långsammare än den spelades in. Tre var utdragna i bild: väskan vid 0:10, Emmas gest vid 1:22 och 1:26 och fyra rutor vid 0:02. De spelas nu i takt och vilar sedan i slutposen. Samma poser på samma klipp som förut. En fjärde, läppbalsamet vid 2:09, ligger under bildkortet med mandlarna och syns inte.
+
+Inte hämtat ur finklippet, eftersom senare godkända ändringar ligger på samma bilder: Ingrid ensam i bild vid 1:23, det tätare utsnittet vid knackningen 1:35 (Tempo 10 till 12 rättade armbågen och kroppen där), ansatsen vid 2:36 (Tempo 10 har vaktens rygg i förgrunden) och blänket i skålen (effektlagret togs bort i Tempo 10).
+
+[Tempo-v14/bygg.py](Tempo-v14/bygg.py) ritar om nio stycken mellan nyckelbilder, 515 rutor, och kopierar resten ur Tempo 13. Nivån mäts per stycke mot Tempo 13. Innan något ritas om jämförs scenen med Tempo 13 ruta för ruta. Stycket med bildkortet vid 2:09 kan scenen inte återge, så det lämnas orört. Regin ligger i [Tempo-v14/regi14.py](Tempo-v14/regi14.py) och bakom `revision14` i [Regi/tempoFlow.py](Regi/tempoFlow.py). Den läser finklippets `overlamna.py`, `burkar.py` och `nara.py` direkt ur `001-Finklipp/Montage`. `bygg.py --takt` mäter takten i varje tagning på nytt och skriver [utan-slowmotion.json](Tempo-v14/utan-slowmotion.json) och [omtag.json](Tempo-v14/omtag.json). Körs som Tempo 13, med `Tempo-v14/bygg.py --publish`.
+
+## Tempo 13 · Tredje granskningsrundan
+
+[Hela filmen](../../../../001-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v13-polerad.srt)
+
+Samma längd, ljud och text som Tempo 12. **”Vi måste in nu.” vid 2:35,04 har fortfarande tillfällig datorröst.**
+
+* 1:42. Basisten står inte längre still. Långsam åkning mot ansiktet, en blinkning mitt i bilden och fem pappershjärtan som stiger runt honom. De stannar under textrutan.
+* 3:10 till 3:21. Emmas hår i närbilderna har samma korn som i resten av filmen. Närbilderna är utklippta ur tvåbilden T39 och förstorade tre gånger, så håret hade tecknade slingor, ett rött märke och trappstegskant. Slingorna jämnas ut, kornet hämtas ur en vanlig närbild (scenruta 1060) och konturen rundas som vid 2:32.
+
+**Finklippet är en egen gren.** [001-Finklipp](../001-Finklipp/README.md) från 31 december bygger på Tempo 1 och har regi som aldrig kom in i Tempo 2 till 13: närmare skål vid 0:14 till 0:18, Ingrid ensam i bild vid 1:23, tätare bilder vid 2:36 och 3:05. Tempo 2 till 13 bygger också på Tempo 1, men vid sidan av.
+
+[Tempo-v13/bygg.py](Tempo-v13/bygg.py) ritar om fyra tagningar från klipp till klipp och kopierar resten ur Tempo 12. Regin ligger i [Tempo-v13/regi13.py](Tempo-v13/regi13.py). Körs som Tempo 12, med `Tempo-v13/bygg.py --publish`.
+
 ## Tempo 12 · Andra granskningsrundan
 
 [Hela filmen](../../../../001-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v12-polerad.srt)

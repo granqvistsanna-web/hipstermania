@@ -12,6 +12,7 @@ def movement(k,t):
 
 def forearm(img,shift):
  # Hela handen rör sig stelt. Tona av förflyttningen längs ärmen.
+ if callable(shift):return shift(img)
  dx,dy=shift
  if not dy:return img
  x0=304;y0=360;y1=890
@@ -39,3 +40,16 @@ def door(bg,seam,scale,by):
   top=max(0,round(1280+(12-by)*scale))
   bottom=min(1280,round(1280+(367-by)*scale))
   bg[top:bottom,seam:]=hardware(seam,scale,by)[top:bottom]
+
+# Tempo 14: halvor av en partagning. Genomskinligt är (0,0,0,255) i det förmultiplicerade lagret.
+def left(img,split=649):
+ out=img.copy();out[:,split:]=(0,0,0,255)
+ return out
+
+def right(img,split=649):
+ out=img.copy();out[:,:split]=(0,0,0,255)
+ return longer(out,38)
+
+def longer(img,rows=36):
+ # Kläderna fortsätter rakt ned under tagningens nederkant.
+ return cv.copyMakeBorder(img,0,rows,0,0,cv.BORDER_REPLICATE)

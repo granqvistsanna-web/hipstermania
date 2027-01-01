@@ -16,6 +16,10 @@ revision10=False
 revision11=False
 # Tempo 12: lugn kille utan pekfinger i 3919, och dörrkanten där Ingrids knogar landar när bålen står still.
 revision12=False
+# Tempo 14: finklippets närmare överlämning och skål, en enda bakgrund genom åkningen 3090–3260,
+# och ingen tagning spelas långsammare än den spelades in (retime fylls av Tempo-v14/regi14.py).
+revision14=False
+retime={}
 door17=610
 skinData=json.load(open('full/skin.json'))
 xy=json.load(open('full/xy.json'));caps={r[1]:r[2] for r in json.load(open('full/cap.json')) if r[0]=='cap'}
@@ -77,6 +81,14 @@ def matte(k,t):
  halo=cv.dilate(edge,None)>.015
  c[:,:,1]=np.where(halo,np.minimum(c[:,:,1],.46*c[:,:,0]+.54*c[:,:,2]),c[:,:,1])
  c=paintlight(c,a,k);finish_hair(c,k,z)
+ if revision14 and k in ('T39','T45','T09'):
+  # Ur finklippet: minska en gulgrön kant på händer vid rörelseoskärpa.
+  part=c[240:660,390:940]
+  b0,g0,r0=cv.split(part)
+  m=np.clip((r0-78)/41,0,1)*np.clip((r0-g0-8.)/16.,0,1)*np.clip((g0-b0-20.)/22.,0,1)
+  part[:,:,1]-=m*(g0-b0-13)*.54
+  part[:,:,0]+=m*(g0-b0-13)*.46
+  np.clip(c,0,255,out=c)
  props.prepare(k,t,z,a,c)
  if k=='T28':
   x,mask,inside=props.handoff(z,t,0,0,0)
@@ -249,6 +261,15 @@ def sejdeln(j):
  ingrid(bg,j,xi-3,yi+3,1.14,ai+1.3,False)
  return bg
 
+def sweep(j):
+ # Ur finklippet. Hela bakgrunden kommer från en enda ren bild, och kameran följer
+ # skådespelarna inom samma utsnitt. Skylten sitter kvar ovanför texten.
+ from typotempo import dest
+ u=np.clip((dest(j)-dest(3153))/(dest(3216)-dest(3153)),0,1);u=u*u*(3-2*u)
+ x,w,b=345-96*u,389-77*u,493-80*u
+ z=1.102+.163*u
+ mat=np.float32([[z,0,-68+66.4*u],[0,z,-8.-1.4*u]])
+ return cv.warpAffine(plate(3137),mat,(W,H),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE),x,w,b,W/w
 def single(j):
  layers.clear()
  # En enda publiceringsklocka. Ingenting interpoleras mellan videorutor.
@@ -300,7 +321,8 @@ def single(j):
  if revision10 and 4191<=j<4287:view(4137)
  if revision10 and 4054<=j<4117:cx=350
  if 4775<=j<4845:view(4804)
- if 3160<=j<3260:
+ if revision14 and 3090<=j<3260:bg,cx,ww,by,s=sweep(j)
+ elif 3160<=j<3260:
   # Panorera över samma kakel. Flytta kameran, inte Emmas kropp.
   u=ramp(j,3160,0,3173,.12,3196,.94,3204,1)
   cx+=96*u
@@ -320,9 +342,10 @@ def single(j):
   y1=max(0,round(H+(12-by)*s));y2=min(H,round(H+(367-by)*s))
   cv.line(bg,(seam,y1),(seam,y2),(42,17,26),max(2,round(3*s)),cv.LINE_AA)
   cv.line(bg,(seam+round(1.7*s),y1),(seam+round(1.7*s),y2),(95,107,96),max(1,round(.7*s)),cv.LINE_AA)
- def add(k,t,r='',world=None,screen=None):
+ def add(k,t,r='',world=None,screen=None,cut=None):
   nonlocal bg
   t=int(np.clip(round(t),0,95))
+  if revision14 and not cut:t=retime.get((k,j),t)
   if screen:z,dx,dy=screen
   else:
    if world is None:
@@ -334,7 +357,7 @@ def single(j):
   edge=round(W/2+(562-cx)*s)+1 if k in ('T29','T32','T33') and 3737<=j<4117 else W
   edge=min(W,max(0,edge))
   if edge<W:jamb=bg[:,edge:].copy()
-  shift=latch.movement(k,t) if card_shot and k in ('T29','T32','T33') else None
+  shift=latch.movement(k,t) if card_shot and k in ('T29','T32','T33') else cut
   blend(bg,k,t,z,dx,dy,shift)
   layers.append((k,t,z,dx,dy))
   if edge<W:bg[:,edge:]=jamb
@@ -350,8 +373,15 @@ def single(j):
   for role in r:
    if k in ('T05','T06','T07','T09','T45'):
     x,y,ang=f.track(frame(k,t),role,k,t)
-    m=.56 if len(r)>1 else 1
+    m=.56 if len(r)>1 or cut else 1
    else:x,y,ang,m=xy[k+(':'+role if k=='T39' else '')][t]
+   if revision14 and (k=='T09' or k=='T39' and t<50):
+    # Emma ur sin egen tagning och Ingrid ur T45, flyttade mot varandra som i finklippet.
+    from overlamna import placement
+    body,u,xo,yo=placement(k,t,role)
+    if body=='T39':x,y,ang,m=xy['T39:E'][u]
+    else:x,y,ang=f.track(frame(body,u),role,body,u);m=.56
+    x+=xo*.5;y+=yo*.5
    if motion(k,t):x,y,ang,m=centre(k,t,*xy[k][0])
    if k in ['T30','T31']:
     l,b=skinData[k][t][0][1:3]
@@ -449,7 +479,12 @@ def single(j):
    t=0 if j<345 else ramp(j,345,22,352,43,360,51,375,88)
    add('T08',t,'I',(.75,166,143,398 if j<101 else 415 if 227<=j<241 else 441,132))
  elif j<520:
-  if j<434:add('T09',j-(377 if revision11 else 363) if revision10 else a(381,426),'EI',(1.2,320,81,336,155))
+  if revision14 and j<434:add('T09',j-383,'EI',(1.2,320,89,336,155),cut=latch.longer)
+  elif revision14:
+   # Samma ögonavstånd som när båda burkarna ligger i väskan. Halvorna skiljs i det gröna mellanrummet.
+   add('T45',ramp(j,480,5,504,29,505,29,519,15),'I',(1.2,366.6,92,336,155),cut=latch.right)
+   add('T45',ramp(j,480,11,504,35,505,35,510,29,519,15),'E',(1.2,290.5,73.5,336,155),cut=latch.left)
+  elif j<434:add('T09',j-(377 if revision11 else 363) if revision10 else a(381,426),'EI',(1.2,320,81,336,155))
   else:add('T45',ramp(j,480,5,490,20,500,40,503,46,504,50,505,55,509,63,519,88) if revision10 else ramp(j,476,0,504,47,519,94),'EI',(1.2,320,81,336,155))
  elif j<589:add('T12',a(520,589),'E')
  elif j<646:I('lyssna')
@@ -484,13 +519,18 @@ def single(j):
  elif j<2558:knocks('T18',a(2515,2558),432)
  elif j<2615:E()
  elif j<2734:knocks('T19',ramp(j,2615,22,2621,35,2629,59,2656,95),463)
- elif j<3160:
+ elif j<3160 and not (revision14 and j>=3090):
   # Samma överlapp från knackning till viskning. Kameran byter utsnitt, inte fötterna.
   if cx-ww*.5<215:
    add('T21',0,'G',(.64,182,124,172,80))
   E('tal',(.65,175,119,346,146))
   t=ramp(j,2858,10,2870,35,2880,59,2890,80,2905,95) if j>=2858 else 0
   knocks('T19',t,463)
+ elif j<3260 and revision14:
+  # Killen lutar sig in i tagningens egen takt. Ingrid står kvar vid dörren genom hela åkningen.
+  add('T21',min(95,max(0,j-3185)),'G',(.64,182,124,172,80))
+  add('T20',ramp(j,3220,0,3259,39),'E',(.65,175,119,346,146))
+  knocks('T19',95,463)
  elif j<3260:
   add('T21',ramp(j,3194,0,3208,37,3238,85,3259,95),'G',(.64,182,124,172,80))
   # Håll Ingrid vänd mot dörren genom åkningen. Emma vrider sig först när hon hör killen.
@@ -542,6 +582,7 @@ def single(j):
   elif j<4648:two(0,292,154)
   elif j<4738:add('T08',0,'I')
   elif j<4775:two(0,211,154)
+  elif j<4845 and revision14:add('T39',max(0,j-4804),'EI',(1.39,320,91,333,154),cut=latch.longer)
   elif j<4845:add('T39',ramp(j,4799,0,4824,35,4830,57,4844,95),'EI',(1.23,320,81,324,188))
   else:add('T39',95,'E',(1.23,218,78,213 if j in range(4951,5040) else 289,154))
  else:
