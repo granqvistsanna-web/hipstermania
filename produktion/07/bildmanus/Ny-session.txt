@@ -1,0 +1,7 @@
+Skapa en illustrerad storyboard för Hipstermania 004 – Kostymbyxorna. Läs AGENTS.md, produktion/07/manus-v12.txt och produktion/07/bildmanus/Bildmanus-v2.md. Utgå från de 16 rutorna och behåll alla 37 repliker i ordning. Manus 12 gäller vid skillnader.
+
+Börja med en tvåbild vid Vasaplatsen i Göteborg, november 2014. Emma till vänster och Ingrid till höger röker tätt ihop i lä för regnet. Båda har stora halsdukar och tygpåsar som börjar bli genomblöta. Kontrollera hållplatsens utseende mot en tidsenlig referens. Använd seriens originalfigurer, ansiktsriggar och pappersstruktur. Läs characters/ANSIKTEN.md, produktion/recept/Ljus.md och produktion/character-look.json. Använd polished och Emmas automatiska halsskugga från första provbilden. Bygg cigaretter och rök i kod. Jämför med 002 Balkongen.
+
+Gör alla 16 rutor i stående 9:16. Låt blickar och pauser bära komiken. Stanna vid hållplatsen. Kostymbyxorna är hemma. I slutet fimpar Ingrid innan hon spelar Lovisa, vänder sig mot Emma och tar ett steg närmare dörrarna. Spara Emmas insikt tills efter ”Jo, absolut”.
+
+Leverera en kontaktkarta och ett lokalt bläddringsbart HTML-bildmanus med repliker och regi under bilderna i produktion/07/bildmanus/. Använd produktion/06/bildmanus/Lista.html som referens. Kontrollera alla rutor och visa kontaktkartan här. Stanna vid storyboarden, utan Flow, röster eller filmexport.
