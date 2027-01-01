@@ -1,0 +1,75 @@
+0 1 I Var vill du helst gå|om vi kommer in gratis?
+3.3 2 E Var kommer vi in gratis?
+5.3 2 I Nä, det är det jag|försöker ta reda på.
+8.2 3 E Kolla, Shanti Celeste|spelar på Cardboard!
+11.2 4 I Känner vi nån där?
+12.7 2 E Nä.
+13.7 3 E Åh, Rio! Där kan ju|du få lista.
+16.0 2 E Jag träffade Fia igår|när jag var ute med Anton.
+19.5 4 I Men jag kan ju inte|skriva till Fia
+21.7 4 I varenda gång jag|ska gå på Rio.
+24.0 5 E Vad skrev du sist?
+25.5 4 I ”Tack snälla, vi ses där!”|Hjärta.
+28.2 5 E Ja?
+29.4 4 I Vi gick ju till Yaki.
+31.4 4 -
+32.4 5 I Hur mår du?
+34.1 6 E Jo… eller, jag blev|faktiskt lite ledsen igår.
+37.7 7 -
+38.2 7 I Gud, förlåt. Jag läste|vad jag skrev till Fia.
+41.6 7 I Vad hände?
+43.1 8 E Nä, alltså, det var ju|en jättebra dejt.
+45.9 8 E Vi satt kvar tills dom tände.
+48.0 8 E Och så hånglade vi typ|hela vägen från Hagabion
+51.1 8 E till Järntorget.
+52.4 10 I Gick ni?
+53.4 8 E Mm.
+54.3 10 I Oj.
+55.6 9 E Alltså, jag tror ändå|att han är feminist.
+58.5 10 I Sa han det?
+59.7 9 E Nä, men när han pratade|om sitt band
+62.0 9 E sa han ”vår basist”.
+63.8 9 E Och sen, typ en|halvtimme senare,
+66.0 9 E sa han ”hon”.
+67.2 10 I Mm?
+68.1 9 E Han sa aldrig|”vår tjejbasist”.
+70.3 9 E Jag fick liksom fatta själv|att det var en tjej.
+73.2 10 I Det är ju rätt skönt.
+74.8 8 E Visst är det? Och så spelade|han upp en låt på mobilen
+78.1 8 E och jag ba ”Gud vad fin”|och han ba
+80.5 8 E ”Ja, den har hon skrivit”.
+82.5 10 I Men vad var det du|blev ledsen för?
+85.1 11 -
+85.8 11 E Jag vet ju vad hon jobbar med.
+88.0 11 E Jag vet vad hon har för hund.
+90.1 11 E Jag vet att hon och hennes|tjej försöker byta till sig
+93.3 11 E en trea i Kålltorp.
+95.0 12 -
+95.4 12 E Han frågade inte en enda|grej om mig, Ingrid.
+98.7 10 I På hela kvällen?
+100.2 12 E Till slut sa jag bara,|mitt i alltihop,
+102.8 12 E ”Jag är ju portad|på Pustervik”.
+105.0 13 I Är vi det?
+106.0 13 E Exakt!
+106.9 13 I Men Emma. Är vi det?
+108.7 13 E Nä, jag tror inte det.
+110.1 13 E Men visst fan frågar man|varför?
+112.3 10 I Vad sa han?
+113.5 14 E ”Där har vi spelat|fyra gånger.”
+116.1 14 -
+116.5 15 -
+119.6 16 E Hade du ens frågat om lista?
+122.0 16 -
+123.0 18 E Åh.
+123.8 17 -
+126.4 18 E Han frågar ju.
+128.0 19 -
+129.5 20 -
+131.6 21 -
+134.7 22 -
+137.1 23 -
+138.2 23 I Du.
+139.0 22 I Hur mår du?
+140.8 24 E Ska du också på Rio?
+143.2 24 -
+145 0 -

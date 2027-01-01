@@ -1,0 +1,17 @@
+E01|Emma|02|Pekar på guiden|E0 → E0|Lean forward slightly. Extend the index fingertip down towards the lower centre, tap once, draw it up a short distance, settle the forearm. Keep the elbow visible.
+I01|Ingrid|04|Läser och skriver|I0 → I0|Tip the head down. Move the free thumb in three tiny separate taps near the lower edge. Freeze the thumb halfway through one more tap.
+E02|Emma|05|Tar en klunk|E0 → E0|Form a relaxed empty C grip with the right hand on screen left. Raise the same open grip to lower face height, tip back slightly, lower along the same path and release. Keep a constant gap and visible fingertips.
+E03|Emma|06|Första frågan|E0 → E1|Turn a little toward screen right. Halfway through a small shrug stop, lean closer and allow one shoulder to drop. Finish facing the taller friend.
+I02|Ingrid|07|Ursäkten|I0 → I1|Starting chin down, stop both hands, lift the chin promptly and turn the shoulders toward screen left. Settle with a slight concerned tilt.
+E04|Emma|08|Hånglet|E1 → E1|Dip the chin shyly and draw both shoulders up a little, then relax. Return to the exact original lean.
+I03|Ingrid|10|Lyssnar|I1 → I1|Hold still, tilt the head very slightly and give one restrained delayed nod. Settle back into the starting angle.
+E05|Emma|09|Vår basist|E1 → E1|Raise just the index finger beside the shoulder on screen right, keep the wrist loose, hold the small gesture, then lower to the original pose.
+E06|Emma|11|Glasringen|E1 → E2|Lower the chin. Reach diagonally down with the extended index finger, trace one small shallow horizontal ellipse on an imaginary plane at waist height. Stop with fingertip down.
+E07|Emma|12|Inte en enda grej|E2 → E1|Keep the fingertip planted at first. Raise the chin gently toward screen right, lift the fingertip and let the arm settle. Keep shoulders low.
+I04|Ingrid|13|Är vi det?|I1 → I1|Straighten abruptly in the seat, shoulders up. Pause, then lean back toward screen left for a second, more earnest question. Return to listening pose.
+E08|Emma|13|Exakt!|E1 → E1|Point briefly toward screen right with a bent elbow, pause in sudden doubt and retract the hand. Settle.
+E09|Emma|14|Fyra gånger|E1 → E1|Lift the chin in mock pride. Show four fingers with thumb folded on the hand at screen right. Hold for one beat, then lower. No extra fingers.
+D01|Båda|16|Skrattet|E1 I1 → D1|Both seated women lean slightly towards the same low spot at screen right. The taller blonde shakes her head once. Let one restrained shoulder laugh pass between them. End close together.
+D02|Båda|19|Vänster till höger|D1 → D2|Both lower their chins towards screen left. The shorter brunette lifts her chin hopefully. The blonde turns subtly to screen right and the brunette follows a beat later. Both settle close.
+D03|Båda|22|Axeln|D2 → D3|After a small look down to screen left, the shorter brunette slowly leans her forehead onto the taller blonde’s near denim shoulder. Blonde inclines gently. Keep hair silhouettes separate and shoulder contact steady.
+D04|Båda|24|Ska du också på Rio?|D3 → D3|Begin with the brunette resting on the blonde’s shoulder. She lifts her chin a fraction towards her friend. After a still beat the blonde suppresses a tiny laugh, shoulder lifts once and carries the brunette’s head gently with it. Settle back into contact.

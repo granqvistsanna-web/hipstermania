@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lista · Hipstermania 003</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 28px;background:#23171f;color:#fcefd7;max-width:1310px;font:16px/1.36 Helvetica,Arial,sans-serif}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #906554;padding:15px 0;margin-bottom:24px}b,small{font-size:12px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase;color:#ffaf79}button{border:1px solid #855b4f;background:none;color:inherit;padding:10px 15px;border-radius:22px;font:600 14px Helvetica;cursor:pointer;min-height:42px}
+button:hover,button.active{background:#533537}button:disabled{opacity:.42;cursor:default}#play{background:#ffbc83;color:#2c1520;border:0;min-width:110px}
+main{display:grid;grid-template-columns:min(41vw,43vh) minmax(0,550px);justify-content:center;align-items:center;gap:clamp(28px,6vw,90px)}
+#hero{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}h1{font:700 clamp(30px,3.8vw,52px)/1.08 Georgia;margin:16px 0 22px;letter-spacing:-1px}
+#lines{font:clamp(17px,1.52vw,22px)/1.32 Georgia;max-height:37vh;overflow:auto}#lines p{margin:0 0 12px}#lines b{display:inline-block;margin-right:10px;font:700 11px Helvetica;letter-spacing:1px}
+#note{font-size:16px;color:#d9bbae;border-top:1px solid #704741;padding-top:16px;margin:12px 0 20px}
+input{width:100%;accent-color:#ffc189;cursor:pointer;margin:14px 0}#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 12px}#grid button{border-radius:0;text-align:left;border:0;padding:0 0 9px;overflow:hidden}#grid img{width:100%;margin-bottom:7px}#grid small{margin:0 6px}#grid span{display:block;padding:4px 6px 0}#time{font-variant-numeric:tabular-nums;font-size:13px}#help{color:#c19e91;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:720px){body{padding:0 16px 16px}header{margin-bottom:14px;padding:8px 0}main{display:flex;flex-direction:column;gap:16px}#hero{width:auto;height:43svh;max-width:100%}article{width:100%}#grid{grid-template-columns:repeat(3,1fr)}h1{font-size:28px;margin:7px 0 12px}#lines{max-height:none;font-size:18px}#note{font-size:15px;margin-bottom:12px}#help{display:none}header b{font-size:11px}nav{gap:4px}nav button{padding:9px 13px}#play{min-width:94px}}
+</style>
+<header><b>Hipstermania &nbsp; / &nbsp; 003 &nbsp; Lista</b><button id="all">Alla 24 rutor</button></header>
+<main id="stage"><img id="hero" alt=""><article>
+<div class="row"><small id="part"></small><small id="count"></small></div>
+<h1 id="heading"></h1><div id="lines"></div><p id="note"></p>
+<nav><button id="prev" aria-label="Föregående ruta">←</button><button id="play">Spela</button><button id="next" aria-label="Nästa ruta">→</button><span id="time"></span></nav>
+<input id="track" type="range" min="0" max="145" value="0" step=".1" aria-label="Tidslinje">
+<div id="help">Piltangenter för att bläddra &nbsp;·&nbsp; Mellanslag för att spela och pausa</div>
+<small style="font-size:10px">Bildmanus utan ljud &nbsp; / &nbsp; Preliminära tider</small>
+</article></main>
+<section id="grid" hidden></section>
+<script>
+const frames=/*STORY*/, q=id=>document.getElementById(id)
+let t=0,i=-1,playing=false,last=0
+function show(value){
+ t=Math.max(0,Math.min(145,value))
+ const n=frames.findLastIndex(d=>d.t<=t)
+ q('time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 2:25'
+ q('track').value=t
+ if(n===i)return
+ i=n
+ const d=frames[n]
+ q('hero').src=d.src;q('hero').alt=d.note;q('note').textContent=d.note;q('part').textContent=d.part;q('heading').textContent=d.title
+ q('count').textContent=d.n+' / 24';q('lines').replaceChildren()
+ for(const [role,line] of d.dialogue.length?d.dialogue:[[d.who,d.line]]){
+ const p=document.createElement('p'),b=document.createElement('b')
+ b.textContent=role;p.append(b,line);q('lines').append(p)
+ }
+ q('lines').scrollTop=0;q('prev').disabled=!n;q('next').disabled=n===23
+}
+function pause(){playing=false;q('play').textContent=t===145?'Spela om':'Spela'}
+function toggle(){if(playing)return pause();if(t>=145)show(0);playing=true;q('play').textContent='Pausa';last=performance.now()}
+setInterval(()=>{if(!playing)return;const now=performance.now();show(t+(now-last)/1000);last=now;if(t>=145)pause()},70)
+function go(n){pause();show(frames[Math.max(0,Math.min(n,23))].t);pause()}
+function overview(on){pause();q('stage').hidden=on;q('grid').hidden=!on;q('all').textContent=on?'Tillbaka':'Alla 24 rutor';Array.from(q('grid').children).forEach((b,j)=>b.classList.toggle('active',i===j));window.scrollTo(0,0)}
+frames.forEach((d,j)=>{const b=document.createElement('button');b.innerHTML='<img alt=""><small></small><span></span>';b.firstChild.src=d.src;b.children[1].textContent=d.n+' · '+d.clock;b.lastChild.textContent=d.title;b.onclick=()=>{go(j);overview(false)};q('grid').append(b)})
+q('all').onclick=()=>overview(q('grid').hidden)
+q('prev').onclick=()=>go(i-1);q('next').onclick=()=>go(i+1);q('play').onclick=toggle
+q('track').oninput=e=>{show(+e.target.value);pause()}
+document.onkeydown=e=>{if(e.key==='Escape')overview(false);if(q('stage').hidden)return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else go(i+(e.key==='ArrowLeft'?-1:1))}}
+document.onvisibilitychange=()=>{if(document.hidden)pause()}
+show(0)
+</script></html>
