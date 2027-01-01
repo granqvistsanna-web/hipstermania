@@ -12,6 +12,8 @@ Emma och Ingrid ler utan synliga tänder. Vid skålen i 001 Tempo v3 möts läpp
 
 ## Ingrid
 
+Utgå från [Balkongens ansikte och tre referensbilder](ingrid/balkongen/README.md) i nya avsnitt. Använd [samma rigg och munformer](ingrid/balkongen/ansikte.json). Använd [version B i högerspalten](../produktion/06/flow/lista-v9/Tempo/Balkongen/Ingrid.jpg) som förlaga för de smalare kinderna och den något längre hakan. Jämför i samma huvudvinkel och skala. Värdena för 001 nedan gäller dess äldre koordinatsystem.
+
 * Smalt ansikte, ljust hår i hög knut, lång lös hårslinga, små ringar och diskreta fräknar. Behåll fräknarna och en tydlig ytterkant när du dämpar papperskornet. Håret följer huvudet från nacken.
 * Ögonen sitter något högre och längre isär än i första Flow-montaget. I [ingrid.js](../produktion/04/v11/tiktok/tempo-001/Regi/tempo/ingrid.js) ligger ögongruppen vid (2,6 / −4,3) med skalorna 1,116 och 1,104. Centrum i sidled är −21 och +21,6. Närmaste ögat är lite bredare. Flytta ögonlock och ljusa bryn tillsammans med ögonen. Låt näsa och mun behålla sitt läge.
 * Mörka, tunna övre lock och varm ögonvita. Pupillerna klipps av locken. Spegelvänd blickriktningen lokalt när profilen vänds. Behåll den kantiga B+-näsan, dämpat rosa läppar och den lilla fördröjningen i tungspetsen vid ”blä”.

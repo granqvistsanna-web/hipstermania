@@ -6,6 +6,12 @@
 
 **Figurstil för nya avsnitt** · [Polerad](produktion/recept/README.md#5-behåll-seriens-bildspråk) är standard. Se högerspalten i [färgprovet för 001](produktion/04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [färgprovet för 002](produktion/05/helfilm-flow/tempo/002-Fargprov-v8.png).
 
+## 003 – Lista
+
+[**Se hela 003**](produktion/06/flow/lista-v9/Tempo/003-Lista.mp4)  
+[Smakprov med tre reaktioner](produktion/06/flow/lista-v9/Tempo/Smakprov.mp4)  
+[Utdrag, undertexter och version utan text](produktion/06/flow/lista-v9/Tempo/README.md)
+
 ## 002 · Balkongen
 
 [**Tempo 8 · Hela 002**](produktion/002-TikTok-Tempo-v8.mp4) · 2 min 23,54 s · [Svensk text](produktion/002-TikTok-Tempo-v8.srt) · [Omslag](produktion/05/helfilm-flow/tempo/Omslag.jpg) · [Knackningen och slutet · 9 s](produktion/05/helfilm-flow/tempo/Nya-scener-v8.mp4) · [Johans blick · 6 s](produktion/05/helfilm-flow/tempo/Johan-v7.mp4) · [Från Rummet till ”Nu.” · 22 s](produktion/05/helfilm-flow/tempo/Nya-scener-v7.mp4) · [Jämför med Tempo 7](produktion/05/helfilm-flow/tempo/Justeringar-v8.mp4) · [Regi och kontroll](produktion/05/helfilm-flow/tempo/README.md)
