@@ -1,5 +1,11 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 6 · Sejdeln
+
+[Hela filmen](../../../../001-TikTok-Tempo-v6-polerad.mp4) · [Se slutscenen](../flow-001/Sejdeln/001-Sejdeln-v6.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v6-polerad.srt) · [Så byggs slutet](../flow-001/Sejdeln/README.md)
+
+På Sejdeln vilar Emma huvudet i handen. Bara ansiktena animeras. Hela ljudet, alla texttider och allt före klippet till puben är kvar från v5.
+
 ## Tempo 5 · Polerad
 
 [Hela filmen](../../../../001-TikTok-Tempo-v5-polerad.mp4) · [De fem ändringarna · 17 s](001-Andringar-v5.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v5-polerad.srt) · [Tidigare version](../../../../001-TikTok-Tempo-v4-polerad.mp4)

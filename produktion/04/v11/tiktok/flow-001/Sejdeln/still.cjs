@@ -5,26 +5,13 @@ const {chromium}=require('playwright')
 const portrait=require('../../../../staende/pub.cjs')
 const scene=path.resolve(__dirname,'../../../../../../scenes/film')
 const rig=path.resolve(__dirname,'../../tempo-001')
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sejdeln-'))
+const sequence=process.argv[2]==='--sequence'
+const tmp=sequence?path.resolve(process.argv[3]):fs.mkdtempSync(path.join(os.tmpdir(),'sejdeln-'))
 function faces(){
  const dir=path.join(rig,'Regi/tempo')
  for(const file of ['faces.cjs','ingrid.js'])fs.copyFileSync(path.join(dir,file),path.join(tmp,file))
- fs.writeFileSync(path.join(tmp,'faces.json'),JSON.stringify([require(path.join(dir,'faces.json'))[5468]]))
+ if(!sequence)execFileSync('python3',['-B',path.join(__dirname,'slut.py'),'--still',tmp])
  execFileSync(process.execPath,['faces.cjs','--closed-smiles'],{cwd:tmp})
- // Rigg på svart och vitt ger färger och täckning för Emmas tunna bågar.
- execFileSync('python3',['-B','-c',`
-import cv2 as cv,numpy as np,sys
-sys.path[:0]=['Ljus-v3','Regi']
-from expressions import draw
-def paint(value):
-    im=np.full((420,480,3),value,np.uint8)
-    draw(im,5010,(.94,-.46,0,4),(0,5,0,0),240,170,3,0,1)
-    return im.astype('float32')
-black=paint(0)
-alpha=np.clip(255-(paint(255)-black).mean(2),0,255)
-rgb=black*255/np.maximum(1,alpha[:,:,None])
-assert cv.imwrite(sys.argv[1],np.clip(np.dstack((rgb,alpha)),0,255).astype('uint8'))
-`,path.join(tmp,'emma.png')],{cwd:rig})
 }
 async function still(){
  faces()
@@ -42,9 +29,10 @@ async function still(){
   return ctx=>{c=ctx;return {portraitRoom,table,beer,candle,glow,paper}}
   })()
   `})
-  const input=[path.join(__dirname,'Sejdeln-Emma-Ingrid-hand-green.png'),path.join(tmp,'emma.png'),path.join(tmp,'ansikten/0.png')]
-  const png=await p.evaluate(async urls=>{
-   const [plate,emma,ingrid]=await Promise.all(urls.map(async src=>{let im=new Image();im.src=src;await im.decode();return im}))
+  const url=file=>'data:image/png;base64,'+fs.readFileSync(file,'base64')
+  await p.evaluate(async src=>{
+   const load=async src=>{const im=new Image();im.src=src;await im.decode();return im}
+   const plate=await load(src)
    const layer=surface(plate.width,plate.height),g=layer.getContext('2d')
    g.drawImage(plate,0,0)
    const frame=g.getImageData(0,0,plate.width,plate.height),d=frame.data
@@ -96,19 +84,35 @@ async function still(){
     c.save();c.translate(x,y);c.rotate(angle*Math.PI/180);c.scale(scale,scale)
     c.drawImage(im,-ox,-oy);c.restore()
    }
-   face(emma,78+491*zoom,top+363*zoom,-17,.196,240,170)
-   face(ingrid,55+1210*zoom,top+310*zoom,0,.199,150,87)
-   beer(217,f,1);beer(417,f,-1)
-   body(true,true);body(false,true)
-   // Samma varma ljus på händerna och nederkanten av glasen.
-   glow(320,276,150,86,'#fc913626')
-   candle(f)
-   const v=c.createRadialGradient(320,152,100,320,152,405)
-   v.addColorStop(0,'#2c0f1b00');v.addColorStop(1,'#180b228f')
-   c.fillStyle=v;c.fillRect(84,-264,472,840)
-   return canvas.toDataURL().split(',')[1]
-  },input.map(file=>'data:image/png;base64,'+fs.readFileSync(file,'base64')))
-  fs.writeFileSync(path.join(__dirname,'Sejdeln-hand-prov.png'),Buffer.from(png,'base64'))
+   // Frys hela scenen innan ansiktena läggs på. Samma ankare i stillbild och film.
+   const base=c.getImageData(0,0,1080,1920)
+   const strip=surface(400,200),dst=strip.getContext('2d')
+   window.render=async (e,i,sequence)=>{
+    const [emma,ingrid]=await Promise.all([load(e),load(i)])
+    c.putImageData(base,0,0)
+    face(emma,78+491*zoom,top+363*zoom,-17,.196,240,170)
+    face(ingrid,55+1210*zoom,top+310*zoom,0,.199,150,87)
+    beer(217,f,1);beer(417,f,-1)
+    body(true,true);body(false,true)
+    // Samma varma ljus på händerna och nederkanten av glasen.
+    glow(320,276,150,86,'#fc913626')
+    candle(f)
+    const v=c.createRadialGradient(320,152,100,320,152,405)
+    v.addColorStop(0,'#2c0f1b00');v.addColorStop(1,'#180b228f')
+    c.fillStyle=v;c.fillRect(84,-264,472,840)
+    if(!sequence)return canvas.toDataURL().split(',')[1]
+    dst.drawImage(canvas,220,870,200,200,0,0,200,200)
+    dst.drawImage(canvas,670,870,200,200,200,0,200,200)
+    return strip.toDataURL().split(',')[1]
+   }
+  },url(path.join(__dirname,'Sejdeln-Emma-Ingrid-hand-green.png')))
+  const rows=require(path.join(tmp,'faces.json'))
+  for(let n=0;n<rows.length;n++){
+   const png=await p.evaluate(args=>render(...args),[
+    url(path.join(tmp,'emma'+n+'.png')),url(path.join(tmp,'ansikten',n+'.png')),sequence])
+   const output=sequence?path.join(tmp,'pair'+n+'.png'):path.join(__dirname,'Sejdeln-hand-prov.png')
+   fs.writeFileSync(output,Buffer.from(png,'base64'))
+  }
  }finally{await b.close()}
 }
-still().finally(()=>fs.rmSync(tmp,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1})
+still().finally(()=>!sequence&&fs.rmSync(tmp,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1})
