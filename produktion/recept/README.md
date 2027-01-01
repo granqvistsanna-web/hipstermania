@@ -4,11 +4,13 @@
 
 [Spela scener i halvfart och fyll i din prompt](Hipstermania.html) · [Illustrerat recept och ifyllbart scenblad](Hipstermania-recept.pdf) · [Kopiera grundprompten](grundprompt.txt) · [Färdig prompt för 001](001-prompt.txt) · [Granska pauserna i 002](002-pauser.txt)
 
-**Utgå från de färdiga filmerna.** [001 · Toalettkön, Tempo 4 polerad](../001-TikTok-Tempo-v4-polerad.mp4) ([SRT](../001-TikTok-Tempo-v4-polerad.srt)) och [002 · Balkongen, Tempo 8 polerad](../002-TikTok-Tempo-v8-polerad.mp4) ([SRT](../002-TikTok-Tempo-v8-polerad.srt)) är referenserna för klippning, mimik och färg. [Kortversionen av 002](../002-TikTok-Dela-kort.mp4) visar hur samma löfte kan bära en minut.
+**Utgå från de färdiga filmerna.** [001 · Toalettkön, Tempo 9 polerad](../001-TikTok-Tempo-v9-polerad.mp4) ([SRT](../001-TikTok-Tempo-v9-polerad.srt)) och [002 · Balkongen, Tempo 8 polerad](../002-TikTok-Tempo-v8-polerad.mp4) ([SRT](../002-TikTok-Tempo-v8-polerad.srt)) är referenserna för klippning, mimik och färg. [Kortversionen av 002](../002-TikTok-Dela-kort.mp4) visar hur samma löfte kan bära en minut.
 
-**Börja med två slut.** Spela [Mina. Våra.](Hipstermania.html#scen-13) och [Den sista](Hipstermania.html#scen-10) i spelboken. I kön säger Ingrid ”Våra” innan hon tar burken. På balkongen ser vi den sista ciggen innan Emma föreslår att de ska dela. Testa med ljud och sedan tyst. När går det upp för oss att den ena ställer upp för den andra?
+**Behövs en kroppsrörelse?** Spela [Mina. Våra.](Hipstermania.html#scen-13) och sedan [Sejdeln](Hipstermania.html#scen-14). I kön måste vi se vem som tar burken. På puben har Emma redan lutat huvudet i handen. Där räcker [en stillbild med animerade ansikten](#när-ansiktena-räcker).
 
-Spelboken innehåller 14 scener. Tiderna i guiden avser helfilmerna ovan vid 24 bilder/s. Tiden efter kommat anges i hundradelar av en sekund. Bildrutorna räknas från noll i respektive film. [Regi i 001](../04/v11/tiktok/tempo-001/Effekter-v4/README.md) · [Regi i 002](../05/helfilm-flow/tempo/README.md)
+**Vad kommer först?** Jämför överlämningen med [Den sista](Hipstermania.html#scen-10) i 002. I kön säger Ingrid ”Våra” innan hon tar burken. På balkongen ser vi den sista ciggen innan Emma föreslår att de ska dela. Testa med ljud och sedan tyst. När går det upp för oss att den ena ställer upp för den andra?
+
+Spelboken innehåller 14 scener. Tiderna i guiden avser helfilmerna ovan vid 24 bilder/s. Tiden efter kommat anges i hundradelar av en sekund. Bildrutorna räknas från noll i respektive film. [Regi i 001](../04/v11/tiktok/tempo-001/README.md) · [Regi i 002](../05/helfilm-flow/tempo/README.md)
 
 ## Börja här
 
@@ -52,10 +54,28 @@ Använd det som hör hemma i avsnittet. Om samma replik redan är rolig i ett an
 
 **Bifiguren** måste vilja något eget. Gästerna vill hälsa, killen i kön vill vara med och vakten vill förstå vem som äger burkarna. Låt dem hinna börja, förstå och ändra sig.
 
+### När ansiktena räcker
+
+**Prova repliken på en enda bild.** I [Sejdeln i 001](../04/v11/tiktok/flow-001/Sejdeln/001-Sejdeln-v9.mp4) har Emma precis sagt att hon hellre går hem. När vi klipper till puben står ölen redan på bordet. Kropparna visar hur bekvämt de sitter. Blicken och ett ”Mm” gör resten. Det fungerar också för ett kort svar, en väntan eller en lyssnare som hinner ändra sig.
+
+1. **Välj en pose som redan berättar något.** Spela rösten över [stillbilden](../04/v11/tiktok/flow-001/Sejdeln/Sejdeln-v9.png). Kontrollera tyngden i armbågen, var blicken landar och hur fingrarna sluter sig kring glaset. Om en ny bild behövs, gör en [förlaga med tomma ansiktsytor och grepp](../04/v11/tiktok/flow-001/Sejdeln/Sejdeln-hand-papper-green.png) och lägg till miljö och rekvisita i kod. Ingen Flow-tagning behövs.
+2. **Lås allt utanför ansiktena.** Återanvänd samma bild i varje ruta. Håll huvud, hår, glasögon, axlar, händer, föremål, bakgrund, ljus och kamera stilla. Låt en fin pappersstruktur sitta fast i bilden. På Sejdeln står värmeljuset framför ärmarna så att både lågan och greppen syns.
+3. **Spela repliken med originalriggen.** Fäst ögon, lock, bryn och mun på samma plats i varje ansikte. Anpassa munformerna till de inspelade ljuden. Låt den som lyssnar reagera i egen takt. Behåll texten på sitt eget lager med samma tider som rösten.
+4. **Titta tyst och sedan med ljud.** Följ blicken i mobilstorlek. Växla mellan två rutor i halvfart och kontrollera att hårfäste, bågar, fingrar och ljus står stilla. Jämför gärna bildlagren före komprimering med ansikten och text maskerade. Om publiken behöver se en hand byta grepp, en knackning eller en avbruten vinkning, animera den handlingen.
+
+| Tid i 001 | Titta på |
+| --- | --- |
+| 3:24,92 · ruta 4918 | Klippet till puben. Posen och glasen avslöjar beslutet före repliken. |
+| 3:26,25 · ruta 4950 | Emma har lyft blicken till Ingrid. Munnen följer ”Alltså, det är ändå mysigt här.” |
+| 3:28,58 · ruta 5006 | Ingrid blinkar precis före ”Mm”. Läpparna är slutna genom svaret. |
+| 3:29,92 · ruta 5038 | Texten har försvunnit. De möter varandras blick och ler. |
+
+[Spela i halvfart](Hipstermania.html#scen-14) · [Så byggs scenen](../04/v11/tiktok/flow-001/Sejdeln/README.md) · [Ansikten och text](../04/v11/tiktok/flow-001/Sejdeln/slut.py) · [Lager och placering](../04/v11/tiktok/flow-001/Sejdeln/still.cjs)
+
 ### Från grovklipp till färdig gest
 
 1. **Försök med det som finns.** Lägg rösten under tre bilder som visar ansats, kontakt och reaktion. Spela upp i normal fart. Om en blick räcker, låt armen vila. Om plagget och handen redan fungerar ihop, behåll hela tagningen som i slutet av 002.
-2. **Planera bara den rörelse som saknas.** Ta sista användbara posen som utgångspunkt. Lås kamera, kläder och proportioner. Använd Flow enbart för kropp och gester mot jämn greenscreen, med tom ansiktsyta och tomma grepp. Bygg miljö, kö, kamera, ljus, text och rekvisita i kod. I 001 användes fyra sekunder vid 360p för tagningarna. Hämta högsta tillgängliga kvalitet för montage. De två befintliga pubtagningarna i 001 har redan en miljö i bilden.
+2. **Planera bara den rörelse som saknas.** Ta sista användbara posen som utgångspunkt. Lås kamera, kläder och proportioner. Använd Flow enbart för kropp och gester mot jämn greenscreen, med tom ansiktsyta och tomma grepp. Bygg miljö, kö, kamera, ljus, text och rekvisita i kod. I 001 användes fyra sekunder vid 360p för tagningarna. Hämta högsta tillgängliga kvalitet för montage. I den färdiga pubscenen används stillbilden ovan.
 3. **Prova greppet i tre rutor.** På ruta 4444 i 001 håller Emma två burkar. På 4464 möts händerna kring den ena och på 4480 håller de varsin. Låt givarens hand styra burken fram till kontakten. Matcha läget i mottagarens hand innan den tar över. Lägg fingrarna framför etiketten. Titta efter hopp i vinkel, storlek och höjd. Spela sedan hela rörelsen i hel- och halvfart.
 4. **Lägg på [originalriggen](../../characters/ANSIKTEN.md).** Följ blicken genom klippet. Hår och örhängen följer huvudet. Behåll de slutna leendena utan synliga tänder. Granska käke mot krage och axel mot armbåge i en lutning. Kontrollera friläggningen mot både ljus och mörk bakgrund, särskilt i håret och mellan fingrarna.
 
@@ -162,6 +182,8 @@ Exakt replik, talare och viktigt andetag  _______________
 Det hon eller han vill  _________________________________
 Det publiken får syn på  ________________________________
 Ordet eller gesten som ändrar allt  ______________________
+Räcker en stillbild med animerade ansikten?  ____________
+Vad måste röra sig? Vad ska stå stilla?  _________________
 
 Före      Vems blick går först?  _________________________
 På ordet  Vilken bild och vilket ljud behövs?  ___________

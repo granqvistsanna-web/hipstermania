@@ -15,7 +15,7 @@ temp=None if os.environ.get('D') else tempfile.TemporaryDirectory(prefix='HM-sce
 cache=Path(os.environ['D'])/'foto' if temp is None else Path(temp.name)
 cache.mkdir(exist_ok=True)
 dest=cache.parent/'Hipstermania-recept.pdf' if os.environ.get('D') else docs/'Hipstermania-recept.pdf'
-videos={'T':root/'002-TikTok-Tempo-v8-polerad.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001-TikTok-Tempo-v4-polerad.mp4'}
+videos={'T':root/'002-TikTok-Tempo-v8-polerad.mp4','K':root/'002-TikTok-Dela-kort.mp4','A':root/'001-TikTok-Tempo-v9-polerad.mp4'}
 if os.environ.get('D') and (cache.parent/videos['T'].name).exists():
     videos['T']=cache.parent/videos['T'].name
 fonts=Path(os.environ.get('HM_FONT',Path.home()/'Library/Fonts'))
@@ -107,7 +107,7 @@ def start(n,title,category,dark=False):
     line(M,54,R,54,border)
     line(M,794,R,794,border)
     small(M,815,'RECEPT FÖR KOMISK TAJMING',sub)
-    txt(R,816,'%02d   /   09'%n,'bold',10.3,accent,'r')
+    txt(R,816,'%02d   /   10'%n,'bold',10.3,accent,'r')
 def finish():c.showPage()
 def head(s,lead,sz=39):
     txt(M,106,s,'head',sz,fg,cap=B)
@@ -240,7 +240,7 @@ finish()
 # 7. En replik kan få sitt svar flera rutor senare.
 start(7,'Mina. Våra.','06   /   001  •  TOALETTKÖN')
 head('Mina. Våra.','Emma tar på sig skulden. Ingrid delar den. Håll kvar båda i bild så att vi hinner se hur en replik blir ett beslut.')
-small(M,194,'001    /    TEMPO 4 POLERAD    /    BILDEN EFTER ORDET')
+small(M,194,'001    /    TEMPO 9 POLERAD    /    BILDEN EFTER ORDET')
 for j,(code,mark,title,body) in enumerate([
     ('A4444','3:05,17   /   4444','Ordet','Ingrid säger ”Våra”. Emma håller fortfarande båda burkarna. Låt oss hinna undra om Ingrid menar det.'),
     ('A4464','3:06,00   /   4464','Greppet','Händerna möts kring en burk. Följ kanten med fingrarna. Emma kan släppa så fort Ingrid håller.'),
@@ -272,8 +272,33 @@ for j,(left,right,mark,title,body,verb) in enumerate([
     para(x,y+156,verb,R-x,'bold',11.7,14,ochre,y+172)
     if j<2:line(M,y+185,R,y+185,border)
 finish()
-# 9. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
-start(9,'Ditt scenblad','08   /   KOPIERA PER SCEN')
+# 9. En stillbild med ansiktsriggar. Visa samma utsnitt genom hela svaret.
+start(9,'När ansiktena räcker','08   /   001  •  SEJDELN')
+head('När ansiktena räcker.','Emma går hellre hem än till Sejdeln. Klipp till glasen på bordet och huvudet i handen. Posen har redan avslöjat hur det gick.')
+small(M,190,'001    /    TEMPO 9    /    135 RUTOR MED SAMMA POSE')
+w=220
+bottom=shot('A5038',M,205,w)
+x=M+w+20
+for j,(code,mark,label) in enumerate([
+    ('A4921','3:25,04','Båda tittar ner mot glasen.'),
+    ('A4950','3:26,25','Emma möter blicken och talar.'),
+    ('A5006','3:28,58','Ingrid blinkar före sitt ”Mm”.')]):
+    y=205+j*135
+    # Beskär de färdiga filmrutorna i PDF:en. Blick och mun går att följa i tryck.
+    h=91
+    c.saveState()
+    clip=c.beginPath();clip.roundRect(x,H-y-h,R-x,h,5);c.clipPath(clip,stroke=0)
+    shot_width=(R-x)*1080/804
+    c.drawImage(photo(code),x-133*shot_width/1080,H-y-shot_width*(1920-798)/1080,shot_width,shot_width*16/9)
+    c.restoreState()
+    txt(x,y+h+18,mark,'bold',10.7,red)
+    txt(x+57,y+h+18,label,'med',11.4,ink,cap=R-x-57)
+line(M,617,R,617,border)
+step(M,646,'01','Pröva rösten på en stillbild.','Välj en pose där händerna redan har landat. Om en burk måste byta hand som på sidan 7, animera själva överlämningen.',B,702,12.1)
+step(M,722,'02','Lås bilden och spela ansiktena.','Fäst riggarna i rätt höjd. Synka munnen med rösten. Ge lyssnaren en egen reaktion. Kontrollera i halvfart att glasögon, händer, ljus och kamera står stilla.',B,783,12.1)
+finish()
+# 10. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
+start(10,'Ditt scenblad','09   /   KOPIERA PER SCEN')
 head('Ditt scenblad.','Gör en kopia per vändning. Fyll i den här sidan i en PDF-läsare eller skriv ut den. Börja med den exakta repliken och det vi ska upptäcka.')
 def field(name,label,x,top,w,h=32,lines=False,info=None):
     txt(x,top,label,'bold',11.6,ink,cap=w)
@@ -288,7 +313,7 @@ field('kalla','Källfil och tid från / till',M+col+14,194,col,27)
 field('replik','Vem säger precis vad? Vilket ord eller andetag bär poängen?',M,251,B,40,True)
 field('vilja','Vad vill personen få oss att tro?',M,321,col,30)
 field('upptackt','Vad ser publiken?',M+col+14,321,col,30)
-field('fore','Före    /    Vems blick eller hand rör sig först?',M,381,B,29)
+field('fore','Före    /    Räcker en blick? Vad ska röra sig och vad ska stå stilla?',M,381,B,29)
 field('pa','På ordet    /    Vilken bild och vilket ljud träffar här?',M,439,B,29)
 field('efter','Efter    /    Vem reagerar? Vad behöver vi hinna fatta innan vi klipper?',M,497,B,40,True)
 field('foremal','Vem har föremålet först och sist?',M,568,col,29)

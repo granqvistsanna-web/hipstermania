@@ -7,12 +7,12 @@ docs=prod/'recept'
 docs.mkdir(exist_ok=True)
 sources={
     'T':('002-TikTok-Tempo-v8-polerad.mp4','002  /  Tempo 8'),
-    'A':('001-TikTok-Tempo-v4-polerad.mp4','001  /  Tempo 4')}
+    'A':('001-TikTok-Tempo-v9-polerad.mp4','001  /  Tempo 9')}
 # Källrutor, inklusive första och exklusive sista. Tredje talet ger affischbilden.
 clips=[('T',0,234,5),('T',966,1078,1035),('T',1171,1287,1225),
        ('T',1356,1690,1514),('T',1760,1913,1851),('T',2262,2349,2272),
        ('T',2299,2539,2470),('T',2538,2955,2741),('T',2955,3189,2975),('T',3349,3445,3414),
-       ('A',1080,1248,1122),('A',3744,3918,3795),('A',4378,4501,4464),('A',4832,5065,4950)]
+       ('A',1080,1248,1122),('A',3744,3918,3795),('A',4378,4501,4464),('A',4832,5065,5038)]
 def sec(t):return f'{t/24:.9f}'
 def run(*args):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*args],check=True)

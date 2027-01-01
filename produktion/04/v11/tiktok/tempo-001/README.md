@@ -1,5 +1,11 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 9 · Sejdeln
+
+[Hela filmen](../../../../001-TikTok-Tempo-v9-polerad.mp4) · [Se slutscenen](../flow-001/Sejdeln/001-Sejdeln-v9.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v9-polerad.srt) · [Stillbilden](../flow-001/Sejdeln/Sejdeln-v9.png)
+
+Båda figurerna är lite större, med högre placerade ansikten och fin pappersstruktur. Värmeljuset står fritt framför ärmarna. Bara ansiktena animeras.
+
 ## Tempo 6 · Sejdeln
 
 [Hela filmen](../../../../001-TikTok-Tempo-v6-polerad.mp4) · [Se slutscenen](../flow-001/Sejdeln/001-Sejdeln-v6.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v6-polerad.srt) · [Så byggs slutet](../flow-001/Sejdeln/README.md)

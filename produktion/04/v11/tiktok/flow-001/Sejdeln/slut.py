@@ -1,4 +1,4 @@
-"""Sejdeln i 001 v6. Bara ansikten och undertexter rör sig i den godkända stillbilden."""
+"""Sejdeln i 001 v9. Bara ansikten och undertexter rör sig i den godkända stillbilden."""
 import json
 import os
 from pathlib import Path
@@ -23,7 +23,7 @@ import typotempo as text
 start, black = text.dest(5324), text.dest(5517)
 assert (start, black, text.N) == (4918, 5053, 5065)
 source = prod / "001-TikTok-Tempo-v5-polerad.mp4"
-target = prod / "001-TikTok-Tempo-v6-polerad.mp4"
+target = prod / "001-TikTok-Tempo-v9-polerad.mp4"
 cv.setNumThreads(1)
 
 
@@ -71,7 +71,8 @@ def faces(d, still=False):
 def render(d):
     faces(d)
     sp.run(['node', here / 'still.cjs', '--sequence', d], check=True)
-    still = cv.imread(str(here / 'Sejdeln-hand-prov.png'))
+    boxes = json.loads((d / 'boxes.json').read_text())
+    still = cv.imread(str(here / 'Sejdeln-v9.png'))
     assert still.shape == (1920, 1080, 3)
     cmd = 'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 24 -i - -an -filter_threads 1 -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset medium -threads 4 -crf 12 -tune animation -g 135 -video_track_timescale 24000'.split()
     with sp.Popen(cmd + [d / 'end.mp4'], stdin=sp.PIPE) as encoder:
@@ -80,12 +81,14 @@ def render(d):
             if q < black:
                 im[:] = still
                 pair = cv.imread(str(d / f'pair{q-start}.png'))
-                assert pair.shape == (200, 400, 3)
-                for x, tile in zip((220, 670), np.hsplit(pair, 2)):
-                    roi = im[870:1070, x:x+200]
-                    assert np.array_equal(roi[:4], tile[:4]) and np.array_equal(roi[-4:], tile[-4:])
+                assert pair.shape == (240, 480, 3)
+                for (x, y), tile in zip(boxes, np.hsplit(pair, 2)):
+                    roi = im[y:y+240, x:x+240]
+                    border = cv.absdiff(roi, tile)
+                    border[16:-16, 16:-16] = 0
+                    assert border.max() <= 1, (q, x, y)
                     # Ingen rörelse utanför riggarna, inte heller i håret eller handen.
-                    roi[25:174, 28:176] = tile[25:174, 28:176]
+                    roi[16:-16, 16:-16] = tile[16:-16, 16:-16]
                 text.title(im, q)
             encoder.stdin.write(memoryview(im))
         encoder.stdin.close()
@@ -117,7 +120,7 @@ def assemble(d):
     stamps = sp.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries',
                               'packet=pts', '-of', 'csv=p=0', movie])
     assert sorted(map(int, stamps.split())) == list(range(0, text.N * 1000, 1000))
-    preview = d / '001-Sejdeln-v6.mp4'
+    preview = d / '001-Sejdeln-v9.mp4'
     ff('-ss', str(start/24), '-i', movie, '-map', '0:v', '-map', '0:a', '-c:v', 'copy',
        '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', preview)
     return movie, preview
@@ -137,7 +140,7 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['--still']:
         faces(Path(sys.argv[2]), still=True)
     else:
-        d = Path(tempfile.mkdtemp(prefix='hip-001-v6-'))
+        d = Path(tempfile.mkdtemp(prefix='hip-001-v9-'))
         print(d, flush=True)
         render(d)
         movie, preview = assemble(d)

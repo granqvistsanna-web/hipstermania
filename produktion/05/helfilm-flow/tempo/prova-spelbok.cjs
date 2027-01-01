@@ -46,9 +46,9 @@ const check=async()=>{
    assert(Math.abs(want-count)<.055,[want,count])
    assert.deepEqual([w,h,rate],[468,832,.5])
    const total=await at('#beats button').count()
-   const file=n<10?'002-TikTok-Tempo-v8-polerad.mp4':'001-TikTok-Tempo-v4-polerad.mp4'
+   const file=n<10?'002-TikTok-Tempo-v8-polerad.mp4':'001-TikTok-Tempo-v9-polerad.mp4'
    assert.equal(await at('#whole').getAttribute('href'),'../'+file)
-   assert.equal(total,n>=10?4:n===7?5:[0,2,3,6,8].includes(n)?4:3)
+   assert.equal(total,n===13?5:n>=10?4:n===7?5:[0,2,3,6,8].includes(n)?4:3)
    for(let b=0;b<total;b++){
     const cue=at('#beats button').nth(b)
     await cue.click()
@@ -56,6 +56,7 @@ const check=async()=>{
     assert.equal(await cue.locator('.stamp').innerText(),await at('#clock').innerText())
     const [seek,screen]=await page.evaluate(()=>[+document.querySelector('#bar').value,Math.floor(document.querySelector('#film').currentTime*24)])
     assert.equal(seek,screen)
+    if(n===13&&b===3)await snap('sejdeln')
     if(n===12&&b===2)await snap('vara')
     if(n===3&&b===0)await snap('elvan')
     if(n===0&&b===3)await snap('ask')
@@ -105,6 +106,7 @@ const check=async()=>{
   for(const [key,value] of rows)await at('#'+key).fill(value)
   const filled=await at('#output').inputValue()
   assert(filled.includes(require('../../../character-look.json').default))
+  assert(filled.includes('animera bara ansiktena')&&filled.includes('001-TikTok-Tempo-v9-polerad.mp4'))
   assert(!filled.includes('[')&&!filled.includes('.mp4.mp4')&&filled.includes('produktion/003-test.srt')&&filled.includes('En röd väska'))
   await click('#copy')
   await page.waitForFunction(()=>document.querySelector('#notice').textContent.length)
@@ -136,7 +138,7 @@ const check=async()=>{
   }
   assert.deepEqual(log,[])
   assert(await at('#err').isHidden())
-  console.log('Fjorton scener, 53 sökningar, uppspelning, mobil, prompt och filkontroll OK')
+  console.log('Fjorton scener, 54 sökningar, uppspelning, mobil, prompt och filkontroll OK')
  }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})
