@@ -19,6 +19,7 @@ const fs=require('fs'),{chromium}=require('playwright')
   const end=closeup?1815:rows.length
   if(closeup)for(const row of rows.slice(1793,end))row.smallTongue=true
   for(let i=closeup?1789:0;i<end;i+=48){
+   if(process.argv.includes('--v10')&&![[383,520],[2201,2259],[2427,2558],[2615,2734],[3538,3635],[4054,4287],[rows.length-54,rows.length]].some(([lo,hi])=>i<hi&&i+48>lo)) continue
    let imgs=await p.evaluate(q=>q.map(paint),rows.slice(i,Math.min(i+48,end)))
    imgs.forEach((v,n)=>fs.writeFileSync('ansikten/'+(i+n)+'.png',Buffer.from(v,'base64')))
   }

@@ -24,7 +24,7 @@ async function still(){
   const timing=${JSON.stringify(require('../../../../4g/tider.json'))}
   const surface=(width,height)=>Object.assign(document.createElement('canvas'),{width,height})
   const oval=(c,x,y,w,h,col,a)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,a*Math.PI/180,0,Math.PI*2);c.fill()}
-  window.lyft=true
+  window.lyft=true;window.ease=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)}
   ${source.slice(0,source.indexOf(' return (f,caption)=>')).replace('[245,395]','[205,410]')}
   return ctx=>{c=ctx;return {portraitRoom,table,beer,candle,glow,paper}}
   })()
@@ -91,9 +91,18 @@ async function still(){
    const base=c.getImageData(0,0,1080,1920)
    const boxes=anchors.map(([x,y])=>[Math.round(540+(x-320)*z)-120,Math.round(1920+(y-575)*z)-100])
    const strip=surface(480,240),dst=strip.getContext('2d')
-   window.render=async (e,i,sequence)=>{
+   window.render=async (e,i,sequence,outside)=>{
     const [emma,ingrid]=await Promise.all([load(e),load(i)])
     c.putImageData(base,0,0)
+    if(outside!==null){
+     // Samma fönster, papper och förgrund. Skåpbilen lämnar bild på ”mysigt”.
+     c.save()
+     c.beginPath();c.rect(164,-135,312,202);c.clip()
+     portraitRoom(outside)
+     c.globalAlpha=.72;c.drawImage(paper,84,-264,472,840);c.globalAlpha=1
+     body(true);body(false)
+     c.restore()
+    }
     face(emma,...anchors[0]);face(ingrid,...anchors[1])
     beer(205,f,1);beer(410,f,-1)
     body(true,true);body(false,true)
@@ -110,7 +119,7 @@ async function still(){
     const v=c.createRadialGradient(320,152,100,320,152,405)
     v.addColorStop(0,'#2c0f1b00');v.addColorStop(1,'#180b228f')
     c.fillStyle=v;c.fillRect(84,-264,472,840)
-    if(!sequence)return canvas.toDataURL().split(',')[1]
+    if(!sequence||outside!==null)return canvas.toDataURL().split(',')[1]
     boxes.forEach(([x,y],n)=>dst.drawImage(canvas,x,y,240,240,n*240,0,240,240))
     return strip.toDataURL().split(',')[1]
    }
@@ -120,7 +129,7 @@ async function still(){
   const rows=require(path.join(tmp,'faces.json'))
   for(let n=0;n<rows.length;n++){
    const png=await p.evaluate(args=>render(...args),[
-    url(path.join(tmp,'emma'+n+'.png')),url(path.join(tmp,'ansikten',n+'.png')),sequence])
+    url(path.join(tmp,'emma'+n+'.png')),url(path.join(tmp,'ansikten',n+'.png')),sequence,process.argv.includes('--street')?173+n:null])
    const output=sequence?path.join(tmp,'pair'+n+'.png'):path.join(__dirname,'Sejdeln-v9.png')
    fs.writeFileSync(output,Buffer.from(png,'base64'))
   }

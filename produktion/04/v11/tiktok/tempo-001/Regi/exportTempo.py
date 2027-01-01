@@ -1,6 +1,7 @@
 from labels import redraw
 from effects import fx
 from light import finish
+import tempoFlow
 from tempoFlow import single,placed,props,layers,beer_pair
 from typotempo import title,timeline,dest,N
 import cv2 as cv,numpy as np,subprocess as sp,sys,time
@@ -13,6 +14,7 @@ def paint(q):
    z,x,y=r,u,v
    if a in (0,1174,2615):
     t=(j-a)/(b-a);z=1+(r-1)*t*t*(3-2*t)
+ if 4191<=j<4287 and tempoFlow.revision10:z,x,y=1.12,.5,.65
  if 480<=j<520:
   u=min(1,(j-480)/24);z=1+.15*u*u*(3-2*u);x,y=.50,.56
  if 5324<=j<5483:

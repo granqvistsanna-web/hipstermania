@@ -67,6 +67,7 @@ def skin(z):
  return cv.GaussianBlur(cv.morphologyEx(m,cv.MORPH_CLOSE,np.ones((7,7),np.uint8)).astype('float32'),(3,3),.65)
 
 card_tracks={}
+revision10=False
 def prepare(k,t,z,alpha,c):
  if k not in ('T25','T26','T27','T29','T32','T33','T36'):return
  if k=='T25':
@@ -89,7 +90,10 @@ def prepare(k,t,z,alpha,c):
   x,y=x/2,y/2;w,h=w/2+2,h/2+2
   kind='card'
   if k=='T36':w,h=41,26
-  if k=='T26':w,h=58,39
+  if k=='T26':
+   w,h=58,39
+   # Det röda trycket försvinner bakom tummen. Håll fast vid det färdiga greppet.
+   if revision10 and t>=41:x,y,a=311.3,265.2,-1.35
   if k in ('T32','T33','T29'):w,h=80.5,50
  orig=np.dstack([c,(1-alpha)*255]).astype('uint8')
  b0,g0,r0=cv.split(z.astype('int16'))

@@ -53,6 +53,8 @@ def sound(q,dur,level,kind,pitch=1,pan=0):
   y=(np.sin(6.283*1240*t*pitch)+.55*np.sin(6.283*2149*t*pitch))*np.exp(-13*t)+5*filt(n,580)*np.exp(-50*t)
  y*=np.minimum(1,t*1100)*np.minimum(1,(dur-t)*160)
  y*=db(level)/np.max(np.abs(y))
+ # Ta bort påläggens ljud först efter syntes så att övriga ljud behåller samma slumpföljd.
+ if '--v10' in sys.argv and (q<2143 or q in (3299,3303)):return
  foley[sm(q):sm(q)+len(y)]+=y[:,None]*np.array([1-pan,1+pan])
 sound(298,.16,-27,'paper')
 for i,f in enumerate([639,647,655,670]):sound(f,.16,-24+i*.55,'paper',pan=(-1)**(i+1)*.19)

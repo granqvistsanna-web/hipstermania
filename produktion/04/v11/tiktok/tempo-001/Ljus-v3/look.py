@@ -65,7 +65,7 @@ def blond(bg, j, x, y, z, ang, rev):
     anchor("I", x, y, z, ang)
     global face_alpha
     face = ingrid(bg, j, x, y, z, ang, rev)
-    if revision5 and 1793 <= j < 1815:
+    if (revision5 and 1793 <= j < 1815) or (f.revision10 and 2245 <= j < 2257):
         face_alpha = face
 
 
@@ -106,7 +106,7 @@ def maps(j):
         )
         # Tungspetsen går utanför hakans silhuett. Ge den ansiktets ljus
         # hela vägen ut i stället för att låta bakgrundens skugga skära in.
-        if k == "T15" and face_alpha is not None:
+        if k in ("T15", "Ingrid-tal") and face_alpha is not None:
             x0, y0, face = face_alpha
             h, w = face.shape
             layer = np.zeros_like(m)

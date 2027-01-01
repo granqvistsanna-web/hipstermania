@@ -1,0 +1,24 @@
+Gör en sista genomgång av Hipstermania 001 – Toalettkön. Visa sedan hela filmen för granskning.
+
+Utgå från produktion/001-TikTok-Tempo-v10-polerad.mp4 och motsvarande SRT. Öppna först AGENTS.md, characters/ANSIKTEN.md och produktion/04/v11/tiktok/tempo-001/README.md. Bygget för den här versionen ligger i Tempo-v10/bygg.py. Använd 002 Tempo 8 polerad som referens för färg, material och uttryck. Behåll 001:s klippning, röster, pauser, komiska tajming och varmvita text. Filmens 5 119 rutor vid 24 b/s ger 3 min 33,29 s. Receptets äldre räkneexempel i 001 hör till v9.
+
+Granska först hela filmen i normal fart med ljud. Kontrollera sedan rörelserna nedan i halvfart och över varje klippgräns. Rätta bara synliga eller hörbara fel. Följ originalriggarna. Lås kropp, hår, händer, ljus och kamera i viloposer och låt ögon, blinkningar, bryn och mun göra jobbet. Använd den polerade figurstilen med fin, matt pappersstruktur. Ta bort grönstick, glidande textur och flimmer vid källan. Behåll ansiktsdragen och hårslingorna fästa i huvudet. Vid rörelse ska greppet styra föremålet och fingrarna ligga framför.
+
+Kontrollera följande tider i v10.
+
+• 0:04–0:17. Emmas bågar sitter fast. Ingen prislapp. Ingrid ska kunna ta emot burken utan att armen hoppar. Kontrollera att skålen har en enda kort kantkontakt på klirret vid 0:17,25 och en naturlig rekyl. Inga stjärnor eller bubblor.
+• 0:27–0:48. Stanna kvar hos personerna under replikerna om banden och lajkarna. Behåll borttagningen av affischer, kommentar, tummar, räknare och tillhörande ljud.
+• 1:08 och 1:25–1:26. Båda tungorna ska vara korta och täckande, med samma ljus hela vägen ut. Behåll samtalet utan romantiska inklipp vid 1:17 och 1:27.
+• 1:29–1:39. En mjuk reflex följer metallen. Visa Ingrids axel, armbåge, hand och burk i samma bild vid knackningen. Knogarna når dörren på slaget.
+• 1:42–1:44. Behåll basisten i Tempo-v10/Basisten.png. Jämför lockar, ansiktsform, blick och olivgrön jacka mot produktion/05/helfilm-flow/tempo/sparvagn/Pa-elvan.png. Vid 1:59 ska regnmolnet vara borta.
+• 2:16–2:19. Kontrollera att ICA-kortets tryck sitter fast i handen när tummen täcker logotypen och genom överlämningen. Inget blinkande chip.
+• 2:31–2:33. Behåll Emmas lutade lyssningspose och en sammanhängande hårstruktur. Båda burkarna följer greppen när hon säger ”Det är helt tyst.”
+
+Efter att kortet viker sig har v10 fått 54 nya rutor. Alla senare händelser ligger 2,25 sekunder efter v9.
+
+• 2:34,08. Emma säger lågt ”Ingrid.” Ingrid möter hennes blick. Låt pausen få plats.
+• 2:35,04. Emma säger ”Vi måste in nu.” Här används en tillfällig svensk datorröst, Tempo-v10/Emma-provisorisk.wav. Använd en separat ny tagning från Emma när den finns. Anpassa läppar, rumsljud, nivå och undertext efter tagningen. Behåll provrepliken för granskning tills dess och märk den i leveransbeskedet. Ingrid svarar ”Okej.” vid 2:36,46.
+• 2:41 i v10, tidigare 2:39. Se vaktens rygg i förgrunden medan Emma och Ingrid står med knäna uppe. Håll deras ansikten synliga och låt blicken gå till vakten. Spara motbilden till senare.
+• 3:27–3:33. Behåll v9:s större figurer, högre ansikten, Emmas huvud i handen och värmeljuset framför ärmarna. Bara ansiktena rör sig vid bordet. På ”mysigt” kring 3:29 passerar skåpbilen och avslöjar mannen som står med ryggen mot oss och kissar mot husväggen utanför. Ingen av dem reagerar. Håll kvar Ingrids ”Mm.” och avsluta i svart.
+
+Exportera en ny numrerad version utan att skriva över v10. Leverera en komplett stående MP4, 1080 × 1920, 24 b/s, H.264 och stereoljud, med inbränd text och en matchande svensk SRT. Kontrollera alla 112 textblock, ljudsynk och sista bildrutan. Visa hela filmen direkt i chatten, länka MP4 och SRT och ange kort vad som ändrats och vad som återstår före publicering.

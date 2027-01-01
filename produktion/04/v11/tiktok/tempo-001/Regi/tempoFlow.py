@@ -12,6 +12,7 @@ from hair import cel,centre,motion
 cv.setNumThreads(2)
 W,H=720,1280
 clean_gaps=False
+revision10=False
 skinData=json.load(open('full/skin.json'))
 xy=json.load(open('full/xy.json'));caps={r[1]:r[2] for r in json.load(open('full/cap.json')) if r[0]=='cap'}
 f.poses.update(poses)
@@ -47,6 +48,9 @@ def matte(k,t):
   from source720 import raw
   k=k[4:]
   z=raw(k,t)
+ elif revision10 and k in ('T37','T45'):
+  import regi10
+  z=regi10.back() if k=='T37' else regi10.toast(cel(k,t),t)
  else:z=cel(k,t)
  b,g,r=cv.split(z)
  # Rensa gröna kanter även längs Emmas mörka hår, utan att färga om burkar och kläder.
@@ -277,6 +281,12 @@ def single(j):
   # Sammanhållen halvbild av Emma. Plats för både axel och väska.
   cx,ww,by=223,281,411;s=W/ww
   bg=plate(2385).copy() if 2385 in ids else getbg(2385)
+ if revision10 and 2427<=j<2558:
+  # Samma utsnitt under knackningen och handbytet. Luft bakom armbågen.
+  cx,ww,by=473,320,405;s=W/ww
+  bg=getbg(2439)
+ if revision10 and 4191<=j<4287:view(4137)
+ if revision10 and 4054<=j<4117:cx=350
  if 4775<=j<4845:view(4804)
  if 3160<=j<3260:
   # Panorera över samma kakel. Flytta kameran, inte Emmas kropp.
@@ -407,7 +417,7 @@ def single(j):
   add(k,t,'I',(.79,125,170,wx,135))
   if k in ['T17','T19']:
    q=j-max([u for u in [2440,2621,2629,2870,2880] if u<=j]+[-100])
-   if 0<=q<3:
+   if 0<=q<3 and not revision10:
     v=frame(k,round(t));b,g,r=cv.split(v.astype('int16'))
     yy,xx=np.where((r>180)&(g>90)&(b>70)&(r>g+30)&(np.indices(g.shape)[0]<350))
     y=round(H+(135+.79*(np.median(yy[xx>xx.max()-16])-170)-by)*s)
@@ -426,8 +436,8 @@ def single(j):
    t=0 if j<345 else ramp(j,345,22,352,43,360,51,375,88)
    add('T08',t,'I',(.75,166,143,398 if j<101 else 415 if 227<=j<241 else 441,132))
  elif j<520:
-  if j<434:add('T09',a(381,426),'EI',(1.2,320,81,336,155))
-  else:add('T45',ramp(j,476,0,504,47,519,94),'EI',(1.2,320,81,336,155))
+  if j<434:add('T09',j-363 if revision10 else a(381,426),'EI',(1.2,320,81,336,155))
+  else:add('T45',ramp(j,480,5,490,20,500,40,503,46,504,50,505,55,509,63,519,88) if revision10 else ramp(j,476,0,504,47,519,94),'EI',(1.2,320,81,336,155))
  elif j<589:add('T12',a(520,589),'E')
  elif j<646:I('lyssna')
  elif j<737:E()
@@ -493,15 +503,20 @@ def single(j):
  elif j<3940:add('T31',a(3919,3940),'G',(.97,184,124,398,100))
  elif j<3957:card('T32',a(3940,3957))
  elif j<3977:card('T33',a(3957,3977))
- elif j<4030:two(a(3977,4030),457,166)
+ elif j<4030:two(44 if revision10 else a(3977,4030),457,166)
  elif j<4054:card('T33',95)
- elif j<4191:
+ elif j<4191 or (revision10 and j<4287):
   u=ramp(j,4117,0,4131,14,4149,42,4166,95)
   if 4131<=j<4149:add('T35',u,'E',screen=(3.45,-328,-1140))
   else:
    add('T35',u,'E',(.49,168,621,253,342))
    add('T36',u,'I',(.51,167,621,419,336))
-   if j>=4149:add('T37',a(4149,4191),'V',screen=(2.24,ramp(j,4149,-762,4175,-468,4190,-366),442))
+   if revision10 and j>=4149:
+    # Vaktens rygg i förgrunden. Håll kvar på de två lyfta knäna.
+    step=min(1.,(j-4149)/43)
+    dx=-508+359*step*(2-step)
+    add('T37',0,screen=(1.23,dx-40,505+5*math.sin(4*math.pi*step)))
+   elif j>=4149:add('T37',a(4149,4191),'V',screen=(2.24,ramp(j,4149,-762,4175,-468,4190,-366),442))
  elif j<5180:
   if 'T38' in shots[j]:
    # Samma sänkta huvud före och efter burkinlägget. Blick och tal går vidare.

@@ -1,5 +1,20 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 10 · Granskningsversion
+
+[Hela filmen](../../../../001-TikTok-Tempo-v10-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v10-polerad.srt) · [Prompt för slutputs](Tempo-v10/Slutputs-001.txt)
+
+3 min 33,29 s. 5 119 bildrutor vid 24 b/s. 112 textblock. Emmas ”Ingrid.” är hämtat från hennes tidigare tagning. **”Vi måste in nu.” vid 2:35,04 har tillfällig svensk datorröst (Alva)**. Byt den mot en inspelning av Emma inför publicering. Scenen lägger till 54 rutor efter kortet. Vaktens rygg syns nu vid 2:41 och mannen i fönstret vid 3:29.
+
+V10 utgår från den visade v9-filmen. Behåll receptets äldre exempel på räknaren som historik. Nya tagningen visar ansiktena genom hela repliken. [Basisten på scen](Tempo-v10/Basisten.png) utgår från [fotot i 002](../../../../05/helfilm-flow/tempo/sparvagn/Pa-elvan.png).
+
+Kör i den här mappen med samma lokala källor som i v5 och v9. Bygget behöver de polerade filmerna v3 och v9, bildlagren, Ljud-Tempo.zip och de lokala 720p-tagningarna. Utan `--publish` skrivs bara joined.mp4 och joined.srt i arbetsmappen. Kontrollera filerna före leverans.
+
+```sh
+export NODE_PATH="$(cat ../../../../../renders/en-blick/node-path)/node_modules"
+python3 -B Tempo-v10/bygg.py
+```
+
 ## Tempo 9 · Sejdeln
 
 [Hela filmen](../../../../001-TikTok-Tempo-v9-polerad.mp4) · [Se slutscenen](../flow-001/Sejdeln/001-Sejdeln-v9.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v9-polerad.srt) · [Stillbilden](../flow-001/Sejdeln/Sejdeln-v9.png)
