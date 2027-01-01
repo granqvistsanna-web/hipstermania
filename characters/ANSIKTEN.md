@@ -2,6 +2,10 @@
 
 Visuell referens är 002 Balkongen, framför allt [Dela kort](../produktion/002-TikTok-Dela-kort.mp4). Se [jämförelsen i 001](../produktion/04/v11/tiktok/tempo-001/Ljus-001-002.jpg). Måtten nedan är lokala i just 001-riggen. För över proportionerna om koordinatsystemet ändras.
 
+## Leenden
+
+Emma och Ingrid ler utan synliga tänder. Vid skålen i 001 Tempo v3 möts läpparna och mungiporna lyfts. När de ler under en replik följer munnen ljudet utan att visa tänder.
+
 ## Ingrid
 
 * Smalt ansikte, ljust hår i hög knut, lång lös hårslinga, små ringar och diskreta fräknar. Behåll papperskorn och en tydlig ytterkant. Håret följer huvudet från nacken.

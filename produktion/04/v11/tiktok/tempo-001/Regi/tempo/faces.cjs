@@ -6,6 +6,7 @@ const fs=require('fs'),{chromium}=require('playwright')
   let src=fs.readFileSync('ingrid.js','utf8').replace('c.translate(-15.45,-60.215)','').replace('c.scale(1/1.17,1/1.17)','').replace('c.translate(5,-11)','')
   await p.addScriptTag({content:src})
   const rows=require('./faces.json')
+  if(process.argv.includes('--closed-smiles'))for(const row of rows)row.closedSmiles=true
   await p.evaluate(()=>{
    const a=document.createElement('canvas');a.width=300;a.height=418;window.c=a.getContext('2d')
    const assign=Object.assign

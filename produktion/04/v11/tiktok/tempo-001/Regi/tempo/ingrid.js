@@ -3,13 +3,39 @@ function ingridFlow(p,x,y,a,scale){
  S(x,y,a,scale)
  const toast=ease(477,499,p.j)*(1-ease(510,522,p.j))
  const grin=ease(485,504,p.j)*(1-ease(507,519,p.j))
- if(toast>0)p={...p,smile:Math.max(p.smile,toast*9),brow:p.brow-toast*2,blink:Math.max(p.blink,ease(503,506,p.j)*(1-ease(507,510,p.j))),mouth:[grin*5,7+grin*4,1,0]}
+ if(toast>0&&!p.closedSmiles)p={...p,smile:Math.max(p.smile,toast*9),brow:p.brow-toast*2,blink:Math.max(p.blink,ease(503,506,p.j)*(1-ease(507,510,p.j))),mouth:[grin*5,7+grin*4,1,0]}
  if(p.j>=5180&&p.j<5324){
   const turn=ease(5182,5191,p.j)
   const half=ease(5284,5300,p.j)*(1-ease(5310,5324,p.j))
   p={...p,look:-.22-.66*turn,down:.25+.64*turn,smile:p.smile+half*2,eyes:.06,offsetLid:.16,brow:p.brow-.85*half}
  }
  if(p.j>=5426)p={...p,look:-.87,smile:Math.max(p.smile,4*ease(5444,5462,p.j)),blink:Math.max(p.blink,ease(5438,5442,p.j)*(1-ease(5443,5447,p.j)))}
+ if(p.closedSmiles){
+  const beat=(a,b,c,d)=>ease(a,b,p.j)*(1-ease(c,d,p.j))
+  // En liten blick mot burkarna före klirret. Leendet hänger kvar efter blinken.
+  p={...p,smile:p.smile>0?5.2*Math.tanh(p.smile/6.4):p.smile}
+  if(toast>0){
+   const glance=beat(493,499,502,509)
+   p={...p,look:-.84+.23*glance,down:.43+.88*glance,smile:3.85*toast+.55*grin,
+      brow:-.65*toast,eyes:.18-.10*toast,blink:Math.max(p.blink,beat(504,507,508,512)),mouth:[0,6+.8*grin,0,0]}
+  }
+  const doubt=beat(594,602,615,624)+beat(960,976,992,1013)+beat(1548,1567,1578,1598)
+  const listen=beat(2430,2443,2454,2475)+beat(4018,4036,4052,4075)
+  const impatient=beat(2616,2628,2641,2660)+beat(3875,3887,3900,3918)
+  const worry=beat(2960,2978,2995,3026)+beat(4156,4164,4182,4191)+beat(4332,4345,4366,4392)
+  p.brow+=2.6*doubt-3.1*worry+2.8*impatient
+  p.eyes=clamp(p.eyes-.09*doubt+.1*listen-.115*impatient+.16*worry,-.09,.57)
+  p.intent+=.29*doubt+.26*impatient-.24*worry
+  p.offsetLid+=.95*doubt+.54*listen
+  if(p.j>=5426){
+   // Stilla huvud. Ögonen mjuknar före det lilla leendet efter sista repliken.
+   const settle=ease(5445,5464,p.j)
+   p.brow=mix(p.brow,.85,settle)
+   p.intent=mix(p.intent,.42,settle)
+   p.smile=2.95*ease(5452,5468,p.j)
+   p.eyes=mix(p.eyes,.11,settle)
+  }
+ }
  c.translate(-15.45,-60.215)
  c.scale(1/1.17,1/1.17)
  c.translate(5,-11)
@@ -74,7 +100,7 @@ function ingridFlow(p,x,y,a,scale){
  const xy=coord(u,v)
  const open=ease(0,3.8,h)
  const w=mix(7.05+.48*(width-6),width*1.09,open)+smile*3.55
- const lift=3.45*smile+toast*2.4
+ const lift=3.45*smile+toast*(p.closedSmiles ? .5 : 2.4)
  S(u,v,-3-1.6*soft)
  const L=-lift*.86,Ry=-lift*1.13-.18
  const t=-h*.39,b=h*.84
@@ -96,7 +122,7 @@ function ingridFlow(p,x,y,a,scale){
   path(mouth,'#301723')
   S();c.clip(P(mouth))
   O(0,b+1.15,w*.78,1.3+tongue*h*.48,'#ad445a')
-  if(teeth>.16)round(-w*.84,t-3,w*1.68,3+Math.min(h*.59,2.65*teeth),1.25,'#ffe0bf')
+  if(teeth>.16 && !(p.closedSmiles && smile>0))round(-w*.84,t-3,w*1.68,3+Math.min(h*.59,2.65*teeth),1.25,'#ffe0bf')
   R()
  }
  if(open<1)line(edge,'#792a46',1.45*(1-open))

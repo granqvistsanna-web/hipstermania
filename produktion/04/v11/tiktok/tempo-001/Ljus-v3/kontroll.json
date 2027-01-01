@@ -1,0 +1,15 @@
+{
+  "frames": 5065,
+  "video_timebase": "1/24000",
+  "audio_sha256_adts": "68a478d2cfb025bd933cd1bd607e0da3655665bbdbbe4a5f1a3dbe63573de224",
+  "original": "29c2fc308af24e2826cf1369aa15437e2f6f274e0f6250c4c256b7b85249ebc5",
+  "v3": "b40671970639dcb113b8911397ab63ca7db253b891656ce4a907e6fe2acbda42",
+  "srt": "cd22cf46cf333b98c753a5898229760b0592be676ed2f80f09a31abcd7b74c2f",
+  "cues": 110,
+  "caption_frames": 4225,
+  "max_dark_glyph_fraction": 0,
+  "closed_smiles_checked": [
+    390,
+    429
+  ]
+}
