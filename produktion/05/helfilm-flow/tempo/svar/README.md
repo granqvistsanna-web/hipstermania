@@ -1,4 +1,19 @@
-# 002 · Balkongen · Tempo 11
+# 002 · Balkongen · Tempo 12
+
+[Film](../../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex korta utdrag](002-v12-Finputs.mp4)
+
+| Tid i v12 | Ändring |
+| --- | --- |
+| 0:08,21 | Närbilden av asken ligger kvar en ruta till. Det tar bort en ensam bild av Emma före Ingrid. |
+| 0:30,63 | Emma blinkar färdigt i pausen före ”Och han ba”. Kameran fortsätter in från samma utsnitt. |
+| 0:44,83 | Kameran går närmare i en enda rörelse under ”Är det så jävla svårt”. |
+| 0:56,38 | Utsnittet på Ingrid ligger kvar de sista två rutorna före elvan. |
+| 1:12,75 | Utsnittet på Emma ligger kvar genom sista rutan efter ”Varför då?”. |
+| 1:43,13 | Emma behåller samma utsnitt från P3-klippet till Ingrids svar. |
+
+Filmen har 3 412 rutor i 24 bilder per sekund och 89 textblock. Exporten anger BT.709 för både bildströmmen och MP4-filen. Vid ombyggnad från Tempo 11 räcker det att rendera om delarna `3 6 61 62 9 121 151` och behålla övriga scener med tillhörande JSON-filer i den nya byggmappen.
+
+## Tempo 11
 
 [Film](../../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](002-v11-Ingrid.mp4)
 

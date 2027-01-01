@@ -1,10 +1,14 @@
 # 002 · Balkongen
 
-[**Se hela filmen · Tempo 11**](../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](svar/002-v11-Ingrid.mp4) · [Tagningar och klipptider](svar/README.md)
+[**Se hela filmen · Tempo 12**](../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex ändringar på 12 sekunder](svar/002-v12-Finputs.mp4) · [Tagningar och klipptider](svar/README.md)
 
-Ingrid vänder sig mot Johan på 0,83 sekunder när han öppnar dörren vid 1:50. Ljud, text och klipptider är desamma som i Tempo 10. Filmen är 2 min 22,17 s.
+Efter närbilden på de två ciggen går vi direkt till Ingrid. Emma hinner blinka innan hon härmar Johan. Fem små hopp i bildutsnittet är borta. Ljud, text och speltid är oförändrade från Tempo 11. Filmen är 2 min 22,17 s.
 
 ## Tidigare klippningar
+
+[Tempo 11](../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](svar/002-v11-Ingrid.mp4)
+
+Ingrid vänder sig mot Johan på 0,83 sekunder när han öppnar dörren vid 1:50. Ljud, text och klipptider är desamma som i Tempo 10.
 
 [Tempo 10](../../../002-TikTok-Tempo-v10-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v10-polerad.srt) · [Ändringarna i följd](svar/002-v10-Andringar.mp4)
 

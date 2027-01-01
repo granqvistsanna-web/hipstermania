@@ -25,17 +25,18 @@ view3=function(n,t){
   case 6:
    if(i<771)return push(316,289,-57,pushT(748,7))
    if(i<836)return push(432,514,-194,gT(789,828))
-   if(i>=848&&i<937)return push(309,313,-76,gT(873,921),[311,374,-114,'E'])
+   // Samma utsnitt på båda sidor om pausen före ”Och han ba”.
+   if(i>=848&&i<945)return push(309,313,-76,gT(873,921),[311,374,-114,'E'])
+   if(i>=945&&i<969)return push(296,287,-37,gT(948,977),[309,313,-76,'E'])
    if(i>=1074&&i<1108)return [428,519,-196]
-   if(i>=1288&&i<1319)return [294,365,-101,'E']
-   if(i>=1324)return push(302,299,-47,gT(1334,1368),[294,342,-74,'E'])
+   if(i>=1288)return push(302,299,-47,gT(1324,1368),[294,365,-101,'E'])
    return v
   case 8:
    if(i>=1526&&i<1571)return push(423,443,-151,gT(1529,1560),[430,489,-192])
    if(i>=1579)return [549,362,-152,'I']
    return v
   case 9:
-   if(i<1644)return [520,389,-160]
+   if(i<1646)return [520,389,-160]
    if(i<1708)return push(515,255,-106,pushT(1681,5),[521,342,-136])
    return [510,331,-148]
   case 11:{
@@ -45,7 +46,7 @@ view3=function(n,t){
    return [421+3*a,334-51*a,-87+55*a]
   }
   case 12:
-   if(i>=2144&&i<2163)return [322,324,-81,'E']
+   if(i>=2144&&i<2170)return [322,324,-81,'E']
    if(i>=2278)return push(535,296,-125,gT(2280,2298),[535,321,-139,'I'])
    return v
   case 13:
@@ -65,7 +66,7 @@ view3=function(n,t){
    if(i<2740)return [288,306,-65,'E']
    if(i<2788)return [283,361,-102,'E']
    if(i>=2876&&i<2910)return push(291,271,-39,gT(2886,2909),[288,284,-52,'E'])
-   if(i>=3035&&i<3063)return [279,341,-89,'E']
+   if(i>=3014&&i<3063)return [279,341,-89,'E']
    if(i>=3063&&i<3095)return [571,352,-126,'I']
    if(i>=3095)return [421,514,-187]
    return v
@@ -152,6 +153,9 @@ direct002=function(p,id,k,j){
   p.blink=blinkT(i,662,686,718)
  }
  if(part002===6){
+  // Åtta rutor saknas mellan 936 och 945. Låt hela blinkningen
+  // få plats i pausen innan Emma imiterar Johan.
+  if(e&&i>=932&&i<=947)p.blink=blinkT(i>=945?i-8:i,935)
   if(e&&i<778){
    const hard=kT(734,740,759,769)
    const blank=gT(755,766)

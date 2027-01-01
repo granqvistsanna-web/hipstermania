@@ -36,6 +36,9 @@ core=replace(core,' scripts+=nyRegi',String.raw`
  // Tummen och zoomen visar trycken på Instagram. Ta bort ringarna på glaset.
  scripts=replace(scripts,/  \/\/ Dubbeltrycket[^\n]*\n  for\(const a of \[1865,1873,1907,1914\]\)\{[\s\S]*?\n  \}\n/,'')
  scripts=replace(scripts,' if(delFrame>=1163&&delFrame<1207)nioDela(delFrame)','')
+ // Efter pausklippet följs ruta 325 direkt av Ingrid på 329.
+ // Behåll asken tills motbilden tar över.
+ scripts=replace(scripts,'if(t>=281&&t<325)antalDela(2,t-281)','if(t>=281&&t<329)antalDela(2,t-281)')
  scripts=replace(scripts,'portraitFrame(i<90?i-40:t)', 'portraitFrame(i>=1807&&i<1821?1731:i<90?i-40:t)')
  scripts=replace(scripts,'metrics.text=[size,','metrics.textfarg="#fff7e7";metrics.text=[size,')
  const gammalLed=scripts.slice(scripts.indexOf('function bodyDela(k,j,img){'),scripts.indexOf('// 002:s nya ljud är'))

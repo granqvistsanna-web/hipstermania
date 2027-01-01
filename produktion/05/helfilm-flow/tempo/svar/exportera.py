@@ -7,7 +7,7 @@ from export_emma import stamp
 
 d=Path(sys.argv[1]).resolve()
 prod=Path(__file__).resolve().parents[4]
-name='002-TikTok-Tempo-v11-polerad'
+name='002-TikTok-Tempo-v12-polerad'
 t=json.loads((d/'tempo.json').read_text())
 rows=[]
 for k,_,a,b in t['parts']:
@@ -36,6 +36,12 @@ for k,_,a,b in t['parts']:
         assert all(f['ansats']==[0,0] for f in r)
     rows.extend(r)
 assert len(rows)==3412
+# Använd filmens faktiska bildordning efter pausklippen.
+assert all(f.get('ask')==[2,1,1] for f in rows[196:198])
+assert rows[198]['view'][-1]=='I' and 'ask' not in rows[198]
+assert [f['munE'][-1] for f in rows[733:735]]==[1,1]
+for start,end in [(734,737),(1075,1076),(1352,1354),(1745,1746),(2454,2502)]:
+    assert all(f['view']==rows[start]['view'] for f in rows[start+1:end+1]),start
 assert rows[2732]['source']==3132 and rows[2732]['frame']==3355
 assert not any('tally' in f for f in rows)
 assert [f['munI'][0] for f in rows[80:104]]==[m[0] for m in t['svar']['ingrid']]
@@ -54,10 +60,14 @@ mp4=d/(name+'.mp4')
 def ff(*args): sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-y',*args],check=True)
 if '--kontroll' not in sys.argv:
     ff('-f','concat','-safe','1','-i',d/'Tempo.ffconcat','-i',d/'Tempo.wav','-map','0:v:0','-map','1:a:0',
-       '-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart',mp4)
+       '-c:v','copy','-c:a','aac','-b:a','224k',
+       '-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0',
+       '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',
+       '-metadata:s:a:0','language=swe','-movie_timescale','48000','-movflags','+faststart+write_colr',mp4)
     ff('-i',mp4,'-f','null','-')
 v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',mp4]))['streams']
 assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1080,1920,'24/1',len(rows))
+assert all(v[key]=='bt709' for key in ('color_space','color_primaries','color_transfer'))
 assert int(a['sample_rate'])==48000 and a['duration_ts']==len(rows)*2000 and a['channels']==2
 print(len(subs),'texter',len(rows),'rutor',v['duration'],a['duration'])
 for file in [mp4,srt]:
