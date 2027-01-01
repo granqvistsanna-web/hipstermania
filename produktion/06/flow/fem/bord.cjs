@@ -15,15 +15,15 @@ let back=`<rect width="1080" height="1920" fill="url(#bar)"/><rect y="637" width
 ${light(165,90,.82)}${light(494,208,1.22)}${light(753,65,.70)}
 <rect y="974" width="1080" height="400" rx="39" fill="#591d28" stroke="#280f1b" stroke-width="21"/>`
 let table=`<rect y="1185" width="1080" height="735" fill="url(#wood)"/>${times(800,i=>`<path d="M${-340+rand()*1410} ${1185+rand()*735}l${rand()*437} -2" stroke="${rand()<.5?'#381522':'#ffce87'}" stroke-width="${1+rand()*5}" opacity="${rand()*.16}"/>`)}<path d="M0 1394h1080M0 1692h1080" stroke="#461924" stroke-width="8" opacity=".4"/>`;let shade=`${[170,420,669,907].map(x=>`<ellipse cx="${x}" cy="1295" rx="137" ry="40" fill="#32101c" opacity=".8"/>`).join('')}`
-function props(){return `<g transform="scale(3)">${glass(41,526,.78,9)}${glass(320,530,.78,20)}${phone(138,488,-22,true)}${phone(227,492,19,false)}</g>`}
+function props(){return `<g transform="scale(3)">${glass(41,526,.78,9)}${glass(320,549,.78,20)}${phone(138,488,-22,true)}${phone(227,492,19,false)}</g>`}
 async function key(input){
-let data=await sharp(input).ensureAlpha().raw().toBuffer()
+let data=await sharp('Montage/'+input).ensureAlpha().raw().toBuffer()
 for(let y=0;y<1024;y++)for(let x=0;x<1536;x++){
 let i=(1536*y+x)*4,r=data[i],g=data[i+1],b=data[i+2],d=g-Math.max(r,b)
 data[i+3]=Math.min(255,Math.max(0,255-2*(d-8)))
 if(d>0)data[i+1]=Math.min(g,Math.max(r,b))
 if(y>820 && !(r>175 && g>80 && b<175 && r>g*1.22)){
-let cuff=x<768 ? (x<360 && y<906-.003*(x-323)**2 && x>181+(y-839)*1.13 && (x<323||y<885) || x>475 && x<632 && y<883-.003*(x-571)**2 && (x<560||y<850)) : (x>855 && x<1001 && y<899-.006*(x-915)**2 && (x<930||y<847) || x>1188 && x<1332 && y<899-.008*(x-1265)**2 && (x>1250||y<847))
+let cuff=input==='Grepp.png' && x<450 ? (y<857-.0036*(x-212)**2) : x<768 ? (x<360 && y<906-.003*(x-323)**2 && x>181+(y-839)*1.13 && (x<323||y<885) || x>475 && x<632 && y<883-.003*(x-571)**2 && (x<560||y<850)) : (x>855 && x<1001 && y<899-.006*(x-915)**2 && (x<930||y<847) || x>1188 && x<1332 && y<899-.008*(x-1265)**2 && (x>1250||y<847))
 if(!cuff)data[i+3]=0
 }
 }
@@ -34,4 +34,15 @@ let bg=await sharp(svg(back)).blur(7).png().toBuffer()
 await sharp(bg).composite([{input:svg(table)},{input:await sharp(svg(shade)).blur(22).png().toBuffer()}]).png().toFile('Cafe.png')
 await sharp(svg(props())).png().toFile('Glas.png')
 await sharp('Cafe.png').composite([...await key('Publik.png'),{input:'Glas.png'}]).jpeg({quality:95}).toFile('Bordsprov.jpg')
+let duo=await key('Grepp.png')
+let hand=await sharp(duo[0].input).extract({left:167,top:660,width:140,height:125}).ensureAlpha().raw().toBuffer()
+for(let i=0;i<hand.length;i+=4)hand[i+3]=Math.min(255,Math.max(0,(hand[i]-155)*4))
+let grip=await sharp(hand,{raw:{width:140,height:125,channels:4}}).png().toBuffer()
+let contents=glass(274,1215,2.1,13).replace(/<ellipse cx="9"[^>]+\/>/,'')
+let right=svg('<g transform="scale(3)">'+glass(320,549,.78,20)+phone(138,488,-22,true)+phone(227,492,19,false)+'</g>')
+let layers=[{input:svg(contents)},{input:grip,left:167,top:1025},{input:right}]
+await sharp('Cafe.png').composite([...duo,...layers]).jpeg({quality:96}).toFile('Grepprov.jpg')
+let both=await key('Publik.png')
+await sharp('Cafe.png').composite([duo[0],both[1],...layers]).jpeg({quality:96}).toFile('Emma-glas.jpg')
+await sharp('Cafe.png').composite([both[0],duo[1],{input:'Glas.png'}]).jpeg({quality:96}).toFile('Ingrid-reaktion.jpg')
 })()

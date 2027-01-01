@@ -14,6 +14,9 @@ W,H=720,1280
 clean_gaps=False
 revision10=False
 revision11=False
+# Tempo 12: lugn kille utan pekfinger i 3919, och dörrkanten där Ingrids knogar landar när bålen står still.
+revision12=False
+door17=610
 skinData=json.load(open('full/skin.json'))
 xy=json.load(open('full/xy.json'));caps={r[1]:r[2] for r in json.load(open('full/cap.json')) if r[0]=='cap'}
 f.poses.update(poses)
@@ -137,18 +140,26 @@ def male(bg,r,i,x,y,z,angle,j):
    # Ett fäste vid örat, fria bryn och näsrygg under glasen.
    if 3811<=j<3874:gaze=-.74;blink=max(0,1-abs(j-3833)/2)
    if 3919<=j<3940:gaze=ramp(j,3919,-.85,3924,-.78,3929,.94);blink=max(0,1-abs(j-3926)/2)
+   # Tempo 12: han skäms. Blicken släpper tjejerna och faller, brynen åker upp på mitten, kinderna rodnar.
+   shy=ramp(j,3922,0,3930,1) if revision12 and 3919<=j<3940 else 0
+   if shy:
+    gaze=ramp(j,3919,-.85,3923,-.8,3929,.42,3939,.3);blink=max(blink,1-abs(j-3936)/2)
+    tint=bg.copy()
+    for a in (-19,19):cv.ellipse(tint,p(a,23),(round(8.5*z),round(4.4*z)),angle,0,360,(133,140,236),-1,cv.LINE_AA)
+    cv.addWeighted(tint,.4*shy,bg,1-.4*shy,0,bg)
    for a in (-17.6,17.6):
     oval(a,0,16.3,16.3,ink,2.85)
-    tilt=1.35 if a<0 else -1.35
-    lift=2.3 if a<0 and 3811<=j<3874 else 0
+    tilt=(1.35 if a<0 else -1.35)*(1+.9*shy)
+    lift=2.3 if a<0 and 3811<=j<3874 else 1.6*shy
     line([(a-8,-20+tilt-lift),(a-1,-21-lift),(a+7,-20-tilt-lift)],2.3,brown)
-    line([(a-10,.6),(a,1.2+blink),(a+10,.6)],1.9)
-    if blink<.82:oval(a+gaze*5,3.8,2.05,3.45*(1-blink))
+    line([(a-10,.6+shy),(a,1.2+blink+1.9*shy),(a+10,.6+shy)],1.9)
+    if blink<.82:oval(a+gaze*5,3.8+2.6*shy,2.05,3.45*(1-blink))
    line([(-3,-1),(3,-1)],2.35)
    line([(-34,-2),(-48,-6)],2.65)
    line([(0,12),(6,21),(1,23)],2.1,brown)
    mx,my=4,34
-   if h<.7:line([(mx-6,my+.5),(mx,my),(mx+6,my-1 if j>=3927 else my+.5)],2.3)
+   if shy:line([(mx-6,my+1.2*shy),(mx-2,my-.5*shy),(mx+2,my+.7*shy),(mx+6,my-.4*shy)],2.3)
+   elif h<.7:line([(mx-6,my+.5),(mx,my),(mx+6,my-1 if j>=3927 else my+.5)],2.3)
    else:
     oval(mx,my,w,h)
     if h>2.5:oval(mx,my-h*.55,w*.65,.8,paper)
@@ -346,6 +357,7 @@ def single(j):
     l,b=skinData[k][t][0][1:3]
     x,y=l+63,b+46
     if k=='T31' and t>40:x-=ramp(t,40,0,71,7,95,11)
+    if revision12 and 3919<=j<3940:x+=4
    X=x*z+dx;Y=y*z+dy;Z=z*m
    if not (-100*Z<X<W+100*Z and -80*Z<Y<H+80*Z):continue
    if role in 'GKV':
@@ -407,7 +419,7 @@ def single(j):
  def I(k='tal',world=None):add('Ingrid-'+k,(j-928)%96,'I',world)
  def knocks(k,t,wx=450):
   # Ge dörrens kant samma position som knogarna vid anslaget.
-  pos=610 if k=='T17' else 588
+  pos=door17 if k=='T17' else 588
   x=round(W/2+(pos-cx)*s)
   if k in ['T17','T19']:
    if 0<x<W:
@@ -501,6 +513,7 @@ def single(j):
   if j>=4054:card('T33',95)
   else:card('T29',95)
  elif j<3874:add('T30',a(3811,3874),'G',(.97,184,124,398,100))
+ elif j<3940 and revision12:add('T30',0,'G',(.97,184,124,398,100+ramp(j,3921,0,3931,3.2,3939,4.6)))
  elif j<3940:add('T31',a(3919,3940),'G',(.97,184,124,398,100))
  elif j<3957:card('T32',a(3940,3957))
  elif j<3977:card('T33',a(3957,3977))

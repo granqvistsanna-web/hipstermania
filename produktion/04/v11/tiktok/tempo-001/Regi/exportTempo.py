@@ -15,6 +15,10 @@ def paint(q):
    if a in (0,1174,2615):
     t=(j-a)/(b-a);z=1+(r-1)*t*t*(3-2*t)
  if 4191<=j<4287 and tempoFlow.revision10:z,x,y=1.12,.5,.65
+ if tempoFlow.revision12 and 2558<=j<2615:
+  # Långsam åkning in över handtaget och sedan över Emma, i samma takt som åkningen efter.
+  a,b,r,x,y=(2558,2576,1.035,.5,.5) if j<2576 else (2576,2615,1.043,.5,.44)
+  z=1+(r-1)*(j-a)/(b-a)
  if 480<=j<520:
   u=min(1,(j-480)/24);z=1+.15*u*u*(3-2*u);x,y=.50,.56
  if 5324<=j<5483:

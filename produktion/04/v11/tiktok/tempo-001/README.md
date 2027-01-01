@@ -1,5 +1,23 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 12 · Andra granskningsrundan
+
+[Hela filmen](../../../../001-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v12-polerad.srt)
+
+Samma längd, ljud och text som Tempo 11. **”Vi måste in nu.” vid 2:35,04 har fortfarande tillfällig datorröst.**
+
+* 1:32. Ingrids bål står still när hon knackar. Förut lutade bålen under ett huvud som låg kvar, så kragen skars av mot halsen. Dörrkanten följer knogarna.
+* 1:36,5 och 1:37,3. Långsam åkning in över dörrhandtaget och över Emma, i samma takt som åkningen efter.
+* 2:02. Killens hår och jacka har lugnare korn. Emma blir sur när hon hör honom: inre brynen ner, smalare ögon, mungiporna ner.
+* 2:24 till 2:29 och 2:46. Samma lugna korn på killen i hans närbilder.
+* 2:29. Killen viftar inte med fingret. Han står med händerna nere (T30 ruta 0), tittar ner, får brynen upp på mitten och rodnar lätt. Ansiktet sitter rätt på huvudet. Att gömma ansiktet i handen kräver en ny tagning.
+* 2:32. Emmas hårkontur är jämn. Närbilden förstorar tagningen 2,2 gånger och kantljuset följde maskens trappsteg.
+* 2:42. Bakgrunden hoppar inte längre bakom vaktens rygg. Tagningen var kodad i tre stycken med ny nyckelbild var 48:e ruta, och pappret bytte korn i varje. Nya stycken får en enda nyckelbild.
+
+Kvar: samma kornbyte finns vid 26 äldre nyckelbilder i stillastående bilder, bland annat 0:09,5, 0:59,6, 2:36 och 3:29. De kräver att tagningarna ritas om i ett stycke.
+
+[Tempo-v12/bygg.py](Tempo-v12/bygg.py) ritar om nio tagningar från klipp till klipp, kodar om två mellanstycken oförändrade och kopierar resten ur Tempo 11. Regin ligger i [Tempo-v12/regi12.py](Tempo-v12/regi12.py) och bakom `revision12` i `Regi/tempoFlow.py` och `Regi/exportTempo.py`. Körs som Tempo 11, med `Tempo-v12/bygg.py --publish`.
+
 ## Tempo 11 · Slutputs
 
 [Hela filmen](../../../../001-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v11-polerad.srt)

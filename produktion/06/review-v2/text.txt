@@ -1,0 +1,69 @@
+0 1 I Var vill du helst gå|om vi kommer in gratis?
+3.292 2 E Var kommer vi in gratis?
+5.292 2 I Nä, det är det jag|försöker ta reda på.
+8.208 3 E Kolla, Shanti Celeste|spelar på Cardboard!
+11.208 4 I Känner vi nån där?
+12.708 2 E Nä.
+13.708 3 E Åh, Rio! Där kan ju|du få lista.
+16 2 E Jag träffade Fia igår|när jag var ute med Anton.
+19.5 4 I Men jag kan ju inte|skriva till Fia
+21.708 4 I varenda gång jag|ska gå på Rio.
+24 5 E Vad skrev du sist?
+25.5 4 I ”Tack snälla, vi ses där!”|Hjärta.
+28.208 5 E Ja?
+29.417 4 I Vi gick ju till Yaki.
+31.417 4 -
+32.417 5 I Hur mår du?
+34.083 6 E Jo… eller, jag blev|faktiskt lite ledsen igår.
+37.708 7 -
+38.208 7 I Vad hände?
+39.708 8 E Nä, alltså, det var ju|en jättebra dejt.
+42.542 8 E Vi satt kvar tills dom tände.
+44.625 9 E Alltså, jag tror ändå|att han är feminist.
+47.542 10 I Sa han det?
+48.75 9 E Nä, men när han pratade|om sitt band
+51.042 9 E sa han ”vår basist”.
+52.833 9 E Och sen, typ en|halvtimme senare,
+55.042 9 E sa han ”hon”.
+56.25 10 I Mm?
+57.125 9 E Han sa aldrig|”vår tjejbasist”.
+59.333 9 E Jag fick liksom fatta själv|att det var en tjej.
+62.25 10 I Det är ju rätt skönt.
+63.833 8 E Visst är det? Och så spelade|han upp en låt på mobilen
+67.125 8 E och jag ba ”Gud vad fin”|och han ba
+69.542 8 E ”Ja, den har hon skrivit”.
+71.542 10 I Men vad var det du|blev ledsen för?
+74.125 11 -
+74.833 11 E Jag vet ju vad hon jobbar med.
+77.042 11 E Jag vet vad hon har för hund.
+79.125 11 E Jag vet att hon och hennes|tjej försöker byta till sig
+82.333 11 E en trea i Kålltorp.
+84.042 12 -
+84.458 12 E Han frågade inte en enda|grej om mig, Ingrid.
+87.75 10 I På hela kvällen?
+89.25 12 E Till slut sa jag bara,|mitt i alltihop,
+91.833 12 E ”Jag är ju portad|på Pustervik”.
+94.042 13 I Är vi det?
+95.042 13 E Exakt!
+95.958 13 I Men Emma. Är vi det?
+97.75 13 E Nä, jag tror inte det.
+99.125 13 E Men visst fan frågar man|varför?
+101.333 10 I Vad sa han?
+102.542 14 E ”Där har vi spelat|fyra gånger.”
+105.125 14 -
+105.542 15 -
+108.625 16 E Hade du ens frågat om lista?
+111.042 16 -
+112.042 18 E Åh.
+112.833 17 -
+115.458 18 E Han frågar ju.
+117.042 19 -
+118.542 20 -
+120.625 21 -
+123.75 22 -
+126.125 23 -
+127.25 23 I Du.
+128.042 22 I Hur mår du?
+129.833 24 E Ska du också på Rio?
+132.25 24 -
+134.042 0 -

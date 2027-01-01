@@ -1,12 +1,39 @@
 # Hipstermania 003 · Lista
 
-[Aktuell plan · en Flow-tagning, vektorgrafik för allt utom karaktärerna](flow/Minimum.md) · [Klipplista för minimiplanen](flow/Minimum.csv)
+[**Läs manusutkast 6**](manus-v6.txt) · [Din inskickade version](manus-v6-original.txt) · [Utkast 5](manus-v5.txt) · [Utkast 4](manus-v4.txt) · [Utkast 3](manus-v3.txt) · [Utkast 2](manus-v2.txt) · [Första utkastet](manus.txt)
+
+## Regi för utkast 6
+
+- **Gratisöl.** Låt spårvagnen höras svagt utifrån. Stanna på tjejerna när Emma kollar Djungeltrumman. Efter ”När man inte står på dom” hinner Emma precis snegla över glaset. Hon föreslår glatt att Ingrid ber Alexandra om lista.
+- **Killbasisten.** Låt Ingrid börja kalla Anton för killbasisten direkt, helt vardagligt. Hon vill faktiskt veta hur dejten gick.
+- **Pustervik.** Ingrid hinner knappt höra ”portad” innan hon frågar ”Är vi det?”. Andra gången vill hon verkligen ha svar. Låt det gå en sekund efter ”fyra gånger”.
+- **En fråga.** Alexandra svarar utanför bild. En halvdan high five över glasen. Låt oss se Emmas leende innan Antons sms visas över bilden. Det är det enda sms publiken ser. Emma läser det två gånger innan hon säger ”Han ställde en fråga.” Sedan hörs bara sorlet och mobilerna som läggs ner. Håll kvar till det tysta skrattet mot axeln.
+
+### Göteborg i oktober 2014
+
+- [Café Publik](https://cafepublik.blogspot.com/) låg på Andra Långgatan 20. [Spårvägen går längs Första Långgatan](https://trafikverket.diva-portal.org/smash/get/diva2%3A1980086/FULLTEXT01.pdf#page=35). Vagnen hörs på håll.
+- [Cardboard på Skjul Fyra Sex den 31 oktober](https://es-mx.ra.co/clubs/74986) hade bland andra Aurora Halal och Shanti Celeste på programmet. I bearbetningen tycker Emma att gästlistor är problematiska precis när hon själv saknar en plats.
+- [Grrrl Collection, 11 augusti 2014](https://grrrlcollection.com/tag/sippinkollektivet/) nämner just Matriarkatets tygkasse på sommarens Way Out West. Låt den skymta på bänken.
+
+## Arkiv · Bildmanus och filmprov till utkast 2
+
+Scenerna och tiderna nedan hör till den äldre versionen. För nästa klippning gäller [utkast 6](manus-v6.txt) och regin ovan.
+
+**Nytt bordsprov** · [Vi gick ju till Yaki](flow/fem/v2/Yaki.mp4) · [Utan text](flow/fem/v2/Yaki-utan-text.mp4) · [Båda mobilerna på bordet](flow/fem/v2/Bord.jpg) · [Ingrid håller mobilen](flow/fem/v2/Fia.jpg)
+
+Glasen står kvar och Ingrid håller redan mobilen i scenen. Provet nedan med glaslyft är en tidigare version.
+
+[Glaslyft](flow/fem/Glaslyft.mp4) · [Närbild i halvfart](flow/fem/Grepp-halvfart.mp4) · [Rörelseprov med alla fem tagningar](flow/fem/Publik-Flow.mp4)
+
+[Fem tagningar i Flow](flow/fem/Läs-mig.md) · [Ansiktslösa startbilder](flow/fem/Flow-start/) · [Bordsprov med text och sorl](flow/fem/Bordsprov.mp4) · [Grepprov](flow/fem/Grepprov.jpg)
+
+[Tidigare förslag med en enda Flow-tagning](flow/Minimum.md) · [Klipplista för minimiplanen](flow/Minimum.csv)
 
 [Spela textat TikTok-prov med sorl och ljus](tiktok/Lista-TikTok.mp4) · [Tidigare förslag med 17 tagningar](flow/Plan.md)
 
 [Bläddra eller spela bildmanuset](bildmanus/Lista.html) · [PDF med regi](bildmanus/Lista.pdf) · [Alla 24 rutor](bildmanus/Kontaktkarta.jpg) · [Bildprompter](bildmanus/Prompter.md)
 
-[Läs manusutkast 2](manus-v2.txt) · [Första utkastet](manus.txt) · [Gatan](referenser/Publik-gatan.png) · [Baren](referenser/Publik-baren.png)
+[Gatan](referenser/Publik-gatan.png) · [Baren](referenser/Publik-baren.png)
 
 Fredag kväll på Café Publik. Två stora stark, två mobiler, en ledig axel. **”Hur mår du?”** betyder först att Ingrid vill ha lista, sen att Emma kanske hade fel om sin dejt. Sista gången har Ingrid lagt ifrån sig mobilen och väntar faktiskt på svar.
 
@@ -14,7 +41,7 @@ Ingrid vill helst slippa betala inträde. Emma vill helst gå på Cardboard. Hon
 
 Låt Ingrid ta Emmas tolkning på allvar. Hon frågar vidare hela tiden, så vi får höra precis vad Emma saknade på dejten. När Ingrid frågar ”Är vi det?” tänker hon på hur [kvällen på Pustervik](../04/v11/manus.txt) slutade. Hon vill verkligen veta om dom får gå dit igen.
 
-## Första genomläsningen
+## Första genomläsningen av utkast 2
 
 Spela hela scenen vid ett bord, med mobilerna framför er. Ungefär 2 min 25 s i stående 9:16. Tiderna är förslag tills rösterna är inspelade.
 
@@ -32,14 +59,14 @@ Spela hela scenen vid ett bord, med mobilerna framför er. Ungefär 2 min 25 s i
 
 ## Rummet och bordet
 
-- **Gatan.** Behåll vinkeln längs Andra Långgatan, den vita skylten och det låga svarta staketet från [gatubilden](referenser/Publik-gatan.png). Lägg dagsljuset i skymning. En gäst med slarvigt målade kattmorrhår räcker för halloween.
+- **Gatan.** Behåll vinkeln längs Andra Långgatan, den vita skylten och det låga svarta staketet från [gatubilden](referenser/Publik-gatan.png). Lägg dagsljuset i skymning.
 - **Inne.** Låna det ljusa kaklet, de speglande klotlamporna, den mörkröda väggen och trängseln från [barbilden](referenser/Publik-baren.png). Låt en axel skymma kanten av bilden ibland. Håll platsen mellan tjejerna fri så att vi ser när dom lutar sig mot varann. Bänken vid fönstret är ett förslag för scenen.
 - **Bordet.** Emma till vänster, Ingrid till höger som i [Balkongen](../05/manus-v6.txt). Glasen ytterst. Emmas mobil till vänster i mitten, Ingrids till höger. Samma ordning i närbild. Visa utgående och inkommande sms på varsin sida i tråden. ”FIA · SKICKAT” i manus är en läsanvisning. På skärmen står bara Fia högst upp.
 - **Ljud.** Lågt prat, glas mot trä, ett avlägset fräs från baren. Två olika vibrationer på samma bord. Ingen ny röst för Fia eller Anton. Låt sorlet ligga kvar när Emma blir ledsen.
 
 ## Inför animation
 
-Följ [den aktuella planen](flow/Minimum.md). Gör alla miljöer, all rekvisita, ljus, effekter, mobilgrafik och text med vektorkod. Alla karaktärer, även bakgrundsgäster och rökare, behåller målad pappersstil utan vektorkod eller originalriggar. Håll ihop figurernas ansikten, händer, kläder, hår och personliga detaljer i tecknade bilder. Planera endast en ny Flow-tagning för axeln i slutet.
+Utgå från [provet med fem tagningar](flow/fem/Läs-mig.md). Gör alla miljöer, all rekvisita, ljus, effekter, mobilgrafik och text med vektorkod. Alla karaktärer, även bakgrundsgäster och rökare, behåller målad pappersstil utan vektorkod eller originalriggar. Håll ihop figurernas ansikten, händer, kläder, hår och personliga detaljer i tecknade bilder. I Flow är ansiktsytorna helt tomma, även på Emma som får sina målade glasögon i montaget. Använd två tagningar per person och en gemensam för axeln i slutet.
 
 ## Kvällen i Göteborg
 
