@@ -1,5 +1,24 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 15 · Nya repliker
+
+[Hela filmen](../../../../001-TikTok-Tempo-v15-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v15-polerad.srt)
+
+Samma bild och längd som Tempo 14. Sex repliker har nya tagningar ur ElevenLabs (Ingrid 1 och Emma 1, 1 januari 2027). **”Vi måste in nu.” vid 2:35,04 har fortfarande tillfällig datorröst.** Någon ny tagning av den finns inte.
+
+| Tid | Roll | Replik | Tagning |
+|---|---|---|---|
+| 1:32 | Ingrid | Hallå? Det är faktiskt kö här ute. (förut ”Det är kö.”) | Ingrid 1, 15:33:31 |
+| 1:35 | Ingrid | Tror du dom knarkar eller nånting? (förut ”… där inne eller nånting?”) | Ingrid 1, 15:33:34 |
+| 1:37 | Emma | Ja men, hur lång tid tar det att dra en lina? (förut ”Alltså, …”) | Emma 1, 15:33:55 |
+| 1:49 | Emma | Ingrid. Tänk om hen har kollapsat? | Emma 1, 15:35:08 |
+| 2:18 | Ingrid | Genialt. Emma, håll min öl. Och lyssna efter andetag. | Ingrid 1, 15:37:03 |
+| 2:31 | Emma | Jag hör ingenting. Det är helt tyst. | Emma 1, 30 december 00:03:13, tagningen före den som låg i Tempo 14 |
+
+Rösterna spelas i inspelad hastighet, och varje replik ligger inom sin egen bild. Den gamla repliken dras ur mixen med röstlagret och den nya läggs in på samma styrka. Allt annat ljud är orört. Munnarna följer den nya röstens styrka ruta för ruta, och textremsorna har ny lydelse och nya tider. Av de tre tagningarna av 1:49 är 15:35:08 den som ryms i bilden utan att pauserna kortas. 15:36:01 är längre, och 15:35:38 står som ”henne” i ElevenLabs egen utskrift.
+
+[Tempo-v15/bygg.py](Tempo-v15/bygg.py) läser [repliker.json](Tempo-v15/repliker.json), ritar om tio stycken mellan nyckelbilder, 455 rutor, och kopierar resten ur Tempo 14. Tagningarna ligger i [Tempo-v15/roster](Tempo-v15/roster). Körs som Tempo 14, med `Tempo-v15/bygg.py --publish`.
+
 ## Tempo 14 · Finklippets närhet
 
 [Hela filmen](../../../../001-TikTok-Tempo-v14-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v14-polerad.srt)
