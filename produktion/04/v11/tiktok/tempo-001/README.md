@@ -1,5 +1,17 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 21 · Samma hakskugga på Emma som på Ingrid
+
+[Hela filmen](../../../../001-TikTok-Tempo-v21-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v21-polerad.srt) · [Med halsskugga i resten av filmen](../../../../ljus/001-Toalettkon-v21.mp4) · [Receptet](../../../../recept/Ljus.md#samma-skugga-i-en-tvåbild)
+
+Som Tempo 20, samma längd och samma ljud. Bara gatubilden utanför Pustervik är ombyggd, 3:21,2 till 3:25,4.
+
+* Ingrid har ett skarpt, platt skuggband under hakan. Emma hade en svag toning, och bredvid varandra såg de ut att stå i olika ljus. Nu har Emma samma band. Det går över hela halsen, följer käklinjen och har nästan Ingrids ton.
+* Käklinjen mäts i varje ruta, så bandet följer med när Emma vrider huvudet mot kameran vid 3:23,3.
+* Bandet ligger i den här filen. Ljussteget lägger ingen andra skugga ovanpå, eftersom det hoppar över hud som redan har en målad skugga.
+
+[Tempo-v21/bygg.py](Tempo-v21/bygg.py) ritar om gatubildens tre stycken och skarvar in dem i Tempo 20. Körs som Tempo 20, med `Tempo-v21/bygg.py --publish`.
+
 ## Tempo 20 · Liv i tvåbilden och en putsad gatubild
 
 [Hela filmen](../../../../001-TikTok-Tempo-v20-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v20-polerad.srt) · [Med Emmas halsskugga](../../../../ljus/001-Toalettkon-v20.mp4)
