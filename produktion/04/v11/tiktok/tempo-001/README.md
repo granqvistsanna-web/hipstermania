@@ -1,5 +1,16 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 19 · Starkare ljud för mobilen
+
+[Hela filmen](../../../../001-TikTok-Tempo-v19-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v19-polerad.srt)
+
+Samma bild, text och klipp som Tempo 18. Bara ljudstyrkan är ändrad.
+
+* Tempo 18 mätte -16,0 LUFS, ungefär två decibel under det som brukar rekommenderas för TikTok (-14). Hela mixen är höjd 2,0 decibel och mäter nu -14,2 LUFS.
+* Topparna låg redan på -1,3 decibel, så en begränsare håller dem kvar där (sann topp -1,2). Den rör 0,04 procent av ljudet, de högsta topparna i rösterna. 97 procent av ljudet är höjt lika mycket, och balansen mellan röster, sorl och basgång är densamma.
+
+[Tempo-v19/bygg.py](Tempo-v19/bygg.py) mäter styrkan, höjer och begränsar med ffmpeg och kopierar bilden orörd. Körs med `TEMPO19` satt till en tom arbetsmapp och `Tempo-v19/bygg.py --publish`.
+
 ## Tempo 18 · Emmas egna röst vid dörren och på Sejdeln
 
 [Hela filmen](../../../../001-TikTok-Tempo-v18-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v18-polerad.srt)
