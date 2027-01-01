@@ -7,13 +7,21 @@ from export_emma import stamp
 
 d=Path(sys.argv[1]).resolve()
 prod=Path(__file__).resolve().parents[4]
-name='002-TikTok-Tempo-v12-polerad'
+name='002-TikTok-Tempo-v13-polerad'
 t=json.loads((d/'tempo.json').read_text())
 rows=[]
 for k,_,a,b in t['parts']:
     r=json.loads((d/f'data{k}.json').read_text())
     assert [f['tick'] for f in r]==list(range(a,b)),k
     assert [f['frame'] for f in r]==t['order'][a:b],k
+    if k==62:
+        hall=r[:68]
+        assert [f['sources']['F12'] for f in hall]==list(range(3,71))
+        blad=[f['hallDorr'] for f in hall]
+        assert blad[0][:2]==[0,0] and blad[2][1]==1 and blad[9][1]==0
+        assert all(blad[i][2]<blad[i+1][2] for i in range(5,18))
+        assert 90<blad[26][0]<max(v[0] for v in blad)<93
+        assert all(f['hallDorr']==blad[26] for f in hall[26:])
     if k==10:
         assert all('F02' not in f['sources'] and 'phone' in f for f in r)
     if k==12:
@@ -26,11 +34,18 @@ for k,_,a,b in t['parts']:
         assert r[20]['head3'][-1]==1 and r[20]['munI'][-1]==0
         assert [f['chilla'] for f in r if 'chilla' in f]==t['svar']['kalle']
     if k==221:
+        assert rows[-1]['knack'][0]==18
         assert [f['oppning'] for f in r]==list(range(20))
         assert r[0]['dorr'][0]==0 and r[-1]['dorr'][0]==173
         assert all(f['J'][0]==0 for f in r if 'J' in f)
+        assert all(f['dorr'][3]==f['dorr'][4] and 'knack' not in f for f in r)
+        assert all('text' not in f for f in r[:3])
+        assert all(f['text'][-1]==['Du,'] for f in r[3:])
+    if k==22:
+        assert rows[-1]['oppning']==19 and r[0]['cue'][2]=='han kan väl komma ut'
+        assert all('munE' in f and 'F10' in f['sources'] for f in r)
     if k==26:
-        assert rows[-1]['oppning']==19 and all('give' in f for f in r)
+        assert rows[-1]['cue'][2]=='och ta den själv?' and all('give' in f for f in r)
     if k==23:
         assert 'give' in rows[-1] and all(f['dorr'][0]==173 for f in r)
         assert all(f['ansats']==[0,0] for f in r)

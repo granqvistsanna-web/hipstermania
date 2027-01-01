@@ -1,4 +1,18 @@
-# 002 · Balkongen · Tempo 12
+# 002 · Balkongen · Tempo 13
+
+[Film](../../../../002-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v13-polerad.srt) · [Båda dörrscenerna](002-v13-Dorrarna.mp4)
+
+| Tid i v13 | Händelse |
+| --- | --- |
+| 0:40,71 | Handtaget följer låsklicket. Dörren svänger runt höger karm och skymmer gästerna tills de kommer in. |
+| 0:42,17 | Gästerna har stannat. Deras blickar och hälsning följer samma 68 rutor från F12 som i v12. |
+| 2:03,08 | Sex rutor efter andra knackningen klipper vi till Johan. Han öppnar medan Emma säger ”Du”. |
+| 2:03,58 | Dörren når stoppet i pausen. Ljudet har flyttats 45 rutor tidigare tillsammans med öppningen. |
+| 2:03,92 | Vi ser Emma igen på ”han kan väl komma ut”. Hon avslutar frågan i bild före överlämningen. |
+
+Rösterna och de 3 412 bildrutornas speltid är oförändrade. Frågan har nu tre textblock, vilket ger 90 i hela filmen. Vid ombyggnad från Tempo 12 används en ny klipplista och ljudmix från `svar/bygg.py`. Rendera delarna `62 220 221 22` och behåll övriga scener med tillhörande JSON-filer.
+
+## Tempo 12
 
 [Film](../../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex korta utdrag](002-v12-Finputs.mp4)
 

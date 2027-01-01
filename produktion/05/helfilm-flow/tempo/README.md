@@ -1,10 +1,14 @@
 # 002 · Balkongen
 
-[**Se hela filmen · Tempo 12**](../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex ändringar på 12 sekunder](svar/002-v12-Finputs.mp4) · [Tagningar och klipptider](svar/README.md)
+[**Se hela filmen · Tempo 13**](../../../002-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v13-polerad.srt) · [Båda dörrscenerna](svar/002-v13-Dorrarna.mp4) · [Tagningar och klipptider](svar/README.md)
 
-Efter närbilden på de två ciggen går vi direkt till Ingrid. Emma hinner blinka innan hon härmar Johan. Fem små hopp i bildutsnittet är borta. Ljud, text och speltid är oförändrade från Tempo 11. Filmen är 2 min 22,17 s.
+I hallen trycks handtaget ned innan dörren svänger in och gästerna kommer fram. På balkongen öppnar Johan medan Emma säger ”Du”. När hon föreslår att basisten kan komma ut är dörren redan öppen. Filmen är 2 min 22,17 s.
 
 ## Tidigare klippningar
+
+[Tempo 12](../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex ändringar på 12 sekunder](svar/002-v12-Finputs.mp4)
+
+Efter närbilden på de två ciggen går vi direkt till Ingrid. Emma hinner blinka innan hon härmar Johan. Fem små hopp i bildutsnittet är borta. Ljud, text och speltid är oförändrade från Tempo 11.
 
 [Tempo 11](../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](svar/002-v11-Ingrid.mp4)
 

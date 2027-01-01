@@ -46,16 +46,20 @@ absolut=np.zeros(24*step)
 absolut[step:23*step]=take('Ingrid-145353.mp3',0,22,.097)
 chilla=take('Kalle-145436.mp3',25,56,.095)
 t['svar']={'ingrid':[m[:4] for m in shapes(absolut)],'kalle':shapes(chilla)}
-# Klipp till Johan på slutet av Emmas fråga. Låt frågan fortsätta över bilden.
-open_at=parts[22][3]-20
+# Andra knackningen får sex rutor innan vi ser dörren. Emmas ”Du”
+# hörs över Johan. Tillbaka till Emma när hon kommer med förslaget.
+open_at=t['order'].index(3584)+6
+assert t['order'][open_at+20]==3618
 t['svar']['oppning']=open_at
-parts[221]=[221,23,open_at,parts[22][3]]
-parts[22][3]=open_at
+parts[220]=[220,22,parts[22][2],open_at]
+parts[221]=[221,23,open_at,open_at+20]
+parts[22][2]=open_at+20
 v5['subs']=sorted([[a,b,'Absolut.' if a==157 else s] for a,b,s in v5['subs']]+[[3311,3340,'Okej, chilla.']])
 # Händerna, texten och ljudet från F11 ligger nu före hela Johans svar.
 ids=list(parts)
+ids.remove(220)
 ids.remove(221)
-ids.insert(ids.index(23),221)
+ids[ids.index(22):ids.index(22)]=[220,221]
 ids.remove(26)
 ids.insert(ids.index(23),26)
 t['parts']=[parts[k] for k in ids]
@@ -107,7 +111,7 @@ def segment(k):
     return audio[(a-shift)*step:(b-shift)*step].copy()
 clips=[segment(k) for k in ids]
 for left,right in zip(ids,ids[1:]):
-    if (left,right) not in [(2,3),(221,26),(26,23),(25,27)]:continue
+    if (left,right) not in [(2,3),(22,26),(26,23),(25,27)]:continue
     u=np.sin(np.linspace(0,np.pi/2,360))[:,None]**2
     clips[ids.index(left)][-360:]*=1-u
     clips[ids.index(right)][:360]*=u

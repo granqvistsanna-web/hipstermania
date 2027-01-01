@@ -22,6 +22,12 @@ delaFrame=function(raw){
 // också när Johans reaktionsbild fortsätter förbi källans sista ruta.
 if(tempoKlipp.svar){
  replikerDela.find(([a])=>a===3301)[1]=3311
+ if(tempoKlipp.parts.some(([id])=>id===220)){
+  // Visa förslaget först när Emma börjar tala igen efter ”Du”.
+  const fraga=replikerDela.findIndex(([a])=>a===3593)
+  replikerDela.splice(fraga,2,[3593,3618,'Du,'],[3618,3639,'han kan väl komma ut'],
+   [3639,3665,'och ta den själv?'])
+ }
  const tidigareText=captionDela
  captionDela=function(i){
   if(tempoTick>=tempoKlipp.svar.oppning&&tempoTick<tempoKlipp.svar.oppning+20)

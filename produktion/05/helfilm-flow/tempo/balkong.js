@@ -218,7 +218,8 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
   }else{
    const ask=first?kT(11,17,25,34,t)+.87*kT(35,44,55,60,t):.79*kT(5,15,43,59,t)
    const eyes=first?.08+.6*kT(29,32,49,53,t):.28+.58*kT(16,19,30,35,t)
-   const down=oppna?gT(13,17,u):nyDorr?1-gT(0,5,t):0
+   // Vid ”Du” möter han Emma. Först efter överlämningen ser han ned.
+   const down=oppna?0:nyDorr?1-gT(0,5,t):0
    const blick=.35+.24*eyes+.85*down+(hojdT(part002)?.29:0)
    johanBlickT(oppna?.16:ask,oppna?0:first?blinkT(t,8,30):blinkT(t,24,76,108),blick,eyes)
    profile36(136,101,mouth)
@@ -394,7 +395,7 @@ const innanRutaT=finish002
 finish002=function(t){
  innanRutaT(t)
  const u=tempoTick-knackStartT
- if(u>=0&&u<22)rutaT(u)
+ if(u>=0&&u<22&&tempoTick<(tempoKlipp.svar?.oppning??Infinity))rutaT(u)
 }
 const blickForeRutaT=direct002
 direct002=function(p,id,k,j){

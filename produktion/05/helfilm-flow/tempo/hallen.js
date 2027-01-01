@@ -5,7 +5,82 @@ function traT(x,y,w,h,top,face,dark){
  fill('M'+x+' '+y+'h'+w+'l-6 6h'+(12-w)+'v'+(h-12)+'l-6 6Z',top)
  fill('M'+(x+w)+' '+y+'v'+h+'h'+(-w)+'l6 -6h'+(w-12)+'v'+(12-h)+'Z',dark)
 }
-function tamburT(i,op=0,par=0,rock=0){
+// Hallens dörr öppnas in mot kameran. Måtten följer karmen i tamburT.
+// Dörrbladets lokala x går från låset till gångjärnen, z från ytan utåt.
+function hallDorrT(t){
+ const tryck=kT(0,2,4,9,t)
+ const vinkel=92.5*(1-(1-gT(1,21,t))**2)-1.4*gT(19,26,t)
+ const a=vinkel*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a)
+ function punkt(x,y,z=0){
+  const djup=(254-x)*sn+z*cs,skala=1200/(1200-djup)
+  return [175+(120-(254-x)*cs+z*sn)*skala,408+(y-197)*skala]
+ }
+ const kant=punkt(0,0,-12)[0],fram=punkt(0,0)[0]
+ const handtag=punkt(36,275,14)
+ const spets=punkt(36+45*Math.cos(.32*tryck),275+45*Math.sin(.32*tryck),14)
+ return {punkt,kant,fram,handtag,spets,sn,tryck,vinkel}
+}
+function hallBladT(d){
+ const {punkt:p,kant,fram,handtag,spets,sn,tryck}=d
+ const polygon=(farg,...punkter)=>fill('M'+punkter.join('L')+'Z',farg)
+ function falt(x,y,w,h,farg){
+  polygon(farg,p(x,y),p(x+w,y),p(x+w,y+h),p(x,y+h))
+ }
+ function spegel(x,y,w,h,ljus,bas,mork){
+  falt(x,y,w,h,bas)
+  const X=x+w,Y=y+h
+  polygon(ljus,p(x,y),p(X,y),p(X-6,y+6),p(x+6,y+6),p(x+6,Y-6),p(x,Y))
+  polygon(mork,p(X,y),p(X,Y),p(x,Y),p(x+6,Y-6),p(X-6,Y-6),p(X-6,y+6))
+ }
+ // Vid full öppning syns låssidan och en smal bit av dörrens baksida.
+ if(fram<295){
+  spegel(0,0,254,588,'#548082','#254450','#101d2d')
+  for(const [x,y,w,h] of [[15,19,224,210],[15,249,224,96],[15,365,102,197],[137,365,102,197]]){
+   spegel(x,y,w,h,'#101e31','#182c40','#658881')
+   spegel(x+10,y+9,w-20,h-18,'#457475','#243c4c','#122336')
+  }
+  const [x,y]=p(120,184),s=(295-fram)/254
+  save(x,y,0,s,1)
+  oval(0,2,7,9,'#171323');oval(0,0,5,6,'#bb8c51');oval(0,0,2,3,'#291b26')
+  restore()
+  falt(80,383,101,21,'#2a2029')
+  falt(81,384,100,14,grad(0,p(110,384)[1],0,p(110,398)[1],'#dca95e','#99633b','#513023'))
+  save()
+  c.globalAlpha=.38*sn
+  falt(0,0,254,588,'#0c182c')
+  restore()
+ }else{
+  polygon('#142535',p(254,0,-12),p(0,0,-12),p(0,588,-12),p(254,588,-12))
+ }
+ // Låsstolpe och fallkolv. En sval reflex följer kanten mot trapphuset.
+ if(fram>kant){
+  const sida=(y,h,farg)=>polygon(farg,p(0,y,-12),p(0,y),p(0,y+h),p(0,y+h,-12))
+  sida(0,588,grad(kant,0,fram,0,'#54818c','#283e50','#112033'))
+  sida(259,74,'#182130')
+  polygon('#92623d',p(0,261,-10),p(0,261,-2),p(0,331,-2),p(0,331,-10))
+  sida(273,8,'#2c1e24')
+  if(tryck<1){
+   const djup=3.5*(1-tryck)
+   polygon('#e8ad61',p(-djup,273,-10),p(0,273,-2),p(0,281,-2),p(-djup,281,-10))
+  }
+ }
+ // Handtaget sticker ut från dörren även när plåten ses från sidan.
+ const strack=(u,v,farg,w)=>line('M'+u+'L'+v,farg,w)
+ if(fram<295){
+  const [x,y]=p(36,275)
+  save(x,y,0,(295-fram)/254,1+sn*.19)
+  rutaDela(-12,-9,25,72,8,'#0e1926')
+  oval(0,3,10,9,'#b28242');oval(0,42,5,6,'#ce9b52')
+  restore()
+ }
+ strack(p(36,275),handtag,'#66412a',10)
+ const [x,y]=handtag,[u,v]=spets
+ strack([x,y+2],[u,v+2],'#382331',13)
+ strack(handtag,spets,'#b88240',9)
+ strack([x,y-2],[u,v-2],'#fac777',2)
+ oval(x,y,4.6,4.6,'#dfa85b')
+}
+function tamburT(i,dorr,par=0,rock=0){
  const r=seed(63)
  box(-170,-120,880,1260,grad(0,-54,0,981,'#5b3035','#b46244','#923d36','#46232c','#221829'))
  // Tapet, bröstpanel och en rad snöiga galoscher vid tröskeln.
@@ -48,29 +123,19 @@ function tamburT(i,op=0,par=0,rock=0){
   box(44,y+5,252,12,'#17243673')
  }
  nearT(130,382,233,337,'#507fad',.32)
- // Vrid kring karmen. Kanten får egen tjocklek, nyckelplåten följer med.
- const width=254*(1-.944*op),edge=295-width
- save(295,211); c.transform(width/254,-.014*op,0,1,-width,0)
- traT(0,0,254,588,'#548082','#254450','#101d2d')
- for(const [x,y,w,h] of [[15,19,224,210],[15,249,224,96],[15,365,102,197],[137,365,102,197]]){
-  traT(x,y,w,h,'#101e31','#182c40','#658881')
-  traT(x+10,y+9,w-20,h-18,'#457475','#243c4c','#122336')
- }
- oval(120,186,7,9,'#171323');oval(120,184,5,6,'#bb8c51');oval(120,184,2,3,'#291b26')
- rutaDela(24,266,25,72,8,'#0e1926');oval(36,278,10,9,'#b28242')
- line('M36 277H81','#382331',13);line('M36 275H81','#b88240',9);line('M39 272H79','#fac777',2)
- oval(36,317,5,6,'#ce9b52')
- box(80,383,101,21,'#2a2029');box(81,384,100,14,grad(0,381,0,402,'#dca95e','#99633b','#513023'))
- restore()
- box(edge-12*op,213,13*op,587,'#172533')
- if(op>0){
-  save();c.globalAlpha=.54*op
-  fill('M46 798L'+edge+' 798L470 1010H-175Z',grad(60,796,76,959,'#6392ad','#30557700'))
-  restore()
- }
+ // Dörren ligger framför gästerna. I Johans tidigare närbild är den stängd.
+ if(!dorr)hallBladT(hallDorrT(0))
  box(20,800,304,6,'#291725');box(36,801,275,2,'#d2935a')
  fill('M49 834L309 826L362 889L-17 901Z','#48212b')
  for(let j=0;j<20;j++)line('M'+(52+j*13)+' 838l'+(-41+4*j)+' 49','#e2935526',2)
+ if(dorr){
+  const [x,y]=dorr.punkt(0,588)
+  save()
+  c.globalAlpha=.51*gT(43,255,dorr.kant)
+  fill('M43 800H295L'+x+' '+y+'L'+(x+32)+' 987H-125Z',grad(60,796,76,959,'#79a8c1','#30557700'))
+  fill('M295 800L'+x+' '+y+'l86 47Z','#14132596')
+  restore()
+ }
  restore()
  // Klädhängare med halsduk i grönt, raglanärm och rutmönster.
  save(par*.4+rock,0)
@@ -354,25 +419,30 @@ function gastT(t,high){
 function valkomnaT(i){
  spaceT()
  const t=i-1207
- const open=.017+.983*pushT(0,19,t)
+ const dorr=hallDorrT(t)
+ metrics.hallDorr=[dorr.vinkel,dorr.tryck,dorr.kant,dorr.fram,...dorr.handtag,...dorr.spets]
  const [x,y,z]=keyT(t,[0,0,0,1],[24,-1,0,1.008],[41,-2,0,1.03],[49,125,24,1.56],[67,120,23,1.535])
  save(270+x,398+y,0,z);c.translate(-270,-398)
- tamburT(t,open)
+ tamburT(t,dorr)
  // F12. Gästerna är frilagda tillsammans för att hålla kvar ögonkontakten.
  const j12=t+3
  const gaster=cell('F12',j12)
- const xx=-5+6*gT(3,21,t)-3*gT(54,65,t), yy=239+3*gT(0,20,t)
- const ww=343,hh=ww*16/9
+ // Börja innanför karmen. Stegen landar på de befintliga sulslagen.
+ const steg=gT(5,22,t)
+ const ww=268+75*steg,hh=ww*16/9
+ const xx=40-39*steg-3*gT(54,65,t), yy=242+36*(1-steg)
  save()
  c.beginPath()
- const wall=gT(10,20,t)
- c.rect(43-125*wall,210,249*open+129*wall+180*gT(17,31,t)-1,971)
+ const vanster=43-47*steg
+ c.rect(vanster,210,Math.max(0,dorr.kant-vanster),971)
  c.clip()
  c.imageSmoothingQuality='high'
  // Byxbenen går utanför råklippet. Förläng samma tyg till nederkant.
- c.drawImage(gaster,0,1244,720,36,xx,yy+hh-2,ww,182)
+ const ben=yy+hh-2
+ c.drawImage(gaster,0,1244,720,36,xx,ben,ww,Math.max(182,980-ben))
  c.drawImage(gaster,xx,yy,ww,hh)
  restore()
+ hallBladT(dorr)
  metrics.hallen=[j12,xx,yy,ww]
  // En motrörelse åt höger innan han når fram till de båda nykomlingarna.
  const [jx,roll,tilt,j,eb]=keyT(t,[0,633,-2,1,7,.6],[10,517,2,-3,10,.4],[20,442,1,4,22,1],[27,452,-1,-3,38,.68],[33,438,1,7,56,1.36],[41,429,2,4,78,.86],[53,435,.7,2,90,.32],[61,431,1,4,87,.66],[68,430,0,3,83,.51])
