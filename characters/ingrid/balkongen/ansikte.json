@@ -1,0 +1,24 @@
+{
+  "source": "produktion/05/helfilm-flow/ingrid.js",
+  "reference": "produktion/ljus/002-Balkongen.mp4",
+  "referenceFrames": [72, 312, 2040],
+  "nose": "B+",
+  "headContour": {
+    "variant": "B",
+    "reference": "produktion/06/flow/lista-v9/Tempo/Balkongen/Ingrid.jpg",
+    "mapSize": [648, 680],
+    "centerX": 257,
+    "cheekInset": 0.048,
+    "chinDrop": 10.5
+  },
+  "neutral": {"look": -0.79, "down": 0.24, "offsetLid": -0.28, "eyes": -0.10, "blink": 0, "intent": 0, "smile": 0, "profile": 1, "brow": 0},
+  "mouths": {
+    "flat": [0,7.3,0,0],
+    "smile": [0,6.3,0,0],
+    "a": [6.8,6.2,0,0.27],
+    "b": [4.1,8.35,0,0.17],
+    "o": [4.8,4.3,0,0.08],
+    "r": [3.8,6.7,0,0.24],
+    "f": [1.32,7.45,0,0.03]
+  }
+}

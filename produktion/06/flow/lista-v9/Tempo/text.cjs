@@ -1,0 +1,6 @@
+const fs=require('fs'),path=require('path')
+const dir=path.resolve(__dirname,'../../../review-v10/kod')
+const source=fs.readFileSync(path.join(dir,'grafik.cjs'),'utf8')
+const caption=new Function('require','__dirname',source.slice(0,source.lastIndexOf(';(async()=>'))+';return caption')(require,dir)
+const rows=JSON.parse(process.argv[3])
+Promise.all(Object.entries(rows).map(([id,line])=>caption(id,line))).catch(e=>{ console.error(e);process.exitCode=1 })

@@ -1,6 +1,39 @@
-# Hipstermania 003 · Lista
+# Hipstermania 003 – Lista
 
-[**Läs manusutkast 6**](manus-v6.txt) · [Din inskickade version](manus-v6-original.txt) · [Utkast 5](manus-v5.txt) · [Utkast 4](manus-v4.txt) · [Utkast 3](manus-v3.txt) · [Utkast 2](manus-v2.txt) · [Första utkastet](manus.txt)
+[Se aktuell film](flow/lista-v9/Tempo/003-Lista.mp4)  
+[Öppna filmens utdrag och undertexter](flow/lista-v9/Tempo/README.md)
+
+## Antons sms i slutscenen
+
+I [scen 6C](flow/lista-v9/Tempo/Manus.txt) skriver Anton ”du, kan du fixa lista åt mig på rio?” Emma hinner le åt hans namn innan hon läser frågan. Ingrid säger fortfarande ”Åh, en fråga! Äntligen.”
+
+Den exporterade filmen med Ingrid B visar ännu ”du, visst känner du alexandra på rio?” Vid nästa export följer båda mobilbilderna det nya manuset. Kontrollera lästiden före Ingrids replik.
+
+## Omtag längre fram för 003
+
+Anton är trummis. Basisten i 001 och 002 är en annan person. Behåll nuvarande röster, manus och undertexter tills de nya tagningarna finns. Tiderna gäller [den aktuella klippningen](flow/lista-v9/Tempo/003-Lista.mp4).
+
+**Emma, 01:25,000–01:29,458, text 40 och 41**
+
+> Och han ba ”Jag skulle inte bry mig om du kallade mig killtrummis.”
+
+Behåll Ingrids ”Ja, men då gör vi det.”
+
+**Ingrid, 01:31,417–01:33,917, text 43**
+
+> Hur var killtrummisen annars?
+
+Låt Ingrid säga det helt vardagligt, som om hon redan kallar honom så. När omtaget är klart byter vi också rubriken i 6B till ”Killtrummisen” och uppdaterar munrörelser, filmtext och SRT.
+
+Sedan tidigare finns [Emmas omtag av ”krossa patriarkatet”](flow/lista-v9/Tempo/Final-Polish/Ljudbyte/README.md) kvar att spela in.
+
+[Klippning 10](review-v10/003-Lista.mp4) · [Emma 11 med Ingrids svar](review-v10/Emma-11.mp4) · [Flow-prompter](review-v10/Flow.md)
+
+[Aktuellt manus för 003](manus-v9.txt) · [Omtag för Emma 11](Omtag-Emma-11.txt)
+
+[Ljus och papperskorn i 001–003 · bildprov och kontroll före export](../recept/Ljus.md)
+
+[Utkast 6](manus-v6.txt) · [Din inskickade version](manus-v6-original.txt) · [Utkast 5](manus-v5.txt) · [Utkast 4](manus-v4.txt) · [Utkast 3](manus-v3.txt) · [Utkast 2](manus-v2.txt) · [Första utkastet](manus.txt)
 
 ## Regi för utkast 6
 

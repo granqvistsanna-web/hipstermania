@@ -1,0 +1,31 @@
+Granska Hipstermania 003, Lista, som klippare, komediregissör och animatör. Ge mig en ärlig bedömning på svenska. Lämna projektfilerna orörda.
+
+Läs AGENTS.md. Börja sedan med att se och lyssna på hela den här filmen i normal fart utan att läsa manus, plan eller tidigare omdömen. Använd den lokala huvudfilmen med text, 2 min 15 s vid 24 bilder per sekund.
+
+produktion/06/flow/lista-v9/Tempo/003-Lista.mp4
+
+Skriv ned ditt första intryck innan du går vidare. När tappar du intresset, när behöver du mer tid för att skratta och när anar du slutet? Vad tror du att Anton vill när du läser hans sms? Vad är det som gör Ingrids sista replik rolig? Ange vad du faktiskt har kunnat se och höra. Om filmen saknas, be om filen innan du bedömer klippningen.
+
+Gå sedan tillbaka till de ställen som behöver granskas. Kontrollera bild och ljud var för sig och tillsammans. Mät pauser från det sista hörbara ordet eller andetaget till nästa ansats. Använd undertexterna i samma mapp som stöd för tidskoder.
+
+00:00–00:24
+Får vi grepp om platsen och personerna direkt? Kolla tjejens huvudrörelse och skarven till bänken. Landar ”När man inte står på dom”?
+
+00:24–01:34
+Hänger jakten på lista och övergången till dejten ihop? Håller Emmas långa replik? Peka ut var en reaktion, en kortare paus eller ett skifte i pubens ljud faktiskt skulle ändra vad vi förstår.
+
+01:34–02:03
+Hinner vi själva tänka ”varför?” när Emma säger att hon är portad? Mät tystnaden efter ”Där har vi spelat fyra gånger”. Vid 01:53, följ Emmas ansikte mot håret genom handgesten.
+
+02:03–slut
+Går det att skilja mobilerna åt på ljudet? Granska high fiven runt 02:06 i normal fart och halvfart. Följ händerna, Ingrids läppar, axlar och kropp genom skarvarna. Hur många bildrutor får vi för att läsa sms:et och se Emma reagera innan Ingrid talar?
+
+Läs först nu scen 6C i produktion/06/flow/lista-v9/Tempo/Manus.txt. Jämför sms:et där med det som syns i filmen. Se även det separata provet med manusets nya fråga i produktion/06/flow/lista-v9/Tempo/Balkongen/Antons-sms.mp4. Provet börjar vid 02:03,250 i helfilmen. Vilket ger bäst balans mellan tydlighet och överraskning? Bedöm om publiken förstår vem som vill ha lista och om frågan fortfarande känns som ett antiklimax för Emma.
+
+Jämför med produktion/ljus/002-Balkongen.mp4. Hitta högst två grepp i 002 som styr uppmärksamheten eller förstärker en poäng. Ange tidskod i båda filmerna om du föreslår ett liknande grepp i 003. Behåll den torra tonen.
+
+Kontrollera Ingrid mot characters/ingrid/balkongen/README.md och version B längst till höger i produktion/06/flow/lista-v9/Tempo/Balkongen/Ingrid.jpg. Jämför kind, haka, ögonlock, näsa och mun i samma huvudvinkel och skala. Granska en tvåbild, en närbild och en gest. Kolla också läppsynk, blickar, andning, ölbubblor, fönsterreflexer, papperskorn, Emmas halsskugga och textens läsbarhet på mobil. Skilj sådant som syns i normal fart från enskilda bildfel.
+
+Omtagen för ”killtrummis”, ”killtrummisen” och ”krossa patriarkatet” är redan planerade i produktion/06/Plan.md. Lägg dem åt sidan.
+
+Ge en kort helhetsdom och rangordna högst fem fynd efter hur mycket de påverkar publiken. Ange tidskod, konkret observation, minsta ändring som hjälper och varför. Ange klipp och pauser i bildrutor. Skilj tekniska fel från smakfrågor. Avsluta med ett första A/B-prov och två ögonblick som bör lämnas ifred. Föreslå bara ändringar som du kan motivera utifrån filmen.

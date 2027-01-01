@@ -1,0 +1,23 @@
+{
+  "003-Lista.mp4": {
+    "frames": 3242,
+    "changed": 89,
+    "range": [
+      2958,
+      3046
+    ],
+    "identical_audio_packets": 6334,
+    "original_timing": true
+  },
+  "003-Lista-utan-text.mp4": {
+    "frames": 3242,
+    "changed": 89,
+    "range": [
+      2958,
+      3046
+    ],
+    "identical_audio_packets": 6334,
+    "original_timing": true
+  },
+  "same_srt": true
+}
