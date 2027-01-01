@@ -1,5 +1,18 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 20 · Liv i tvåbilden och en putsad gatubild
+
+[Hela filmen](../../../../001-TikTok-Tempo-v20-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v20-polerad.srt) · [Med Emmas halsskugga](../../../../ljus/001-Toalettkon-v20.mp4)
+
+Som Tempo 19, samma längd och samma ljud. Två bilder är ombyggda.
+
+* 2:32 till 2:34,6. Tvåbilden vid dörren stod stilla i 54 rutor. Nu börjar kameran 3,5 procent närmare och glider ut till bildens eget utsnitt, så att nästa ruta tar vid utan hopp. Emma ser först på kortet i låset, flyttar blicken till Ingrid med en blinkning och blinkar en gång till före ”Nu.”.
+* 3:21,2. Utanför Pustervik byttes bakgrunden efter en halv sekund, från närbilden med den öppna dörren till helbilden av gatan. Nu backar kameran ut ur närbilden på en och en halv sekund, och dörrens varma ljus tonar bort under tiden. Emma och Ingrid står kvar i samma storlek.
+* 3:21,2 till 3:25,4. Ingrids ansikte sitter åtta pixlar högre i tagningen, ungefär 21 i bilden.
+* Skuggan under Emmas haka ligger inte i den här filen. Den läggs på av [ljussteget](../../../../ljus/README.md), som annars skulle lägga den dubbelt. Versionen med halsskugga är gjord av Tempo 20 med samma steg och har skuggan genom hela gatubilden.
+
+[Tempo-v20/bygg.py](Tempo-v20/bygg.py) ritar om fyra stycken mellan nyckelbilder och skarvar in dem i Tempo 19. Ljudet kopieras. Körs med `TEMPO18` satt till en kopia av Tempo 18:s färdiga arbetsmapp och `Tempo-v20/bygg.py --publish`.
+
 ## Tempo 19 · Starkare ljud för mobilen
 
 [Hela filmen](../../../../001-TikTok-Tempo-v19-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v19-polerad.srt)
