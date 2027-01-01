@@ -12,6 +12,16 @@ Jämfört med [Tempo 6](../../../002-TikTok-Tempo-v6.mp4) går Emma nu direkt fr
 
 Jämfört med [Dela](../../../002-TikTok-Dela.mp4) är 44 pauser kortare med totalt 386 rutor. Replikdelarna 65 och 66 är strukna och redovisas separat från pauserna. Av de 87 kvarvarande delarna har 81 samma ord som i Dela. Del 31–34, 36 och 41 följer de tre Ingrid 1-tagningarna. ”Hmm…” får en egen skylt före frågan, så filmen har 88 textblock. Alla röster spelas i sin inspelade hastighet och tonhöjd. [Jämför repliker och tider](Repliker.tsv) · [Se alla förkortade pauser](Pauser.tsv). Den separata [kortfilmen](../../../002-TikTok-Dela-kort.mp4) är rytmreferens.
 
+## Figurernas färger och struktur
+
+[Se den polerade filmen](../../../002-TikTok-Tempo-v8-polerad.mp4) · [Jämför med originalet](002-Polering-v8.mp4) · [Se alla tre versionerna](002-Fargprov-v8.png)
+
+[Se filmen utan figurtextur](../../../002-TikTok-Tempo-v8-utan-figurtextur.mp4) · [Jämför kornet](002-Figurtextur-v8.mp4)
+
+I båda proven följer en mask kropparna och Ingrids handritade hår. Papperskornet ligger kvar i miljön. `figurer.py` dämpar även prickar i de frilagda tagningarna före rörelserna. Alfakanalen är oförändrad. I den polerade versionen ger `figurton.js` huden mer värme, Emmas hår en vinröd glans och Ingrids jacka djupare blå toner. `kontur.js` ger knuten och luggen mjukare guldljus.
+
+Kör `./bygg.sh --no-character-texture` och `./bygg.sh --polish` härifrån. Båda behöver den färdiga Tempo 8-filmen och dess SRT samt Pillow för jämförelsen. De kopierar ljudet direkt ur Tempo 8 och skriver nya filer med egna namn. När båda finns gör `fargprov.py` även bilden med tre spalter.
+
 ## Se efter i filmen
 
 | Tid | Regi |

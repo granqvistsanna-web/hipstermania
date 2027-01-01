@@ -27,6 +27,10 @@ function pappersfiberT(){
 function harstyckeT(path,col,weight=1){
  const p=new Path2D(path)
  c.fillStyle=col;c.fill(p)
+ if(tempoKlipp.look!=='paper'){
+  maskeraHarT(p)
+  return
+ }
  save()
  c.clip(p);c.scale(1/3,1/3)
  c.globalAlpha=weight;c.fillStyle=pappersfiberT()
@@ -63,8 +67,9 @@ fringe002=function(k,j){
  const follow=clamp(.5+(a+nick)/23)-.5
  const loose=follow*2.9+pull*.92
  const l=loose*.66
- const gold=grad(109,172,221,24,'#e1aa46','#efba4e','#f4bd4c','#efb343')
- const main=grad(89,137,234,50,'#dfad4b','#f2be4e','#f3be50','#f3b84b')
+ const polish=tempoKlipp.look==='polished'
+ const gold=polish?grad(109,172,221,24,'#db9438','#f4b745','#ffcf69','#ffda84'):grad(109,172,221,24,'#e1aa46','#efba4e','#f4bd4c','#efb343')
+ const main=polish?grad(89,137,234,50,'#e3a23a','#ffcb63','#ffd271','#f4b64b'):grad(89,137,234,50,'#dfad4b','#f2be4e','#f3be50','#f3b84b')
  // Knuten. Den enda externa konturen ritas med kubiska kurvor i full upplösning.
  harstyckeT('M170 68C155.8 49.2 158 24 177 12.8C195.6 1.7 222.3 7 231 29.5C236 43 232 58 221.1 68.5Q202 70 170 68Z',gold)
  line('M165.4 24.7C177.2 4.2 203.8 2.4 218.7 14.5','#ffe29280',.69)

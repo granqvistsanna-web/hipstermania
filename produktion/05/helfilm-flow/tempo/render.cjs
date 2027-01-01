@@ -5,6 +5,8 @@ const {createRequire}=require('node:module')
 const d=path.resolve(process.env.D)
 const entry=require.resolve('../dela/render.cjs')
 const still=process.argv[2]==='still'
+const look=process.env.CHARACTER_LOOK||'paper'
+if(!['paper','clean','polished'].includes(look))throw Error('Okänd figurstil '+look)
 const data=JSON.parse(fs.readFileSync(path.join(d,'tempo.json'),'utf8'))
 const recipe=fs.readFileSync(entry,'utf8')
 function replace(s,a,b){
@@ -13,9 +15,11 @@ function replace(s,a,b){
 }
 const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','knackning.js','balkong.js','paket.js','tidslinje.js']
 const handBild=fs.readFileSync(path.join(__dirname,'knackning','Emma.png'),'base64')
-const script='\nconst handPngT="data:image/png;base64,'+handBild+'";\nconst tempoKlipp='+JSON.stringify({...data,still})+';\n'+lib.map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n')
+if(look!=='paper')lib.push('figurton.js')
+const script='\nconst handPngT="data:image/png;base64,'+handBild+'";\nconst tempoKlipp='+JSON.stringify({...data,still,look})+';\n'+lib.map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n')
 let core=replace(recipe,' if(process.env.OMSLAG){',' scripts+=nyRegi\n if(process.env.OMSLAG){')
-core=replace(core,'let s=baseServer(code)',`let s=replace(baseServer(code),"path.join(d,'flow',key,ix)","path.join(d,'lager',key,ix)")`)
+const folder=look==='paper'?"'lager'":"['IgOrd','IgMeny','Elvan'].includes(key)?'lager':'figurer'"
+core=replace(core,'let s=baseServer(code)',`let s=replace(baseServer(code),"path.join(d,'flow',key,ix)","path.join(d,${folder},key,ix)")`)
 core=replace(core,' scripts+=nyRegi',String.raw`
  // Låt ordgränserna styra radbrytningen men använd en enda textfärg.
  scripts=replace(scripts,'const gold=ease(start-2,start+1,i)','')
@@ -75,6 +79,9 @@ core=replace(core,' if(process.env.DUMP_FINAL)fs.',String.raw`
  change("const frameID=k==='F03'&&j>=37?j+17:j","const frameID=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
  change("activeFrames[k]=k==='F03'&&j>=37?j+17:j","activeFrames[k]=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
  change(' draw002(start+clock002-original3[part-1][1])',' if(nyIngridT())spelOmtagT(start+clock002-original3[part-1][1]);else draw002(start+clock002-original3[part-1][1])')
+ if(process.env.CHARACTER_LOOK==='polished'){
+  change(' ctx.putImageData(new ImageData(d,width,height),0,0)', ' poleraT(d,width,emma,k)\n ctx.putImageData(new ImageData(d,width,height),0,0)')
+ }
  if(process.env.DUMP_FINAL)fs.`)
 if(process.env.FAST){
  // Enbart provkopior. För slutfilmen renderas varje scen i 1080 x 1920.

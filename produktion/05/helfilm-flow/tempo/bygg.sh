@@ -3,10 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 unset RANGES FAST OMSLAG DUMP DUMP_FINAL
+export CHARACTER_LOOK=paper
 case "${1:-}" in
+  --no-character-texture) export CHARACTER_LOOK=clean ;;
+  --polish) export CHARACTER_LOOK=polished ;;
   --recept) unset D; python3 -B recept.py; exec python3 -B spelbok.py ;;
   --prov|"") ;;
-  *) echo "Använd bygg.sh [--prov|--recept]" >&2; exit 2 ;;
+  *) echo "Använd bygg.sh [--prov|--recept|--no-character-texture|--polish]" >&2; exit 2 ;;
 esac
 D=$(mktemp -d "${TMPDIR:-/tmp}/Balkongen-Tempo.XXXXXXXX")
 export D DIALOG_002=v3
@@ -15,7 +18,12 @@ chromium_ready() {
   node -e "if (!require('node:fs').existsSync(require('playwright').chromium.executablePath())) process.exit(1)" 2>/dev/null
 }
 if ! chromium_ready; then
-  for dir in /tmp/hip29 /tmp/hip411 "$HOME"/.npm/_npx/*; do
+  project_node=""
+  if [[ -f ../../../../renders/en-blick/node-path ]]; then
+    project_node=$(cat ../../../../renders/en-blick/node-path)
+  fi
+  for dir in "$project_node" /tmp/hip29 /tmp/hip411 "$HOME"/.npm/_npx/*; do
+    [[ -n "$dir" ]] || continue
     if [[ -d "$dir/node_modules/playwright" ]] && NODE_PATH="$dir/node_modules" chromium_ready; then
       export NODE_PATH="$dir/node_modules"
       break
@@ -41,6 +49,9 @@ python3 -B schema.py > "$D/schema.txt"
 python3 -B kanter.py
 python3 -B hallspar.py
 node hallrigg.cjs
+if [[ "$CHARACTER_LOOK" != paper ]]; then
+  python3 -B figurer.py
+fi
 node hallprov.cjs
 python3 -B mix.py
 OMSLAG=1 node render.cjs still 77
@@ -57,7 +68,11 @@ wait "$a" || { tail -30 "$D/start.log" >&2; failed=1; }
 wait "$b" || { tail -30 "$D/slut.log" >&2; failed=1; }
 [[ "$failed" == 0 ]] || exit 1
 python3 -B leverera.py --leverera
-python3 -B kontroll.py
-cp "$D/Omslag.jpg" Omslag.jpg
-cp "$D/F12-Hallen-omtag.mp4" hallen-flow/
-echo "Hela 002 och svensk text finns i produktion. Kopian heter 002-TikTok-Tempo-v8."
+if [[ "$CHARACTER_LOOK" == paper ]]; then
+  python3 -B kontroll.py
+  cp "$D/Omslag.jpg" Omslag.jpg
+  cp "$D/F12-Hallen-omtag.mp4" hallen-flow/
+else
+  python3 -B fargprov.py
+fi
+echo "Hela 002 och svensk text finns i produktion."

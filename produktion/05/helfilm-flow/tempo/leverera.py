@@ -1,5 +1,5 @@
 """Montera 002 Tempo med textkontroll, ljudprov och fullständig avkodning."""
-import argparse, subprocess, wave, collections
+import argparse, subprocess, wave, collections, os
 from schema import (np, read, base, prod, order, original, v5, parts, cache, out,
                     source, cues, texter, json, stamp, subs, snitt, svar, aktiva, first, last, repfirst, replast,
                     dorrstart, dorrbyte, kalltid, here)
@@ -7,7 +7,9 @@ from mix import ref_omtag
 from export import ff, test, probe, deliver, digest
 from ljud import read as pcm
 
-name='002-TikTok-Tempo-v8'
+version='002-TikTok-Tempo-v8'
+variant={'paper':'','clean':'-utan-figurtextur','polished':'-polerad'}[os.environ.get('CHARACTER_LOOK','paper')]
+name=version+variant
 target=cache/(name+'.mp4')
 
 def assemble():
@@ -194,6 +196,19 @@ def assemble():
     return seq
 
 def build(seq):
+    if variant:
+        # Varje scen är redan kodad i full upplösning. Kopiera bild och
+        # den godkända mixen utan en extra komprimering av hår och konturer.
+        original=prod/(version+'.mp4')
+        assert digest(original.with_suffix('.srt'))==digest(cache/'Tempo.srt')
+        ff('-f','concat','-safe',1,'-i',seq,'-i',original,
+           '-map','0:v','-map','1:a','-c','copy',
+           '-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0',
+           '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',
+           '-movie_timescale',48000,'-movflags','+faststart+write_colr',
+           '-metadata','title=Hipstermania 002 · Balkongen · Tempo 8 '+variant[1:].replace('-',' '),
+           '-metadata:s:a:0','language=swe',target)
+        return
     # De färdiga scenerna är BT.709. Låt inte en äldre jpeg-profil ta över.
     ff('-f','concat','-safe',1,'-i',seq,'-i',cache/'Tempo.wav',
        '-map','0:v','-map','1:a',
