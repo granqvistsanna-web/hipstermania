@@ -1,0 +1,8 @@
+{
+  "default": "polished",
+  "suffix": {
+    "polished": "-polerad",
+    "clean": "-utan-figurtextur",
+    "paper": ""
+  }
+}

@@ -10,12 +10,13 @@ stage = here.parent / "Regi"
 os.chdir(stage)
 sys.path.insert(0, str(here))
 sys.path.insert(0, str(stage))
+prod = stage.parents[4]
+sys.path.insert(0, str(prod))
 import numpy as np, cv2 as cv
 import exportTempo as e, tempoFlow as f, typotempo as typ
 from characterlook import polish, character_texture, variant
 
 cv.setNumThreads(1)
-prod = stage.parents[4]
 v2 = prod / "001-TikTok-Tempo-v2.mp4"
 read = cv.imread
 

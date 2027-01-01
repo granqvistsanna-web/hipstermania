@@ -1,12 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-case "${1:-}" in
-  "") export CHARACTER_LOOK=paper ;;
-  --no-character-texture) export CHARACTER_LOOK=clean ;;
-  --polish) export CHARACTER_LOOK=polished ;;
-  *) echo "Usage: bash build.sh [--no-character-texture | --polish]" >&2; exit 2 ;;
-esac
+CHARACTER_LOOK=$(python3 -B ../../../../../characterlook.py "$@")
+export CHARACTER_LOOK
 repo="$(cd ../../../../../.. && pwd)"
 export V3DIR="$(mktemp -d /tmp/hipsterv3.XXXXXX)"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1

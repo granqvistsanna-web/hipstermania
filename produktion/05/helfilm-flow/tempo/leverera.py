@@ -1,5 +1,5 @@
 """Montera 002 Tempo med textkontroll, ljudprov och fullständig avkodning."""
-import argparse, subprocess, wave, collections, os
+import argparse, subprocess, wave, collections, sys
 from schema import (np, read, base, prod, order, original, v5, parts, cache, out,
                     source, cues, texter, json, stamp, subs, snitt, svar, aktiva, first, last, repfirst, replast,
                     dorrstart, dorrbyte, kalltid, here)
@@ -7,8 +7,10 @@ from mix import ref_omtag
 from export import ff, test, probe, deliver, digest
 from ljud import read as pcm
 
+sys.path.insert(0, str(prod))
+from characterlook import variant
+
 version='002-TikTok-Tempo-v8'
-variant={'paper':'','clean':'-utan-figurtextur','polished':'-polerad'}[os.environ.get('CHARACTER_LOOK','paper')]
 name=version+variant
 target=cache/(name+'.mp4')
 

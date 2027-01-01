@@ -28,7 +28,7 @@ Kör `bash build.sh --no-character-texture` för en separat export. I jämförel
 
 [Se den polerade filmen](../../../../../001-TikTok-Tempo-v3-polerad.mp4) · [Jämför med v3](001-Polering-v3.mp4)
 
-Kör `bash build.sh --polish`. Provet har samma släta ytor, varmare hudtoner, mjukare guldljus i Ingrids hår och mer kontrast i de vinröda och blå plaggen. Ljuset följer huvudena. I T12 och T43 rensas även gröna rester mellan Emmas fingrar och i Ingrids hår. Vid omstart av ett avbrutet bygge, använd samma temporära katalog och sätt `CHARACTER_LOOK=polished` för färgprovet eller `CHARACTER_LOOK=clean` för enbart släta ytor.
+Kör `bash build.sh` för standardstilen. `--polish` ger samma resultat och `--paper` återskapar originalet. Standardstilen har samma släta ytor, varmare hudtoner, mjukare guldljus i Ingrids hår och mer kontrast i de vinröda och blå plaggen. Ljuset följer huvudena. I T12 och T43 rensas även gröna rester mellan Emmas fingrar och i Ingrids hår. Vid omstart av ett avbrutet bygge, använd samma temporära katalog och sätt `CHARACTER_LOOK=polished` för färgprovet eller `CHARACTER_LOOK=clean` för enbart släta ytor.
 
 ## Bygge
 

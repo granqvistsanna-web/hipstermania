@@ -3,14 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 unset RANGES FAST OMSLAG DUMP DUMP_FINAL
-export CHARACTER_LOOK=paper
 case "${1:-}" in
-  --no-character-texture) export CHARACTER_LOOK=clean ;;
-  --polish) export CHARACTER_LOOK=polished ;;
   --recept) unset D; python3 -B recept.py; exec python3 -B spelbok.py ;;
-  --prov|"") ;;
-  *) echo "Använd bygg.sh [--prov|--recept|--no-character-texture|--polish]" >&2; exit 2 ;;
+  --prov) CHARACTER_LOOK=$(python3 -B ../../../characterlook.py) ;;
+  *) CHARACTER_LOOK=$(python3 -B ../../../characterlook.py "$@") ;;
 esac
+export CHARACTER_LOOK
 D=$(mktemp -d "${TMPDIR:-/tmp}/Balkongen-Tempo.XXXXXXXX")
 export D DIALOG_002=v3
 echo "Arbetsmapp $D"

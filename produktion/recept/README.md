@@ -91,7 +91,11 @@ Det här är ett första försök. Anpassa tiderna efter rösten. Vid en annan b
 
 **Komposition.** Tänk i tre avstånd. Två personer i bild visar vem som står på vems sida. Ett ansikte visar en ny tanke. En detalj visar något vi behöver läsa eller räkna. Håll riktningen mellan personerna tydlig. Spara det tätaste utsnittet tills situationen faktiskt ändras.
 
-**Material.** Behåll originalens tydliga silhuetter, torra papperskanter, matta ytor och mörka linjer. Låt kornet behålla sin storlek i den färdiga bilden även när kameran går nära. Separera varma hudtoner från färgade skuggor. En lampa, en glipa i en dörr eller en mobil kan motivera ljuset. I 001 hör de röda väggarna och de turkosa skuggorna till platsen. I 002 möter kökets glöd en regnblå gård.
+**Figurer.** Använd den polerade stilen i alla nya avsnitt. Jämför en närbild och en helbild med högerspalten i [001](../04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [002](../05/helfilm-flow/tempo/002-Fargprov-v8.png). Behåll de matta ytorna och papperskanterna. Dämpa korn i hår, hud och kläder och maska bort figurernas del av det sista kornlagret. Bevara fräknar, linjer och genomskinlighet. Ge huden värme, Ingrids hår ett mjukt guldljus och de vinröda och blå plaggen mer djup.
+
+**Bygge.** Använd [samma inställning](../character-look.json) för provbilder, omslag och film. Nya renderare ska läsa `default` när `CHARACTER_LOOK` saknas. [Python](../characterlook.py) och [Node](../05/helfilm-flow/tempo/render.cjs) visar hur. `polished` är standard. Välj `clean` för enbart släta ytor eller `paper` för originalkorn. Gör färgjusteringen på figurlagren före ansiktsrigg, rekvisita och text. Se [figurmasken i 002](../05/helfilm-flow/tempo/figurton.js).
+
+**Miljö och ljus.** Låt miljön behålla sitt papperskorn även i närbild. Separera varma hudtoner från färgade skuggor. En lampa, en glipa i en dörr eller en mobil kan motivera ljuset. I 001 hör de röda väggarna och de turkosa skuggorna till platsen. I 002 möter kökets glöd en regnblå gård.
 
 **Kamera.** Använd ett klipp för ett nytt perspektiv. En kort inåkning kan markera att någon fattar. Pröva 5–8 rutor och landa mjukt. Om hand, kamera och text gör varsin stor rörelse samtidigt, välj vad tittaren ska hinna se först.
 

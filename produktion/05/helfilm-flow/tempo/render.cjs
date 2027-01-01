@@ -5,8 +5,9 @@ const {createRequire}=require('node:module')
 const d=path.resolve(process.env.D)
 const entry=require.resolve('../dela/render.cjs')
 const still=process.argv[2]==='still'
-const look=process.env.CHARACTER_LOOK||'paper'
-if(!['paper','clean','polished'].includes(look))throw Error('Okänd figurstil '+look)
+const settings=require('../../../character-look.json')
+const look=process.env.CHARACTER_LOOK||settings.default
+if(!Object.hasOwn(settings.suffix,look))throw Error('Okänd figurstil '+look)
 const data=JSON.parse(fs.readFileSync(path.join(d,'tempo.json'),'utf8'))
 const recipe=fs.readFileSync(entry,'utf8')
 function replace(s,a,b){
@@ -79,7 +80,7 @@ core=replace(core,' if(process.env.DUMP_FINAL)fs.',String.raw`
  change("const frameID=k==='F03'&&j>=37?j+17:j","const frameID=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
  change("activeFrames[k]=k==='F03'&&j>=37?j+17:j","activeFrames[k]=k==='F03'&&j>=37&&!nyIngridT()?j+17:j")
  change(' draw002(start+clock002-original3[part-1][1])',' if(nyIngridT())spelOmtagT(start+clock002-original3[part-1][1]);else draw002(start+clock002-original3[part-1][1])')
- if(process.env.CHARACTER_LOOK==='polished'){
+ if(polishCharacters){
   change(' ctx.putImageData(new ImageData(d,width,height),0,0)', ' poleraT(d,width,emma,k)\n ctx.putImageData(new ImageData(d,width,height),0,0)')
  }
  if(process.env.DUMP_FINAL)fs.`)
@@ -92,5 +93,5 @@ if(process.env.FAST){
 hd.portrait`)
 }
 // Samma katalog och require-vägar som vid ett originalbygge av Dela.
-const run=new Function('require','__dirname','partier','nyRegi','modeTestFilm',core)
-run(createRequire(entry),path.dirname(entry),data.parts,script,!still)
+const run=new Function('require','__dirname','partier','nyRegi','modeTestFilm','polishCharacters',core)
+run(createRequire(entry),path.dirname(entry),data.parts,script,!still,look==='polished')

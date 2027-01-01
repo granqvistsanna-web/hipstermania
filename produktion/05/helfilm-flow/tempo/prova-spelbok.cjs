@@ -96,6 +96,7 @@ const check=async()=>{
   const rows=[['episode','003 · På väg'],['source','produktion/003.mp4'],['prop','En röd väska'],['target','produktion/003-test.mp4']]
   for(const [key,value] of rows)await at('#'+key).fill(value)
   const filled=await at('#output').inputValue()
+  assert(filled.includes(require('../../../character-look.json').default))
   assert(!filled.includes('[')&&!filled.includes('.mp4.mp4')&&filled.includes('produktion/003-test.srt')&&filled.includes('En röd väska'))
   await click('#copy')
   await page.waitForFunction(()=>document.querySelector('#notice').textContent.length)

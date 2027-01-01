@@ -20,7 +20,7 @@ Jämfört med [Dela](../../../002-TikTok-Dela.mp4) är 44 pauser kortare med tot
 
 I båda proven följer en mask kropparna och Ingrids handritade hår. Papperskornet ligger kvar i miljön. `figurer.py` dämpar även prickar i de frilagda tagningarna före rörelserna. Alfakanalen är oförändrad. I den polerade versionen ger `figurton.js` huden mer värme, Emmas hår en vinröd glans och Ingrids jacka djupare blå toner. `kontur.js` ger knuten och luggen mjukare guldljus.
 
-Kör `./bygg.sh --no-character-texture` och `./bygg.sh --polish` härifrån. Båda behöver den färdiga Tempo 8-filmen och dess SRT samt Pillow för jämförelsen. De kopierar ljudet direkt ur Tempo 8 och skriver nya filer med egna namn. När båda finns gör `fargprov.py` även bilden med tre spalter.
+Kör `./bygg.sh` för den polerade filmen. `--prov` använder samma stil. `--polish` väljer den uttryckligen. Använd `--no-character-texture` för enbart släta ytor eller `--paper` för att bygga originalet. Båda varianterna med släta ytor behöver den färdiga Tempo 8-filmen och dess SRT samt Pillow för jämförelsen. De kopierar ljudet direkt ur Tempo 8 och skriver nya filer med egna namn. När båda finns gör `fargprov.py` även bilden med tre spalter.
 
 ## Se efter i filmen
 
@@ -92,7 +92,7 @@ Skärmdumpen består av en ram och ett separat originalfoto på 1 254 × 1 254. 
 
 ## Bygg från den här mappen
 
-Arbeta på en kopia om du vill behålla flera omtag. Filmskriptet ersätter utgåvan med just namnet `002-TikTok-Tempo-v8` efter godkänd kontroll. Originaltagningarna i de tidigare projektmapparna lämnas kvar. MP4- och MOV-filer ligger lokalt enligt projektets `.gitignore`. Du behöver bland annat de 16 källklippen i `produktion/05/flow-helkropp/prov/alfa-720p` och `hallen-flow/F12-Hallen.mp4` från länken till Flow ovan. För att köra bygget behövs även projektets ljudfiler, FFmpeg, FFprobe, Node med Playwright och Chromium samt Python 3 med NumPy, OpenCV och SciPy.
+Arbeta på en kopia om du vill behålla flera omtag. Filmskriptet ersätter den valda utgåvan efter godkänd kontroll. Standardnamnet är `002-TikTok-Tempo-v8-polerad`. Originaltagningarna i de tidigare projektmapparna lämnas kvar. MP4- och MOV-filer ligger lokalt enligt projektets `.gitignore`. Du behöver bland annat de 16 källklippen i `produktion/05/flow-helkropp/prov/alfa-720p` och `hallen-flow/F12-Hallen.mp4` från länken till Flow ovan. För att köra bygget behövs även projektets ljudfiler, FFmpeg, FFprobe, Node med Playwright och Chromium samt Python 3 med NumPy, OpenCV och SciPy.
 
 ```sh
 ./bygg.sh --prov

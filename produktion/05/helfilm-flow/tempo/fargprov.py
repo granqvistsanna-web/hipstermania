@@ -1,5 +1,6 @@
 """Jämför 002 på samma bildrutor vid 24 b/s, med originalet till vänster."""
 import os
+import sys
 import shutil
 import subprocess as sp
 from pathlib import Path
@@ -7,6 +8,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 here = Path(__file__).resolve().parent
 cache = Path(os.environ["D"])
+sys.path.insert(0, str(here.parents[2]))
+from characterlook import polish
+
 base = here.parents[2] / "002-TikTok-Tempo-v8"
 original = base.with_suffix(".mp4")
 clean = base.with_name(base.name + "-utan-figurtextur.mp4")
@@ -65,6 +69,6 @@ def reel(polish):
     shutil.copyfile(cache / name, here / name)
 
 if __name__ == "__main__":
-    reel(os.environ["CHARACTER_LOOK"] == "polished")
+    reel(polish)
     if clean.exists() and polished.exists():
         sheet()

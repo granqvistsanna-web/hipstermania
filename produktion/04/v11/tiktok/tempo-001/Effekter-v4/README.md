@@ -12,12 +12,12 @@
 
 [Se filmen utan figurtextur](../../../../../001-TikTok-Tempo-v4-utan-figurtextur.mp4) · [Jämför med originalet till vänster](../Ljus-v3/001-Figurtextur-v4.mp4)
 
-Bygg först [motsvarande v3](../Ljus-v3/README.md#prov-utan-figurtextur). Kör sedan kommandona nedan i den här mappen. Välj `polished` för färgprovet eller `clean` för enbart släta ytor. Båda använder ljudet från den färdiga v4-filmen utan omkodning och lägger effekterna på de nya bilderna.
+Bygg först [motsvarande v3](../Ljus-v3/README.md#prov-utan-figurtextur). Kör sedan kommandona nedan i den här mappen. Den polerade stilen är standard. Sätt `export CHARACTER_LOOK=clean` för enbart släta ytor. Båda använder ljudet från den färdiga v4-filmen utan omkodning och lägger effekterna på de nya bilderna.
 
 ```sh
 (
   set -e
-  export CHARACTER_LOOK=polished V4DIR="$(mktemp -d)"
+  export V4DIR="$(mktemp -d)"
   python3 render.py
   python3 render.py join
   python3 verify.py publish
@@ -36,12 +36,12 @@ Bygg först [motsvarande v3](../Ljus-v3/README.md#prov-utan-figurtextur). Kör s
 - 02:17–02:39. ICA-kortets guldchip blänker. Kortet böjs under trycket och fjädrar tillbaka. Två dova slag före vaktens avbrott.
 - 02:52–03:31. Reflexen från skålen återkommer när vakten ser burkarna. Varmare ljus vid ”Våra.”. Glasen på Sejdeln landar i två täta slag. Sista blicken får stå för sig själv.
 
-## Bygg på nytt
+## Bygg originalet på nytt
 
 Kör i den här mappen på Mac med projektets Python 3, OpenCV, Pillow, NumPy, SciPy och FFmpeg. Behåll mappen Regi och Ljud-Tempo.zip intill denna mapp. Originalbilden för affischerna är ett nyillustrerat ark från ImageGen. Referensfotona behövs inte vid rendering.
 
 ```sh
-export V4DIR="$(mktemp -d)"
+export CHARACTER_LOOK=paper V4DIR="$(mktemp -d)"
 python3 mix.py
 python3 render.py
 python3 render.py join

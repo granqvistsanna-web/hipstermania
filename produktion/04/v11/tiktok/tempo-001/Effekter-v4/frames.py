@@ -2,7 +2,7 @@ from pathlib import Path
 import cv2 as cv,numpy as np,sys,os
 tmp=Path(os.environ['V4DIR'])
 prod=Path(__file__).resolve().parents[5]
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Regi'))
+sys.path.insert(0,str(prod))
 from characterlook import variant
 source=prod/f'001-TikTok-Tempo-v3{variant}.mp4'
 out=prod/f'001-TikTok-Tempo-v4{variant}.mp4'
