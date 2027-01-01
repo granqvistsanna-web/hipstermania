@@ -1,5 +1,15 @@
 # 002 · Balkongen
 
+[**Se hela filmen · Tempo 11**](../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](svar/002-v11-Ingrid.mp4) · [Tagningar och klipptider](svar/README.md)
+
+Ingrid vänder sig mot Johan på 0,83 sekunder när han öppnar dörren vid 1:50. Ljud, text och klipptider är desamma som i Tempo 10. Filmen är 2 min 22,17 s.
+
+## Tidigare klippningar
+
+[Tempo 10](../../../002-TikTok-Tempo-v10-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v10-polerad.srt) · [Ändringarna i följd](svar/002-v10-Andringar.mp4)
+
+[Tempo 9](../../../002-TikTok-Tempo-v9-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v9-polerad.srt) · [Ändringarna i följd](svar/002-v9-Andringar.mp4)
+
 [**Se hela filmen · Tempo 8**](../../../002-TikTok-Tempo-v8.mp4) · [Svensk text](../../../002-TikTok-Tempo-v8.srt) · [Omslag](Omslag.jpg) · [Emmas knackning och slutbilden · 9 s](Nya-scener-v8.mp4) · [Jämför med Tempo 7](Justeringar-v8.mp4) · [Johans blick · 6 s](Johan-v7.mp4) · [Från Rummet till ”Nu.” · 22 s](Nya-scener-v7.mp4) · [Ingrids repliker](omtag/Ingrid-och-basisten.mp4) · [Balkongdörren](Balkongdorren.mp4)
 
 [Spela scener i halvfart och skapa en prompt](../../../recept/Hipstermania.html) · [Illustrerat recept och scenblad](../../../recept/Hipstermania-recept.pdf) · [Metod](../../../recept/README.md) · [Prompt för 001](../../../recept/001-prompt.txt) · [Granska pauserna i 002](../../../recept/002-pauser.txt)

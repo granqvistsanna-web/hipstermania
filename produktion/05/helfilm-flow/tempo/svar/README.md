@@ -1,0 +1,48 @@
+# 002 · Balkongen · Tempo 11
+
+[Film](../../../../002-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v11-polerad.srt) · [Ingrids vändning](002-v11-Ingrid.mp4)
+
+Ingrid möter Johans blick vid 1:49,96. Vändningen tar 20 bildintervall i stället för 60. `vandningT` i [regi.js](../regi.js) väljer poserna från F07 för hår, ansikte och kropp tillsammans. Blicken leder rörelsen och blinkningen ligger mitt i vändningen. Replikerna, dörren, kameran och undertexterna följer samma tider som i Tempo 10.
+
+## Tempo 10
+
+[Film](../../../../002-TikTok-Tempo-v10-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v10-polerad.srt) · [Utdrag](002-v10-Andringar.mp4)
+
+| Tid i v10 | Händelse |
+| --- | --- |
+| 1:03 | Tummen och zoomen visar dubbeltrycket utan ringar. |
+| 1:08,17 | Fotot på tatueringen visas med mjuka pixlar. Handen och texten förblir skarpa. |
+| 1:49,13 | Johan är längre än Ingrid i båda dörrbilderna. Hennes vändning följer 66 rutor i följd i F07, i 24 bilder per sekund. |
+| 1:53,83 | Första ljusstrålen och kören börjar på ruta 2 732. Båda plingen och ”Nu” ligger kvar. |
+| 2:04,96 | Johan öppnar dörren under ”och ta den själv?”. Han tittar på handen. Dörren står kvar i samma läge när han svarar. |
+| 2:05,79 | Emma lämnar över cigaretten. Konturerna är putsade i greppen om karmen, paketet och cigaretten. |
+| 2:12–2:18 | Balkongen har kvar sitt vanliga ljus genom Ingrids ”Du! Hälsa.” |
+
+## Tempo 9
+
+[Film](../../../../002-TikTok-Tempo-v9-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v9-polerad.srt) · [Utdrag](002-v9-Andringar.mp4)
+
+Versionen utgår från [Emma 1 och Kalle](../emma-1/README.md) med 2012 års sms. Bilden är 1080 × 1920 med 24 bilder per sekund. Ljudet är i stereo, 48 kHz. De 3 412 rutorna har 89 textblock.
+
+| Tid i v9 | Händelse |
+| --- | --- |
+| 0:03,33 | [Ingrid 1, 14.53.53](Ingrid-145353.mp3) svarar ”Absolut” i stället för ”Mm”. Den sista posen hålls sju rutor extra medan munnen avslutar ordet. |
+| 0:31–0:35 | Ny munkontur för Johan i Emmas imitation. |
+| 0:38,88 | ”Typ nio gånger” spelas utan streck och ritljud. |
+| 1:00,08 | Tidigare klipp till telefonen. Den senare gemensamma fimpningen är kvar. |
+| 1:49–1:53 | Ingrids blick leder vändningen. [Kalle, 14.54.36](Kalle-145436.mp3) svarar ”Okej, chilla” vid 1:52. |
+| 2:05,88 | Emma säger ”Varsågod”. Bild och ljud från överlämningen ligger före Johans svar. |
+| 2:09,25 | Johan säger ”hämta sin pedal och dra”. Emma har redan gett honom cigaretten. |
+| 2:19,33 | Ingrid ser från paketet till Emma innan hon ler. |
+
+## Bygg om
+
+Kör från mappen `tempo` med samma Python, Playwright och Chromium som i `bygg.sh`. Använd byggmappen från `emma-1/bygg.py` som första argument och den ursprungliga ljudmappen med `v5.wav`, `v5.json` och `Balkongen.wav` som andra. Skriv till en ny byggmapp. Filmens klippordning ligger i `Tempo.ffconcat`.
+
+```sh
+python3 -B svar/bygg.py "$EMMA_KALLE" "$LJUD" "$NY" film
+python3 -B svar/exportera.py "$NY"
+./svar/utdrag.sh
+```
+
+Inspelningarna kommer från ElevenLabs den 1 januari 2027 och spelas i originalhastighet. `bygg.py` använder ljudet före ritljuden på de 25 berörda rutorna och lägger balkongton under den tidigare askningen. `exportera.py` jämför munformerna med talet och hämtar texten från bildrutorna.

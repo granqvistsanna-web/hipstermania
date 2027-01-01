@@ -171,6 +171,25 @@ screenshot3=function(){
  c=prev;save();c.imageSmoothingEnabled=false;c.drawImage(small,0,0,140,223);restore()
  metrics.pixels=w
 }
+// Samma pixlar följer med vid nästa förstoring. Mjuka bara upp
+// blockens kanter i fotot, innan glaset och tummen läggs ovanpå.
+function suddigtFotoT(i){
+ const w=34,h=Math.round(w*223/140),small=surface(w,h)
+ const prev=c
+ try{
+  c=small.getContext('2d')
+  c.scale(w/140,h/223)
+  inlaggT(i)
+ }finally{c=prev}
+ const blocks=surface(w*6,h*6),ctx=blocks.getContext('2d')
+ ctx.imageSmoothingEnabled=false
+ ctx.drawImage(small,0,0,blocks.width,blocks.height)
+ const soft=surface(blocks.width,blocks.height),blur=soft.getContext('2d')
+ blur.filter='blur(1.35px)'
+ blur.drawImage(blocks,0,0)
+ c.drawImage(soft,0,0,140,223)
+ metrics.pixels=w
+}
 function tatueringT(i){
  spaceT()
  const t=i-2037
@@ -189,7 +208,7 @@ function tatueringT(i){
  clip('M0 0H140V223H0Z')
  const d=1.28+.28*pushT(2044,4)+.04*Math.sin(t*.21)
  c.translate(70,116);c.scale(d,d);c.translate(-66,-116)
- inlaggT(i)
+ suddigtFotoT(i)
  restore()
  c.globalAlpha=.084;fill('M0 0H72L0 188Z','#fff2c4')
  restore()

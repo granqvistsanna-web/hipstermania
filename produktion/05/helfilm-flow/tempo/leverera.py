@@ -29,6 +29,9 @@ def assemble():
             i=f['frame']
             orig=i-40 if i<90 else v5['rows'][i][0] if i<4000 else 3784+i-4000
             rig={23:21,24:22,25:20,26:23,27:24}.get(n,n)
+            if k==10:
+                orig,rig=1731,11
+                assert 'phone' in f and 'F02' not in f['sources']
             if out[3324]<=f['tick']<dorrbyte:
                 assert f['dorrFortsattning']==i and rig==17
                 orig=v5['rows'][3323][0]
@@ -51,7 +54,7 @@ def assemble():
     assert np.all(np.diff(source)>0) and sum(np.diff(source)>1)==len(snitt)
     assert len({key for f in rows for key in f['sources']})==17
     assert {f.get('textfarg') for f in rows if 'text' in f}=={'#fff7e7'}
-    assert {f.get('markering') for f in rows if 'tally' in f}=={'#fff7e7'}
+    assert not any('tally' in f for f in rows)
     assert all(('lugg' in f)==('ringar' in f) for f in rows)
     for f,g in zip(rows,rows[1:]):
         if g['frame']!=f['frame']+1 or f['shot']!=g['shot'] or f.get('klipp')!=g.get('klipp'):continue
@@ -88,7 +91,6 @@ def assemble():
     assert [next(j for j,r in enumerate(drop) if r[h]['Y']>=303) for h in 'BA']==[8,22]
     assert drop[8]['A']['Y']==185 and drop[22]['B']['Y']==257
     assert len([r for r in rows if 'rear' in r])==40
-    assert {r['tally'] for r in rows if 'tally' in r}==set(range(10))
     assert all(F[j]['hallen'][0]==F[j]['sources']['F12']==j-1204 for j in range(1207,1275))
     assert any('hals' in F[j] for j in range(72,90))
     assert 'lugg' in F[165] and 'ringar' in F[1435]
@@ -139,7 +141,7 @@ def assemble():
     assert F[3313]['dorr'][-1]==1 and 'text' not in F[3313]
     door=rows[dorrstart:dorrbyte]
     assert len(door)==101 and all(f['shot']==17 for f in door)
-    # 26 rutor i full förvåning, med två blickskiften innan dörren går.
+    # 26 rutor med två blickskiften innan dörren går.
     assert [f['dorr'][-1] for f in door[69:95]]==[1]*26
     assert [door[j]['forvanad'][0] for j in (73,78,87)]==[0,1,0]
     assert door[89]['forvanad'][1]==1 and all(f['forvanad'][3]==0 for f in door[69:94])
@@ -175,7 +177,7 @@ def assemble():
     assert F[3854]['jacka'][1]-F[3865]['jacka'][1]>60
     assert F[3938]['spricka']<.01 and F[3953]['spricka']>.9 and F[3999]['spricka']<.12
     assert F[4026]['head3'][1]>190 and F[4095]['head3'][1]<170
-    assert F[4094]['humorI'][1]>6 and F[4094]['humorE'][1]>5
+    assert 5<F[4094]['humorI'][1]<7 and F[4094]['humorE'][1]>5
     with wave.open(str(cache/'Tempo.wav')) as wav:
         assert wav.getframerate()==48000 and wav.getnchannels()==2
         assert len(rows)*2000==wav.getnframes()

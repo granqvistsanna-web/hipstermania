@@ -52,6 +52,7 @@ function askGreppT(lid){
  save();clip('M-87 -20L-52 3L69 -11L72 137L-50 150L-85 126Z');c.translate(3,5)
  fill(hand,'#360e2255');restore()
  fill(hand,grad(-86,29,-70,177,'#f8a077','#df7f61','#c36050','#a74641'))
+ if(tempoKlipp.look==='polished')maskeraHandT(hand)
  line('M-136 79C-109 52 -122 63 -92 39C-74 25 -64 12 -51 21C-37 31 -41 50 -53 61Q-71 83 -70 109','#752737',1.84)
  fill('M-86 37Q-62 11 -52 23Q-64 19 -81 42Z','#ffba8499')
  line('M-68 100Q-66 128 -58 136','#75273790',1.6)
@@ -63,6 +64,7 @@ function askGreppT(lid){
   save(x+(i?0:1.75*squash),y+(i?0:-3*squash),a,s)
   save(-2,4);fill(d,'#30071868');restore()
   fill(d,grad(63,-16,75,15,'#ffa77c','#eb8865','#d96a56','#b44843'))
+  if(tempoKlipp.look==='polished')maskeraHandT(d)
   line(d,'#792637',1.65)
   line('M57 -2Q60 -14 73 -14','#ffc49099',1.7)
   line('M82 -14Q86 -6 84 1','#97293858',1.35)
@@ -72,7 +74,9 @@ function askGreppT(lid){
 function askFramT(n,lid,st,large){
  // Håll pappret utanför greppet. Mellan handen och vecket sitter
  // samma benvita foder som i grundtagningen.
- fill('M-117 108Q-79 84 -73 93L68 85Q84 134 68 140Q24 159 -30 167Q-54 176 -95 192Z',grad(-86,29,-70,177,'#f8a077','#df7f61','#c36050','#a74641'))
+ const palm='M-117 108Q-79 84 -73 93L68 85Q84 134 68 140Q24 159 -30 167Q-54 176 -95 192Z'
+ fill(palm,grad(-86,29,-70,177,'#f8a077','#df7f61','#c36050','#a74641'))
+ if(tempoKlipp.look==='polished')maskeraHandT('M-113 112L-69 132L-50 151L70 138Q24 159 -30 167Q-54 176 -95 192Z')
  fill('M64 15Q91 5 92 31Q102 71 91 91Q93 117 73 135L66 130Z','#a74341')
  fill('M-87 -20L-52 3L-50 151L-85 127Z',grad(-85,0,-52,0,'#651523','#7e1727','#540d1f'))
  line('M-86 -10L-52 13','#ae623c',1)

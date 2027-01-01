@@ -124,7 +124,7 @@ function blushFX(t){
    lightFX(508,910,780,1140,'#ff8745',k*.31)
    lightFX(109,420,577,814,'#ff9b67',k*.34)
   }
-  if(t>=3132){
+  if(t>=3132&&(typeof tempoKlipp==='undefined'||part002<20)){
    const r=seed(main?713:142)
    for(let j=0;j<36;j++){
     const x=r()*1120,y=245+r()*1450-((t-3132)*.39)%140

@@ -1,26 +1,32 @@
 // En dörr på skena. I båda öppningarna vilar Johans fingrar på samma
 // punkt på dörrens kant. Tyngden och huvudet kommer fram efter handen.
 const kameraForeDorrT=view3
+// Hela figuren flyttas längs dörrkarmen. Greppet och ögonlinjen följer med.
+function hojdT(n){return tempoKlipp.svar?.oppning?(n===17?68:54):0}
 view3=function(n,t){
  const i=delFrame
+ const h=hojdT(n)
  if(n===17){
   const u=tempoTick-tempoKlipp.dorr[0]
   if(u<56){
    const f=gT(6,45,u)
-   return [566+18*f,493-31*f,-188+22*f,'I']
+   return [566+18*f,493-31*f,-188+22*f-.6*h,'I']
   }
   if(u>=56&&u<66)return [342,458,-163]
   if(u>=66){
    // Först tvärstoppet på ”Nej!”. Kryp sedan en aning närmare
    // kring ögonen, tills han äntligen släpper blicken och backar.
    const a=pushT(66,4,u),b=gT(92,99,u),near=gT(73,93,u)
-   return [650+12*a+18*b,308-49*a+23*b-9*near,-92+23*a-12*b+6.6*near,'J']
+   return [650+12*a+18*b,308-49*a+23*b-9*near,-92+23*a-12*b+6.6*near-h,'J']
   }
  }
  if(n===23&&i<3755){
+  if(tempoKlipp.svar?.oppning&&tempoTick<tempoKlipp.svar.oppning+20)
+   return [655,408,-150-h,'J']
   const a=gT(3679,3701),pull=gT(3708,3745)
-  return [634+4*a-57*pull,359-29*a+134*pull,-144+24*a-52*pull,'J']
+  return [634+4*a-57*pull,359-29*a+134*pull,-144+24*a-52*pull-h,'J']
  }
+ if(n===23&&h)return [458,653,-245-.83*h]
  return kameraForeDorrT(n,t)
 }
 function dorrKokT(edge,gap,t){
@@ -81,7 +87,8 @@ function forvanadT(u,blast,shut){
  // Två korta ögonrörelser. Hakan och det närmaste ögonbrynet
  // hinner reagera på den andra innan dörren rör sig.
  const glance=gT(74,76,u)-gT(84,86,u),doubt=kT(85,89,92,95,u)
- const drop=kT(66,69,91,95,u)*(1-.105*gT(71,75,u)-.19*doubt)
+ const drop=kT(66,69,91,95,u)*(.50-.10*gT(71,75,u)-.16*doubt)
+ blast*=.47-.14*gT(71,76,u)
  metrics.forvanad=[glance,doubt,drop,shut]
  save(117.6,67,-9)
  for(const far of [true,false]){
@@ -105,9 +112,32 @@ function forvanadT(u,blast,shut){
   restore()
  }
  restore()
- profile36(136,101,[.24+drop*6.2,5.1-.84*drop,.17,.27,.68])
+ const mun=tempoKlipp.svar?.kalle[tempoTick-2720]
+ if(mun){
+  citatMunT(mun)
+  metrics.chilla=mun
+ }else profile36(136,101,[.24+drop*6.2,5.1-.84*drop,.17,.27,.68])
 }
 function dorrFingrarT(img,j){
+ if(tempoKlipp.svar?.oppning&&j<=13){
+  // F08:s första fjorton rutor har samma grepp. Avsluta konturen
+  // framför karmen i handens lokala koordinater, även när dörren glider.
+  const fingrar=[
+   'M228 166Q232 162.8 239.8 163.5C244.8 163.9 244.9 169 240.8 169.2Q234 168.6 228 172',
+   'M228 174.5Q235 169.1 244.8 172.8C250.1 174.6 248.2 180 244.4 178.6Q236 176 228 180.4',
+   'M228 181.2Q236.5 176.7 245.3 180.4C250.3 182.2 248.2 187.4 244.2 186.2Q236 183.1 228 188.8',
+   'M228 189.7Q236.4 184.8 244.7 188.6C249 190.6 246.8 195.5 243 194Q235.5 191.5 228 197'
+  ]
+  for(const path of fingrar){
+   save()
+   c.shadowBlur=3.6;c.shadowOffsetY=3;c.shadowColor='#210e1c56'
+   fill(path,grad(228,0,248,0,'#e68b5c00','#e68b5c','#ec9061','#e98a5b','#df7850'))
+   restore()
+   line(path,grad(231,0,237,0,'#56232100','#562321','#672a27'),.55)
+   if(tempoKlipp.look==='polished')maskeraHandT(path)
+  }
+  return
+ }
  // Bara fingertopparna framför den blå karmen. Samma färg och fibrer
  // som i F08. Släpp när handen dras in före den öppna gesten.
  const source=originalT(img)
@@ -136,8 +166,15 @@ function otaktT(t){
 }
 johanFlow=function(j,oldOpen,srcMouth,blink){
  const first=part002===17,t=first?tempoTick-tempoKlipp.dorr[0]:delFrame-3679
- const edge=camKeys[5],mouth=lips3.J[now3]
- const [gap,s,angle,y]=first?keyT(t,
+ // Efter överlämningen står Johan med handen på dörren. Den mottagna
+ // cigaretten är i den andra handen, utanför bilden.
+ const nyDorr=!first&&!!tempoKlipp.svar?.oppning
+ const u=tempoTick-tempoKlipp.svar?.oppning
+ const oppna=nyDorr&&u>=0&&u<20
+ if(nyDorr)j=oppna?Math.min(u,13):13
+ else if(tempoKlipp.svar&&!first)j=Math.min(j,13)
+ const edge=camKeys[5],mouth=oppna?[0,6,1,0,0]:lips3.J[now3]
+ const [gap,s,angle,baseY]=first?keyT(t,
    [0,0,1.19,7,320],[2,5,1.2,8,320],[9,151,1.29,6,320],[15,186,1.504,-1.7,320],
    [20,181,1.616,-4,320],[25,181,1.591,-1.5,320],[34,181,1.618,-2,320],
    [43,181,1.603,-1,320],[51,181,1.63,-3,320],[63,181,1.596,-2,320],
@@ -145,9 +182,12 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
    [77,181,1.538,3.98,320],[83,181,1.543,3.62,320],
    [88,181,1.539,4.05,320],[92,181,1.536,4.2,320],
    [94,176,1.47,6.9,320],[99,0,1.18,9,320],[100,0,1.18,9,320]):
-   keyT(t,[0,138,1.34,6.6,320],[8,179,1.584,-1.1,320],[15,173,1.693,-2.2,320],
+   oppna?keyT(u,[0,0,1.2,7,320],[2,9,1.21,7,320],[7,114,1.33,5,320],
+    [12,176,1.57,-1,320],[16,173,1.69,-2,320],[19,173,1.69,-2.2,320]):
+   keyT(nyDorr?Math.max(15,t):t,[0,138,1.34,6.6,320],[8,179,1.584,-1.1,320],[15,173,1.693,-2.2,320],
     [24,173,1.68,-1,320],[38,173,1.74,-2,321],[52,173,1.79,-.56,329],
     [79,173,1.79,.15,335],[100,173,1.78,-.77,333],[132,173,1.785,.52,335])
+ const y=baseY-hojdT(part002)
  const shock=first?kT(65,69,94,98,t):0
  const open=gap/181,door=edge+gap
  if(gap>0)dorrKokT(edge,gap,t)
@@ -159,9 +199,9 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
   line('M'+(edge-1)+' -328v1284','#f3ab7975',1.55)
   restore()
  }
- const full=first?gT(9,15,t)*(1-gT(93,96,t)):gT(0,6,t)
+ const full=first?gT(9,15,t)*(1-gT(93,96,t)):oppna?gT(7,13,u):nyDorr?1:gT(0,6,t)
  const L=edge+8-289*full
- const armLift=first?0:gT(20,37,t)
+ const armLift=first||tempoKlipp.svar?0:gT(20,37,t)
  const img=cell('F08',j)
  const point=door+(first?0:17*armLift)
  function anchor(){
@@ -175,13 +215,14 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
   if(first&&t>=66){
    const closed=kT(64,65.6,65.9,67,t)+gT(93.7,96.4,t)
    forvanadT(t,shock,closed)
-   otaktT(t-66)
   }else{
    const ask=first?kT(11,17,25,34,t)+.87*kT(35,44,55,60,t):.79*kT(5,15,43,59,t)
    const eyes=first?.08+.6*kT(29,32,49,53,t):.28+.58*kT(16,19,30,35,t)
-   johanBlickT(ask,first?blinkT(t,8,30):blinkT(t,24,76,108),.35+.24*eyes,eyes)
+   const down=oppna?gT(13,17,u):nyDorr?1-gT(0,5,t):0
+   const blick=.35+.24*eyes+.85*down+(hojdT(part002)?.29:0)
+   johanBlickT(oppna?.16:ask,oppna?0:first?blinkT(t,8,30):blinkT(t,24,76,108),blick,eyes)
    profile36(136,101,mouth)
-   metrics.johanEyes=[eyes,.35,ask,blink]
+   metrics.johanEyes=[eyes,blick,ask,blink]
   }
   restore();restore()
   metrics.J=[...mouth,j]
@@ -190,16 +231,16 @@ johanFlow=function(j,oldOpen,srcMouth,blink){
  if(gap>2){
   box(door,-330,4,1261,grad(door,0,door+4,0,'#e7a46a','#977053','#392837'))
   // I motljus är bara den yttre delen av greppet framför plåten.
-  if(first||t<=27){
+  if(first||nyDorr||t<=27){
    save()
-   const overdoor=first?gT(7,22,gap):1-gT(14,26,t)
+   const overdoor=first||nyDorr?gT(7,22,gap):1-gT(14,26,t)
    c.globalAlpha=overdoor
-   c.beginPath();c.rect(door-Math.min(11,gap),210,51,192);c.clip()
+   c.beginPath();c.rect(door-Math.min(11,gap),y-110,51,192);c.clip()
    anchor();dorrFingrarT(img,j);restore()
    restore()
   }
   nearT(edge+16,31,86,322,'#ffb96a',.087*Math.min(1,open))
-  nearT(door,286,46,246,'#ffa14d',.111*Math.min(1,open))
+  nearT(door,y-34,46,246,'#ffa14d',.111*Math.min(1,open))
  }
  metrics.dorr=[gap,s,angle,door,point,shock]
 }

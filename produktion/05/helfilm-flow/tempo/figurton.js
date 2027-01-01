@@ -17,6 +17,13 @@ function maskeraHarT(path){
  foljFigurT()
  figurMaskT.fill(path)
 }
+function maskeraHandT(path){
+ if(c.canvas!==output)return
+ foljFigurT()
+ figurMaskT.globalAlpha=.73
+ figurMaskT.fill(new Path2D(path))
+ figurMaskT.globalAlpha=1
+}
 drawPaper=function(img,...p){
  medBildT(img,...p)
  if(c.canvas!==output)return
@@ -36,6 +43,15 @@ grainPortrait=function(){
  save();c.resetTransform();c.drawImage(g.canvas,0,0);restore()
 }
 
+// Före sidoljuset. Hårfärgen får inte följa med upp på händerna,
+// eller lägga gula fläckar i ansiktet när Ingrid vänder sig i F07.
+function harGuldT(k,x,y,r,g,b){
+ if(k==='F07')return clamp((g-b-33)/28)*clamp((92-r+g)/32)
+ if(k===resting&&x>249&&y>155)return 0
+ if(k==='F03'&&y>160&&(x<90||x>250))return 0
+ if(k==='F01'&&y>175&&x<185)return 0
+ return 1
+}
 // Färg efter tagningens sidoljus, före ansiktsrigg, grepp, kamera och text.
 function poleraT(d,width,emma,k){
  const blond=k.startsWith('Ingrid')||['F01','F03','F06','F07'].includes(k)
@@ -53,5 +69,36 @@ function poleraT(d,width,emma,k){
   d[i]=r+contrast+skin*(6+9*warm)+gold*10+plum*(2+5*warm)+sheen*9-navy*3
   d[i+1]=g+contrast+skin*(9+8*warm)+gold*(15*warm-6)+navy*(3+6*warm)+sheen*3
   d[i+2]=b+contrast+skin*(4+5*warm)+gold*(6+18*warm)+navy*(8+5*warm)+sheen*8
+  // Varmt sidoljus på hud, utan att färga papperet eller den röda asken.
+  if(tempoKlipp.svar?.oppning&&(k==='F11'||(k==='F10'&&y>.37))){
+   const w=skin*clamp((g-49)/33)*(k==='F11'?1:.52)
+   d[i]+=15*w;d[i+1]+=10*w;d[i+2]+=5*w
+  }
+  if((k===resting||k==='F01'||k==='F03')&&!harGuldT(k,360*x,640*y,r,g,b)){
+   const m=clamp((r-g-24)/35)*clamp((r-125)/64)*clamp((g-b-8)/18)
+   d[i+1]=mix(d[i+1],Math.min(d[i+1],.602*d[i]),m)
+   d[i+2]=mix(d[i+2],Math.max(d[i+2],.475*d[i]),m)
+  }
+ }
+ if(k==='F11'&&tempoKlipp.svar?.oppning)handKantT(d,width)
+}
+// Jämna ut taggiga nyckelkanter vid överlämningen. Följ alfakonturen
+// i varje ruta, så att mellanrummen förblir öppna även när greppet släpper.
+function handKantT(d,w){
+ const src=d.slice(),row=4*w
+ for(let i=row+4;i<d.length-row-4;i+=4){
+  const a=src[i+3]
+  if(!a)continue
+  const up=src[i-row+3],down=src[i+row+3]
+  const l=src[i-1],r=src[i+7]
+  if(Math.min(a,up,down,l,r)===255)continue
+  const skin=clamp((src[i]-src[i+1]-18)/31)
+  const shade=skin*(.31*clamp((up-down)/255)+.08*(1-Math.min(l,r)/255))
+  const rim=skin*.13*clamp((down-up)/255)
+  for(let q=0;q<3;q++){
+   const v=mix(src[i+q],[92,34,41][q],shade)
+   d[i+q]=mix(v,[255,183,134][q],rim)
+  }
+  d[i+3]=.55*a+.1125*(up+down+l+r)
  }
 }

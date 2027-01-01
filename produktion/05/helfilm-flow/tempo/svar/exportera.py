@@ -1,0 +1,64 @@
+"""Bygg text av de visade raderna och kontrollera den sammanfogade filmen."""
+import json, shutil, subprocess as sp, sys
+from itertools import groupby
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'emma-1'))
+from export_emma import stamp
+
+d=Path(sys.argv[1]).resolve()
+prod=Path(__file__).resolve().parents[4]
+name='002-TikTok-Tempo-v11-polerad'
+t=json.loads((d/'tempo.json').read_text())
+rows=[]
+for k,_,a,b in t['parts']:
+    r=json.loads((d/f'data{k}.json').read_text())
+    assert [f['tick'] for f in r]==list(range(a,b)),k
+    assert [f['frame'] for f in r]==t['order'][a:b],k
+    if k==10:
+        assert all('F02' not in f['sources'] and 'phone' in f for f in r)
+    if k==12:
+        assert [f.get('pixels') for f in r if 'arm' in f]==[34]*21
+    if k==17:
+        turn=[f['sources']['F07'] for f in r[:66]]
+        assert turn[0]==14 and turn[20:61]==[74]*41 and turn[-1]==79
+        assert all(0<b-a<=4 for a,b in zip(turn[:20],turn[1:21]))
+        assert all(f['head3'][0]==f['sources']['F07'] for f in r[:66])
+        assert r[20]['head3'][-1]==1 and r[20]['munI'][-1]==0
+        assert [f['chilla'] for f in r if 'chilla' in f]==t['svar']['kalle']
+    if k==221:
+        assert [f['oppning'] for f in r]==list(range(20))
+        assert r[0]['dorr'][0]==0 and r[-1]['dorr'][0]==173
+        assert all(f['J'][0]==0 for f in r if 'J' in f)
+    if k==26:
+        assert rows[-1]['oppning']==19 and all('give' in f for f in r)
+    if k==23:
+        assert 'give' in rows[-1] and all(f['dorr'][0]==173 for f in r)
+        assert all(f['ansats']==[0,0] for f in r)
+    rows.extend(r)
+assert len(rows)==3412
+assert rows[2732]['source']==3132 and rows[2732]['frame']==3355
+assert not any('tally' in f for f in rows)
+assert [f['munI'][0] for f in rows[80:104]]==[m[0] for m in t['svar']['ingrid']]
+assert all(f['textfarg']=='#fff7e7' for f in rows if 'text' in f)
+lines=['\n'.join(f['text'][-1]) if 'text' in f else '' for f in rows]
+start,subs=0,[]
+for s,group in groupby(lines):
+    end=start+len(list(group))
+    if s: subs.append(f'{len(subs)+1}\n{stamp(start)} --> {stamp(end)}\n{s}\n')
+    start=end
+assert lines.index('Varsågod.')<lines.index('Nä, han skulle bara')<lines.index('hämta sin\npedal och dra.')
+assert lines.count('Okej, chilla.')==29 and lines.count('Absolut.')==24
+srt=d/(name+'.srt')
+srt.write_text('\n'.join(subs))
+mp4=d/(name+'.mp4')
+def ff(*args): sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-y',*args],check=True)
+if '--kontroll' not in sys.argv:
+    ff('-f','concat','-safe','1','-i',d/'Tempo.ffconcat','-i',d/'Tempo.wav','-map','0:v:0','-map','1:a:0',
+       '-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart',mp4)
+    ff('-i',mp4,'-f','null','-')
+v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',mp4]))['streams']
+assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1080,1920,'24/1',len(rows))
+assert int(a['sample_rate'])==48000 and a['duration_ts']==len(rows)*2000 and a['channels']==2
+print(len(subs),'texter',len(rows),'rutor',v['duration'],a['duration'])
+for file in [mp4,srt]:
+    shutil.copy2(file,prod/file.name)

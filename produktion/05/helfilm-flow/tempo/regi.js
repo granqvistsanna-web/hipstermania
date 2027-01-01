@@ -230,9 +230,30 @@ direct002=function(p,id,k,j){
   p.blink=0
   p.brow+=1.36*kT(2876,2880,2882,2886)
  }
+ if(!e&&k==='F07'&&part002===17){
+  // Blick och blinkning går på filmens klocka även när huvudposen hålls.
+  const u=tempoTick-tempoKlipp.dorr[0]
+  p.look=mix(-.38,.93,gT(2,6,u))-.23*gT(12,19,u)
+  p.blink=kT(10,12,13,16,u)
+  p.down=.18-.27*gT(7,15,u)-.48*gT(3,8,u)
+ }
+ if(part002===23&&tempoKlipp.svar?.oppning)p.down-=(e?.36:.52)*(1-gT(3559,3574,now3))
+ if(!e&&part002===28){
+  const check=kT(4038,4044,4050,4057),smile=gT(4058,4076)
+  eyes(.76-1.54*gT(4026,4032)+.32*check,.15+1.36*check,
+   .19+.33*check-.18*smile,1.3+1.65*check,.18+1.23*gT(4040,4056)+4.65*smile)
+  p.blink=kT(4030,4032,4033,4036)+kT(4077,4079,4081,4085)
+ }
  p.jaw=.22*p.mouth[0]
  metrics['mun'+id]=[p.mouth[0],p.look,p.down,p.blink]
  metrics['humor'+id]=[p.eyes||0,p.smile,p.brow]
+}
+// Bara Ingrids vändning i första dörrbilden. Lugg, örhängen och ansikte
+// följer samma pose. Håll sista blicken tills hon svarar tillsammans med Emma.
+const vandPoserT=[14,15,16,17,18,20,23,26,30,34,38,42,46,50,54,58,62,66,69,72,74]
+function vandningT(){
+ const u=tempoTick-tempoKlipp.dorr[0]
+ return vandPoserT[u]??Math.max(74,gest(now3,3019,14,82))
 }
 // Håll ihop fraserna när texten bryts. Alla ord har samma färg.
 Object.assign(fokusDela,{590:['Johan',610],705:['gå?',710],734:['skitkul',754],1207:['hallen',1223],1242:['två',1246],1681:['Va?',1681],2078:['Åh',2079],2494:['fy fan',2501],3097:['Ja.',3097]})
@@ -319,6 +340,10 @@ function burkSlappT(){
 // ändå hinna avbryta och sedan fullfölja ansatsen före nästa klipp.
 const ansatsOriginalT=ansatsDela
 ansatsDela=function(t){
+ if(tempoKlipp.svar){
+  metrics.ansats=[0,0]
+  return 0
+ }
  if(delFrame>=3804&&delFrame<3816){
   const u=gT(3804,3815)
   const reach=.0886+.0864*u

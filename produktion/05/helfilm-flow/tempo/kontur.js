@@ -1,3 +1,10 @@
+// Ett sammanhängande stycke av originalets sköldpaddsmönster.
+function bryggaT(ctx,original){
+ ctx.save()
+ ctx.clip(new Path2D('M-20 -17Q0 -26 20 -17L20 6Q0 -2 -20 6Z'))
+ ctx.drawImage(original,625,321,25,26,-21,-23,42,30)
+ ctx.restore()
+}
 // Hår och örhängen sitter på samma huvudled som ansiktsriggen.
 const luggForeT=fringe002
 let papperHarT

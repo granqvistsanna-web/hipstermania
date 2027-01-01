@@ -117,7 +117,13 @@ function helKroppT(k,j,img){
    other!==null?[221,343,angle]:null
  poseDela.pivot=pivot
  const body=ledYtaT(img,other,e,nod,pivot)
- drawPaper(body,0,0)
+ if(tempoKlipp.svar&&k==='F10'&&part002===23){
+  // F10:s vilopose efter att Emma redan lämnat cigaretten till Johan.
+  save()
+  excludeDela('M220 273L226 285Q229 287 226 290Q228 290 229.5 294L233 298H274V254H220Z')
+  drawPaper(body,0,0)
+  restore()
+ }else drawPaper(body,0,0)
  if(k===pack||k==='F10')emmaPaketT(j,part002===28?1:2)
  metrics['leder'+poseDela.id]=[k,j,nod,pivot?.[2]||0]
  if(e)metrics.hals=[k,j,nod]

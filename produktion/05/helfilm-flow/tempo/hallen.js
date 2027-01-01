@@ -119,6 +119,29 @@ function johanBlickT(lift,shut,down,focus){
  }
  restore()
 }
+// Samma mungipa för öppna och stängda ljud. Håll den främre
+// läppen innanför skäggkanten även när han rundar vokalerna.
+function citatMunT([h,w,teeth,tongue,round=0]){
+ const open=gT(.12,1.8,h),a=h*.88*open
+ const l=-6.5-.78*round*open,r=mix(5.4,l+1.56*w,open)
+ const m=(l+r)/2
+ save(136,100.45+.055*a,-5.7)
+ const shape='M'+l+' 0C'+l+' '+(-.64*a)+' '+m+' '+(-.62*a)+' '+r+' -.1'+
+  'C'+(r-.12)+' '+(.59*a)+' '+l+' '+(1.13*a+.66)+' '+l+' 0Z'
+ line(shape,'#542726',2.03)
+ line(shape,'#1c1016',1.22)
+ if(a>.01){
+  fill(shape,'#2c121c')
+  save();clip(shape)
+  if(teeth>.16&&a>.75){
+   const y=a*(-.43+.42*teeth)
+   fill('M'+(l+.63)+' -6H'+r+'V'+(y-.55)+' Q'+m+' '+(y+.6)+' '+(l+.63)+' '+y+'Z','#f4dac1')
+  }
+  if(tongue>.1)oval(m-.6,a*.71,.39*(r-l),a*(.11+.43*tongue),'#ac5259')
+  restore()
+ }
+ restore()
+}
 function johanMinneT(x,y,s,lean,tilt,j,mouth,lift,shut,down=.14,focus=0,reading=null){
  // Hakan rör sig kring punkten bakom örat. Lämna skjortan och nacken i fred.
  const img=cell('F08',Math.max(0,Math.min(95,Math.round(j))))
@@ -135,7 +158,8 @@ function johanMinneT(x,y,s,lean,tilt,j,mouth,lift,shut,down=.14,focus=0,reading=
  save(175,87,tilt);c.translate(-175,-87)
  save();clip(part);drawPaper(img,0,0);restore()
  johanBlickT(lift,shut,down,focus)
- profile36(136,101,mouth)
+ if(delFrame>=969&&delFrame<1054)citatMunT(mouth)
+ else profile36(136,101,mouth)
  restore()
  if(reading!==null)mottagetT(reading)
  restore()
