@@ -30,7 +30,7 @@ async function characterSource(){
  // Only embed the two small regions used by the shoe masks.
  const sharp=require('sharp')
  for(const [id,left,top,width] of [['emma',150,480,180],['ingrid',130,780,240]]){
-  const png=await sharp(read('../'+id+'/sheets/01-Modell.png',null))
+  const png=await sharp(read('../'+id+'/sheets/rigg/01-Modell.png',null))
    .extract({left,top,width,height:120}).png().toBuffer()
   images.push('data:image/png;base64,'+png.toString('base64'))
  }

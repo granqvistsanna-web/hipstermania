@@ -28,7 +28,7 @@ De åtta provrörelserna är gjorda för studion. Två fingrar bygger på Ingrid
 
 ## Utveckling
 
-Redigera rigg.js, studio.js, emma.cjs, ingrid.cjs, studio.html och studio.css. Jackans geometri hämtas från scenes/film/sejdeln.js och märket från emma-pin.png. Bygg med `node characters/studio/build.cjs` från projektroten. Bygget använder sharp, filmens ritfunktioner och karaktärernas 04b.png och 01-Modell.png. Testa med `node characters/studio/check.cjs` när Playwright och Chromium finns tillgängliga. Ange NODE_PATH till Playwright-installationens node_modules om den är extern.
+Redigera rigg.js, studio.js, emma.cjs, ingrid.cjs, studio.html och studio.css. Jackans geometri hämtas från scenes/film/sejdeln.js och märket från emma-pin.png. Bygg med `node characters/studio/build.cjs` från projektroten. Bygget använder sharp, filmens ritfunktioner och karaktärernas 04b.png och sheets/rigg/01-Modell.png. Testa med `node characters/studio/check.cjs` när Playwright och Chromium finns tillgängliga. Ange NODE_PATH till Playwright-installationens node_modules om den är extern.
 
 ## Rubberhose 2D
 

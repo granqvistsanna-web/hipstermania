@@ -40,7 +40,9 @@ Kör node build.cjs och sedan node check.cjs i projektmappen med Node 20 eller s
 
 ## Modell och scenspel
 
-[Emmas modellblad](sheets/01-Modell.png) visar fyra helfigurvyer och tre spelposer. Emma har mörk page, sköldpaddsmönstrade bågar, liten vinklad näsa och svarta Dr. Martens med gul söm. Tygkassen hänger på hennes högra axel.
+[Emma i 001 och 002 · PDF](sheets/Emma.pdf) · [Modell](sheets/01-Modell.png) · [Uttryck](sheets/02-Uttryck.png) · [Tal](sheets/03-Tal.png) · [Händer](sheets/04-Hander.png) · [Scenspel](sheets/05-Scenspel.png)
+
+Emma har mörk page med kantig lugg, runda sköldpaddsmönstrade bågar, fräknar, liten vinklad näsa och röda läppar. Hon bär vinröd tröja, svart A-linjekjol, täta strumpbyxor och svarta Dr. Martens med gul söm. I kön hänger den svarta tygkassen med knytnäven i kvinnomärket på höger axel. Utanför Pustervik bär hon en grön bomberjacka med en rund märkknapp. På balkongen har hon tröjan utan jacka och kasse.
 
 Emma är kortare än Ingrid även i kängorna. När de står bredvid varandra på samma plan ligger Emmas axlar och ögon lägre än Ingrids. Emma tittar lätt uppåt när de möter varandras blick.
 

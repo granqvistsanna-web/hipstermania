@@ -94,7 +94,7 @@ function studio(html,root,parent=base){
 async function installShoes(page){
  const sharp=require('sharp'),images=[]
  for(const [id,left,top,width] of [['emma',150,480,180],['ingrid',130,780,240]]){
-  const png=await sharp(chars+'/'+id+'/sheets/01-Modell.png').extract({left,top,width,height:120}).png().toBuffer()
+  const png=await sharp(chars+'/'+id+'/sheets/rigg/01-Modell.png').extract({left,top,width,height:120}).png().toBuffer()
   images.push('data:image/png;base64,'+png.toString('base64'))
  }
  images.push('data:image/png;base64,'+fs.readFileSync(chars+'/studio/emma-pin.png','base64'))

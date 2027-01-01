@@ -1,5 +1,15 @@
 # Hipstermania • Ingrid
 
+## Modell och scenspel
+
+[Ingrid i 001 och 002 · PDF](sheets/Ingrid.pdf) · [Modell](sheets/01-Modell.png) · [Uttryck](sheets/02-Uttryck.png) · [Tal](sheets/03-Tal.png) · [Händer](sheets/04-Hander.png) · [Scenspel](sheets/05-Scenspel.png)
+
+Ingrid är längre än Emma. Hon har ljusblont hår i hög knut, en lång lös slinga, små ringar, ljusa bryn och fräknar. Två vinklade streck bildar näsan i trekvart. Läpparna är dämpat rosa. Se [ansiktsriggen](../ANSIKTEN.md) för blick och leenden.
+
+Den blå jeansjackan har ljusa sömmar, uppvikta ärmslut och två bröstfickor utan märkknapp. I kön sticker mobilen upp ur höger bröstficka. Under jackan syns en mörk, tunn topp med svart V-form. Ingrid har ankellånga mörka byxor, ljusa strumpor och svarta sneakers.
+
+## Testvy
+
 Öppna dist/index.html i en webbläsare. Testvyn körs helt lokalt utan installation.
 B blinkar. R återställer. Piltangenterna styr blicken när reglagen saknar fokus.
 Välj ett uttryck och finjustera. Exportera SVG sparar en fristående stillbild med genomskinlig bakgrund. JSON sparar inställningarna för samma pose.

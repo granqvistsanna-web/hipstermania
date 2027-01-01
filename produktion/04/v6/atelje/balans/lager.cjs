@@ -14,7 +14,7 @@ function replace(source){
 exports.studio=function studio(source,root){
  const {edit,block,result}=replace(source)
  const read=name=>fs.readFileSync(__dirname+'/'+name,'utf8')
- const sheet=fs.readFileSync(root+'/characters/emma/sheets/01-Modell.png','base64')
+ const sheet=fs.readFileSync(root+'/characters/emma/sheets/rigg/01-Modell.png','base64')
  edit(';const images={',';const images={modelE:"data:image/png;base64,'+sheet+'",')
  edit(fs.readFileSync(root+'/scenes/film/enkla-hander.js','utf8'),read('hander.js'))
  edit('const ingridPNG=(()=>{',read('figurer.js')+'\n;const ingridPNG=(()=>{')

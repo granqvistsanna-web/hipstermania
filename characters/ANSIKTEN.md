@@ -1,5 +1,9 @@
 # Ansiktsminne för Emma och Ingrid
 
+[Emmas karaktärsblad](emma/sheets/Emma.pdf) och [Ingrids karaktärsblad](ingrid/sheets/Ingrid.pdf) visar modellen i jämnt ljus och utsnitt ur [001 Tempo v3](../produktion/001-TikTok-Tempo-v3.mp4) och [002 Tempo v8](../produktion/002-TikTok-Tempo-v8.mp4). Tidskoden anger minuter, sekunder och bildruta vid 24 bilder/s. Skålen syns på bådas uttrycksblad vid 00:17.08.
+
+Modellbladen har egna skalor. Jämför ögonhöjd och axlar i samma filmruta när de står bredvid varandra. Äldre riggar hämtar sina fasta utsnitt från respektive `sheets/rigg/01-Modell.png`.
+
 Visuell referens är 002 Balkongen, framför allt [Dela kort](../produktion/002-TikTok-Dela-kort.mp4). Se [jämförelsen i 001](../produktion/04/v11/tiktok/tempo-001/Ljus-001-002.jpg). Måtten nedan är lokala i just 001-riggen. För över proportionerna om koordinatsystemet ändras.
 
 ## Leenden
@@ -16,5 +20,5 @@ Emma och Ingrid ler utan synliga tänder. Vid skålen i 001 Tempo v3 möts läpp
 ## Emma
 
 * Mörk, rundad page med kort kantig lugg, röda kinder och stora runda bruna glasögon. Håll konturen ren mot grönt och låt hår och bågar följa samma huvudrörelse.
-* I 001 Tempo v2 ritar [spectacles.py](../produktion/04/v11/tiktok/tempo-001/Regi/spectacles.py) sköldpaddsmönstret från [modellbladet](emma/sheets/01-Modell.png) med centrum ±28,85, radie 25,5 och linjebredd 5,9. [film.py](../produktion/04/v11/tiktok/tempo-001/Regi/film.py) placerar ögonen i samma koordinater. Behåll den korta bryggan, smala ögonlock innanför glasen, små pupiller, fräknar och den lilla vinklade näsan. Låt munnen röra sig under bågarna medan glasen sitter still.
+* I 001 Tempo v2 ritar [spectacles.py](../produktion/04/v11/tiktok/tempo-001/Regi/spectacles.py) sköldpaddsmönstret från [det äldre modellbladet](emma/sheets/rigg/01-Modell.png) med centrum ±28,85, radie 25,5 och linjebredd 5,9. [film.py](../produktion/04/v11/tiktok/tempo-001/Regi/film.py) placerar ögonen i samma koordinater. Behåll den korta bryggan, smala ögonlock innanför glasen, små pupiller, fräknar och den lilla vinklade näsan. Låt munnen röra sig under bågarna medan glasen sitter still.
 * I kön står Emma till vänster. När Ingrid riktar sig mot dörren tittar Emma förbi hennes axel bakifrån. På Sejdeln får de mötas med blicken över glasen.

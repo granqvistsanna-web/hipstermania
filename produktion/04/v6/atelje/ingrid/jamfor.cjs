@@ -9,7 +9,7 @@ const before=path.resolve(__dirname,'../Toalettkon-Atelje-16x9.mp4')
 const after=__dirname+'/Toalettkon-Ingrid-PNG-16x9.mp4'
 const shots=[[328,60,826],[777,48,964],[1540,64,960],[3952,68,1010]]
 const bar=tmp+'/rubrik.png'
-const sheet=root+'/characters/ingrid/sheets/01-Modell.png'
+const sheet=root+'/characters/ingrid/sheets/rigg/01-Modell.png'
 fs.mkdirSync(tmp,{recursive:true})
 async function labels(){
  const browser=await chromium.launch()

@@ -75,7 +75,7 @@ async function installShoes(page){
  await base.installShoes(page)
  const sharp=require('sharp'),images=[]
  for(const [role,left,top] of [['emma',820,475],['ingrid',805,775]]){
-  const file=path.resolve(__dirname,'../../../../../characters',role,'sheets/01-Modell.png')
+  const file=path.resolve(__dirname,'../../../../../characters',role,'sheets/rigg/01-Modell.png')
   const crop=await sharp(file).extract({left,top,width:120,height:125}).png().toBuffer()
   images.push('data:image/png;base64,'+crop.toString('base64'))
  }

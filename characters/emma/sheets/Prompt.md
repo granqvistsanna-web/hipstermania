@@ -1,5 +1,13 @@
 # Emma · Modell och spel
 
+## 001 och 002
+
+Utgå från [modellbladet](01-Modell.png) och [bildrutorna](Emma.pdf). Behåll de runda sköldpaddsbågarna, brynen innanför glasen, fräknarna och de röda läpparna. I kön bär Emma en svart tygkasse med ett ljust kvinnomärke med knuten näve. Utomhus har hon en grön bomberjacka med rund märkknapp. På balkongen har hon vinröd tröja utan kasse. Lämna händerna tomma för rekvisitan i kod.
+
+## Tidigare version för riggen
+
+Följande två prompter hör till [det äldre bladet](rigg/01-Modell.png).
+
 Inbyggd bildgenerering med [Emma i 4B](../cels/04b.png) i 720 pixlars höjd och [Kepsen](../../biroller/sheets/01-Kepsen.png) som referenser.
 
 Make the definitive landscape 4:3 character sheet for EMMA, the 24-year-old Swedish woman in the FIRST reference. Preserve her proportions, blunt short wide dark brown bob with tiny uneven angular bangs, round face, enormous perfectly circular mottled brown tortoiseshell glasses, bored tiny dash eyes under very long flat straight eyelids, small mouth, coral skin, oxblood red rib knit sweater and cream shoulder tote. IMPORTANT CORRECTION to reference one: add a clearly visible SMALL angular nose, like a bent line with one diagonal going down right then a SHORT line back to left, under the bridge of the glasses on EVERY visible face. Print her little nose in definite dark terracotta ink against the pink. Keep it comfortably clear of the mouth. In profile use a small projecting pointed nose. She has no jewelry. The second image is for LAYOUT AND ART STYLE ONLY, use its exact grid and paper texture but replace its character everywhere with Emma. Render ONLY the brunette with giant brown circular glasses and the red sweater. Do not copy the other character or her accessories.

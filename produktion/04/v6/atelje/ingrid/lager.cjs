@@ -9,7 +9,7 @@ module.exports=function applyIngrid(html,root){
     if(first<0||last<0)throw Error('Saknas i Ateljé '+a)
     html=html.slice(0,first)+replacement+'\n'+html.slice(last)
   }
-  const sheet=fs.readFileSync(root+'/characters/ingrid/sheets/01-Modell.png','base64')
+  const sheet=fs.readFileSync(root+'/characters/ingrid/sheets/rigg/01-Modell.png','base64')
   edit(';const images={',';const images={modelI:"data:image/png;base64,'+sheet+'",')
   edit('const atelje=(()=>{',fs.readFileSync(__dirname+'/ingrid.js','utf8')+'\n;const atelje=(()=>{')
   edit('atelje.prepare(actors)','atelje.prepare(actors);ingridPNG.prepare(actors)')
