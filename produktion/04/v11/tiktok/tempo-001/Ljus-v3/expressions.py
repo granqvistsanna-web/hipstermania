@@ -59,11 +59,19 @@ def play(q, pose):
         smile = 2.2 + 1.6 * ease(q, 5017, 5030)
     brow = 3 * dry + 3.1 * wait + 3.2 * notice + 2 * caught
     narrow = 1.5 * doubt + 1.2 * listen + 0.48 * toast + 0.42 * beat(5004, 5024, 5052, 5060)
-    return look, down, blink, smile, toast, brow, narrow, worry
+    # Ögonen slås upp på tre rutor med en liten överslängning och sjunker långsamt.
+    # Insikten vid "Ingrid.", ny topp på "överdos", sedan ertappad och lögnen om baren.
+    wide = float(np.interp(
+        q,
+        [2630, 2633, 2636, 2692, 2702, 2728, 2731, 2735, 2764, 2772, 2790, 2806],
+        [0, 1.05, 0.9, 0.9, 0.55, 0.55, 1.2, 1, 1, 0.8, 0.8, 0],
+    ))
+    wide += 0.75 * beat(3960, 3968, 4012, 4040) + beat(4238, 4244, 4282, 4296)
+    return look, down, blink, smile, toast, brow, narrow, worry, wide
 
 
 def draw(img, q, pose, mouth, x, y, z, ang, side):
-    look, down, blink, smile, toast, brow, narrow, worry = play(q, pose)
+    look, down, blink, smile, toast, brow, narrow, worry, wide = play(q, pose)
     h, mw, te, to = mouth
     a = radians(ang)
     c = cos(a) * z
@@ -102,7 +110,7 @@ def draw(img, q, pose, mouth, x, y, z, ang, side):
     lip = (58, 19, 165)
     for d in (-1, 1):
         u = d * 28.85
-        rise = brow * (1 if d == -1 else 0.27) + toast * 0.77
+        rise = brow * (1 if d == -1 else 0.27) + toast * 0.77 + 3.2 * wide
         line(
             [
                 (u - 13, -15 - rise * 0.72 - 2.6 * worry * d),
@@ -114,9 +122,9 @@ def draw(img, q, pose, mouth, x, y, z, ang, side):
             2.4,
         )
         # Klipp pupillen i ögonlockets lokala koordinater även när huvudet lutar.
-        lid = 1 + narrow + blink * 3.1 - rise * 0.25 - worry * 0.9
+        lid = 1 + narrow + blink * 3.1 - rise * 0.25 - worry * 0.9 - 6.2 * wide * (1 - blink)
         height = 4.5 * (1 - blink) * (1 - 0.14 * narrow)
-        curl = blink * (0.92 - 1.75 * toast)
+        curl = blink * (0.92 - 1.75 * toast) - 4.5 * wide * (1 - blink)
         if height > 0.45:
             px = u + look * 7
             py = max(lid + 0.28 * height, 4 + min(2.1, down) * 1.92 + blink)
