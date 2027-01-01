@@ -15,7 +15,7 @@ function replace(s,a,b){
  if(!s.includes(a))throw Error('Kontrollera Dela vid '+a)
  return s.replace(a,()=>b)
 }
-const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','knackning.js','balkong.js','paket.js','tidslinje.js']
+const lib=['tagning.js','hallen.js','elvan.js','vagn315.js','instagram.js','regn.js','lankar.js','leder.js','regi.js','kontur.js','omtag.js','knackning.js','balkong.js','paket.js','overlamning.js','tidslinje.js']
 const handBild=fs.readFileSync(path.join(__dirname,'knackning','Emma.png'),'base64')
 if(look!=='paper')lib.push('figurton.js')
 if(process.env.SMS_2012==='1')lib.push('sms-2012/skarm.js')
@@ -68,6 +68,7 @@ if(!still){
 }
 core=replace(core,' if(process.env.DUMP_FINAL)fs.',String.raw`
  change('async function renderHD(i){','async function renderHD(i){\n await lasKnackT(i)')
+ change("drawPaper(cell('F11',j),-4,-2,824,463.5)", "if(tempoKlipp.svar?.oppning)overlamningT(t);else drawPaper(cell('F11',j),-4,-2,824,463.5)")
  change('gest(now3,3019,14,82)','vandningT()')
  // Näsbryggan sitter bakom bågarna på samma roterande plan. Skär bort
  // de raka resterna av originalets brygga i de två runda utsnitten.

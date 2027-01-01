@@ -1,13 +1,14 @@
 """Bygg text av de visade raderna och kontrollera den sammanfogade filmen."""
 import json, shutil, subprocess as sp, sys
 from itertools import groupby
+from math import hypot
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'emma-1'))
 from export_emma import stamp
 
 d=Path(sys.argv[1]).resolve()
 prod=Path(__file__).resolve().parents[4]
-name='002-TikTok-Tempo-v13-polerad'
+name='002-TikTok-Tempo-v14-polerad'
 t=json.loads((d/'tempo.json').read_text())
 rows=[]
 for k,_,a,b in t['parts']:
@@ -46,6 +47,16 @@ for k,_,a,b in t['parts']:
         assert all('munE' in f and 'F10' in f['sources'] for f in r)
     if k==26:
         assert rows[-1]['cue'][2]=='och ta den själv?' and all('give' in f for f in r)
+        # Mät i Johans handflata även när han drar handen mot sig.
+        grepp=[f['grepp'] for f in r]
+        assert [g[0] for g in grepp]==list(range(41))
+        for n,x,y,tx,ty,hx,hy,vinkel,_ in grepp:
+            assert abs(hypot(tx-x,ty-y)-286)<1e-6
+            if n<=18: assert (hx,hy)==(x,y)
+            if n>=21: assert (x,y,tx,ty,vinkel)==(288,316,574,316,0)
+            if n>=28: assert hx+38<x
+        assert grepp[24][-1]==0 and grepp[33][-1]==1
+        assert all(a[-1]<b[-1] for a,b in zip(grepp[24:33],grepp[25:34]))
     if k==23:
         assert 'give' in rows[-1] and all(f['dorr'][0]==173 for f in r)
         assert all(f['ansats']==[0,0] for f in r)

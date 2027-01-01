@@ -1,10 +1,14 @@
 # 002 · Balkongen
 
-[**Se hela filmen · Tempo 13**](../../../002-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v13-polerad.srt) · [Båda dörrscenerna](svar/002-v13-Dorrarna.mp4) · [Tagningar och klipptider](svar/README.md)
+[**Se hela filmen · Tempo 14**](../../../002-TikTok-Tempo-v14-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v14-polerad.srt) · [Överlämningen · 8 s](svar/002-v14-Overlamning.mp4) · [Tagningar och klipptider](svar/README.md)
 
-I hallen trycks handtaget ned innan dörren svänger in och gästerna kommer fram. På balkongen öppnar Johan medan Emma säger ”Du”. När hon föreslår att basisten kan komma ut är dörren redan öppen. Filmen är 2 min 22,17 s.
+Vid 2:06 lägger Emma cigaretten i Johans hand. Den håller formen när hon släpper filtret och han lägger tummen över spetsen. Ljudet, texten och klipptiderna är desamma som i Tempo 13.
 
 ## Tidigare klippningar
+
+[Tempo 13](../../../002-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v13-polerad.srt) · [Båda dörrscenerna](svar/002-v13-Dorrarna.mp4) · [Tagningar och klipptider](svar/README.md)
+
+I hallen trycks handtaget ned innan dörren svänger in och gästerna kommer fram. På balkongen öppnar Johan medan Emma säger ”Du”. När hon föreslår att basisten kan komma ut är dörren redan öppen. Filmen är 2 min 22,17 s.
 
 [Tempo 12](../../../002-TikTok-Tempo-v12-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v12-polerad.srt) · [Sex ändringar på 12 sekunder](svar/002-v12-Finputs.mp4)
 

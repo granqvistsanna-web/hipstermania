@@ -1,4 +1,12 @@
-# 002 · Balkongen · Tempo 13
+# 002 · Balkongen · Tempo 14
+
+[Film](../../../../002-TikTok-Tempo-v14-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v14-polerad.srt) · [Överlämningen · 8 s](002-v14-Overlamning.mp4)
+
+I närbilden från 2:05,79 till 2:07,50 följer cigaretten först Emmas grepp om filtret. Spetsen landar i Johans hand och filtret sänks. Emma lyfter pekfingret först. När Johan drar handen mot sig följer cigaretten med under tummen.
+
+[overlamning.js](../overlamning.js) tecknar händerna efter F11 och animerar cigaretten separat. Vid ombyggnad från Tempo 13 räcker det att rendera om del `26` i en ny byggmapp. Behåll övriga delar med tillhörande JSON-filer, ljudmix och klipplista. `exportera.py` kontrollerar greppen och cigarettens längd i alla 41 rutor.
+
+## Tempo 13
 
 [Film](../../../../002-TikTok-Tempo-v13-polerad.mp4) · [Svensk text](../../../../002-TikTok-Tempo-v13-polerad.srt) · [Båda dörrscenerna](002-v13-Dorrarna.mp4)
 
