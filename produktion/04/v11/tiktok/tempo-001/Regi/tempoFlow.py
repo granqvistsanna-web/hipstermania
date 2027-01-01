@@ -11,6 +11,7 @@ from track import frame
 from hair import cel,centre,motion
 cv.setNumThreads(2)
 W,H=720,1280
+clean_gaps=False
 skinData=json.load(open('full/skin.json'))
 xy=json.load(open('full/xy.json'));caps={r[1]:r[2] for r in json.load(open('full/cap.json')) if r[0]=='cap'}
 f.poses.update(poses)
@@ -54,6 +55,13 @@ def matte(k,t):
  # Slots är också grön. Nyckla enbart skärmen och dess antialiasade kant.
  outer=cv.dilate(((g>173)&(excess>94)).astype('uint8'),np.ones((9,9),np.uint8))
  a*=np.clip((g.astype('float32')-52)/117,0,1)*outer
+ if clean_gaps and k in ('T12','T43'):
+  # Mörkgrönt i små hål mellan fingrarna respektive hårslingorna.
+  # Håll masken borta från den gröna burken och jackorna.
+  roi=np.s_[305:680,440:] if k=='T12' else np.s_[:280,:]
+  gap=np.clip((excess[roi].astype('float32')-3)/43,0,1)
+  gap*=1-outer[roi]
+  a[roi]=np.maximum(a[roi],cv.GaussianBlur(gap,(5,5),.72))
  edge=cv.dilate(a,None)
  a=cv.GaussianBlur(cv.addWeighted(a,.68,edge,.32,0),(3,3),.56)
  detail=cv.addWeighted(z,1.26,cv.GaussianBlur(z,(5,5),1.2),-.26,0)

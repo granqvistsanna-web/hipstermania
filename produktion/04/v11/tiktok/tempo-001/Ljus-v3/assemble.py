@@ -2,11 +2,11 @@
 
 import sys
 from pathlib import Path
-from src import cv, np, cache, v2, prod, typ
+from src import cv, np, cache, v2, prod, typ, variant
 from render import cuts
 import json, subprocess as sp, hashlib, shutil
 
-result = cache / "001-TikTok-Tempo-v3.mp4"
+result = cache / f"001-TikTok-Tempo-v3{variant}.mp4"
 
 
 def run(args):
@@ -116,7 +116,7 @@ def build():
             "-movie_timescale",
             "352800",
             "-metadata",
-            "title=Hipstermania 001 · Toalettkön · Tempo v3",
+            "title=Hipstermania 001 · Toalettkön · Tempo v3" + variant.replace("-", " "),
             "-movflags",
             "+faststart",
             str(result),

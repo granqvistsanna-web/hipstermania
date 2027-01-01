@@ -12,6 +12,7 @@ sys.path.insert(0, str(here))
 sys.path.insert(0, str(stage))
 import numpy as np, cv2 as cv
 import exportTempo as e, tempoFlow as f, typotempo as typ
+from characterlook import polish, character_texture, variant
 
 cv.setNumThreads(1)
 prod = stage.parents[4]

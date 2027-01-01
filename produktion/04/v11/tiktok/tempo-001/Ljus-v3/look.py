@@ -1,6 +1,6 @@
 """Ljus och ytor för 001 Tempo v3. Alla tider styrs av v2."""
 
-from src import cv, np, f, e, typ, cache, v2
+from src import cv, np, f, e, typ, cache, v2, character_texture, polish
 import functools
 import ctypes as ct
 import props, expressions
@@ -8,7 +8,7 @@ import props, expressions
 H, W = 1280, 720
 shader = ct.CDLL(str(cache / "light.dylib")).relight
 shader.restype = None
-shader.argtypes = [ct.c_void_p] * 12 + [ct.c_int, ct.c_float, ct.c_float, ct.c_int, ct.c_float]
+shader.argtypes = [ct.c_void_p] * 12 + [ct.c_int, ct.c_float, ct.c_float, ct.c_int, ct.c_float, ct.c_int]
 
 
 def soft(x, s):
@@ -25,6 +25,7 @@ def surface(h, w):
 
 
 rng = np.random.default_rng(374)
+# Keep the random sequence for the wall identical in both versions.
 fibres = surface(800, 1300)
 wall = surface(H, W)
 silhouettes = []
@@ -115,6 +116,8 @@ def maps(j):
             sl = np.s_[a:b, l + left : l + right]
             part = alpha[:, left:right]
             ids[sl][part > 0.10] = len(people) - 1
+            if not character_texture:
+                continue
             # Rotate the face grain in head coordinates. Keep the knit attached to the torso.
             T = M.copy()
             T[0, 2] -= left
@@ -188,7 +191,7 @@ def grade(im, j):
         actors,
     ]
     assert all(q.flags.c_contiguous for q in arr)
-    shader(*(v.ctypes.data for v in arr), scene, cool, typ.dest(j) / 24, pair, phone)
+    shader(*(v.ctypes.data for v in arr), scene, cool, typ.dest(j) / 24, pair, phone, polish)
     return out
 
 
@@ -265,6 +268,9 @@ def opening(im, q):
 
 
 def setup():
+    f.clean_gaps = polish
+    if not character_texture:
+        f.finish_hair = functools.partial(f.finish_hair, texture=False)
     f.blend = blend
     f.f.draw = emma
     f.ingrid = blond

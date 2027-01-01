@@ -25,7 +25,7 @@ def paper():
    q[r]+=feather
  return (p/np.maximum(q,.01))[32:552,32:674]
 
-def finish_hair(c,k,source):
+def finish_hair(c,k,source,*,texture=True):
  if k not in ('T05','T06','T07','T09','T12','T13','T16','T20','T24','T25','T34','T35','T39','T42','T44','T45') and not k.startswith('Emma-'):return
  pair=k in ('T09','T39','T45')
  small=k in ('T34','T35','T42','T44')
@@ -46,13 +46,15 @@ def finish_hair(c,k,source):
  m=cv.GaussianBlur(cv.erode(m,np.ones((3,3),'uint8'),borderType=cv.BORDER_CONSTANT,borderValue=0).astype('float32'),(5,5),.85)
  patch=crop[y:y+h,x:x+w]
  # Samma kornstorlek i förhållande till huvudet. Dämpa strukturen i luggen.
- scale=.56 if pair else .70 if small else 1.
- tex=paper()
- M=np.float32([[scale,0,w*.5-321*scale],[0,scale,-26*scale]])
- grain=cv.warpAffine(tex,M,(w,h),borderMode=cv.BORDER_REFLECT)
- fx=np.arange(w,dtype='float32')/w
- grain*=np.clip(1.05-(fx-.36)*2,.36,1.05)
- tone=np.float32([32,17,58])+grain[:,:,None]*.72
+ tone=np.float32([32,17,58])
+ if texture:
+  scale=.56 if pair else .70 if small else 1.
+  tex=paper()
+  M=np.float32([[scale,0,w*.5-321*scale],[0,scale,-26*scale]])
+  grain=cv.warpAffine(tex,M,(w,h),borderMode=cv.BORDER_REFLECT)
+  fx=np.arange(w,dtype='float32')/w
+  grain*=np.clip(1.05-(fx-.36)*2,.36,1.05)
+  tone=tone+grain[:,:,None]*.72
  ink=np.clip(patch-np.float32([34,19,67]),-21,24)*.24
  if k in ('T42','T44'):
   # Tona ut före käklinjen. Behåll källans hårtoppar, nacke och krage.

@@ -18,6 +18,18 @@ Vänster bild i det tysta jämförelseklippet är Tempo v2. Höger bild är v3. 
 
 ![Leenden, eftertanke och oro i sex bildrutor ur v3](Mimik-v3.jpg)
 
+## Prov utan figurtextur
+
+[Se filmen utan figurtextur](../../../../../001-TikTok-Tempo-v3-utan-figurtextur.mp4) · [Jämför sex närbilder](001-Figurtextur-v3.mp4)
+
+Kör `bash build.sh --no-character-texture` för en separat export. I jämförelsen syns v3 till vänster och provet till höger. Provet tar bort papperskornen på huvud och kropp samt det extra lagret i Emmas hår. Färg, konturer och struktur i själva tagningarna finns kvar. På Sejdeln ingår figurerna i miljöbilden och får inget eget kornlager i v3. Den scenen är därför oförändrad.
+
+## Polerade färger
+
+[Se den polerade filmen](../../../../../001-TikTok-Tempo-v3-polerad.mp4) · [Jämför med v3](001-Polering-v3.mp4)
+
+Kör `bash build.sh --polish`. Provet har samma släta ytor, varmare hudtoner, mjukare guldljus i Ingrids hår och mer kontrast i de vinröda och blå plaggen. Ljuset följer huvudena. I T12 och T43 rensas även gröna rester mellan Emmas fingrar och i Ingrids hår. Vid omstart av ett avbrutet bygge, använd samma temporära katalog och sätt `CHARACTER_LOOK=polished` för färgprovet eller `CHARACTER_LOOK=clean` för enbart släta ytor.
+
 ## Bygge
 
 Kör `bash build.sh` härifrån på projektets Mac med samma bildlager och verktyg som för [Tempo v2](../Regi/README.md) och med clang++. Bygget använder filerna i Regi, inklusive uppackade bildlager och Flow-klipp, och läser den lokala v2-exporten för introt och ljudspåret. V3 aktiverar slutna leenden i Emmas och Ingrids riggar. V2:s byggskript behåller sina tidigare inställningar.

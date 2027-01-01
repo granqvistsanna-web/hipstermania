@@ -16,7 +16,7 @@ inline unsigned char pack(float a){return (unsigned char)clamp(a+.5f,0.f,255.f);
 extern "C" void relight(const unsigned char *src, unsigned char *dst,
  const float *mask,const float *edge,const float *blur,const float *skin,const float *contact,
  const float *detail,const float *paper,const float *wall,const unsigned char *id,
- const float *actors,int scene,float cool,float time,int pair,float phone) {
+ const float *actors,int scene,float cool,float time,int pair,float phone,int polish) {
  // 0 queue, 1 street, 2 pub, 3 inserts, 4 entrance
  const float pulse=1.f+.037f*sinf(time*1.52f)+.024f*sinf(time*2.7f+.17f);
  const float candle=1.f+.038f*sinf(time*5.7f)+.019f*sinf(time*11.4f);
@@ -84,6 +84,27 @@ extern "C" void relight(const unsigned char *src, unsigned char *dst,
    float texture=paper[i]*(1.68f+.72f*soft)*unit(r/39);
    float ph=phone*pool(U,V,-35,115,129,117)*face;
    B=glow(B,.14f*ph);G=glow(G,.078f*ph);R=glow(R,.028f*ph);
+   if(polish){
+    // Work in the actor's coordinates so highlights move with the head.
+    float gold=unit((g-b-47)/35)*unit((r-143)/45)*unit((68-r+g)/34);
+    float peach=skin[i]*(1-gold);
+    float plum=unit((r-g-14)/27)*unit((113-r)/34)*unit((r-b)/22);
+    float navy=unit((b-r-4)/28)*unit((b-g)/22)*unit((b-35)/36);
+    float keylight=warm*(1-.38f*cool);
+    float cheek=peach*(.44f+.36f*soft);
+    float crown=gold*pool(U,V,-44,-122,159,93,-.26f);
+    float shade=unit((110-r)/90);
+    float silk=plum*em*pool(U,V,-102,-82,139,56,-.39f);
+    // Warm skin midtones, ivory lights on yellow hair and a subtle wine sheen.
+    R+=cheek*(5+10*keylight)+gold*10+plum*(3+7*warm)+12*silk-3*navy;
+    G+=cheek*(7+11*keylight)+gold*(18*warm-9)+11*crown+5*silk+navy*(3+6*sky)-2*shade;
+    B+=cheek*(3+6*keylight)+gold*(4+17*warm)+19*crown+8*silk+navy*(7+7*sky)+shade*2;
+    // Restore edge contrast on ink strokes without lifting the fine grain.
+    float d=r-detail[i];
+    float ink=clamp(d*.16f,-4.f,4.f)*unit((fabsf(d)-6)/10);
+    float contrast=ink+(.036f*(.30f*R+.59f*G+.11f*B-98));
+    B+=contrast;G+=contrast;R+=contrast;
+   }
    bb+=m*(B+texture-bb);gg+=m*(G+texture-gg);rr+=m*(R+texture-rr);
   }
   dst[3*i]=pack(bb);dst[3*i+1]=pack(gg);dst[3*i+2]=pack(rr);
