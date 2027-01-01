@@ -1,5 +1,25 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 5 · Polerad
+
+[Hela filmen](../../../../001-TikTok-Tempo-v5-polerad.mp4) · [De fem ändringarna · 17 s](001-Andringar-v5.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v5-polerad.srt) · [Tidigare version](../../../../001-TikTok-Tempo-v4-polerad.mp4)
+
+* 0:04. Emmas bågar följer huvudet och stannar med det. Blicken kan fortfarande röra sig.
+* 0:13. Ingrid tittar ner på tröjan utan prislapp.
+* 1:08. Ingrids tunga är kortare och smalare. Ansiktets ljus följer spetsen även utanför hakan.
+* 1:17 och 1:27. Vi stannar hos Ingrid och Emma genom båda replikerna. Fantasibilderna är borttagna.
+
+[Ljus-v3/v5.py](Ljus-v3/v5.py) bygger från de polerade versionerna av v3 och v4. Ljudet och texttiderna kommer från v4. Övriga bildsekvenser kopieras utan omkodning. Kör från den här mappen med samma lokala bildlager, Playwright och verktyg som för [v3](Ljus-v3/README.md).
+
+```sh
+export NODE_PATH="$(cat ../../../../../renders/en-blick/node-path)/node_modules"
+python3 -B Ljus-v3/v5.py --publish
+```
+
+Utan `--publish` stannar filmen i den utskrivna arbetsmappen som `joined.mp4`. Befintliga leveranser skrivs aldrig över.
+
+## Tempo 1
+
 [Hela filmen](../../../../001-TikTok-Tempo.mp4) · [Svensk text](../../../../001-TikTok-Tempo.srt) · [Skålen](Skal.mp4) · [Från kassen till låset](Rekvisita.mp4) · [Sejdeln](Sejdeln.mp4)
 
 3 min 31,042 s · 5 065 rutor · 24 b/s · 1080 × 1920 · H.264 · AAC-stereo 44,1 kHz

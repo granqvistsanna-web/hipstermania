@@ -2,7 +2,7 @@
 
 [**Recept för komisk tajming · Spela 14 scener ur 001 och 002 i halvfart**](produktion/recept/Hipstermania.html) · [PDF med scenblad](produktion/recept/Hipstermania-recept.pdf) · [Metod](produktion/recept/README.md) · [Grundprompt](produktion/recept/grundprompt.txt) · [Prompt för 001](produktion/recept/001-prompt.txt) · [Pauser i 002](produktion/recept/002-pauser.txt)
 
-**Senaste polerade helfilmer** · [001 · Toalettkön v4](produktion/001-TikTok-Tempo-v4-polerad.mp4) · [002 · Balkongen v8](produktion/002-TikTok-Tempo-v8-polerad.mp4)
+**Senaste polerade helfilmer** · [001 · Toalettkön v5](produktion/001-TikTok-Tempo-v5-polerad.mp4) · [002 · Balkongen v8](produktion/002-TikTok-Tempo-v8-polerad.mp4)
 
 **Figurstil för nya avsnitt** · [Polerad](produktion/recept/README.md#5-behåll-seriens-bildspråk) är standard. Se högerspalten i [färgprovet för 001](produktion/04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [färgprovet för 002](produktion/05/helfilm-flow/tempo/002-Fargprov-v8.png).
 

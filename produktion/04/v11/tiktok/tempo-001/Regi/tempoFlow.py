@@ -176,6 +176,7 @@ def ingrid(bg,j,x,y,z,ang,rev):
  b,g,r,t=cv.split(a);roi=bg[y0:y1,x0:x1]
  cv.multiply(roi,cv.merge([255-t]*3),roi,scale=1/255)
  cv.add(roi,cv.merge([b,g,r]),roi)
+ return x0,y0,t
 def pop(img,j):
  # Två korta utbrott från varsin öppning.
  first=j<451

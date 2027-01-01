@@ -132,7 +132,9 @@ function ingridFlow(p,x,y,a,scale){
  const gag=(ease(1796,1802,j)-ease(1809,1815,j))+.96*(ease(2245,2249,j)-ease(2252,2257,j))
  if(gag>.02){
   const tip=(ease(1798,1805,j)-ease(1809,1815,j))+(ease(2246,2251,j)-ease(2253,2257,j))
-  S(-1,0,3-8*tip,gag*1.14,gag*(1.12+.32*tip))
+  // Behåll fästet och eftersläpet, men korta spetsen i närbilden.
+  const sx=p.smallTongue ? .82 :1.14,sy=p.smallTongue ? .72 +.16*tip:1.12+.32*tip
+  S(-1,0,3-8*tip,gag*sx,gag*sy)
   path('M-12 -2Q-4 -11 11 -3Q13 4 9 10Q-2 17 -11 9Z','#401826')
   path('M-9 2Q-2 -2 9 2C10 13 4 29 -9 27C-18 26 -20 20 -15 14Q-9 9 -9 2Z','#86263e')
   path('M-9 2Q0 -.5 8 2C7 16 1 27 -9 25C-16 24 -18 19 -13 14Q-8 9 -9 2Z','#e0546b')

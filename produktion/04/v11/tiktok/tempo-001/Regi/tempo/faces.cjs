@@ -14,8 +14,12 @@ const fs=require('fs'),{chromium}=require('playwright')
    window.paint=q=>{c.clearRect(0,0,300,418);ingridFlow(q,150,87,0,3);return a.toDataURL().split(',')[1]}
   })
   fs.mkdirSync('ansikten',{recursive:true})
-  for(let i=0;i<rows.length;i+=48){
-   let imgs=await p.evaluate(q=>q.map(paint),rows.slice(i,i+48))
+  // Bara närbilden med T15 behövs vid ombyggnad av den polerade v5.
+  const closeup=process.argv.includes('--v5-closeup')
+  const end=closeup?1815:rows.length
+  if(closeup)for(const row of rows.slice(1793,end))row.smallTongue=true
+  for(let i=closeup?1789:0;i<end;i+=48){
+   let imgs=await p.evaluate(q=>q.map(paint),rows.slice(i,Math.min(i+48,end)))
    imgs.forEach((v,n)=>fs.writeFileSync('ansikten/'+(i+n)+'.png',Buffer.from(v,'base64')))
   }
  }finally{await b.close()}

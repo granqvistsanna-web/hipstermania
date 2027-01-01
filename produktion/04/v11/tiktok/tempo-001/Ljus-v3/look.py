@@ -29,6 +29,8 @@ rng = np.random.default_rng(374)
 fibres = surface(800, 1300)
 wall = surface(H, W)
 silhouettes = []
+revision5 = False
+face_alpha = None
 sourceblend, ingrid, male = f.blend, f.ingrid, f.male
 oldfinish, oldprint, oldfx = e.finish, e.redraw, e.fx
 
@@ -44,6 +46,14 @@ def anchor(role, x, y, z, ang):
 
 
 def emma(bg, role, i, x, y, z, ang, side=1):
+    if revision5 and 73 <= current < 98:
+        # T05. Mätningen av hudens mitt växlar en halv pixel även i viloläget.
+        # Följ huvudets rörelse i bildlagret och lås ansiktet före kamerastoppet.
+        key, _, scale, dx, dy, *_ = silhouettes[-1]
+        assert key == "T05"
+        settle = expressions.ease(current, 73, 85)
+        x = dx + scale * (210 - 10 * settle)
+        y = dy + scale * (131 - 9 * settle)
     anchor(role, x, y, z, ang)
     assert role == "E"
     speaker, phoneme = f.f.lips[i]
@@ -53,7 +63,10 @@ def emma(bg, role, i, x, y, z, ang, side=1):
 
 def blond(bg, j, x, y, z, ang, rev):
     anchor("I", x, y, z, ang)
-    return ingrid(bg, j, x, y, z, ang, rev)
+    global face_alpha
+    face = ingrid(bg, j, x, y, z, ang, rev)
+    if revision5 and 1793 <= j < 1815:
+        face_alpha = face
 
 
 def others(bg, r, i, x, y, z, angle, j):
@@ -91,6 +104,14 @@ def maps(j):
             cv.warpAffine(255 - cv.extractChannel(cel, 3), M, (r - l, b - a)).astype("float32")
             / 255
         )
+        # Tungspetsen går utanför hakans silhuett. Ge den ansiktets ljus
+        # hela vägen ut i stället för att låta bakgrundens skugga skära in.
+        if k == "T15" and face_alpha is not None:
+            x0, y0, face = face_alpha
+            h, w = face.shape
+            layer = np.zeros_like(m)
+            layer[y0:y0+h, x0:x0+w] = face / 255.0
+            np.maximum(alpha, layer[region], out=alpha)
         view = m[region]
         view += alpha * (1 - view)
         if not heads:
@@ -252,7 +273,8 @@ def entrance():
 
 
 def frame(q):
-    global current
+    global current, face_alpha
+    face_alpha = None
     current = q
     silhouettes.clear()
     if q < 48:
