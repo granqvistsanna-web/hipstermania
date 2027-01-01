@@ -1,5 +1,17 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 16 · Snabbare burkar och skål
+
+[Hela filmen](../../../../001-TikTok-Tempo-v16-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v16-polerad.srt)
+
+Som Tempo 15, men överlämningen, burkarna och skålen tar 2,5 sekunder i stället för 4,3. Filmen är 1,75 sekunder kortare, 3:31,5, och allt efter 0:16 ligger 1,75 sekunder tidigare. **”Vi måste in nu.” har fortfarande tillfällig datorröst, nu vid 2:33,29.**
+
+* 0:13,6. Stillheten före överlämningen är borta. Ingrid tar burken direkt efter ”Just det.”
+* 0:14,4 till 0:15,3. Burkbilderna är 9 och 11 rutor i stället för 13 och 15. Knäppen ligger kvar på rutan där fliken lyfter.
+* 0:15,3 till 0:16,2. Vägen in i skålen går i dubbel fart, och klippet till Emma kommer sex rutor tidigare.
+
+Ingen scen ritas om. [Tempo-v16/bygg.py](Tempo-v16/bygg.py) väljer 61 av 103 rutor mellan nyckelbilderna 327 och 430 i Tempo 15 och kodar om dem, resten kopieras. Ljudet klipps i fyra tysta partier, alltid hela fjärdedels sekunder, med lika många rutor borta före varje knäpp och klingande som i bilden. Körs med `TEMPO16` satt till arbetsmappen från Tempo 15 och `Tempo-v16/bygg.py --publish`.
+
 ## Tempo 15 · Nya repliker
 
 [Hela filmen](../../../../001-TikTok-Tempo-v15-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v15-polerad.srt)
