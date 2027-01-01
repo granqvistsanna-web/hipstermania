@@ -1,5 +1,18 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 18 · Emmas egna röst vid dörren och på Sejdeln
+
+[Hela filmen](../../../../001-TikTok-Tempo-v18-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v18-polerad.srt)
+
+Som Tempo 17, samma längd. Den tillfälliga datorrösten är borta: hela filmen har nu Emma 1 och Ingrid 1.
+
+* 2:32. ”Ingrid. Vi måste in där. Nu.” är tagningen Emma 1 från 1 januari 16:53. Den ersätter både det gamla ”Ingrid.” och datorröstens ”Vi måste in nu.”. ”Ingrid” sägs över kortet i låset, 0,4 sekunder före klippet till tvåbilden, så att resten får plats före Ingrids ”Okej.”. Pausen efter ”Ingrid” är kortad från 0,7 till 0,4 sekunder, pausen före ”Nu” är som inspelad. Emmas mun följer den nya rösten och texten kommer i tre delar.
+* 3:26. ”Alltså, det är ändå lite mysigt här.” är tagningen Emma 1 från 16:54, oklippt. Den börjar 0,3 sekunder tidigare än den gamla repliken och slutar 0,6 sekunder före Ingrids ”Mm.”. Munnen och texten följer med.
+
+Rösterna ligger inom en decibel från Emmas repliker intill. Allt annat ljud och alla andra bilder är som i Tempo 17. Texten har 113 block, ett mer än förut.
+
+[Tempo-v18/bygg.py](Tempo-v18/bygg.py) bygger Tempo 17:s grund, byter de två replikerna och gör sedan Tempo 16:s klipp. Tagningarna ligger i [Tempo-v18/roster](Tempo-v18/roster). Körs med `TEMPO18` satt till en arbetsmapp förberedd som för Tempo 14 och `Tempo-v18/bygg.py --publish`.
+
 ## Tempo 17 · Luft mellan replikerna och basgång på basisten
 
 [Hela filmen](../../../../001-TikTok-Tempo-v17-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v17-polerad.srt)
