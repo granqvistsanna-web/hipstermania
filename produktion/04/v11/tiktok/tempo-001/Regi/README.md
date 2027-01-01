@@ -28,3 +28,10 @@ Sejdeln använder tagning A från ../../flow-001/Sejdeln. Den andra tagningens n
 * paper.py avgränsar håret före ljussättning med färgen i råbilden. Skålen använder mun och ögon i film.py och tempo/ingrid.js samt två reflexer i effects.py.
 * T12 håller ihop Emmas gest efter låset. T30 och T31 har justerade glasögon, blick, näsa och höjd. T37 och T38 är befintliga tagningar med riggstyrd blick. T43 har ett nytt ansiktsfäste på promenaden.
 * Förslaget till starkare kortgest finns i ../../flow-001/Kortprov. För att återskapa provet efter byggning, kör `(cd tempo && node tilt.cjs)` och sedan `python3 proof.py`. Använd enbart de tre Flow-bilderna med tom hand vid eventuell ny tagning. Provbilderna är separata från filmen.
+
+## Polering av 001 · Tempo v2
+
+* `spectacles.py` följer [Emmas modellblad](../../../../../../characters/emma/sheets/01-Modell.png). Centrum ligger vid ±28,85, radien är 25,5 och linjebredden 5,9. Mönstret ligger fast i bågarna. `paper.py` dämpar kornen i pagen och tonar ut dem före hårtopparna på gatan.
+* `slots-tracks.json` innehåller sigillets x och y, diameter och vinkel i grader per källruta. `labels.py` ritar trycket efter kamerarörelsen med händer och dragkedja framför. I täta grepp utgår den lilla raden under SLOTS. `props.py` ritar hela burkarna i T28 och T34. T34 har egen placering även när kortet syns.
+* Vid 0:11 börjar T07 med remmen på plats. Vid 2:34 använder `latch.py` samma låssida i alla utsnitt. Handen och kortet följer underarmen. Vid 2:52 håller T38 den sänkta posen från ruta 41 på båda sidor om burkbilden.
+* V2 har samma 5 065 rutor och samma 110 textblock som Tempo. Leveransen använder den tidigare exportens AAC-spår. Kör `bash build.sh` för att återskapa hela filmen från bild- och ljudlagren.

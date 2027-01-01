@@ -1,5 +1,7 @@
-import props
+import props,latch
 placed={}
+layers=[]
+beer_pair={}
 from paper import finish_hair
 from light import paintlight,room
 from sheet import *
@@ -65,8 +67,9 @@ def matte(k,t):
   a[inside]=1-mask[inside]
  c*=1-a[:,:,None]
  return cv.convertScaleAbs(np.dstack((c,a*255)))
-def blend(bg,k,t,z,dx,dy):
+def blend(bg,k,t,z,dx,dy,shift=None):
  img=matte(k,t)
+ if shift:img=latch.forearm(img,shift)
  if k=='T39' and t==95 and z>3:img=img[:,:622]
  z=z*.5
  x0=max(0,int(dx)-4);x1=min(W,int(dx+z*img.shape[1])+5)
@@ -222,6 +225,7 @@ def sejdeln(j):
  return bg
 
 def single(j):
+ layers.clear()
  # En enda publiceringsklocka. Ingenting interpoleras mellan videorutor.
  if j>=5517:return np.zeros((1920,1080,3),'uint8')
  if j>=5324:return sejdeln(j)
@@ -272,8 +276,15 @@ def single(j):
   bg=cv.warpAffine(bg,np.float32([[1,0,-96*u*s],[0,1,0]]),(W,H),borderMode=cv.BORDER_REFLECT_101)
  if 2201<=j<2260:view(662)
  if 1741<=j<1815:view(1753)
+ card_shot=3737<=j<4117 and any(tag in shots[j] for tag in ('T29','T32','T33'))
+ if card_shot:
+  if 4054<=j<4117:
+   # Ta med både Ingrid och låset i tvåbilden.
+   bg=cv.warpAffine(bg,np.float32([[1,0,-34],[0,1,0]]),(W,H),borderMode=cv.BORDER_REPLICATE)
+   cx+=34/s
+  latch.door(bg,round(W/2+(562-cx)*s),s,by)
  bg=room(bg,j)
- if 3737<=j<4117 and 'T29' in shots[j] or ('T32' in shots[j] or 'T33' in shots[j]):
+ if card_shot:
   seam=round(W/2+(562-cx)*s)
   y1=max(0,round(H+(12-by)*s));y2=min(H,round(H+(367-by)*s))
   cv.line(bg,(seam,y1),(seam,y2),(42,17,26),max(2,round(3*s)),cv.LINE_AA)
@@ -292,12 +303,19 @@ def single(j):
   edge=round(W/2+(562-cx)*s)+1 if k in ('T29','T32','T33') and 3737<=j<4117 else W
   edge=min(W,max(0,edge))
   if edge<W:jamb=bg[:,edge:].copy()
-  blend(bg,k,t,z,dx,dy)
+  shift=latch.movement(k,t) if card_shot and k in ('T29','T32','T33') else None
+  blend(bg,k,t,z,dx,dy,shift)
+  layers.append((k,t,z,dx,dy))
   if edge<W:bg[:,edge:]=jamb
   if k in ('T28','T34','T26','T27','T29','T32','T33') or (k=='T25' and 3473<=j<3501):
-   placed.update(j=j,key=k,t=t,screen=(z,dx,dy),edge=edge)
+   sx,sy=shift or (0,0)
+   placed.update(j=j,key=k,t=t,screen=(z,dx+sx*z,dy+sy*z),edge=edge)
    if k=='T28':placed['hand']=props.handoff(cel(k,t),t,z,dx,dy)[:2]
    elif k in ('T25','T34'):placed['mask']=props.skin(cel(k,t))
+   if k=='T34':
+    # Ingrid kan hålla kortet samtidigt utan att skriva över Emmas båda grepp.
+    beer_pair.update(placed)
+    placed.clear()
   for role in r:
    if k in ('T05','T06','T07','T09','T45'):
     x,y,ang=f.track(frame(k,t),role,k,t)
@@ -394,7 +412,7 @@ def single(j):
  elif j<381:
   if j<146:add('T05',ramp(j,60,0,100,38,121,39,145,79),'E',(.68,175,119,252 if j<101 else 216,157))
   if 193<=j<241:add('T06',ramp(j,193,9,222,77,240,95),'E')
-  if 292<=j<345:add('T07',ramp(j,292,0,323,57,344,83),'E')
+  if 292<=j<345:add('T07',ramp(j,292,53,344,95),'E')
   if j<101 or 146<=j<193 or 227<=j<292 or j>=345:
    t=0 if j<345 else ramp(j,345,22,352,43,360,51,375,88)
    add('T08',t,'I',(.75,166,143,398 if j<101 else 415 if 227<=j<241 else 441,132))
@@ -477,7 +495,8 @@ def single(j):
    if j>=4149:add('T37',a(4149,4191),'V',screen=(2.24,ramp(j,4149,-762,4175,-468,4190,-366),442))
  elif j<5180:
   if 'T38' in shots[j]:
-   t=ramp(j,4478,0,4505,40,4522,41,4555,95)
+   # Samma sänkta huvud före och efter burkinlägget. Blick och tal går vidare.
+   t=41 if 4406<=j<4648 else 0 if j<4406 else 95
    add('T38',t,'V',(.89,184,94,324,121))
   elif j<4317:add('T31',95,'G',(.95,184,124,393,167))
   elif j<4406:two(0,263,154);card('T29',0,449)

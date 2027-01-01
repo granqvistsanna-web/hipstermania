@@ -1,6 +1,7 @@
+from labels import redraw
 from effects import fx
 from light import finish
-from tempoFlow import single,placed,props
+from tempoFlow import single,placed,props,layers,beer_pair
 from typotempo import title,timeline,dest,N
 import cv2 as cv,numpy as np,subprocess as sp,sys,time
 cv.setNumThreads(2)
@@ -21,6 +22,8 @@ def paint(q):
   sc=1080*z/w
   im=cv.warpAffine(im,np.float32([[sc,0,1080*(1-z)*x],[0,sc,1920*(1-z)*y]]),(1080,1920),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
  elif w!=1080:im=cv.resize(im,(1080,1920),interpolation=cv.INTER_CUBIC)
+ redraw(im,layers,z,x,y)
+ props.cans(im,j,beer_pair)
  props.cans(im,j,placed)
  return title(fx(im,j),q)
 if __name__=='__main__':

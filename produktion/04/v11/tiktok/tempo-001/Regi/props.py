@@ -35,6 +35,12 @@ def stamp(dst,kind,x,y,w,h,ang=0,front=None):
  if kind=='slots':
   # Referenspunkten är lockets centrum, bredd är burkens diameter.
   sx,sy=w/760,h/1600;px,py=440,220
+  if w<300:
+   # Filtrera trycket före minskning, så att bokstävernas tunna streck finns kvar.
+   factor=max(.095,w*1.35/760)
+   art=cv.resize(art,None,fx=factor,fy=factor,interpolation=cv.INTER_AREA)
+   u,v=art.shape[1],art.shape[0]
+   sx/=factor;sy/=factor;px*=factor;py*=factor
  else:sx,sy=w/u,h/v;px,py=u/2,v/2
  a=radians(ang);c,s=cos(a),sin(a)
  M=np.float32([[sx*c,-sy*s,x-px*sx*c+py*sy*s],[sx*s,sy*c,y-px*sx*s-py*sy*c]])
@@ -111,12 +117,18 @@ def prepare(k,t,z,alpha,c):
  stamp(orig,kind,x*2,y*2,2*w,2*h,a,mask)
  c[:]=orig[:,:,:3];alpha[:]=1-orig[:,:,3].astype('float32')/255
 
+def grip(mask):
+ # Slut små hål längs fingervecken och runda trappsteg före uppskalning.
+ closed=cv.morphologyEx(mask,cv.MORPH_CLOSE,cv.getStructuringElement(cv.MORPH_ELLIPSE,(7,7)))
+ soft=cv.GaussianBlur(closed,(0,0),1.85)
+ return np.clip((soft-.32)*2.85,0,1)
+
 def handoff(z,t,scale,dx,dy):
  # Följ överkanten under hela överlämningen. Bygg fingerskiktet från samma tagning.
  b,g,r=cv.split(z.astype('int16'))
  mx=np.nonzero((g[140:160]<39)&(r[140:160]<38))[1]
  x=np.median(mx)/2-16.5
- mask=skin(z)
+ mask=grip(skin(z))
  # Inga delar av Flow-burkens etikett ska ligga kvar i bakgrunden.
  yy,xx=np.indices(g.shape)
  inside=(xx>(x-53)*2)&(xx<(x+53)*2)&(yy>109)&(yy<633)
@@ -147,9 +159,9 @@ def cans(im,j,placed):
   m=cv.warpAffine(mask,np.float32([[sc/2,0,dx],[0,sc/2,dy]]),(1080,1920))
   stamp(im,'slots',dx+sc*x,dy+sc*75,96*sc,203*sc,0,m)
  elif placed['key']=='T34':
-  mask=placed['mask'].copy()
+  mask=grip(placed['mask'])
   mask[:425]=0
   m=cv.warpAffine(mask,np.float32([[sc/2,0,dx],[0,sc/2,dy]]),(1080,1920))
   shift=np.interp(placed['t'],[0,16,24,32,40,72,80,88,95],[0,0,2,7,10,10,7,2,0])
-  for x,y,a in [(151.5+shift,177.8,.6),(214.7+shift*.85,177.8,-.5)]:
-   stamp(im,'slots',dx+x*sc,dy+y*sc,35.1*sc,68.3*sc,a,m)
+  for x,y,a in [(151.5+shift,174.2,.6),(214.7+shift*.85,174.2,-.5)]:
+   stamp(im,'slots',dx+x*sc,dy+y*sc,35.1*sc,72.0*sc,a,m)

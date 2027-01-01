@@ -12,5 +12,5 @@ Visuell referens är 002 Balkongen, framför allt [Dela kort](../produktion/002-
 ## Emma
 
 * Mörk, rundad page med kort kantig lugg, röda kinder och stora runda bruna glasögon. Håll konturen ren mot grönt och låt hår och bågar följa samma huvudrörelse.
-* [film.py](../produktion/04/v11/tiktok/tempo-001/Regi/film.py) ritar bågarna med centrum ±26, radie 25,7 och linjebredd 4,6. Behåll den korta bryggan, smala ögonlock innanför glasen, små pupiller, fräknar och den lilla vinklade näsan. Låt munnen röra sig under bågarna medan glasen sitter still.
+* I 001 Tempo v2 ritar [spectacles.py](../produktion/04/v11/tiktok/tempo-001/Regi/spectacles.py) sköldpaddsmönstret från [modellbladet](emma/sheets/01-Modell.png) med centrum ±28,85, radie 25,5 och linjebredd 5,9. [film.py](../produktion/04/v11/tiktok/tempo-001/Regi/film.py) placerar ögonen i samma koordinater. Behåll den korta bryggan, smala ögonlock innanför glasen, små pupiller, fräknar och den lilla vinklade näsan. Låt munnen röra sig under bågarna medan glasen sitter still.
 * I kön står Emma till vänster. När Ingrid riktar sig mot dörren tittar Emma förbi hennes axel bakifrån. På Sejdeln får de mötas med blicken över glasen.

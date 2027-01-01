@@ -52,6 +52,10 @@ def finish_hair(c,k,source):
  grain=cv.warpAffine(tex,M,(w,h),borderMode=cv.BORDER_REFLECT)
  fx=np.arange(w,dtype='float32')/w
  grain*=np.clip(1.05-(fx-.36)*2,.36,1.05)
- tone=np.float32([33,19,64])+grain[:,:,None]*1.17
- ink=np.clip(patch-np.float32([34,19,67]),-21,24)*.09
+ tone=np.float32([32,17,58])+grain[:,:,None]*.72
+ ink=np.clip(patch-np.float32([34,19,67]),-21,24)*.24
+ if k in ('T42','T44'):
+  # Tona ut före käklinjen. Behåll källans hårtoppar, nacke och krage.
+  fall=np.clip((.815-np.arange(h,dtype='float32')/h)/.28,0,1)
+  m*= (fall*fall*(3-2*fall))[:,None]
  patch+=m[:,:,None]*(tone+ink-patch)
