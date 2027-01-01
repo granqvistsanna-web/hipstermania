@@ -1,5 +1,17 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 17 · Luft mellan replikerna och basgång på basisten
+
+[Hela filmen](../../../../001-TikTok-Tempo-v17-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v17-polerad.srt)
+
+Som Tempo 16, samma längd. **”Vi måste in nu.” har fortfarande tillfällig datorröst, vid 2:33,29.**
+
+* 1:35. Emmas ”Ja men, hur lång tid tar det att dra en lina?” börjar 0,6 sekunder tidigare. ”Ja men” ligger över dörrhandtaget, resten sägs i hennes egen bild och slutar 0,2 sekunder före Ingrids knackning och 0,9 före ”Hallå?!”. I Tempo 16 gick repliken in över knackningarna.
+* 1:32. Ingrids ”Det är faktiskt kö här ute.” kommer 0,15 sekunder tidigare, så att pausen före ”Tror du dom knarkar eller nånting?” blir längre.
+* 1:40,4 till 1:41,7. Basisten får en basgång: fem knäppta toner, E G A H D, på slagen i barens dunk genom väggen. Den börjar med bilden och klipps av med den. Gången är räknad fram i [Tempo-v17/bygg.py](Tempo-v17/bygg.py), inte inspelad, och ligger åtta decibel under Emmas röst.
+
+[Tempo-v17/bygg.py](Tempo-v17/bygg.py) bygger om Tempo 15 med tiderna i [Tempo-v17/repliker.json](Tempo-v17/repliker.json), lägger basgången i ljudet och gör sedan Tempo 16:s klipp på resultatet. Körs med `TEMPO17` satt till en arbetsmapp förberedd som för Tempo 14 och `Tempo-v17/bygg.py --publish`.
+
 ## Tempo 16 · Snabbare burkar och skål
 
 [Hela filmen](../../../../001-TikTok-Tempo-v16-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v16-polerad.srt)

@@ -1,0 +1,8 @@
+[
+ {"roll": "I", "tagning": "Ingrid-1-153331.mp3", "gammal": [92.55, 94.72], "delar": [[0.03, 0.8, 92.49], [1.38, 2.76, 93.67]], "text": [[47, 2223, 2245, "Hallå?"], [48, 2248, 2283, "Det är faktiskt kö här ute."]]},
+ {"roll": "I", "tagning": "Ingrid-1-153334.mp3", "gammal": [94.76, 97.16], "delar": [[0.97, 2.18, 95.35]], "text": [[49, 2289, 2316, "Tror du dom knarkar\neller nånting?"]]},
+ {"roll": "E", "tagning": "Emma-1-153355.mp3", "gammal": [97.3, 99.45], "delar": [[0.56, 1.05, 96.68], [1.5, 3.27, 97.33]], "text": [[50, 2320, 2379, "Ja men, hur lång tid tar\ndet att dra en lina?"]]},
+ {"roll": "E", "tagning": "Emma-1-153508.mp3", "gammal": [109.75, 112.5], "delar": [[0.75, 3.45, 109.77]], "text": [[57, 2636, 2651, "Ingrid."], [58, 2660, 2699, "Tänk om hen har\nkollapsat?"]]},
+ {"roll": "I", "tagning": "Ingrid-1-153703.mp3", "gammal": [138.42, 142.25], "delar": [[0.88, 4.88, 138.43]], "text": [[73, 3324, 3342, "Genialt."], [74, 3344, 3377, "Emma, håll min öl."], [75, 3389, 3417, "Och lyssna efter andetag."]]},
+ {"roll": "E", "tagning": "Emma-1-20261230-000313.mp3", "gammal": [151.08, 153.05], "delar": [[0.62, 2.74, 151.06]], "text": [[79, 3628, 3651, "Jag hör ingenting."], [80, 3651, 3675, "Det är helt tyst."]]}
+]

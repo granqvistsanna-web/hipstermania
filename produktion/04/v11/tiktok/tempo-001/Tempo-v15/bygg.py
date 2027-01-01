@@ -27,7 +27,7 @@ spec.loader.exec_module(t14)
 t12, t11, d, ff, probe = t14.t12, t14.t11, t14.d, t14.ff, t14.probe
 v14 = t14.target
 target = v14.with_name('001-TikTok-Tempo-v15-polerad.mp4')
-LINES = json.loads((here / 'repliker.json').read_text())
+LINES = json.loads(Path(os.environ.get('REPLIKER15') or here / 'repliker.json').read_text())   # Tempo 17 byter tider
 FRAMES, INSERT, RATE = t14.FRAMES, t14.INSERT, 44100
 CLOSED = [0, 6, 0, 0]
 assert all(row[2] <= INSERT for line in LINES for row in line['text'])     # före de infogade rutorna: filmruta = scenruta
