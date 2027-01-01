@@ -13,6 +13,7 @@ cv.setNumThreads(2)
 W,H=720,1280
 clean_gaps=False
 revision10=False
+revision11=False
 skinData=json.load(open('full/skin.json'))
 xy=json.load(open('full/xy.json'));caps={r[1]:r[2] for r in json.load(open('full/cap.json')) if r[0]=='cap'}
 f.poses.update(poses)
@@ -436,7 +437,7 @@ def single(j):
    t=0 if j<345 else ramp(j,345,22,352,43,360,51,375,88)
    add('T08',t,'I',(.75,166,143,398 if j<101 else 415 if 227<=j<241 else 441,132))
  elif j<520:
-  if j<434:add('T09',j-363 if revision10 else a(381,426),'EI',(1.2,320,81,336,155))
+  if j<434:add('T09',j-(377 if revision11 else 363) if revision10 else a(381,426),'EI',(1.2,320,81,336,155))
   else:add('T45',ramp(j,480,5,490,20,500,40,503,46,504,50,505,55,509,63,519,88) if revision10 else ramp(j,476,0,504,47,519,94),'EI',(1.2,320,81,336,155))
  elif j<589:add('T12',a(520,589),'E')
  elif j<646:I('lyssna')

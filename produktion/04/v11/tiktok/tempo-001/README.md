@@ -1,5 +1,20 @@
 # Hipstermania 001 · Toalettkön
 
+## Tempo 11 · Slutputs
+
+[Hela filmen](../../../../001-TikTok-Tempo-v11-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v11-polerad.srt)
+
+Samma längd, ljud och text som Tempo 10. **”Vi måste in nu.” vid 2:35,04 har fortfarande tillfällig datorröst.** Tider på klockan i Tempo 10:
+
+* 0:13,6. Ingrid tar burken utan att armen hoppar. T09 börjar 14 rutor tidigare och klippet går på greppet. Tagningen har ett glapp efter greppet, så en hel överlämning i bild kräver en ny tagning.
+* 1:07,8. Ingrids hår och hud behåller samma släta yta när närbilden byter från T14 till T15.
+* 1:48,5. Andra knackningen har inga ritade streck, som den första.
+* 2:15,3. ICA-kortet är ett enda kort hela vägen. Det tecknade kortet följer handen från första rutan och Flow-kortet under är borttaget.
+* 1:49,6, 2:47,8 och 2:59,2. Emmas uppspärrade ögon från v9-ogon är tillbaka. Tempo 10 byggdes på v9 utan dem.
+* 0:35,5, 1:07,8, 1:26,7, 1:57,7 och 2:15,3. Ljusnivån ligger kvar när omritade rutor tar vid mitt i en tagning. Förut steg den två steg.
+
+[Tempo-v11/bygg.py](Tempo-v11/bygg.py) ritar om fyra sekvenser, jämnar nivån i tre, hämtar tre ur v9-ogon och kopierar resten ur Tempo 10 utan omkodning. Bygget kontrollerar själv rutor, text, ljudpaket, skarvar och sista rutan. Körs som Tempo 10, med `Tempo-v11/bygg.py --publish`.
+
 ## Tempo 10 · Granskningsversion
 
 [Hela filmen](../../../../001-TikTok-Tempo-v10-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v10-polerad.srt) · [Prompt för slutputs](Tempo-v10/Slutputs-001.txt)
