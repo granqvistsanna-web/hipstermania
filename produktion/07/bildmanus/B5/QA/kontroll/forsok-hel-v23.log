@@ -1,0 +1,8 @@
+Ommontering och SRT stämmer v23 96c221205df6c16394df6a49ffde445fe1aaa43286df438f2dee26a50b4f7267
+prov/v23/Kostymbyxorna-004-v23.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":144.833333,"elapsed":145.10590000009537,"total":3476,"dropped":7,"events":[["waiting",3,0],["playing",139,0.008],["waiting",101549,101.418],["playing",101692,101.421],["pause",145106,144.833],["ended",145106,144.833]],"errors":[]}
+Traceback (most recent call last):
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/godkann_v21.py", line 24, in <module>
+    if __name__=='__main__':hel(*sys.argv[1:])
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/godkann_v21.py", line 21, in hel
+    assert not info['errors'] and not stalls and info['dropped']==0,(info['errors'],stalls,info['dropped'])
+AssertionError: ([], ['waiting'], 7)

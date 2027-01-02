@@ -1,0 +1,11 @@
+Grundfil vid slutkontroll {'namn': 'Kostymbyxorna-B5-Flow.mp4', 'film': '6446d553984a5e604c242c7c7a3d6e8be7d10bcc81ff077432305deac01b4119', 'text': '683650c8dfd7ecc589b4a705efc50a9d01b713490e4699637daacef08aa1b6f7', 'oforandrad': True}
+Kostymbyxorna-004-v17.mp4 73133382 fc175d42dc39c13b97595dbd8066366cf35042924af059fda3c4b4c23b9d8ff4
+Kostymbyxorna-004-v17.srt 4242 1e95e98d1744345a6e8051599504758ae186829ed8014a2507d573adad85ff84
+Fore-och-efter-004-v17.mp4 21014561 6241572e34cb3a6a1fe7feed2827b8530a98040e7fe5477c4525211b77119e8a
+leverans-v17 0 av 3476 0.2 0
+leverans-v17 750 av 3476 6.2 0
+leverans-v17 1500 av 3476 9.2 0
+leverans-v17 2250 av 3476 20.0 0
+leverans-v17 3000 av 3476 30.1 0
+leverans-v17 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 35.84
+{'bas': {'namn': 'Kostymbyxorna-B5-Flow.mp4', 'film': '6446d553984a5e604c242c7c7a3d6e8be7d10bcc81ff077432305deac01b4119', 'text': '683650c8dfd7ecc589b4a705efc50a9d01b713490e4699637daacef08aa1b6f7', 'oforandrad': True}, 'kontrollerad': 'fc175d42dc39c13b97595dbd8066366cf35042924af059fda3c4b4c23b9d8ff4', 'slutfilm': 'Leverans-v17/Kostymbyxorna-004-v17.mp4', 'identiska_rutor': 3476, 'struken': '45\n00:01:31,542 --> 00:01:33,125\nSitter hemma\noch tänker.', 'ovriga_textkort': 70, 'jamforelse': {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '27.916667', 'nb_frames': '670'}}

@@ -1,0 +1,7 @@
+1
+00:02:05,833 --> 00:02:09,083
+Emma, kan inte du anteckna idag också?
+
+2
+00:02:11,375 --> 00:02:16,167
+Nä, jag fattar. Eller så antecknar du idag, så tar jag imorgon?

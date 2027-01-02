@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v16.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R5-v16/A-v15a.mp4 193
+prov/R5-v16/B-v16.mp4 193
+v16 0 av 3476 0.2 0
+prov/R5-v16/A-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.041667,"elapsed":8.163699999809266,"total":193,"dropped":0,"events":[["waiting",3,0],["playing",125,0.006],["pause",8163,8.042],["ended",8163,8.042]],"errors":[]}
+v16 750 av 3476 14.5 0
+prov/R5-v16/B-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.041667,"elapsed":8.074099999904632,"total":193,"dropped":0,"events":[["waiting",3,0],["playing",31,0.001],["pause",8074,8.042],["ended",8074,8.042]],"errors":[]}
+prov/R5-v16/B-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.041667,"elapsed":8.0715,"total":193,"dropped":0,"events":[["waiting",2,0],["playing",28,0.001],["pause",8072,8.042],["ended",8072,8.042]],"errors":[]}
+v16 1500 av 3476 28.9 0
+prov/R5-v16/A-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.041667,"elapsed":8.084099999904632,"total":193,"dropped":0,"events":[["waiting",3,0],["playing",41,0.001],["pause",8084,8.042],["ended",8084,8.042]],"errors":[]}
+v16 2250 av 3476 38.6 0
+v16 3000 av 3476 45.1 0
+v16 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 46.75
+R5-v16 stegade 193 rutor per version. Första och sista med minst 16 steg i luma 2944 3011 Störst vid [2976, 2978, 2977, 2979, 2975]
+prov/R5-v16/A-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":8.041667,"elapsed":16.111,"total":193,"dropped":0,"events":[["waiting",2,0],["playing",27,0],["pause",16111,8.042],["ended",16111,8.042]],"errors":[]}
+prov/R5-v16/B-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":8.041667,"elapsed":16.105699999809264,"total":193,"dropped":0,"events":[["waiting",1,0],["playing",20,0.001],["pause",16106,8.042],["ended",16106,8.042]],"errors":[]}
+R5-v16 6 spelningar, tapp 0

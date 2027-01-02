@@ -1,0 +1,13 @@
+14 Jaw(x=1046.7753721177578, y=619.0481048338115, width=91.01110076904297, tilt=-0.06486838310956955, strength=1.0)
+Emma och tidigare alfa 882 (544, 963, 32, 107)
+3065 1
+3070 2
+3075 4
+3077 6
+ruta,x,y,figur_r,figur_g,figur_b,alfa,film_r,film_g,film_b,gron_overvikt
+[3065, np.int64(642), np.int64(874), np.int32(107), np.int32(121), np.int32(91), np.int32(255), 118, 111, 72, -7]
+[3070, np.int64(655), np.int64(809), np.int32(102), np.int32(115), np.int32(86), np.int32(255), 117, 111, 62, -6]
+[3075, np.int64(673), np.int64(850), np.int32(106), np.int32(119), np.int32(89), np.int32(255), 112, 110, 72, -2]
+[3075, np.int64(673), np.int64(851), np.int32(105), np.int32(118), np.int32(86), np.int32(255), 111, 109, 70, -2]
+[3077, np.int64(681), np.int64(846), np.int32(108), np.int32(122), np.int32(94), np.int32(255), 132, 116, 79, -16]
+[3077, np.int64(681), np.int64(847), np.int32(108), np.int32(121), np.int32(94), np.int32(255), 125, 109, 72, -16]

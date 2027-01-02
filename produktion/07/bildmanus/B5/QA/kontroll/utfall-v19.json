@@ -1,0 +1,26 @@
+{
+  "bas": {
+    "namn": "Kostymbyxorna-B5-Flow.mp4",
+    "film": "6446d553984a5e604c242c7c7a3d6e8be7d10bcc81ff077432305deac01b4119",
+    "text": "683650c8dfd7ecc589b4a705efc50a9d01b713490e4699637daacef08aa1b6f7",
+    "oforandrad": true
+  },
+  "kontrollerad": "edc3d1a531e77de9539058628732624d2de88f56e924aba2fd288b504d6c2b98",
+  "slutfilm": "Leverans-v19/Kostymbyxorna-004-v19.mp4",
+  "identiska_rutor": 3476,
+  "struken": "45\n00:01:31,542 --> 00:01:33,125\nSitter hemma\noch tänker.",
+  "ovriga_textkort": 70,
+  "jamforelse": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "r_frame_rate": "24/1",
+    "time_base": "1/12288",
+    "start_time": "0.000000",
+    "duration": "33.250000",
+    "nb_frames": "798"
+  }
+}

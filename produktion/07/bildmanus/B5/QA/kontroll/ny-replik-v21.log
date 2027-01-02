@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/manus_v21.py", line 61, in <module>
+    if __name__=='__main__':build(sys.argv[1])
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/manus_v21.py", line 58, in build
+    prepare()
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/manus_v21.py", line 29, in prepare
+    act.direct(False,3020,3062,None,mouth={3020+i:v for i,v in enumerate(data['lips'])})
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/spel_v1.py", line 35, in direct
+    assert all(len(q)==6 for q in keys)
+TypeError: 'NoneType' object is not iterable

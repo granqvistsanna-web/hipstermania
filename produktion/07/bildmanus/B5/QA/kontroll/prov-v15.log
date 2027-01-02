@@ -1,0 +1,27 @@
+Kostymbyxorna-004-v15.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/T6a-v15/A-v13b.mp4 120
+prov/T6a-v15/B-v15.mp4 120
+prov/T6b-v15/A-v13b.mp4 147
+prov/T6b-v15/B-v15.mp4 147
+v15 0 av 3476 0.1 0
+v15 750 av 3476 2.9 0
+v15 1500 av 3476 5.1 0
+prov/T6a-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.109900000095368,"total":120,"dropped":0,"events":[["waiting",2,0],["playing",114,0.005],["pause",5110,5],["ended",5110,5]],"errors":[]}
+v15 2250 av 3476 7.8 0
+v15 3000 av 3476 10.2 0
+prov/T6a-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.020900000095367,"total":120,"dropped":0,"events":[["waiting",2,0],["playing",23,0.004],["pause",5021,5],["ended",5021,5]],"errors":[]}
+v15 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 11.7
+T6a-v15 stegade 120 rutor per version. Första och sista med minst 16 steg i luma 0 59 Störst vid [29, 30, 28, 31, 27]
+T6b-v15 stegade 147 rutor per version. Första och sista med minst 16 steg i luma 2939 2965 Störst vid [2965, 2964, 2962, 2963, 2961]
+prov/T6a-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.021200000286102,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",23,0.004],["pause",5021,5],["ended",5021,5]],"errors":[]}
+prov/T6a-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.024900000095368,"total":120,"dropped":0,"events":[["waiting",3,0],["playing",28,0.005],["pause",5025,5],["ended",5025,5]],"errors":[]}
+prov/T6a-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":5,"elapsed":10.023,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",24,0.002],["pause",10023,5],["ended",10023,5]],"errors":[]}
+prov/T6a-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":5,"elapsed":10.024900000095368,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",28,0.003],["pause",10025,5],["ended",10025,5]],"errors":[]}
+T6a-v15 6 spelningar, tapp 0
+prov/T6b-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.228199999809265,"total":147,"dropped":0,"events":[["waiting",2,0],["playing",113,0.011],["pause",6228,6.125],["ended",6228,6.125]],"errors":[]}
+prov/T6b-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.1505,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",30,0.007],["pause",6150,6.125],["ended",6151,6.125]],"errors":[]}
+prov/T6b-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.145099999904633,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",27,0.007],["pause",6145,6.125],["ended",6145,6.125]],"errors":[]}
+prov/T6b-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.145799999713898,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",26,0.006],["pause",6146,6.125],["ended",6146,6.125]],"errors":[]}
+prov/T6b-v15/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":6.125,"elapsed":12.272699999809266,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",21,0],["pause",12273,6.125],["ended",12273,6.125]],"errors":[]}
+prov/T6b-v15/B-v15.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":6.125,"elapsed":12.270800000190734,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",26,0.003],["pause",12271,6.125],["ended",12271,6.125]],"errors":[]}
+T6b-v15 6 spelningar, tapp 0

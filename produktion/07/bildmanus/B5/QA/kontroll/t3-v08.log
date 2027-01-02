@@ -1,0 +1,37 @@
+Utdata /Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/prov/v08/01.mp4
+1 60 0.01
+1 Jaw(x=1091.3548793792725, y=846.8691715300083, width=125.00774383544922, tilt=-0.05406204238533974, strength=1.0)
+Klar 01.mp4 60 202 50.98 9232d4273884c62f6106b0ef93a7d9e701f233d8131b457be023c1f8d2e148ef
+Utdata /Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/prov/v08/02.mp4
+2 202 0.01
+Klar 02.mp4 202 496 32.63 6491ce8ce4855a211f1b26a4b478e21a5014779da906ec162433b5a86e8dd4df
+Utdata /Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/prov/v08/09.mp4
+10 2243 0.01
+Klar 09.mp4 2243 2473 44.19 ccbe980ea8fe2c2032332364e44f08d728bdde9af7c404feb95e90ba9da18a0f
+Kostymbyxorna-004-v08.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/T3a-v08/A-v07.mp4 556
+prov/T3a-v08/B-v08.mp4 556
+prov/T3b-v08/A-v07.mp4 350
+prov/T3b-v08/B-v08.mp4 350
+v08 0 av 3476 0.2 0
+v08 750 av 3476 22.9 0
+prov/T3a-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":23.166667,"elapsed":23.297299999713896,"total":556,"dropped":0,"events":[["waiting",3,0],["playing",133,0.006],["pause",23297,23.167],["ended",23297,23.167]],"errors":[]}
+v08 1500 av 3476 43.2 0
+v08 2250 av 3476 46.8 0
+prov/T3a-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":23.166667,"elapsed":23.2105,"total":556,"dropped":0,"events":[["waiting",10,0],["playing",42,0.001],["pause",23210,23.167],["ended",23211,23.167]],"errors":[]}
+v08 3000 av 3476 53.6 0
+v08 [227.13566302652103, 121.66060126582278, 131.95427649273802] [[2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042], [2301, '01:35.875', 5.884], [2304, '01:36.000', 5.515], [2300, '01:35.833', 5.441], [2305, '01:36.042', 4.899]] 0 [] 55.4
+T3a-v08 stegade 556 rutor per version. Första och sista med minst 16 steg i luma 60 495 Störst vid [203, 224, 226, 228, 222]
+T3b-v08 stegade 350 rutor per version. Första och sista med minst 16 steg i luma 2243 2472 Störst vid [2310, 2311, 2309, 2312, 2308]
+prov/T3a-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":23.166667,"elapsed":23.2065,"total":556,"dropped":0,"events":[["waiting",4,0],["playing",39,0.001],["pause",23207,23.167],["ended",23207,23.167]],"errors":[]}
+prov/T3a-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":23.166667,"elapsed":23.193699999809265,"total":556,"dropped":0,"events":[["waiting",2,0],["playing",27,0.001],["pause",23194,23.167],["ended",23194,23.167]],"errors":[]}
+prov/T3a-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":23.166667,"elapsed":46.355799999713895,"total":556,"dropped":0,"events":[["waiting",3,0],["playing",22,0],["pause",46356,23.167],["ended",46356,23.167]],"errors":[]}
+prov/T3a-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":23.166667,"elapsed":46.35919999980926,"total":556,"dropped":0,"events":[["waiting",2,0],["playing",24,0.001],["pause",46359,23.167],["ended",46359,23.167]],"errors":[]}
+T3a-v08 6 spelningar, tapp 0
+prov/T3b-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.694300000190735,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",114,0.005],["pause",14694,14.583],["ended",14694,14.583]],"errors":[]}
+prov/T3b-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.6065,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",23,0.002],["pause",14606,14.583],["ended",14606,14.583]],"errors":[]}
+prov/T3b-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.607399999618531,"total":350,"dropped":0,"events":[["waiting",1,0],["playing",24,0.002],["pause",14607,14.583],["ended",14607,14.583]],"errors":[]}
+prov/T3b-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.606800000190734,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",22,0.002],["pause",14607,14.583],["ended",14607,14.583]],"errors":[]}
+prov/T3b-v08/A-v07.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":14.583333,"elapsed":29.19,"total":350,"dropped":0,"events":[["waiting",1,0],["playing",33,0.006],["pause",29190,14.583],["ended",29190,14.583]],"errors":[]}
+prov/T3b-v08/B-v08.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":14.583333,"elapsed":29.195200000286103,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",26,0],["pause",29195,14.583],["ended",29195,14.583]],"errors":[]}
+T3b-v08 6 spelningar, tapp 0

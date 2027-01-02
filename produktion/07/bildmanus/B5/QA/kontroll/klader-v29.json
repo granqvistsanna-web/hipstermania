@@ -1,0 +1,525 @@
+{
+  "reviewer": "self",
+  "datum": "2027-01-02",
+  "figur": {
+    "prov/Lovisa-v07/Lovisa.png": "ca83e945f1564fe3af934de28fbc03338c86a6427d3e1ef634188845762c8a8f",
+    "prov/Lovisa-v07/Lovisa-utan-ansikte.png": "7cc78b35271471a852094dc51af77a695a88428a4cbc2ad0bb0e30abd76ed1b5",
+    "prov/Lovisa-v07/Huvud-01.png": "ce046631dbd17c9e3e65d70381f8aae32b370ac18f11ed9b12123943f1d6f858",
+    "prov/Lovisa-v07/Reglage.json": "fc404764992f2dc6551346da3d62cae30eb43a0bad173116b3efe6768fa72928",
+    "prov/Lovisa-v07/Armar.npz": "785c6c38a876c8e6747782e8b8d17bd3e73917a014388007a3dc7910fc6a20b5",
+    "prov/Lovisa-v07/Vrist.npz": "ab92d6597f2a67ee6bb533a597699e86650711a19ac69f1fe665c6561178d429",
+    "prov/Lovisa-v07/Tyg/Armar.png": "6e3af28955bdf18d826793444bb9f996dcc1b1427d4ec97cfd567eb407ac8a23",
+    "prov/Lovisa-v07/Tyg/Fickor.png": "2427af35fb94633baacfd574585009c2ca980876d79eaba85e0082fdc6c39b58",
+    "prov/Lovisa-v07/Tyg/Huva.png": "1d2f7883f5836904defda6647d1b362250934f32dc0c09aa4b1b17a152f915c5",
+    "prov/Lovisa-v07/Tyg/Jacka.png": "8d4180dc6f93f9936854a548b162d0ae187d09ab58dbf0d302206fa643f2ddfe",
+    "prov/Lovisa-v07/Tyg/Mudd.png": "51c1ecb0e177245e824e1c7f56aba64db421ba95d68ffac079ae790bbb096014"
+  },
+  "visning": "Stående 360 × 640 med text, två ordningar i normal fart följda av halvfart och mätning i full upplösning.",
+  "omgangar": [
+    {
+      "reviewer": "self",
+      "date": "2027-01-02",
+      "omgang": 1,
+      "prov": "L3-v27",
+      "uppstallning": {
+        "kod/leopard-v26.cjs": "cca2e6f28b2420ba6d9849a8a261f9116964d6daf4706d904a4253e2b3e2cc0f",
+        "kod/parkas-v27.cjs": "0894f4a3d2ae14eeff1f98ad359acbccc93ae89efabf2d68ab5e78ccb29c999a",
+        "kod/vrist_v27.py": "553d6c58ff53c00e0ceb8b8eff8e5dd943a7c863ce1f65246c9e09deec6922f3",
+        "kod/rollspelsdata_v25.py": "b5674b465e9255d79a16b7a65cf1da23c15757a309f5f2b2f1d8da77497df597",
+        "kod/armprov_v28.py": "3f89e5d0fa1ecd7e01417f88554bf43430cddbf00012574bef4a464c57d2a6cb",
+        "kod/kanter_v28.py": "763b8ff3ad85b74a6aa823f55e915533dc810ebcfd73e5196144a4dff0d0fb18",
+        "../../../../character-look.json": "a4a053400703f2e20ef56037e43e361ac17951e5d6836fd55fe6fdb173aa7b67",
+        "kod/figur_lovisa_v27.py": "b0273ecba2db7fda0a33c33c4aaa5b8caff67e8a410c024b40df9dbf2c358f54",
+        "kod/rollbyte_v27.py": "b7a15541538925ab38cab998e04b3ae100067a14a64d6de4398a493ad11689a5"
+      },
+      "film": {
+        "prov/L3-v27/A-v26.mp4": "1127c3103436de07aab82db05eab0a591004fcde2d39c02a6543a3aba7436cd0",
+        "prov/L3-v27/B-v27.mp4": "bba9fbece30d394f69b816cdd4ecdc06a87cb576a05952a48a8c818b22e67efe",
+        "prov/v27/13.mp4": "e6eefd78b8ebd0ae0d5dda734ce5cfbe0bf0187f747b08001d50749d90c53660",
+        "prov/v27/14.mp4": "28c4f1ed9b2281c0340ea5c7c5624835894f4c0829d241ec0c0f4a2171e25a0d",
+        "prov/v27/Kostymbyxorna-004-v27.mp4": "9e6dd9cab74bd5c54edef58ee7c6762018f85cb13c24ea65467a04751aecf105"
+      },
+      "intervall": {
+        "start": 2930,
+        "out": 3389,
+        "A": "v26",
+        "B": "v27"
+      },
+      "spelningar": [
+        [
+          "L3-v27",
+          "00",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.24,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L3-v27",
+          "01",
+          "B-v27.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L3-v27",
+          "02",
+          "B-v27.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L3-v27",
+          "03",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L3-v27",
+          "04",
+          "A-v26.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.28,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L3-v27",
+          "05",
+          "B-v27.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.27,
+          459,
+          0,
+          0,
+          0,
+          true
+        ]
+      ],
+      "minsta_korrelation_mot_start": 0.958627,
+      "minsta_korrelation_mellan_rutor": 0.992652,
+      "bildpar": "kontroll/steg-L3-v27.csv",
+      "observationer": [
+        {
+          "tid": "02:05,833",
+          "ruta": 3020,
+          "fokus": "Placering",
+          "iakttagelse": "I v26 ser två jämna ljusa snedstreck ut att ligga över handlederna. Även det första tygprovet når för långt över skjortan på bildens högra sida.",
+          "atgard": "Fäll in fickorna och tona ut vecket mot ändarna. Lägg samma flanell i skjorta och ärmslut.",
+          "bevis": {
+            "kontroll/ursprung-v27-klader.png": "0be6f359329213f79b1f591af49c170d1fb6d145a1ee588478dafb367f25a68e",
+            "kontroll/hand-v27a.png": "401fc95e7d546abd61614c43774148f64488612c52e9a6c4e6dcd2a22b254a1c",
+            "kontroll/hand-v27c.png": "aa3a948f13f34b0d4124d030bf4d54ee339d0ff74679a1631178b9b545ac620b",
+            "kontroll/fickor-v27.jpg": "ae009198f459bec7821b5545cb5efce1f822389648c06b9e711dcb88279c3b8e"
+          }
+        },
+        {
+          "tid": "02:07,458",
+          "ruta": 3059,
+          "fokus": "Ärm",
+          "iakttagelse": "Leopardtrycket ändrar form en aning i armbågsvecket under lutningen. Minsta korrelation mot första provet är 0,9586. Målet är över 0,96.",
+          "atgard": "Förankra trycket tätare vid överarm och armbåge. Upprepa mätningen på de fyra tygpartierna i MP4.",
+          "bevis": {
+            "kontroll/tyg-v27.csv": "8a5a91c92c5b8665364a4b32cf124a2c51cc1f62b54ab685e2f1be935ef49721",
+            "kontroll/spel-L3-v27-1.jpg": "6835dc421997f72b3cb03c9dc9cb068a735f77549c5472ecbf10798b36354a9e"
+          }
+        }
+      ],
+      "beslut": "Behåll materialet i nästa prov och justera följsamheten. Avstå från export av v27."
+    },
+    {
+      "reviewer": "self",
+      "date": "2027-01-02",
+      "omgang": 2,
+      "prov": "L4-v28",
+      "uppstallning": {
+        "kod/leopard-v26.cjs": "cca2e6f28b2420ba6d9849a8a261f9116964d6daf4706d904a4253e2b3e2cc0f",
+        "kod/parkas-v27.cjs": "0894f4a3d2ae14eeff1f98ad359acbccc93ae89efabf2d68ab5e78ccb29c999a",
+        "kod/vrist_v27.py": "553d6c58ff53c00e0ceb8b8eff8e5dd943a7c863ce1f65246c9e09deec6922f3",
+        "kod/rollspelsdata_v25.py": "b5674b465e9255d79a16b7a65cf1da23c15757a309f5f2b2f1d8da77497df597",
+        "kod/armprov_v28.py": "3f89e5d0fa1ecd7e01417f88554bf43430cddbf00012574bef4a464c57d2a6cb",
+        "kod/kanter_v28.py": "763b8ff3ad85b74a6aa823f55e915533dc810ebcfd73e5196144a4dff0d0fb18",
+        "../../../../character-look.json": "a4a053400703f2e20ef56037e43e361ac17951e5d6836fd55fe6fdb173aa7b67",
+        "kod/figur_lovisa_v28.py": "2725f2232db20a73c15e1c041ab2488ef725d7f6b3d82a1f596f2f5659332c20",
+        "kod/rollbyte_v28.py": "84e8503be6b65727edeeccaae2eb10c85fda64f224d13a1a46cb299e64efbd07"
+      },
+      "film": {
+        "prov/L4-v28/A-v26.mp4": "1127c3103436de07aab82db05eab0a591004fcde2d39c02a6543a3aba7436cd0",
+        "prov/L4-v28/B-v28.mp4": "a1c1fd0ed04bf510cce12f87e14400a4e9ed8c22dd9c97604b6f98ba7a363b21",
+        "prov/v28/13.mp4": "b2b7367add827939b206c4017f9576c65f14c617d7cea96acc0ef4e1fcc737e3",
+        "prov/v28/14.mp4": "28c4f1ed9b2281c0340ea5c7c5624835894f4c0829d241ec0c0f4a2171e25a0d",
+        "prov/v28/Kostymbyxorna-004-v28.mp4": "c26cd6a2e9afa46474effedc36e6759fb2b5331d347b4db0c9856c435716b48f"
+      },
+      "intervall": {
+        "start": 2930,
+        "out": 3389,
+        "A": "v26",
+        "B": "v28"
+      },
+      "spelningar": [
+        [
+          "L4-v28",
+          "00",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.24,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L4-v28",
+          "01",
+          "B-v28.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L4-v28",
+          "02",
+          "B-v28.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L4-v28",
+          "03",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L4-v28",
+          "04",
+          "A-v26.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.27,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L4-v28",
+          "05",
+          "B-v28.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.27,
+          459,
+          0,
+          0,
+          0,
+          true
+        ]
+      ],
+      "minsta_korrelation_mot_start": 0.97012,
+      "minsta_korrelation_mellan_rutor": 0.993556,
+      "bildpar": "kontroll/steg-L4-v28.csv",
+      "observationer": [
+        {
+          "tid": "02:07,417",
+          "ruta": 3058,
+          "fokus": "Följsamhet",
+          "iakttagelse": "Trycket följer ärmens böjning med högre lägstavärde än i v26. Fingrarna stannar inne i fickorna.",
+          "atgard": "Behåll förankringen under båda tagningarna.",
+          "bevis": {
+            "kontroll/plagg-v28.jpg": "06e6d13b5b33dcf49f11fd60b51e9d7bb5e6f9a7f6e120ca71460008c40a0bc1",
+            "kontroll/tyg-v28.csv": "3de17a86b90b7b0249c7cc096f3895289ce2cd066d9804952459dc69463cd746",
+            "kontroll/spel-L4-v28-1.jpg": "35829fec3d1ffcd77f4f1fe66087ac2572a5762c1d0a147f1fa452a5b9df64ac"
+          }
+        },
+        {
+          "tid": "02:05,833",
+          "ruta": 3020,
+          "fokus": "Vrist",
+          "iakttagelse": "Ingrids vänstra vrist i bild är fortfarande bar i första textrutan. Den andra foten har redan bytt kläder.",
+          "atgard": "För den sista kanten förbi båda sulorna i ruta 3020. Behåll textrutan, kroppens rörelse och skornas läge.",
+          "bevis": {
+            "kontroll/vrist-byte-v28.jpg": "1688dbd0925d3cca43626572a6a202af0029ba36414a3ebd10f5677a3a9ac649",
+            "kontroll/kanter-v28.png": "3b0355bd09af4c2467811993e4cc50461c868eb0e92b62f76e7bd7cd0f5e4cc8",
+            "kontroll/kanter-v28.csv": "ec60db1cf1c6e9c1a7388b30b304f877ba6dfe96b7b77bbf9c8a78980d04c806"
+          }
+        }
+      ],
+      "beslut": "Korrigera slutfasen innan leverans."
+    },
+    {
+      "reviewer": "self",
+      "date": "2027-01-02",
+      "omgang": 3,
+      "prov": "L5-v29",
+      "uppstallning": {
+        "kod/leopard-v26.cjs": "cca2e6f28b2420ba6d9849a8a261f9116964d6daf4706d904a4253e2b3e2cc0f",
+        "kod/parkas-v27.cjs": "0894f4a3d2ae14eeff1f98ad359acbccc93ae89efabf2d68ab5e78ccb29c999a",
+        "kod/vrist_v27.py": "553d6c58ff53c00e0ceb8b8eff8e5dd943a7c863ce1f65246c9e09deec6922f3",
+        "kod/rollspelsdata_v25.py": "b5674b465e9255d79a16b7a65cf1da23c15757a309f5f2b2f1d8da77497df597",
+        "kod/armprov_v28.py": "3f89e5d0fa1ecd7e01417f88554bf43430cddbf00012574bef4a464c57d2a6cb",
+        "kod/kanter_v28.py": "763b8ff3ad85b74a6aa823f55e915533dc810ebcfd73e5196144a4dff0d0fb18",
+        "../../../../character-look.json": "a4a053400703f2e20ef56037e43e361ac17951e5d6836fd55fe6fdb173aa7b67",
+        "kod/figur_lovisa_v28.py": "2725f2232db20a73c15e1c041ab2488ef725d7f6b3d82a1f596f2f5659332c20",
+        "kod/rollbyte_v29.py": "0f06d7804e3634d4d17379d1725e73f88053095aa4ebd0f5d641df8ca7fb83ad"
+      },
+      "film": {
+        "prov/L5-v29/A-v26.mp4": "1127c3103436de07aab82db05eab0a591004fcde2d39c02a6543a3aba7436cd0",
+        "prov/L5-v29/B-v29.mp4": "0531f1944ab361cdbab14699324b5a26f94afb42ee97a156dc3797e3be7533b9",
+        "prov/v29/13.mp4": "9692be7935efdaf1dc8f02bff0d161dbaf32f5333c8f3279cd28ceec1f2cdee0",
+        "prov/v29/14.mp4": "28c4f1ed9b2281c0340ea5c7c5624835894f4c0829d241ec0c0f4a2171e25a0d",
+        "prov/v29/Kostymbyxorna-004-v29.mp4": "946c3550b6fc7080217bfa4852c48b055f8993f7b1f482913782f51f1bb717cc"
+      },
+      "intervall": {
+        "start": 2930,
+        "out": 3389,
+        "A": "v26",
+        "B": "v29"
+      },
+      "spelningar": [
+        [
+          "L5-v29",
+          "00",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.23,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L5-v29",
+          "01",
+          "B-v29.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          77,
+          true
+        ],
+        [
+          "L5-v29",
+          "02",
+          "B-v29.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L5-v29",
+          "03",
+          "A-v26.mp4",
+          1,
+          true,
+          [
+            360,
+            640
+          ],
+          19.15,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L5-v29",
+          "04",
+          "A-v26.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.27,
+          459,
+          0,
+          0,
+          0,
+          true
+        ],
+        [
+          "L5-v29",
+          "05",
+          "B-v29.mp4",
+          0.5,
+          true,
+          [
+            360,
+            640
+          ],
+          38.27,
+          459,
+          0,
+          0,
+          0,
+          true
+        ]
+      ],
+      "minsta_korrelation_mot_start": 0.97012,
+      "minsta_korrelation_mellan_rutor": 0.993556,
+      "bildpar": "kontroll/steg-L5-v29.csv",
+      "observationer": [
+        {
+          "tid": "02:05,833",
+          "ruta": 3020,
+          "fokus": "Samspel med repliken",
+          "iakttagelse": "Båda vrister är mörka i första rutan av frågan. I lutningen fortsätter båda händerna ner i fickorna. I helbild går det att skilja jeansfåll från skjortfåll.",
+          "atgard": "Behåll klädbytet och de smala, dämpade ficköppningarna.",
+          "bevis": {
+            "kontroll/forvandling-v29.jpg": "ab86b0c7d6625e09df705e67e47bfa37e356da6937688bc47a8be6be40c306ca",
+            "kontroll/vrist-byte-v29.jpg": "5deb591a1988d91d4c7479e9b28da4d5f2d7a62c92c44917100604398e9cb32b",
+            "kontroll/kanter-v29.png": "2e1f5fb2cad1c7d7c675e2d437b1e7544109feef00e9b3a1a2ce8b1bcca09973",
+            "kontroll/armveck-v29.png": "2ceb2bde9c07307cad122a10bd8901f1c875bbfe545afb3bf560061df634ce69",
+            "kontroll/spel-L5-v29-1.jpg": "8d756e1a0b9d98cf6b1222757e15a217f2942decd5c6c3554212499d20074302"
+          }
+        },
+        {
+          "tid": "02:09,083",
+          "ruta": 3098,
+          "fokus": "Närbild",
+          "iakttagelse": "Skjortkragen ligger bakom flätorna. Ansikte, örhängen och blick fungerar genom klippgränsen. Tryckets läge är stilla under förhandlingen.",
+          "atgard": "Behåll låst kropp. Ingen extra gest inför Emmas svar.",
+          "bevis": {
+            "kontroll/krage-v29.jpg": "8158571cf427dc474cc84b9a133acc9982c973dd84844149f2b2fc436d16e42e",
+            "kontroll/oronkontakt-v29.jpg": "c818494295d11bf1b320388b099a2c8c695244ea9932e32e8a08f0ec65676631",
+            "kontroll/plagg-nara-v29.jpg": "126f9e4906789de204939ac84c8552eb1e59caaaf90e100bf8104a3cbc76d402",
+            "kontroll/lasning-v29-mp4.csv": "bbd51f0eab9d3500d5b53ccb30627c912dfc79766d224e72070151860e4dfa59"
+          }
+        },
+        {
+          "tid": "02:17,708",
+          "ruta": 3305,
+          "fokus": "Blinkning",
+          "iakttagelse": "Parkasen går tillbaka till Ingrids blå jacka före ögonen öppnas. Bara en mun syns genom hela bytet.",
+          "atgard": "Behåll sex rutor för återgången.",
+          "bevis": {
+            "kontroll/ater-v29.jpg": "392025ecec461f4956b37e7a3b90a67ffbd56d512033e1f517de95a71e916a61"
+          }
+        }
+      ],
+      "beslut": "Välj v29. Behåll v26 orörd som tidigare jämförelse."
+    }
+  ]
+}

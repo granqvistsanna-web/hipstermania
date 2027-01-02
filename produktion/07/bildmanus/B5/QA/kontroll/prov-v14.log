@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v14.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R4-v14/A-v13b.mp4 350
+prov/R4-v14/B-v14.mp4 350
+v14 0 av 3476 0.1 0
+v14 750 av 3476 2.5 0
+v14 1500 av 3476 5.2 0
+v14 2250 av 3476 7.6 0
+v14 3000 av 3476 9.7 0
+v14 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [731, '00:30.458', 3.62], [732, '00:30.500', 3.545]] 0 [] 11.13
+R4-v14 stegade 350 rutor per version. Första och sista med minst 16 steg i luma 2243 2472 Störst vid [2315, 2314, 2316, 2313, 2317]
+prov/R4-v14/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.699199999809265,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",118,0.005],["pause",14699,14.583],["ended",14699,14.583]],"errors":[]}
+prov/R4-v14/B-v14.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.604099999904632,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",21,0.002],["pause",14604,14.583],["ended",14604,14.583]],"errors":[]}
+prov/R4-v14/B-v14.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.602599999904633,"total":350,"dropped":0,"events":[["waiting",1,0],["playing",28,0.009],["pause",14603,14.583],["ended",14603,14.583]],"errors":[]}
+prov/R4-v14/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":14.583333,"elapsed":14.69139999961853,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",106,0.001],["pause",14691,14.583],["ended",14691,14.583]],"errors":[]}
+prov/R4-v14/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":14.583333,"elapsed":29.191099999904633,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",36,0.007],["pause",29191,14.583],["ended",29191,14.583]],"errors":[]}
+prov/R4-v14/B-v14.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":14.583333,"elapsed":29.19039999961853,"total":350,"dropped":0,"events":[["waiting",2,0],["playing",30,0.005],["pause",29190,14.583],["ended",29190,14.583]],"errors":[]}
+R4-v14 6 spelningar, tapp 0

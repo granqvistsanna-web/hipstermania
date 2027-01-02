@@ -1,0 +1,13 @@
+Kostymbyxorna-004-v19.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/T3c-v19/A-v18.mp4 556
+prov/T3c-v19/B-v19.mp4 556
+prov/T3d-v19/A-v18.mp4 350
+prov/T3d-v19/B-v19.mp4 350
+v19 0 av 3476 0.3 0
+v19 750 av 3476 8.8 0
+v19 1500 av 3476 12.1 0
+v19 2250 av 3476 17.9 0
+v19 3000 av 3476 29.4 0
+v19 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.138], [2302, '01:35.917', 6.041]] 0 [] 36.53
+T3c-v19 stegade 556 rutor per version. Första och sista med minst 16 steg i luma 60 495 Störst vid [231, 233, 237, 249, 229]
+T3d-v19 stegade 350 rutor per version. Första och sista med minst 16 steg i luma 2291 2345 Störst vid [2326, 2324, 2322, 2320, 2328]

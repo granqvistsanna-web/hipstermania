@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v12.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R2-v12/A-v11.mp4 311
+prov/R2-v12/B-v12.mp4 311
+v12 0 av 3476 0.1 0
+v12 750 av 3476 2.5 0
+v12 1500 av 3476 4.7 0
+v12 2250 av 3476 7.2 0
+v12 3000 av 3476 9.7 0
+v12 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042], [2301, '01:35.875', 5.884], [2304, '01:36.000', 5.515]] 0 [] 11.02
+R2-v12 stegade 311 rutor per version. Första och sista med minst 16 steg i luma 674 858 Störst vid [730, 729, 731, 732, 733]
+prov/R2-v12/A-v11.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":12.958333,"elapsed":13.072699999809265,"total":311,"dropped":0,"events":[["waiting",2,0],["playing",129,0.016],["pause",13072,12.958],["ended",13073,12.958]],"errors":[]}
+prov/R2-v12/B-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":12.958333,"elapsed":12.983199999809266,"total":311,"dropped":0,"events":[["waiting",2,0],["playing",37,0.014],["pause",12983,12.958],["ended",12983,12.958]],"errors":[]}
+prov/R2-v12/B-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":12.958333,"elapsed":12.980099999904633,"total":311,"dropped":0,"events":[["waiting",1,0],["playing",30,0.011],["pause",12980,12.958],["ended",12980,12.958]],"errors":[]}
+prov/R2-v12/A-v11.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":12.958333,"elapsed":12.980899999618531,"total":311,"dropped":0,"events":[["waiting",1,0],["playing",32,0.011],["pause",12981,12.958],["ended",12981,12.958]],"errors":[]}
+prov/R2-v12/A-v11.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":12.958333,"elapsed":25.938900000095366,"total":311,"dropped":0,"events":[["waiting",1,0],["playing",22,0.001],["pause",25939,12.958],["ended",25939,12.958]],"errors":[]}
+prov/R2-v12/B-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":12.958333,"elapsed":25.938400000095367,"total":311,"dropped":0,"events":[["waiting",1,0],["playing",31,0.006],["pause",25938,12.958],["ended",25938,12.958]],"errors":[]}
+R2-v12 6 spelningar, tapp 0

@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v17.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R6-v17/A-v16.mp4 120
+prov/R6-v17/B-v17.mp4 120
+v17 0 av 3476 0.5 0
+prov/R6-v17/A-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.163299999713898,"total":120,"dropped":0,"events":[["waiting",5,0],["playing",167,0.007],["pause",5163,5],["ended",5163,5]],"errors":[]}
+prov/R6-v17/B-v17.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.026699999809265,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",28,0.003],["pause",5027,5],["ended",5027,5]],"errors":[]}
+v17 750 av 3476 14.5 0
+prov/R6-v17/B-v17.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.031099999904632,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",31,0.001],["pause",5031,5],["ended",5031,5]],"errors":[]}
+prov/R6-v17/A-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":5,"elapsed":5.0319000000953675,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",34,0.005],["pause",5032,5],["ended",5032,5]],"errors":[]}
+v17 1500 av 3476 25.1 0
+prov/R6-v17/A-v16.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":5,"elapsed":10.023400000095368,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",23,0],["pause",10023,5],["ended",10023,5]],"errors":[]}
+v17 2250 av 3476 36.9 0
+prov/R6-v17/B-v17.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":5,"elapsed":10.027799999713897,"total":120,"dropped":0,"events":[["waiting",1,0],["playing",30,0.003],["pause",10028,5],["ended",10028,5]],"errors":[]}
+v17 3000 av 3476 45.9 0
+R6-v17 6 spelningar, tapp 0
+v17 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 53.03
+R6-v17 stegade 120 rutor per version. Första och sista med minst 16 steg i luma 0 56 Störst vid [46, 45, 47, 43, 41]

@@ -1,0 +1,14 @@
+28 13
+1 10.9 visning/hel-v22/godkand.sha256 True
+2 10.9 prov/M2-v23/tid.json True
+3 11.0 visning/hel-v21/godkand.sha256 True
+4 11.0 prov/Replik-v21/tid.json True
+5 11.9 prov/T7a-v20/tid.json True
+6 11.9 kontroll/steg-T7c-v20.csv True
+7 12.0 kontroll/steg-E-v22.csv True
+8 12.0 kontroll/steg-T7b-v20.csv True
+9 13.5 kontroll/steg-T7a-v20.csv True
+10 13.5 kontroll/steg-M2-v23.csv True
+11 13.7 kontroll/steg-M3-v24.csv True
+12 18.2 kontroll/steg-Replik-v21.csv True
+13 30.2 kontroll/bevis-v19.json True

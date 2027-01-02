@@ -1,0 +1,50 @@
+{
+  "version": "v26",
+  "stumfil": "Leverans-v26/Kostymbyxorna-004-v26.mp4",
+  "sha256": "424ea2b9c88a252d7ed360aa4a775011fa9ea2da656e7a5d21f8ece429a6745f",
+  "srt": "fa343dc356553a4732b07c8e9e0d5137d224dd4d601b765b71e74773d8a63510",
+  "format": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "r_frame_rate": "24/1",
+    "time_base": "1/12288",
+    "start_time": "0.000000",
+    "duration": "144.833333",
+    "nb_frames": "3476"
+  },
+  "repliker": 39,
+  "kort": 70,
+  "struken": [
+    2197,
+    2235
+  ],
+  "andrat_kort": 61,
+  "leende": 3260,
+  "svar": 3268,
+  "pauser": [
+    17,
+    5,
+    22
+  ],
+  "forsta_svart": 3464,
+  "svart": 12,
+  "kroppsstilla_fran": 3098,
+  "rollbyte": [
+    3302,
+    3308
+  ],
+  "tekniska_avvikelser": [],
+  "provpar_efter_v19": 9,
+  "spelningar_efter_v19": 67,
+  "hela_filmer_efter_v19": 8,
+  "tapp_godkanda": 0,
+  "avbrott_godkanda": 0,
+  "sista_speltid": 144.95,
+  "omspelningar": 2,
+  "tidigare_kontroll": "kontroll/bevis-v19.json",
+  "paket": "kontroll/paket-v26.json"
+}

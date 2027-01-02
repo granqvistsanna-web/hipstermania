@@ -1,0 +1,16 @@
+prov/R3c-v13b/A-v12.mp4 444
+prov/R3c-v13b/B-v13b.mp4 444
+v13b 0 av 3476 0.1 0
+v13b 750 av 3476 2.3 0
+v13b 1500 av 3476 4.4 0
+v13b 2250 av 3476 7.3 0
+v13b 3000 av 3476 9.6 0
+v13b [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 11.02
+R3c-v13b stegade 444 rutor per version. Första och sista med minst 16 steg i luma 1764 2067 Störst vid [1784, 1785, 1786, 1783, 1782]
+prov/R3c-v13b/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.612299999713898,"total":444,"dropped":0,"events":[["waiting",10,0],["playing",118,0.007],["pause",18612,18.5],["ended",18612,18.5]],"errors":[]}
+prov/R3c-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.523800000190736,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",26,0.004],["pause",18524,18.5],["ended",18524,18.5]],"errors":[]}
+prov/R3c-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.524199999809266,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",25,0.003],["pause",18524,18.5],["ended",18524,18.5]],"errors":[]}
+prov/R3c-v13b/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.526199999809265,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",26,0.003],["pause",18526,18.5],["ended",18526,18.5]],"errors":[]}
+prov/R3c-v13b/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":18.5,"elapsed":37.02540000009537,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",27,0.002],["pause",37025,18.5],["ended",37025,18.5]],"errors":[]}
+prov/R3c-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":18.5,"elapsed":37.03440000009537,"total":444,"dropped":0,"events":[["waiting",5,0],["playing",34,0.001],["pause",37034,18.5],["ended",37034,18.5]],"errors":[]}
+R3c-v13b 6 spelningar, tapp 0

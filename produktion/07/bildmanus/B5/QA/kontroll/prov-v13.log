@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v13.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R3a-v13/A-v12.mp4 444
+prov/R3a-v13/B-v13.mp4 444
+v13 0 av 3476 0.1 0
+v13 750 av 3476 2.6 0
+v13 1500 av 3476 4.7 0
+v13 2250 av 3476 7.0 0
+v13 3000 av 3476 9.9 0
+v13 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042], [2301, '01:35.875', 5.884], [2304, '01:36.000', 5.515]] 0 [] 11.38
+R3a-v13 stegade 444 rutor per version. Första och sista med minst 16 steg i luma 1764 2067 Störst vid [2054, 2055, 1794, 1793, 1795]
+prov/R3a-v13/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.6132999997139,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",118,0.007],["pause",18613,18.5],["ended",18613,18.5]],"errors":[]}
+prov/R3a-v13/B-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.523199999809265,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",23,0.002],["pause",18523,18.5],["ended",18523,18.5]],"errors":[]}
+prov/R3a-v13/B-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.522699999809266,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",24,0.004],["pause",18523,18.5],["ended",18523,18.5]],"errors":[]}
+prov/R3a-v13/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":18.5,"elapsed":18.523799999713898,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",23,0.002],["pause",18524,18.5],["ended",18524,18.5]],"errors":[]}
+prov/R3a-v13/A-v12.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":18.5,"elapsed":37.024099999904635,"total":444,"dropped":0,"events":[["waiting",2,0],["playing",22,0.001],["pause",37024,18.5],["ended",37024,18.5]],"errors":[]}
+prov/R3a-v13/B-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":18.5,"elapsed":37.0257000002861,"total":444,"dropped":0,"events":[["waiting",3,0],["playing",25,0.001],["pause",37026,18.5],["ended",37026,18.5]],"errors":[]}
+R3a-v13 6 spelningar, tapp 0

@@ -1,0 +1,27 @@
+Grundfil vid slutkontroll {'namn': 'Kostymbyxorna-B5-Flow.mp4', 'film': '6446d553984a5e604c242c7c7a3d6e8be7d10bcc81ff077432305deac01b4119', 'text': '683650c8dfd7ecc589b4a705efc50a9d01b713490e4699637daacef08aa1b6f7', 'oforandrad': True}
+Kostymbyxorna-004-v19.mp4 73027003 edc3d1a531e77de9539058628732624d2de88f56e924aba2fd288b504d6c2b98
+Kostymbyxorna-004-v19.srt 4242 1e95e98d1744345a6e8051599504758ae186829ed8014a2507d573adad85ff84
+Fore-och-efter-004-v19.mp4 24507481 7dea67a7a6ddeda2ae35e4e07a53d11007619ef6b2283739f8f16a537c82fd15
+leverans-v19 0 av 3476 0.2 0
+leverans-v19 750 av 3476 2.6 0
+leverans-v19 1500 av 3476 7.8 0
+leverans-v19 2250 av 3476 14.2 0
+leverans-v19 3000 av 3476 21.0 0
+leverans-v19 [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.138], [2302, '01:35.917', 6.041]] 0 [] 22.44
+{'bas': {'namn': 'Kostymbyxorna-B5-Flow.mp4', 'film': '6446d553984a5e604c242c7c7a3d6e8be7d10bcc81ff077432305deac01b4119', 'text': '683650c8dfd7ecc589b4a705efc50a9d01b713490e4699637daacef08aa1b6f7', 'oforandrad': True}, 'kontrollerad': 'edc3d1a531e77de9539058628732624d2de88f56e924aba2fd288b504d6c2b98', 'slutfilm': 'Leverans-v19/Kostymbyxorna-004-v19.mp4', 'identiska_rutor': 3476, 'struken': '45\n00:01:31,542 --> 00:01:33,125\nSitter hemma\noch tänker.', 'ovriga_textkort': 70, 'jamforelse': {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '33.250000', 'nb_frames': '798'}}
+v19 39 repliker 70 textkort 39 matchande manusposter
+Tassgräns [0, 1385, 696, 1204] [59, 1385, 696, 1250]
+Samtliga bildrutor motsvarar granskad del
+0 (895, 1067, 977, 1176) median/max v17 och v19 404.0 406 15.0 18
+1 (1016, 1456, 1080, 1647) median/max v17 och v19 1122.0 1134 5.0 6
+panel topp vid 2969 15.93 sista 0.02
+axel topp vid 2970 17.78 sista 0.04
+hår topp vid 2971 4.87 sista 0.13
+kindI topp vid 2972 11.88 sista 0.11
+högerruta topp vid 2977 20.48 sista 0.03
+hårE topp vid 2982 11.59 sista 0.06
+kindE topp vid 2980 8.13 sista 0.08
+handE topp vid 2984 8.71 sista 0.17
+jackaE topp vid 2980 6.23 sista 0.15
+jackaI topp vid 2970 9.83 sista 0.17
+text topp vid 2976 0.03 sista -0.01

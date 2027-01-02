@@ -1,0 +1,8 @@
+prov/L4-v28/A-v26.mp4 459
+prov/L4-v28/B-v28.mp4 459
+prov/L4-v28/A-v26.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":19.125,"elapsed":19.239,"total":459,"dropped":0,"events":[["waiting",2,0],["playing",118,0.006],["pause",19239,19.125],["ended",19239,19.125]],"errors":[]}
+prov/L4-v28/B-v28.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":19.125,"elapsed":19.14910000038147,"total":459,"dropped":0,"events":[["waiting",3,0],["playing",26,0.004],["pause",19149,19.125],["ended",19149,19.125]],"errors":[]}
+prov/L4-v28/B-v28.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":19.125,"elapsed":19.147199999809263,"total":459,"dropped":0,"events":[["waiting",2,0],["playing",22,0.001],["pause",19147,19.125],["ended",19147,19.125]],"errors":[]}
+prov/L4-v28/A-v26.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":19.125,"elapsed":19.148900000095367,"total":459,"dropped":0,"events":[["waiting",2,0],["playing",23,0.001],["pause",19149,19.125],["ended",19149,19.125]],"errors":[]}
+prov/L4-v28/A-v26.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":19.125,"elapsed":38.27180000019074,"total":459,"dropped":0,"events":[["waiting",2,0],["playing",23,0.002],["pause",38272,19.125],["ended",38272,19.125]],"errors":[]}
+prov/L4-v28/B-v28.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":19.125,"elapsed":38.27440000009537,"total":459,"dropped":0,"events":[["waiting",2,0],["playing",24,0.001],["pause",38274,19.125],["ended",38274,19.125]],"errors":[]}

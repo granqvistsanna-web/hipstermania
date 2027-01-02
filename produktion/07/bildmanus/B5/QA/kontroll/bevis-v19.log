@@ -1,0 +1,3 @@
+197 spelningar, 110.04 minuter
+['T5d-v18', '00', 'A-v17.mp4', 1, True, [360, 640], 19.44, 383, 0, 0, 64, False]
+{'version': 'v19', 'sha256': 'edc3d1a531e77de9539058628732624d2de88f56e924aba2fd288b504d6c2b98', 'film': 'Leverans-v19/Kostymbyxorna-004-v19.mp4', 'rutor': 3476, 'tid': '02:24,833', 'kallbild_utan_tal': [2191, 2243], 'strukna_texttider': [2197, 2235], 'mun_stangd': 52, 'lovisa': 768, 'angivet_leende': [3260, 3267], 'aa': 3268, 'rollbyte_ingrid': 3304, 'forsta_svart': 3464, 'svarta': 12, 'lasning': 366, 'max_lasskillnad': 7, 'korn_och_miljo': 0, 'provpar': 27, 'uppspelningar': 197, 'omtag': 1, 'tapp': 0, 'avbrott': 0, 'sista_speltid': 144.96, 'jamforelse_rutor': 798, 'omspelningar': 2}

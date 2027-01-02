@@ -1,0 +1,107 @@
+[
+  {
+    "delnummer": 0,
+    "kalla": "prov/v17/00.mp4",
+    "start": 0,
+    "slut": 60,
+    "match": 60
+  },
+  {
+    "delnummer": 1,
+    "kalla": "prov/v08/01.mp4",
+    "start": 60,
+    "slut": 202,
+    "match": 142
+  },
+  {
+    "delnummer": 2,
+    "kalla": "prov/v08/02.mp4",
+    "start": 202,
+    "slut": 496,
+    "match": 294
+  },
+  {
+    "delnummer": 3,
+    "kalla": "prov/v09/03.mp4",
+    "start": 496,
+    "slut": 674,
+    "match": 178
+  },
+  {
+    "delnummer": 4,
+    "kalla": "prov/v12/04.mp4",
+    "start": 674,
+    "slut": 865,
+    "match": 191
+  },
+  {
+    "delnummer": 5,
+    "kalla": "prov/v10/05.mp4",
+    "start": 865,
+    "slut": 1309,
+    "match": 444
+  },
+  {
+    "delnummer": 6,
+    "kalla": "prov/v00/06.mp4",
+    "start": 1309,
+    "slut": 1572,
+    "match": 263
+  },
+  {
+    "delnummer": 7,
+    "kalla": "prov/v13b/07.mp4",
+    "start": 1572,
+    "slut": 2068,
+    "match": 496
+  },
+  {
+    "delnummer": 8,
+    "kalla": "prov/v10/08.mp4",
+    "start": 2068,
+    "slut": 2243,
+    "match": 175
+  },
+  {
+    "delnummer": 9,
+    "kalla": "prov/v08/09.mp4",
+    "start": 2243,
+    "slut": 2473,
+    "match": 230
+  },
+  {
+    "delnummer": 10,
+    "kalla": "prov/v06/10.mp4",
+    "start": 2473,
+    "slut": 2939,
+    "match": 466
+  },
+  {
+    "delnummer": 11,
+    "kalla": "prov/v16/11.mp4",
+    "start": 2939,
+    "slut": 2966,
+    "match": 27
+  },
+  {
+    "delnummer": 12,
+    "kalla": "prov/v16/12.mp4",
+    "start": 2966,
+    "slut": 3012,
+    "match": 46
+  },
+  {
+    "delnummer": 13,
+    "kalla": "prov/v00/13.mp4",
+    "start": 3012,
+    "slut": 3098,
+    "match": 86
+  },
+  {
+    "delnummer": 14,
+    "kalla": "prov/v11/14.mp4",
+    "start": 3098,
+    "slut": 3476,
+    "match": 378
+  }
+]

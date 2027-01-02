@@ -1,0 +1,5 @@
+file '../kallor/v00/del0.mp4'
+duration 86.166667
+file '../kallor/v00/del1.mp4'
+duration 16.875000
+file '../kallor/v00/del2.mp4'

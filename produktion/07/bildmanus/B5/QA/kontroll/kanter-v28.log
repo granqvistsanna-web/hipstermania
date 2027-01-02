@@ -1,0 +1,8 @@
+före lägst [3020.0, 56.0, 0.0, 1355.0, 0.0, 45.74, 33.19, -13.87, 13.0, 32.83, 33.49, -6.76, 5.0] högst [3097.0, 395.0, 166.0, 1600.0, 90.0, 49.62, 112.79, 63.17, 91.0, 40.65, 34.9, 1.27, 14.0]
+efter lägst [3020.0, 709.0, 0.0, 1339.0, 0.0, 23.6, 19.97, -3.66, -3.0, 21.78, 18.11, -4.0, -3.0] högst [3097.0, 984.0, 24.0, 1588.0, 0.0, 46.98, 112.79, 65.81, 91.0, 23.46, 19.92, -2.22, 2.0]
+Traceback (most recent call last):
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/kanter_v28.py", line 65, in <module>
+    if __name__=='__main__':test(sys.argv[1])
+  File "/Users/sannagranqvist/Library/Mobile Documents/com~apple~CloudDocs/Flytt/Kod/Hipstermania/produktion/07/bildmanus/B5/QA/kod/kanter_v28.py", line 64, in test
+    assert np.max(values[:,[8,12]])<35
+AssertionError

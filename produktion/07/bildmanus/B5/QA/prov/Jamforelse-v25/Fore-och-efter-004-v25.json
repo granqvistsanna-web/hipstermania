@@ -1,0 +1,44 @@
+[
+  {
+    "namn": "Vasaplatsen",
+    "start": 0,
+    "original": 0,
+    "langd": 60
+  },
+  {
+    "namn": "Blosset",
+    "start": 60,
+    "original": 475,
+    "langd": 84
+  },
+  {
+    "namn": "Laddaren",
+    "start": 144,
+    "original": 677,
+    "langd": 118
+  },
+  {
+    "namn": "Konkreta tips",
+    "start": 262,
+    "original": 1740,
+    "langd": 104
+  },
+  {
+    "namn": "Två timmar",
+    "start": 366,
+    "original": 2212,
+    "langd": 108
+  },
+  {
+    "namn": "Nu är jag Lovisa",
+    "start": 474,
+    "original": 2970,
+    "langd": 134
+  },
+  {
+    "namn": "Det snabba svaret",
+    "start": 608,
+    "original": 3229,
+    "langd": 113
+  }
+]

@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v13b.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/R3b-v13b/A-v13.mp4 200
+prov/R3b-v13b/B-v13b.mp4 200
+v13b 0 av 3476 0.1 0
+v13b 750 av 3476 2.8 0
+v13b 1500 av 3476 5.5 0
+v13b 2250 av 3476 7.7 0
+prov/R3b-v13b/A-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.333333,"elapsed":8.452199999809265,"total":200,"dropped":0,"events":[["waiting",5,0],["playing",128,0.012],["pause",8452,8.333],["ended",8452,8.333]],"errors":[]}
+v13b 3000 av 3476 10.0 0
+v13b [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 11.41
+R3b-v13b stegade 200 rutor per version. Första och sista med minst 16 steg i luma 1764 1815 Störst vid [1784, 1785, 1786, 1783, 1782]
+prov/R3b-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.333333,"elapsed":8.358,"total":200,"dropped":0,"events":[["waiting",2,0],["playing",30,0.009],["pause",8358,8.333],["ended",8358,8.333]],"errors":[]}
+prov/R3b-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.333333,"elapsed":8.355700000286102,"total":200,"dropped":0,"events":[["waiting",1,0],["playing",28,0.009],["pause",8356,8.333],["ended",8356,8.333]],"errors":[]}
+prov/R3b-v13b/A-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":8.333333,"elapsed":8.353900000095367,"total":200,"dropped":0,"events":[["waiting",1,0],["playing",27,0.008],["pause",8354,8.333],["ended",8354,8.333]],"errors":[]}
+prov/R3b-v13b/A-v13.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":8.333333,"elapsed":16.687300000190735,"total":200,"dropped":0,"events":[["waiting",1,0],["playing",27,0.004],["pause",16687,8.333],["ended",16687,8.333]],"errors":[]}
+prov/R3b-v13b/B-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":8.333333,"elapsed":16.697099999904633,"total":200,"dropped":0,"events":[["waiting",2,0],["playing",36,0.005],["pause",16697,8.333],["ended",16697,8.333]],"errors":[]}
+R3b-v13b 6 spelningar, tapp 0

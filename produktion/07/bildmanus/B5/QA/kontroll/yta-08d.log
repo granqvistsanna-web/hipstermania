@@ -1,0 +1,7 @@
+[ WARN:0@87.969] global cap_ffmpeg_impl.hpp:453 _opencv_ffmpeg_interrupt_callback Stream timeout triggered after 64617.933001 ms
+[ WARN:0@140.907] global cap_ffmpeg_impl.hpp:453 _opencv_ffmpeg_interrupt_callback Stream timeout triggered after 52063.572776 ms
+1 Jaw(x=1091.3548793792725, y=846.8691715300083, width=125.00774383544922, tilt=-0.05406204238533974, strength=1.0)
+202
+225
+2304
+2314

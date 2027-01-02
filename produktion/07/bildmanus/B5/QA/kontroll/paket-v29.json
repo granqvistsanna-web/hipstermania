@@ -1,0 +1,73 @@
+{
+  "version": "v29",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_time": "0.000000",
+      "duration_ts": 1779712,
+      "duration": "144.833333",
+      "nb_frames": "3476"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_time": "0.000000",
+      "duration_ts": 6952000,
+      "duration": "144.833333",
+      "nb_frames": "6791"
+    }
+  ],
+  "filer": {
+    "Leverans-v29/Fore-och-efter-004-v29.mp4": "23afd338e95c2456d4270187f605f3a11102f235f994d374681232712aae0de1",
+    "Leverans-v29/Kostymbyxorna-004-v29-med-ljudeffekter.mp4": "cd1a9baf95e9a5ff7abf7d00ff0506e09a0784b1c853d0df5d7813a85ad7079a",
+    "Leverans-v29/Kostymbyxorna-004-v29.mp4": "946c3550b6fc7080217bfa4852c48b055f8993f7b1f482913782f51f1bb717cc",
+    "Leverans-v29/Kostymbyxorna-004-v29.srt": "fa343dc356553a4732b07c8e9e0d5137d224dd4d601b765b71e74773d8a63510",
+    "Leverans-v29/Underlag/Bildmanus-004-v29.md": "86db6125ab2b56e3ac46d4eae4692d974610048ef5ad79aacac0f6e7abf48238",
+    "Leverans-v29/Underlag/Lovisa-inlasning.srt": "4b4e704ba8c65674019d7530258c74b59b7f9874483a2afa72a8c45c9338e3a0",
+    "Leverans-v29/Underlag/Lovisa-rosttider.md": "deb9e513269ea891b04eaa4ab842bf256268704b7393ae1effdfe6cebaa10ca3",
+    "Leverans-v29/Underlag/Repliker-004-v29.csv": "3043025cc8c4a12bc41f9acfb752062884b23f24a336fd18323c2ce071bfc2c3",
+    "Leverans-v29/Underlag/manus-v13.txt": "7bd30ae6de30efe243736f47a521c7e7bea7553f2eefb920d3e39c5d294ed358"
+  },
+  "paket": {
+    "v:0": {
+      "samma_innehall_och_tid_som": "Leverans-v29/Kostymbyxorna-004-v29.mp4",
+      "sha256": "f35f29509df87699f718bfda7bc7aea88e19e1b4c6d7245ad80702f2010d0c04"
+    },
+    "a:0": {
+      "samma_innehall_och_tid_som": "Ljud-v01/Kostymbyxorna-004-v19-med-ljudeffekter.mp4",
+      "sha256": "ae28faa064644a3fc5c1fbf19923c29c635ae3fe804bc7d07366eedc8c9f746c"
+    }
+  },
+  "RMS_och_topp_dBFS": {
+    "hund": [
+      -30.528,
+      -10.587
+    ],
+    "regn": [
+      -39.537,
+      -5.482
+    ],
+    "sparvagn": [
+      -27.804,
+      -11.311
+    ],
+    "rollspel": [
+      -41.931,
+      -10.754
+    ],
+    "svart": [
+      -123.445,
+      -91.777
+    ]
+  },
+  "max_dBFS": -5.482
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "namn": "Vasaplatsen",
+    "start": 0,
+    "original": 0,
+    "langd": 60
+  },
+  {
+    "namn": "Blosset",
+    "start": 60,
+    "original": 472,
+    "langd": 95
+  },
+  {
+    "namn": "Laddaren",
+    "start": 155,
+    "original": 674,
+    "langd": 151
+  },
+  {
+    "namn": "Konkreta tips",
+    "start": 306,
+    "original": 1725,
+    "langd": 135
+  },
+  {
+    "namn": "Efter ”Vadå?”",
+    "start": 441,
+    "original": 2171,
+    "langd": 128
+  },
+  {
+    "namn": "Spårvagnen",
+    "start": 569,
+    "original": 2939,
+    "langd": 73
+  },
+  {
+    "namn": "Det snabba svaret",
+    "start": 642,
+    "original": 3186,
+    "langd": 156
+  }
+]

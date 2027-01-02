@@ -1,0 +1,7 @@
+Vasaplatsen 0 60
+Blosset 472 567
+Laddaren 674 825
+Konkreta tips 1725 1860
+Spårvagnen 2939 3012
+Det snabba svaret 3186 3342
+{'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '27.916667', 'nb_frames': '670'}

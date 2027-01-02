@@ -1,0 +1,11 @@
+{
+  "klipp": 10,
+  "kallor": 9,
+  "bank": "3960ba9b5ba9d727aaeef93bccba9bcd69b799a150758e9c10572b5cbb3d2991",
+  "guide": "5ffdb406e2965d5b0d3cc828ec26812fab2f3e00050e8def7c713827e6ee0c6e",
+  "provfrekvens": 48000,
+  "bitar": 24,
+  "sampel_per_kanal": 6952000,
+  "tyst_slut": 24000,
+  "top_dBFS": -5.3
+}

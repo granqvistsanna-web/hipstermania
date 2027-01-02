@@ -1,0 +1,17 @@
+Kostymbyxorna-004-v15a.mp4 {'codec_name': 'h264', 'codec_type': 'video', 'width': 1080, 'height': 1920, 'pix_fmt': 'yuv420p', 'color_space': 'bt709', 'r_frame_rate': '24/1', 'time_base': '1/12288', 'start_time': '0.000000', 'duration': '144.833333', 'nb_frames': '3476'}
+prov/T6b-v15a/A-v13b.mp4 147
+prov/T6b-v15a/B-v15a.mp4 147
+v15a 0 av 3476 0.1 0
+v15a 750 av 3476 3.0 0
+v15a 1500 av 3476 5.6 0
+prov/T6b-v15a/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.241699999809265,"total":147,"dropped":0,"events":[["waiting",2,0],["playing",122,0.007],["pause",6241,6.125],["ended",6241,6.125]],"errors":[]}
+v15a 2250 av 3476 9.2 0
+v15a 3000 av 3476 11.6 0
+prov/T6b-v15a/B-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.151,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",26,0.001],["pause",6151,6.125],["ended",6151,6.125]],"errors":[]}
+v15a [227.08580343213725, 121.66060126582278, 131.90793780687397] [[1770, '01:13.750', 86.291], [1816, '01:15.667', 85.781], [760, '00:31.667', 50.557], [705, '00:29.375', 48.541], [2303, '01:35.958', 6.139], [2302, '01:35.917', 6.042]] 0 [] 13.69
+T6b-v15a stegade 147 rutor per version. Första och sista med minst 16 steg i luma 2939 2965 Störst vid [2965, 2964, 2963, 2962, 2961]
+prov/T6b-v15a/B-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.149,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",31,0.01],["pause",6149,6.125],["ended",6149,6.125]],"errors":[]}
+prov/T6b-v15a/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":1,"muted":true,"duration":6.125,"elapsed":6.146800000190735,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",27,0.007],["pause",6147,6.125],["ended",6147,6.125]],"errors":[]}
+prov/T6b-v15a/A-v13b.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":6.125,"elapsed":12.274099999904633,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",28,0.003],["pause",12274,6.125],["ended",12274,6.125]],"errors":[]}
+prov/T6b-v15a/B-v15a.mp4 {"view":[360,640],"size":[1080,1920],"speed":0.5,"muted":true,"duration":6.125,"elapsed":12.272900000095367,"total":147,"dropped":0,"events":[["waiting",1,0],["playing",27,0.003],["pause",12273,6.125],["ended",12273,6.125]],"errors":[]}
+T6b-v15a 6 spelningar, tapp 0
