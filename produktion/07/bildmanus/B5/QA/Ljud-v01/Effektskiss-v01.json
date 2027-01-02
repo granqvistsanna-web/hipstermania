@@ -1,0 +1,67 @@
+{
+  "fil": "Kostymbyxorna-004-effektskiss-v01.wav",
+  "sha256": "5ffdb406e2965d5b0d3cc828ec26812fab2f3e00050e8def7c713827e6ee0c6e",
+  "stereo": 2,
+  "hz": 48000,
+  "samples": 6952000,
+  "steg": 2000,
+  "sluttystnad": 24000,
+  "topp": -5.3,
+  "rms": -38.1,
+  "lager": [
+    [
+      1,
+      "Våt gata",
+      0,
+      134,
+      4.68,
+      -13,
+      0
+    ],
+    [
+      2,
+      "Halsband vid lyftet",
+      22,
+      30,
+      0.743,
+      -9,
+      0.25
+    ],
+    [
+      3,
+      "Hundpust",
+      24,
+      36,
+      0,
+      -10.5,
+      0.25
+    ],
+    [
+      5,
+      "Under taket",
+      1991,
+      2103,
+      1.3,
+      -0.2,
+      0
+    ],
+    [
+      6,
+      "Hjul",
+      2939,
+      3071,
+      0.04,
+      -10.2,
+      0.22
+    ],
+    [
+      8,
+      "Kort inbromsning",
+      2941,
+      3051,
+      0.28,
+      -6.7,
+      0.18
+    ]
+  ]
+}

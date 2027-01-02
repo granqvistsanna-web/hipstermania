@@ -98,7 +98,11 @@ h2{font-size:clamp(33px,3.06vw,45px);text-wrap:balance}
 .test p{font-size:15.5px;color:var(--paper)}
 .jump{font-size:14px;color:var(--pale);font-weight:700;padding:9px 0}
 #err{font-size:14px;margin-top:8px}
-#hall{padding:0 0 36px}
+#hall,#ljus,#hals{padding:0 0 36px}
+#ljus img,#hals img{width:100%;height:auto;aspect-ratio:auto;display:block}
+#ljus figure,#hals figure{grid-column:span 3}
+#ljus figcaption,#hals figcaption{line-height:1.55;color:#f5e7db}
+@media(max-width:340px){#ljus figure,#hals figure{grid-column:1/-1}}
 details{border-block:1px solid var(--line);padding:0}
 summary{display:flex;gap:18px;align-items:center;justify-content:flex-start;cursor:pointer;padding:22px 0;list-style:none;font-family:var(--head);font-weight:800;letter-spacing:-.018em;font-size:22px;line-height:1.17}
 summary::-webkit-details-marker{display:none}
@@ -215,7 +219,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <header id="start"><div class="wrap twin">
 <a class="brand flex" href="#start"><svg viewBox="0 0 48 26" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="12" cy="14" rx="10" ry="11" transform="rotate(13 12 14)"/><ellipse cx="34" cy="12" rx="10" ry="11" transform="rotate(13 34 12)"/></g><g stroke="none" fill="#221528"><ellipse cx="16" cy="14" rx="3.5" ry="5.6"/><ellipse cx="38" cy="12" rx="3.5" ry="5.6"/></g></svg>Hipstermania</a>
 <nav aria-label="Genvägar">
-<a href="../002-TikTok-Tempo-v8-polerad.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a href="../ljus/002-Balkongen.mp4">Hela 002<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="Hipstermania-recept.pdf"><span class="hide-tiny">Scenblad · </span>PDF<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a href="#prompt"><span class="hide-tiny">Gör en prompt</span><span class="only-tiny">Prompt</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
 </nav></div></header>
@@ -256,7 +260,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <h2 id="title"></h2><p id="lead"></p>
 <div id="beats" role="group" aria-label="Visa en särskild bildruta"></div>
 <div class="test"><h3 class="kicker">Pröva i din scen</h3><p id="try"></p></div>
-<a id="whole" class="jump" href="../002-TikTok-Tempo-v8-polerad.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a id="whole" class="jump" href="../ljus/002-Balkongen.mp4"><span>Se hela 002</span><svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 </div>
 </section>
@@ -274,6 +278,27 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 <figure><a href="../05/helfilm-flow/tempo/hallen-flow/H04-Blicken.png"><img id="h2" width="360" height="640" alt="Gästerna utbyter en blick, mannen har handen i fickan"></a><figcaption>02 &nbsp; Blicken</figcaption></figure>
 <figure><video id="take" preload="metadata" muted playsinline controls width="360" height="640" aria-label="Fyra sekunders korrigerad Flow-tagning framför grön bakgrund"></video><figcaption>03 &nbsp; <a href="../05/helfilm-flow/tempo/hallen-flow/F12-Hallen-omtag.mp4">Rörelsen</a></figcaption></figure>
 </div></details></section>
+<section class="wrap" id="ljus" aria-label="Ljus och papperskorn"><details>
+<summary><span class="kicker">Bildprov</span> Samma figurer i tre rum<svg aria-hidden="true"><use href="#i-add"/></svg></summary>
+<div class="process">
+<article>
+<h3>Följ ljuset.</h3>
+<p>I kön kommer det svala ljuset från dörren. På balkongen lyser köket bakom dem. På Publik faller ljuset från pendlarna över bordet.</p>
+<p>Jämför kinden med väggen. När vi går nära ska fräknarna synas och pappret i väggen kännas grövre. Maska bort det sista kornet över figurerna innan du beskär bilden.</p>
+<p><a href="Ljus-003-fore-efter.jpg">Före och efter i 003</a> · <a href="../06/ljus-003/v10/003-Lista.mp4">Se hela 003</a> · <a href="Ljus.md">Kontrollpunkter</a></p>
+</article>
+<figure><a href="Ljus-001-003.jpg"><img id="look" width="1624" height="1076" alt="Emma och Ingrid i kön, på balkongen och vid kafébordet"></a>
+<figcaption>Följ Emmas vinröda tröja på övre raden och Ingrids guldblonda hår och blå slag på den nedre. Jämför sedan med en tvåbild och en gest.</figcaption></figure>
+</div></details></section>
+<section class="wrap" id="hals" aria-label="Skuggan under hakan"><details>
+<summary><span class="kicker">Närbild</span> Var slutar Emmas haka?<svg aria-hidden="true"><use href="#i-add"/></svg></summary>
+<div class="process">
+<article><h3>Följ käken.</h3>
+<p>Emmas varma halsskugga följer käken automatiskt från första provbild till färdigt klipp. Låt den sluta före kragen. När handen täcker halsen eller huvudet vilar mot Ingrids axel finns skuggan redan i förlagan.</p>
+<p><a href="Hals-001-003.jpg">Jämför halsen i 001–003</a> · <a href="../06/ljus-003/v10/003-Lista.mp4#t=122.5">Se Emma vid 2:02,50</a></p></article>
+<figure><img id="neck" width="1080" height="494" alt="Emmas hals före och efter en varm kontaktskugga">
+<figcaption>Samma pose och ljus. Till höger syns skuggan direkt under käken.</figcaption></figure>
+</div></details></section>
 <section id="prompt"><div class="wrap">
 <p class="kicker">Från idé till klippning</p>
 <h2>Ta med rytmen.</h2>
@@ -285,7 +310,7 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 </div>
 <article id="one"><h3>Två öl. Ett gemensamt alibi.</h3>
 <p>I kön behöver vi se burken byta hand. På Sejdeln räcker en stillbild med animerade ansikten. Prompten visar när du kan låta kroppen vila.</p>
-<p>Spela scenerna ur polerade Tempo 9. Prompten skiljer originalets källtider från den färdiga klippningen och bevarar alla 110 textblock.</p>
+<p>Utdragen följer Tempo 9. Länken till helfilmen öppnar Tempo 16. Prompten skiljer originalets källtider från den färdiga klippningen och bevarar alla 110 textblock.</p>
 <a class="jump" href="001-prompt.txt">Öppna prompten som textfil <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
 </article>
 <article id="twoPrompt" hidden><h3>Var hinner man skratta?</h3>
@@ -315,13 +340,15 @@ footer .wrap{display:block}footer .flex{gap:12px 18px;margin-top:11px}
 </main>
 <footer><div class="wrap twin">
 <strong>Hipstermania &nbsp; / &nbsp; Recept för komisk tajming</strong>
-<div class="flex"><a href="../001-TikTok-Tempo-v9-polerad.mp4">Hela 001</a><a href="../002-TikTok-Tempo-v8-polerad.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
+<div class="flex"><a href="../ljus/001-Toalettkon-v16.mp4">Hela 001</a><a href="../ljus/002-Balkongen.mp4">Hela 002</a><a href="README.md">Metod</a><a href="Hipstermania-recept.pdf">PDF och scenblad</a><a href="#start">Till toppen ↑</a></div>
 </div></footer>
 <script id="data" type="application/json">@@FILMER@@</script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
-const {media,hall,mall,p001,p002}=JSON.parse($('data').textContent)
+const {media,hall,mall,p001,p002,look,neck}=JSON.parse($('data').textContent)
+$('look').src='data:image/jpeg;base64,'+look
+$('neck').src='data:image/png;base64,'+neck
 $('data').remove()
 // Alla tider pekar på källfilmens rutor. Sökningen i utdraget är relativ.
 const scenes=[
@@ -448,7 +475,7 @@ function choose(j){
  $('lead').textContent=lead
  $('try').textContent=exercise
  $('whole').href=m.file
- $('whole').querySelector('span').textContent='Se hela '+m.label.slice(0,3)
+ $('whole').querySelector('span').textContent=m.label.startsWith('001')?'Se hela 001 – Tempo 16':'Se hela 002 · Tempo 14'
  $('err').hidden=true
  $('beats').replaceChildren()
  beats.forEach(([at,what],k)=>{

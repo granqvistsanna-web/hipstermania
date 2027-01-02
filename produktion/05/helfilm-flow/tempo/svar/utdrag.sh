@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-film=../../../../002-TikTok-Tempo-v14-polerad.mp4
+film=../../../../ljus/002-Balkongen.mp4
+if [[ "$(python3 -B -c 'import sys; sys.path.insert(0,"../../../.."); from characterlook import emma_neck_shadow; print(int(emma_neck_shadow))')" == 0 ]]; then
+  film=../../../../002-TikTok-Tempo-v14-polerad.mp4
+fi
 # Originalhastighet. Varje intervall börjar och slutar på en hel ruta.
 args=()
 chain=""

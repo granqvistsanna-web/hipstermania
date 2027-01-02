@@ -1,0 +1,36 @@
+"""Kontrollera tagningens ändar med de avkodade rutorna ur v26 och bägge versionernas text."""
+from visningslogg import inspect
+from montage_v21 import *
+import numpy as np
+def compare(name):
+ meta=json.loads((Path('prov')/name/'tid.json').read_text())
+ plays=inspect(Path('visning')/name)
+ assert len(plays)==6 and all(t[-1] and t[5]==[360,640] for t in plays),plays
+ assert [t[3] for t in plays]==[1,1,1,1,.5,.5]
+ assert [t[2][0] for t in plays]==list('ABBAAB')
+ assert all(t[7]==meta['out']-meta['start'] for t in plays)
+ dat=np.loadtxt('kontroll/steg-'+name+'.csv',delimiter=',',skiprows=1)
+ assert np.array_equal(dat[:,0],np.arange(meta['start'],meta['out']))
+ return plays
+def test():
+ table=compare('L2-v26')
+ assert path('v26').with_suffix('.srt').read_bytes()==path('v25').with_suffix('.srt').read_bytes()
+ d=json.loads(Path('kontroll/film-v26.json').read_text())
+ assert not d['avvikelser'] and not d['kroma_svart'] and d['svarta']==list(range(3464,3476))
+ assert d['sha256']==hashlib.sha256(path('v26').read_bytes()).hexdigest()
+ assert d['luckor']==[17,5,22] and d['repliker']==39 and d['kort']==70
+ frame=lambda v:np.load('kontroll/rutor-'+v+'.npz')['ruta']
+ assert np.array_equal(np.flatnonzero(frame('v25')!=frame('v26')),np.arange(3012,3308))
+ for p,a,z in [(13,3013,3098),(14,3098,3308)]:
+  m=np.genfromtxt('kontroll/ytor-L2-v26-'+str(p)+'.csv',names=True,delimiter=',')
+  assert np.array_equal(m['ruta'],np.arange(a,z))
+  for col in ['regn','gronspill','sma_delar','over_Emma','rorelse_utanfor_min']:assert not np.any(m[col])
+  if p==13:assert min(m['hud_v'].min(),m['hud_h'].min())>=175
+ ring=np.genfromtxt('kontroll/guld-kulor-v26.csv',names=True,delimiter=',')
+ assert len(ring)==2615 and np.min(ring['andel_guld'])==1
+ fixed=np.genfromtxt('kontroll/lasning-v26-mp4.csv',names=True,delimiter=',')
+ assert len(fixed)==360 and max(fixed['max_utjamnad'].max(),fixed['max_fran_start_utjamnad'].max())<=3
+ fabric=np.loadtxt('kontroll/tyg-v26.csv',delimiter=',',skiprows=1)
+ assert len(fabric)==78 and np.min(fabric[:,1:5])>.96 and np.min(fabric[:,5:9])>.99
+ print('L2, 6 spelningar och 459 bildpar, stämmer. Alla pauser kvar. Örhängen, ärmar och pose godkända.',flush=True)
+if __name__=='__main__':test()

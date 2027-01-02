@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista – TikTok-plan för 003</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#21161d;color:#fff4e4;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1160px,94%);margin:0 auto;padding:24px 0}
+header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.07}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.035em;margin:10px 0 15px}
+small,.meta{color:#f9bc78;font-size:13px;font-weight:650;letter-spacing:.03em}
+a{color:#ffcb86;text-underline-offset:4px}button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0}
+nav button,.actions a,.actions button{padding:9px 13px;border:1px solid #6d4e4d;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+button[aria-pressed=true],.actions button:first-child{background:#ffcb86;color:#2d1720;border-color:transparent}
+.layout{display:grid;grid-template-columns: min(32vw,39vh) minmax(255px,1fr) minmax(290px,32%);gap:clamp(18px,3vw,42px);align-items:start}
+video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#100b0e;display:block}
+article{padding:14px 0}
+#cap{font-size:20px;background:#3a252d;padding:16px;border-radius:10px;user-select:all;margin:12px 0}
+.actions{gap:7px;margin:12px 0 24px}
+#note{margin:5px 0 12px}
+#warning{border-left:3px solid #ffbb70;color:#ffc38e;padding-left:12px;margin:14px 0;font-size:14px}
+#list{max-height:73vh;overflow:auto;display:grid;gap:5px;padding-right:6px;align-content:start}
+#list button{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px;padding:7px 10px;text-align:left;border-radius:8px}
+#list button:hover{background:#39242d}
+#list button[aria-current=true]{background:#53303b;color:#ffcb86}
+img{width:46px;height:64px;object-fit:cover;border-radius:4px}
+time,#tc,footer{font-size:13px;color:#dac0bb;font-variant-numeric:tabular-nums}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid #54363e}footer a{margin-right:16px}
+@media(max-width:900px){.layout{grid-template-columns:min(38vw,43vh) 1fr}#list{grid-column:1/-1;grid-template-columns:1fr 1fr;max-height:none}}
+@media(max-width:620px){main{padding-top:12px}nav{gap:6px}nav button{padding:7px 9px}.layout{display:flex;flex-direction:column;gap:6px}video{width:min(56vw,40svh);align-self:center}article{width:100%}#list{width:100%;grid-template-columns:1fr}h2{font-size:24px}#cap{font-size:17px}.actions{margin-bottom:14px}}
+</style>
+<main>
+<header><div><small>HIPSTERMANIA / 003</small><h1>Lista</h1></div>
+<nav aria-label="Visa urval"><button>5 delar</button><button>10 kortklipp</button><button>Publiceringsförslag</button></nav></header>
+<div class="layout">
+<video controls playsinline preload="metadata"></video>
+<article>
+<div class="meta" id="when"></div><h2 id="name"></h2>
+<small>INLÄGGSTEXT</small><p id="cap"></p>
+<div class="actions"><button id="copy">Kopiera text</button><a id="cover">Öppna omslag</a><button id="next">Nästa klipp →</button></div>
+<small>KLIPPNING</small><p id="note"></p>
+<p id="tc"></p><p id="warning" hidden>WARNING_TEXT</p>
+</article>
+<div id="list"></div></div>
+<footer><a href="SOURCE_PATH">Helfilm</a><a href="Omslag.jpg">Omslagskarta</a><a href="Inlagg.txt">Alla captions</a><a href="Klipplista.csv">Klippdata</a>
+<p style="margin-top:12px">Visningskopior i 432 × 768. Tiderna är förslag i Stockholmstid för januari 2027. Inget är schemalagt här.</p></footer>
+</main>
+<script>
+const data=CLIP_DATA
+const el=id=>document.getElementById(id),v=document.querySelector('video'),tabs=[...document.querySelectorAll('nav button')]
+let mode=0,group=[],current
+function choose(d,play=false){
+ current=d
+ try{history.replaceState(null,'','#'+d.id)}catch{}
+ v.src='Prov/'+d.id+'.mp4';v.poster=d.pic;v.setAttribute('aria-label',d.name)
+ el('when').textContent='FÖRSLAG  /  '+d.when+'  /  '+d.len+' s'
+ el('name').textContent=d.id.slice(-2)+'  '+d.name
+ el('cap').textContent=d.caption;el('copy').textContent='Kopiera text'
+ el('note').textContent=d.note;el('cover').href=d.pic
+ el('tc').textContent='Källa  '+d.time+'  /  24 bilder per sekund'
+ el('warning').hidden=d.id!=='003-04'
+ const i=group.indexOf(d)
+ Array.from(el('list').children).forEach((b,j)=>b.setAttribute('aria-current',j===i))
+ const row=el('list').children[i],box=el('list')
+ if(row.offsetTop-box.offsetTop<box.scrollTop||row.offsetTop-box.offsetTop+row.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=row.offsetTop-box.offsetTop
+ if(play)v.play().catch(()=>{})
+}
+function view(m,d){
+ mode=m
+ group=m===0?data.slice(0,5):m===1?data.slice(5):[...data].sort((a,b)=>a.when.localeCompare(b.when,'sv',{numeric:true}))
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
+ el('list').replaceChildren()
+ for(const x of group){
+  const b=document.createElement('button')
+  b.innerHTML='<img alt="" src="'+x.pic+'"><span>'+x.id.slice(-2)+'  '+x.name+'</span><time>'+(m===2?x.when:x.len+' s')+'</time>'
+  b.onclick=()=>choose(x,true);el('list').append(b)
+ }
+ choose(d||group[0])
+}
+tabs.forEach((b,j)=>b.onclick=()=>view(j))
+el('next').onclick=()=>choose(group[(group.indexOf(current)+1)%group.length],true)
+el('copy').onclick=async()=>{
+ const txt=current.caption
+ try{await navigator.clipboard.writeText(txt);el('copy').textContent='Kopierad'}
+ catch{const r=document.createRange(),s=window.getSelection();r.selectNodeContents(el('cap'));s.removeAllRanges();s.addRange(r);el('copy').textContent=document.execCommand('copy')?'Kopierad':'Kopiera markerad text'}
+}
+const initial=data.find(d=>d.id===location.hash.slice(1))||data[0]
+view(data.indexOf(initial)<5?0:1,initial)
+</script></html>

@@ -1,0 +1,174 @@
+"""T4. C2. Tryckets kanter och kontakt mellan tre överlappande hudytor.
+Alla mått avser det lokala utsnittet av varje originalruta i fingerkarta_v01.py.
+"""
+from film import *
+import grepp_v05 as g
+from scipy.interpolate import splprep,splev
+# Två fingertoppar i mötet med Ingrids hals. Varje slinga följer den synliga
+# knogen på just den rutan. Yttersta finger och tumme behåller råsilhuetten.
+fold={
+ 507:[[(65,62),(68,53),(79,49),(95,50),(93,70),(86,76),(79,91),(76,95),(68,92),(65,86)],
+      [(73,43),(83,38),(91,48),(86,54),(74,62),(67,82),(61,91),(55,88),(53,78),(56,60),(62,49)]],
+ 508:[[(67,65),(77,54),(98,52),(99,71),(84,78),(77,92),(72,96),(65,92),(63,85)],
+      [(69,44),(87,40),(91,50),(75,60),(68,69),(65,83),(60,91),(53,90),(50,84),(51,72),(55,57),(60,50)]],
+ 509:[[(63,71),(78,58),(95,56),(96,72),(81,78),(76,92),(70,98),(63,96),(61,89)],
+      [(60,46),(82,40),(94,50),(77,58),(69,68),(62,88),(57,93),(49,91),(48,82),(54,62)]],
+ 510:[[(61,76),(72,64),(90,58),(98,73),(84,82),(77,95),(70,100),(64,98),(62,94)],
+      [(61,46),(75,41),(90,51),(74,64),(68,71),(59,92),(53,96),(46,94),(45,87),(51,64)]],
+ 511:[[(62,76),(76,66),(90,61),(99,70),(82,82),(74,97),(68,102),(62,99),(60,91)],
+      [(57,43),(72,39),(85,55),(69,66),(63,77),(56,91),(49,96),(43,93),(44,84),(50,62)]],
+ 512:[[(65,78),(78,67),(91,62),(93,76),(81,85),(71,97),(64,100),(60,96),(61,87)],
+      [(62,47),(77,41),(88,58),(69,68),(60,82),(53,93),(46,96),(42,92),(45,82),(53,58)]],
+ 513:[[(59,78),(74,68),(89,66),(92,77),(79,85),(66,98),(59,101),(54,98),(55,89)],
+      [(61,47),(73,43),(83,60),(66,69),(56,83),(48,93),(41,94),(38,89),(42,78),(54,56)]]}
+# Pekfinger och långfinger vid hakan och framför den ljusa slingan.
+top={
+ 507:[[(60,22),(82,24),(90,36),(60,43),(44,48),(30,55),(23,54),(21,50),(24,44),(38,34)]],
+ 508:[[(56,22),(78,21),(88,34),(68,40),(49,47),(31,58),(22,59),(19,55),(22,48),(39,34)]],
+ 509:[[(53,22),(76,20),(86,32),(60,38),(44,47),(28,58),(21,60),(20,54),(25,45),(38,32)]],
+ 510:[[(19,26),(31,20),(50,19),(72,23),(73,34),(52,33),(34,31),(21,31)],
+      [(54,21),(73,20),(80,34),(62,40),(46,48),(32,58),(20,63),(15,59),(18,52),(37,32)]],
+ 511:[[(15,24),(36,17),(56,15),(72,22),(72,32),(47,30),(25,30)],
+      [(57,20),(75,22),(85,34),(60,40),(44,46),(25,58),(15,61),(12,57),(17,49),(33,33)]],
+ 512:[[(14,21),(33,17),(54,15),(73,21),(77,31),(46,29),(25,30)],
+      [(57,20),(76,21),(85,36),(62,40),(42,47),(23,54),(14,56),(12,52),(17,44),(33,32)]],
+ 513:[[(17,20),(36,15),(52,13),(72,21),(74,33),(49,29),(29,30)],
+      [(54,21),(76,25),(79,40),(56,44),(38,49),(21,56),(13,56),(12,51),(20,42),(37,31)]],
+ 514:[[(22,18),(43,12),(62,15),(72,25),(68,29),(52,25),(35,25)],
+      [(46,26),(73,27),(74,41),(56,44),(35,49),(22,55),(13,53),(14,47),(28,36)]]}
+def smoothpath(points,xx,yy,s,closed=True):
+ pts=np.float64(points)
+ if closed:pts=np.vstack([pts,pts[:1]])
+ coeff,t=splprep(pts.T,s=.24,per=closed,k=min(len(points)-1,3))
+ px,py=splev(np.linspace(0,1,160),coeff)
+ return np.round(np.column_stack([(px-xx)*s,(py-yy)*s])*8).astype('int32')
+def blur(q,s):return cv.GaussianBlur(q,(0,0),s)
+def mask(h,w,pts,dx,dy,z,soft):
+ bi=np.zeros((h,w),'uint8')
+ cv.fillPoly(bi,[smoothpath(pts,dx,dy,z)],255,cv.LINE_AA,3)
+ return blur(bi.astype('f')/255,soft)
+def tone(lay,side,zone,paint):
+ wt=np.float32(sat(side*zone))
+ lay[:]=byte(lay+(paint-lay)*wt[:,:,None])
+def glove(layer,m,i):
+ k=499+i
+ ref=g.HAND[max(0,i)]
+ z=m[0,0]
+ ox=round(ref[0])-50;oy=round(ref[1])-30
+ base=m@np.float32([ox-.33,oy-.33,1])
+ xa=max(0,int(base[0]-5*z));ya=int(base[1]-6*z)
+ crop=layer[ya:int(base[1]+145*z),xa:int(base[0]+156*z)]
+ h,w=crop.shape[:2]
+ dx,dy=(xa-base[0])/z,(ya-base[1])/z
+ yy,xx=np.ogrid[:h,:w]
+ x=(xx.astype('f')/z+dx);y=(yy.astype('f')/z+dy)
+ rgb=crop[:,:,:3].copy()
+ b0,gr,rd,alpha=cv.split(crop.astype('f'))
+ u=alpha/255
+ # Skärmkanten får ett jämnt snitt på tryckets skala. De riktiga mellanrummen
+ # mellan fingrarna finns kvar. Inga förändringar vid hårstrå, kind eller rem.
+ local=ease((y-1)/7)*ease((132-y)/20)*ease((x+3)/10)*ease((143-x)/16)
+ if k<=499:local*=ease((y-27)/13)*ease((x-17)/10)
+ if 500<=k<=506:local*=(1-ease((49-y)/17)*ease((x-56)/26))
+ if 507<=k<=513:local*=ease((y-15)/9+ease((x-31)/12))
+ pigment=ease((rd-gr-22)/29)*ease((rd-b0-42)/35)*ease((rd-111)/43)
+ baseweight=np.float32(pigment*ease((u-.92)/.07))
+ strong=cv.erode(baseweight,np.ones((7,7),'uint8'))
+ support=blur(strong,6.1)
+ close=blur(rgb.astype('f')*strong[:,:,None],6.1)/np.maximum(.0001,support[:,:,None])
+ factor=ease((support-.025)/.16)*local
+ # Stabil halvton i snabbaste släppet. Håll originalets ovala nagelform i vila.
+ sigma=2.03*z if k in (500,501,502,503) else 1.49*z
+ sig=blur(u,sigma)
+ weight=factor*ease((1.-cv.erode(u,np.ones((13,13),'uint8')))/.85)
+ refined=ease((sig-.35)/.31)
+ # Ingen kil in från skärmen mellan fingrarna.
+ crop[:,:,3]=byte(255*(u+(refined-u)*weight))
+ neutral=close*.85+np.float32([112,150,232])*.15
+ neutral[:,:,1]=np.minimum(neutral[:,:,1],.687*neutral[:,:,2])
+ neutral[:,:,0]=np.maximum(neutral[:,:,0],.418*neutral[:,:,2])
+ rim=np.maximum(weight,ease((gr-rd*.676)/21)*factor*ease((rd-103)/36))
+ tone(rgb,rim,1,neutral)
+ # Det ljusa mellanrummet mot en blå axel behandlas som kontakt, inte grön kant.
+ if 500<=k<=506:
+  sh=ease((y-56)/9)*ease((110-y)/10)*ease((98-x)/18)*ease((x-19)/15)
+  tip=sh*ease((gr-rd*.655)/14)*ease((rd-96)/58)*ease((rd-b0-29)/42)
+  tone(rgb,tip,.76,neutral)
+ # Vid rörelsen förbi halsen är den äldre fläcken hud, men hör till
+ # ett annat djup. Återställ den korta kontaktskuggan under varje knoge.
+ if k in fold or k in top:
+  for hand,sets in [('fold',fold.get(k,[])),('top',top.get(k,[]))]:
+   for idx,pts in enumerate(sets):
+    mm=mask(h,w,pts,dx,dy,z,1.05)
+    if hand=='fold':
+     strength={507:.38,508:.94,509:1.,510:1.,511:1.,512:.96,513:.47}[k]
+     focus=ease((94-x)/19)*ease((y-(56 if idx==0 else 41))/13)
+     if idx==1:focus*=ease((83-x)/14)
+     accent=0.93 if idx else .8
+    else:
+     strength={507:.34,508:.56,509:.78,510:1.,511:1.,512:1.,513:.96,514:.45}[k]
+     focus=ease((80-x)/21)*ease((y-10)/11)
+     accent=.89 if idx or len(sets)==1 else .63
+    # Färgen är insidans oklippta pappershud, med en svalare skugga mot halsen.
+    aft=cv.warpAffine(mm,np.float32([[1,0,1.4],[0,1,3.8]]),(w,h))
+    wt=focus*strength
+    shadow=np.maximum(0,blur(aft,2.44)-mm*.91)
+    plane=ease((rd-63.)/65)*ease((rd-b0-14)/41)
+    tone(rgb,shadow*plane,wt*accent,np.float32([59,89,181]))
+    # Liten variation i tryckton. Bevara befintlig linje vid fingertoppens bas.
+    tint=np.float32([124,151,241] if hand=='top' else [121,149,237])
+    light=1.5+2.6*np.cos((x-31)*.101+(y-38)*.022)
+    shade=blur(mm,4.)
+    color=tint+(light-12.*(1-shade))[:,:,None]
+    tone(rgb,mm,wt*.83,color)
+    bound=mm*wt
+    crop[:,:,3]=np.maximum(crop[:,:,3],byte(255*bound))
+ # Skräp i mörk blå framkant mot kragen. Matcha originalpapperets temperatur.
+ crop[:,:,:3]=rgb
+ return layer
+@lru_cache(2)
+def plate(i):
+ rest,fore,m,bag,raw=g.source()
+ src=g.edge(raw[i+13],max(0,i))
+ src=g.straplayer(src,bag,max(0,i))
+ src=cv.cvtColor(cv.GaussianBlur(cv.cvtColor(src,cv.COLOR_RGBA2mRGBA),(3,3),.51),cv.COLOR_mRGBA2RGBA)
+ w=np.float32(ease(((Y-m[1,2])/m[0,0]-351)/18)*ease(((X-m[0,2])/m[0,0]-153)/28))
+ layer=glove(cv.blendLinear(rest,a.warp(m,src),1-w,w),m,i)
+ pic=a.background(3).copy()
+ pic[1362:1379,372:383]=pic[1362:1379,358:369]
+ over(pic,layer);over(pic,fore)
+ al=255-cv.multiply(255-layer[:,:,3],255-fore[:,:,3],scale=1/255)
+ roi=pic[1080:1730,175:]
+ bl,green,rd=cv.split(np.float32(roi))
+ peak=green-np.maximum(rd,bl)
+ tone0=ease((peak+6)/10)
+ green-=tone0*np.maximum(0,green-(.45*bl+.55*rd-5))
+ roi[:,:,1]=byte(green)
+ pic=byte(pic*a.vign[:,:,None]+(a.grain*((255-al)/255.))[:,:,None])
+ return pic,255-cv.dilate(al,np.ones((3,3),'uint8')),m
+def scene(n,k,t):
+ i=min(k-499,21)
+ bg,mask,m=plate(i);p=bg.copy()
+ a.playface(p,n,k,False)
+ g.cylinder(p,m,max(0,i))
+ v.lib.rain(p.ctypes.data,mask.ctypes.data,k/24,v.control(n)[1],0)
+ g.smoke(p,m,k,3)
+ if t is not None:p[:440]=cv.blendLinear(t[0],p[:440],t[1],t[2])
+ return p
+def proof(name):
+ cells=[]
+ for k in range(499,521):
+  p=scene(3,k,cue(k)[1])
+  bg,mask0,m=plate(k-499)
+  cx,cy=map(round,m@np.float32([*g.HAND[k-499,:2],1]))
+  x=min(1080-277,cx-110)
+  q=p[cy-66:cy+214,x:x+277].copy()
+  cv.putText(q,str(k),(9,267),cv.FONT_HERSHEY_SIMPLEX,.66,(248,235,216),2,cv.LINE_AA);cells.append(q)
+ for i in [0,8,16]:
+  imgs=cells[i:i+8]
+  while len(imgs)<8:imgs.append(np.zeros_like(q))
+  cv.imwrite(str(out('kontroll/'+name+'-'+str(i)+'.jpg')),np.vstack([np.hstack(imgs[:4]),np.hstack(imgs[4:])]),[cv.IMWRITE_JPEG_QUALITY,98])
+if __name__=='__main__':
+ if 'test' in sys.argv:proof('fingrar09')
+ else:render('prov/v09/03.mp4',496,674,scene,14)
+

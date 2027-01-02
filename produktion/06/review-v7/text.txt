@@ -1,0 +1,69 @@
+0 1 -
+0.65 1 I Vart vill du helst|gå ikväll?
+3.292 2 E Ja men där det är gratis.
+5.65 2 E Finns det ingen|gratisöl nånstans?
+8.45 2 -
+10 2 I Har du kollat|Djungeltrumman?
+12.15 2 E Jag ska.
+13.25 2 -
+14.20 2 E Åh, Cardboard kör på|Skjul Fyra Sex ikväll.
+17.45 2 I Känner vi nån där?
+19.10 2 E Nej.
+20.10 2 E Alltså, jag tycker ändå|att det är lite
+21.94 2 E problematiskt|med gästlistor.
+24.55 2 I Mm. När man inte|står på dom.
+27.05 2 -
+27.92 2 I Vart vill du näst helst gå?
+30.05 2 E Rio då?
+31.15 2 E Vi kommer ju in gratis om|du skriver till Alexandra.
+34.55 2 E Vi sprang på henne igår,|jag och Anton.
+37.45 2 I Men jag kan ju inte|be Alexandra om lista
+40.13 2 I varenda helg.
+41.45 2 E Jodå, hon älskar det.
+43.32 2 I Kan inte du messa henne?
+45.02 2 I Varför måste alltid jag?
+46.9 2 E Men hon har ju|redan mitt nummer.
+49.25 2 -
+50.08 2 I Okej, men hur var|dejten med Anton då?
+53.08 2 E Bra, men det var en grej
+54.74 2 E som gjorde mig lite avtänd.
+57.14 2 I Vadå?
+58.12 3 E Han berättade om ett band|som dom ska ha spelat med.
+60.34 3 E Han ba|”Där var vi ju
+62.61 3 E och ett tjejband.”
+64.15 3 I Mm…
+65.14 3 E Och jag ba ”Vadå tjejband?
+67.19 3 E Det är väl bara ett band?”
+69.12 3 E Och han ba ”Ja, ett band|med tjejer i.
+71.96 3 E Ett tjejband.”
+73.26 3 I Vad var dom då?|Ett killband?
+75.54 3 E Exakt vad jag sa!
+77.08 3 E Och han ba ”Jag skulle|inte bry mig om nån
+79.86 3 E kallade mig killbasist.”
+82.13 3 I Då gör vi det.
+83.65 3 -
+84.37 3 I Hur var killbasisten annars?
+86.86 3 E Han ställde inte en enda|fråga om mig på hela kvällen.
+90.74 3 I Du skojar.
+92.07 3 E Inte en enda.
+93.41 3 E Till slut sa jag bara,|mitt i alltihop,
+96.10 3 E ”Jag är ju portad|på Pustervik.”
+98.20 3 I Är vi det?
+99.22 3 E Exakt! Så reagerar man ju!
+101.58 3 I Men Emma, är vi det?
+103.54 3 E Nä, jag tror inte det.
+105.05 3 E Men visst fan frågar man|varför?
+107.38 3 I Vad sa han då?
+108.93 3 E ”Där har vi spelat|fyra gånger.”
+111.42 3 -
+112.42 3 I Han hörde bara Pustervik.
+114.88 3 E Tack! Det är ju|psykopatiskt.
+117.13 4 -
+118.17 4 I Hon fixade lista.
+119.87 4 -
+121.88 4 E Åh.
+122.76 4 -
+127.17 4 I Åh, en fråga!
+128.53 4 I Äntligen.
+129.81 4 -
+138.50 0 -

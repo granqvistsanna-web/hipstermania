@@ -2,15 +2,19 @@
 
 [**Recept för komisk tajming · Spela 14 scener ur 001 och 002 i halvfart**](produktion/recept/Hipstermania.html) · [PDF med scenblad](produktion/recept/Hipstermania-recept.pdf) · [Metod](produktion/recept/README.md) · [Grundprompt](produktion/recept/grundprompt.txt) · [Prompt för 001](produktion/recept/001-prompt.txt) · [Pauser i 002](produktion/recept/002-pauser.txt)
 
-**Senaste polerade helfilmer** · [001 · Toalettkön v10, provröst vid 2:35](produktion/001-TikTok-Tempo-v10-polerad.mp4) · [Slutputs av 001](produktion/04/v11/tiktok/tempo-001/Tempo-v10/Slutputs-001.txt) · [002 · Balkongen v8](produktion/002-TikTok-Tempo-v8-polerad.mp4)
+**[Ljusversioner av alla tre filmer och utdrag](produktion/ljus/README.md)** · [Jämför 001–003](produktion/recept/Ljus.md) · [Bildprov](produktion/recept/Ljus-001-003.jpg) · [001 Toalettkön v20](produktion/ljus/001-Toalettkon-v20.mp4) · [002 · Balkongen v14](produktion/ljus/002-Balkongen.mp4) · [003 · Lista, ljusversion av v10](produktion/06/ljus-003/v10/003-Lista.mp4)
 
-**Figurstil för nya avsnitt** · [Polerad](produktion/recept/README.md#5-behåll-seriens-bildspråk) är standard. Se högerspalten i [färgprovet för 001](produktion/04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [färgprovet för 002](produktion/05/helfilm-flow/tempo/002-Fargprov-v8.png).
+**Figurstil för nya avsnitt** · [Polerad](produktion/recept/README.md#5-behåll-seriens-bildspråk) är standard. [Emmas halsskugga följer käken automatiskt](produktion/ljus/README.md#automatisk-spårning). Se högerspalten i [färgprovet för 001](produktion/04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [färgprovet för 002](produktion/05/helfilm-flow/tempo/002-Fargprov-v8.png).
+
+[Jämför Emmas halsskugga i de tre filmerna i normal fart och halvfart](produktion/ljus/Kakkontroll-001-003.mp4)
 
 ## 003 – Lista
 
-[**Se hela 003**](produktion/06/flow/lista-v9/Tempo/003-Lista.mp4)  
-[Smakprov med tre reaktioner](produktion/06/flow/lista-v9/Tempo/Smakprov.mp4)  
-[Utdrag, undertexter och version utan text](produktion/06/flow/lista-v9/Tempo/README.md)
+[**Se hela 003 – Lista D**](produktion/06/flow/lista-v9/Tempo/003-Lista-D.mp4)  
+[Slutscenen med Ingrids ögon öppna](produktion/06/flow/lista-v9/Tempo/003-Lista-D-slut.mp4)  
+[Se de fem omtagen](produktion/06/flow/lista-v9/Tempo/003-Lista-C-omtag.mp4)  
+[Undertexter](produktion/06/flow/lista-v9/Tempo/003-Lista-D.srt)  
+[Tagningar och byggkod](produktion/06/flow/lista-v9/Tempo/Omtag/README.md)
 
 ## 002 · Balkongen
 

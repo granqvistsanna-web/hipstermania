@@ -4,7 +4,9 @@
 
 Modellbladen har egna skalor. Jämför ögonhöjd och axlar i samma filmruta när de står bredvid varandra. Äldre riggar hämtar sina fasta utsnitt från respektive `sheets/rigg/01-Modell.png`.
 
-Använd [001 Tempo v4 polerad](../produktion/001-TikTok-Tempo-v4-polerad.mp4) och [002 Tempo v8 polerad](../produktion/002-TikTok-Tempo-v8-polerad.mp4) som färgreferenser för alla nya avsnitt. [Dela kort](../produktion/002-TikTok-Dela-kort.mp4) visar tajming och blickar. Se [jämförelsen i 001](../produktion/04/v11/tiktok/tempo-001/Ljus-001-002.jpg). Måtten nedan är lokala i just 001-riggen. För över proportionerna om koordinatsystemet ändras.
+För färg och yta, jämför högerspalten i färgproven för [001](../produktion/04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [002](../produktion/05/helfilm-flow/tempo/002-Fargprov-v8.png). [Ljusprovet för 001–003](../produktion/recept/Ljus.md) visar samma personer under tre ljuskällor. Granska kinden både innanför och utanför Emmas bågar. Följ Ingrids fräknar, hårslinga och örhänge när hon blinkar. Håll kornet stilla och låt ansiktsriggen dela huvudets ljus. [Dela kort](../produktion/002-TikTok-Dela-kort.mp4) visar tajming och blickar. Se [jämförelsen i 001](../produktion/04/v11/tiktok/tempo-001/Ljus-001-002.jpg). Måtten nedan är lokala i just 001-riggen. För över proportionerna om koordinatsystemet ändras.
+
+**Emmas hals.** Den varma skuggan [följer käken automatiskt](../produktion/ljus/README.md#automatisk-spårning) från första bildprov till färdig film. Lägg på glasögonen innan renderaren söker efter käken. [Figurinställningen](../produktion/character-look.json) styr färg och styrka. [Jämför samma pose före och efter](../produktion/recept/Emma-halsskugga.png). I en upprätt pose ger en kort, varm skugga under käken hakan en tydlig kant. Fäst den i käken, begränsa den till synlig halshud och släpp fram ljuset ovanför kragen. Tona bort den när en målad skugga tar över vid handen eller axeln. Se [alla tre ljusproven](../produktion/recept/Hals-001-003.jpg), [spårningen i 001 och 002](../produktion/ljus/README.md) och [skuggan i 003](../produktion/06/ljus-003/figurton.py).
 
 ## Leenden
 

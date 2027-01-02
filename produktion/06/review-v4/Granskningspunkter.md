@@ -11,4 +11,4 @@
 | 01:14–01:28 | Emma sitter kvar med handen under kinden genom uppräkningen och sitter upp i nästa närbild. Bedöm om klippet till blicken behöver komma tidigare. |
 | 01:52–02:14 | Antons första sms landar på Emma i viloposen. Kontrollera lästiden och den sista pausen mot axeln. |
 
-I [öppningen](Intro.mp4) har gästerna fått mjukare uttryck och nya kläddetaljer från 2014. Övriga klipp, ljud och texttider är oförändrade sedan klippning 3. Inga nya Flow-tagningar har gjorts. [Byggskriptet](kod/bygg.sh) utgår från källorna i projektet.
+I [öppningen](Intro.mp4) syns bara två gäster med neutrala uttryck och kläddetaljer från 2014. Övriga klipp, ljud och texttider är oförändrade sedan klippning 3. Inga nya Flow-tagningar har gjorts. [Byggskriptet](kod/bygg.sh) utgår från källorna i projektet.

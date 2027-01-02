@@ -1,5 +1,7 @@
 # 002 · Balkongen
 
+[**Helfilm med Emmas halsskugga**](../../../ljus/002-Balkongen.mp4) · [Alla ljusversioner](../../../ljus/README.md) · [Ljus och papperskorn i 001–003 · bildprov och kontroll före export](../../../recept/Ljus.md)
+
 [**Se hela filmen · Tempo 14**](../../../002-TikTok-Tempo-v14-polerad.mp4) · [Svensk text](../../../002-TikTok-Tempo-v14-polerad.srt) · [Överlämningen · 8 s](svar/002-v14-Overlamning.mp4) · [Tagningar och klipptider](svar/README.md)
 
 Vid 2:06 lägger Emma cigaretten i Johans hand. Den håller formen när hon släpper filtret och han lägger tummen över spetsen. Ljudet, texten och klipptiderna är desamma som i Tempo 13.

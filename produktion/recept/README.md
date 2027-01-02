@@ -4,13 +4,13 @@
 
 [Spela scener i halvfart och fyll i din prompt](Hipstermania.html) · [Illustrerat recept och ifyllbart scenblad](Hipstermania-recept.pdf) · [Kopiera grundprompten](grundprompt.txt) · [Färdig prompt för 001](001-prompt.txt) · [Granska pauserna i 002](002-pauser.txt)
 
-**Utgå från de färdiga filmerna.** [001 · Toalettkön, Tempo 9 polerad](../001-TikTok-Tempo-v9-polerad.mp4) ([SRT](../001-TikTok-Tempo-v9-polerad.srt)) och [002 · Balkongen, Tempo 8 polerad](../002-TikTok-Tempo-v8-polerad.mp4) ([SRT](../002-TikTok-Tempo-v8-polerad.srt)) är referenserna för klippning, mimik och färg. [Kortversionen av 002](../002-TikTok-Dela-kort.mp4) visar hur samma löfte kan bära en minut.
+**Bildreferenser.** [Jämför ljus och papperskorn i 001–003](Ljus.md) före första provbilden. Se [001 · Toalettkön v16](../ljus/001-Toalettkon-v16.mp4), [002 · Balkongen v14](../ljus/002-Balkongen.mp4) och [003 · Lista, ljusversion av v10](../06/ljus-003/v10/003-Lista.mp4). [Kortversionen av 002](../002-TikTok-Dela-kort.mp4) visar hur samma löfte kan bära en minut.
 
 **Behövs en kroppsrörelse?** Spela [Mina. Våra.](Hipstermania.html#scen-13) och sedan [Sejdeln](Hipstermania.html#scen-14). I kön måste vi se vem som tar burken. På puben har Emma redan lutat huvudet i handen. Där räcker [en stillbild med animerade ansikten](#när-ansiktena-räcker).
 
 **Vad kommer först?** Jämför överlämningen med [Den sista](Hipstermania.html#scen-10) i 002. I kön säger Ingrid ”Våra” innan hon tar burken. På balkongen ser vi den sista ciggen innan Emma föreslår att de ska dela. Testa med ljud och sedan tyst. När går det upp för oss att den ena ställer upp för den andra?
 
-Spelboken innehåller 14 scener. Tiderna i guiden avser helfilmerna ovan vid 24 bilder/s. Tiden efter kommat anges i hundradelar av en sekund. Bildrutorna räknas från noll i respektive film. [Regi i 001](../04/v11/tiktok/tempo-001/README.md) · [Regi i 002](../05/helfilm-flow/tempo/README.md)
+Spelboken innehåller 14 scener. Tiderna och rutnumren för de 14 inbäddade exemplen följer 001 Tempo 9 och [002 Tempo 8](../002-TikTok-Tempo-v8-polerad.mp4) vid 24 bilder/s. Använd respektive films egen SRT vid omklippning. Tiden efter kommat anges i hundradelar av en sekund. Bildrutorna räknas från noll i respektive film. [Regi i 001](../04/v11/tiktok/tempo-001/README.md) · [Regi i 002](../05/helfilm-flow/tempo/README.md)
 
 ## Börja här
 
@@ -120,13 +120,19 @@ Det här är ett första försök. Anpassa tiderna efter rösten. Vid en annan b
 
 ## 5. Behåll seriens bildspråk
 
+![Emma och Ingrid under ljuset i kön, på balkongen och på Publik](Ljus-001-003.jpg)
+
+**Prova på samma replik.** Lägg en tvåbild, en närbild och en gest intill varandra. Växla mellan dem. Håller tröjan sin färg? Syns fräknarna utan att väggen får samma släta yta som kinden? I [003 före och efter](Ljus-003-fore-efter.jpg) syns vad som händer när miljöns korn hamnar ovanpå figurerna. Följ [arbetsgången och provtiderna](Ljus.md).
+
 **Komposition.** Tänk i tre avstånd. Två personer i bild visar vem som står på vems sida. Ett ansikte visar en ny tanke. En detalj visar något vi behöver läsa eller räkna. Håll riktningen mellan personerna tydlig. Spara det tätaste utsnittet tills situationen faktiskt ändras.
 
 **Figurer.** Använd den polerade stilen i alla nya avsnitt. Jämför en närbild och en helbild med högerspalten i [001](../04/v11/tiktok/tempo-001/Ljus-v3/001-Fargprov-v4.png) och [002](../05/helfilm-flow/tempo/002-Fargprov-v8.png). Behåll de matta ytorna och papperskanterna. Dämpa korn i hår, hud och kläder och maska bort figurernas del av det sista kornlagret. Bevara fräknar, linjer och genomskinlighet. Ge huden värme, Ingrids hår ett mjukt guldljus och de vinröda och blå plaggen mer djup.
 
 **Bygge.** Använd [samma inställning](../character-look.json) för provbilder, omslag och film. Nya renderare ska läsa `default` när `CHARACTER_LOOK` saknas. [Python](../characterlook.py) och [Node](../05/helfilm-flow/tempo/render.cjs) visar hur. `polished` är standard. Välj `clean` för enbart släta ytor eller `paper` för originalkorn. Gör färgjusteringen på figurlagren före ansiktsrigg, rekvisita och text. Se [figurmasken i 002](../05/helfilm-flow/tempo/figurton.js).
 
-**Miljö och ljus.** Låt miljön behålla sitt papperskorn även i närbild. Separera varma hudtoner från färgade skuggor. En lampa, en glipa i en dörr eller en mobil kan motivera ljuset. I 001 hör de röda väggarna och de turkosa skuggorna till platsen. I 002 möter kökets glöd en regnblå gård.
+**Miljö och ljus.** Låt miljön behålla sitt papperskorn även i närbild. Separera varma hudtoner från färgade skuggor. En lampa, en glipa i en dörr eller en mobil kan motivera ljuset. I 001 hör de röda väggarna och de turkosa skuggorna till platsen. I 002 möter kökets glöd en regnblå gård. I 003 får pendlarna värma bordet medan fönstret förblir kvällsblått. Behåll den lilla skuggan där handflatorna möts.
+
+**Hals och haka.** `emmaNeckShadow.tracking` står på `auto` som standard för alla nya avsnitt, provbilder, omslag och utdrag. [Se hur renderaren följer käken](Ljus.md#käken-ska-kasta-en-liten-skugga). [Jämför Emmas käke i samma ruta](Emma-halsskugga.png). Lägg en kort, varm skugga på den synliga halsen när ljuset kommer uppifrån. Följ käken och låt skuggan sluta före kragen. Kontrollera om handen eller lutningen redan ger en målad skugga. Står Emma nära Ingrid i samma bild? [Ge henne samma skarpa band som Ingrid har](Ljus.md#samma-skugga-i-en-tvåbild).
 
 **Kamera.** Använd ett klipp för ett nytt perspektiv. En kort inåkning kan markera att någon fattar. Pröva 5–8 rutor och landa mjukt. Om hand, kamera och text gör varsin stor rörelse samtidigt, välj vad tittaren ska hinna se först.
 
@@ -184,6 +190,8 @@ Det publiken får syn på  ________________________________
 Ordet eller gesten som ändrar allt  ______________________
 Räcker en stillbild med animerade ansikten?  ____________
 Vad måste röra sig? Vad ska stå stilla?  _________________
+Ljuskälla och färg i skuggan  ___________________________
+Provrutor för tvåbild, närbild och gest  ________________
 
 Före      Vems blick går först?  _________________________
 På ordet  Vilken bild och vilket ljud behövs?  ___________
@@ -201,7 +209,7 @@ Vilka rutor kan försvinna utan att något går förlorat?  __
 - [ ] **Bara ljud.** Följ den låsta repliklistan. Lyssna på varje skarv före och efter. Stäm av namn, inandningar, både första och sista stavelsen och varje kort svar.
 - [ ] **Bara bild.** Ser du vem som vill vad? Hinner du räkna, läsa och förstå? Granska grepp i halvfart. Leta efter flytande föremål, dubbla fingrar, hackiga hårkanter, glipor vid halsen, avklippta ärmar och lampor som ser ut att sitta på någons huvud.
 - [ ] **Hela filmen med ljud.** Se den utan att pausa i stående mobilstorlek. Skriv upp när uppmärksamheten vandrar. Kontrollera först om en reaktion eller ett bildbyte saknas. Prova om och se sedan hela stycket igen.
-- [ ] **Figurer och kontinuitet.** Jämför en närbild och en helbild mot färgproven. Följ föremålet genom varje klipp. Stäm av blick, hår, grepp, antal och hand före och efter. Vid en ren färgändring ska bildantal, ljud och SRT vara oförändrade.
+- [ ] **Figurer och kontinuitet.** Jämför tvåbild, närbild och gest i slutfilen mot färgproven. Granska kind, hår, ärm och vägg i samma skala. Följ föremålet genom varje klipp. Stäm av blick, hår, grepp, antal och hand före och efter. Vid en ren färgändring ska bildantal, ljud och SRT vara oförändrade.
 - [ ] **Slutfilen.** Kontrollera start, slut, format, ljudnivå, synk och att filen går att spela till sista bildrutan. Jämför inbränd text med SRT och båda med originalet. Spara projekt, original och ny export separat.
 
 **Leverans för serien** är normalt en stående MP4 i 1080 × 1920 med 24 bilder/s, H.264, AAC-stereo och en svensk SRT. Vid 48 kHz motsvarar en ruta 2 000 sampel per kanal. Vid andra frekvenser räknar du varje klippgräns från tidslinjens början och avrundar först där, så att avrundningsfel inte samlas på hög.

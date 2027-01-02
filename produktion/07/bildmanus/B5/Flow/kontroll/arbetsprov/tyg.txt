@@ -1,0 +1,85 @@
+// Återanvänd samma pappersyta bakom påsarna. Arbeta i B5-lagrets dubbla upplösning.
+function cloth(c,im,x0,y0,x1,y1,fn){
+ const w=im.width,h=im.height,src=copy(im).getImageData(0,0,w,h).data
+ const frame=c.getImageData(0,0,w,h),a=frame.data
+ for(let j=y0*2;j<y1*2;j++)for(let i=x0*2;i<x1*2;i++){
+  const p=(j*w+i)*4
+  let pt=fn(i/2,j/2,src[p],src[p+1],src[p+2]);if(!pt)continue
+  let [u,v,gain=1,opacity=1]=pt
+  const q=(Math.round(v*2)*w+Math.round(u*2))*4
+  for(let k=0;k<3;k++)a[p+k]=src[q+k]*gain
+  a[p+3]=255*clamp(opacity)
+ }
+ c.putImageData(frame,0,0)
+}
+const fold=(x,s)=>Math.abs((x+4*s)%(s*2)-s)
+function emma(im){
+ const c=copy(im);c.scale(2,2)
+ region(c,'M48 401H153L150 462Q143 480 141 501L115 495Z')
+ patch(c,'M142 485Q145 473 148 467L161 475L154 488Z',im,[149,493,9,13],[141,466,21,24])
+ region(c,'M112 429L149 464Q144 476 142 492L102 484Z')
+ region(c,'M180 486L200 491L207 499L199 499Q188 509 170 512Q171 503 180 486Z')
+ const clean=copy(c.canvas)
+ cloth(c,im,80,480,418,1329,(x,y,r,g,b)=>{
+  if(y<814){
+   if(x<304||x>407||g>r+2||y<490)return
+   if(y<539 && x<320)return
+   return [589+fold(x,39),697+fold(y,85),.96,Math.min((y-538+(x-318)*.54)*1.5, (y-486-(397-x)*.35)*1.5)]
+  }
+  if(y<1010){
+   if(x>382||x>353&&g>r+4)return
+   if(y<848&&x<220)return
+   const edge=257-6*ease((y-849)/140)
+   const sourceX=x<350?680-fold(x-20,28):600+fold(x,13)
+   return [sourceX,Math.min(990,y),.95,x-edge]
+  }
+  const hem=1057+(x-251)*.105
+  if(x>374)return
+  if(y<hem)return [591+fold(x,72),1013+(y-1010)*.91,.97,x-251]
+  return [407+fold(x,128),y,.965,x-(262-.14*(y-1058))]
+ })
+ // Bevara hela originalärmen och dess undersida.
+ clip(c,'M120 487L288 490L310 520Q328 509 338 516Q378 552 355 734Q338 866 267 852Q205 842 190 752Z',()=>c.drawImage(clean.canvas,0,0,941,1672))
+ region(c,'M98 821L229 827Q244 840 257 846L249 1010L251 1055L260 1058L223 1326L70 1326Z')
+ return c
+}
+function ingrid(im,base,up){
+ const c=copy(im);c.scale(2,2)
+ if(up){
+  region(c,'M121 296H171L179 309Q175 315 168 324L123 330Z',base)
+  patch(c,'M193 304Q204 303 202 316L197 319L192 314Z',base,[209,288,11,14],[190,303,15,18])
+ }else{
+  region(c,'M401 310L401 318L410 321L417 331L478 319V280Z')
+  patch(c,'M397 314Q407 315 411 324L398 322Z',im,[408,346,10,9],[395,313,17,13])
+ }
+ cloth(c,im,260,351,480,857,(x,y,r,g,b)=>{
+  if(y>=792){
+   if(x<292)return
+   const leg=385-(y-794)*.09
+   return [257+fold(x,40),y<802?y+14:y,.98,(leg-x)*1.5]
+  }
+  if(y>=600&&x>291){
+   const edge=391-(y-601)*.02-10*ease((y-754)/38)
+   // Projicera bara den obrutna panelen mellan lodband och sidsöm.
+   const sy=y<656?655+(656-y)*.77:y+(x-290)*.056
+   const sx=273+fold(x,16)
+   return [sx,sy,1-.10*ease((x-314)/80),(edge-x)*1.6]
+  }
+  if(x<280||y<365||x<310&&y<409)return
+  if(up&&x>383&&y>452)return [353+fold(x,12),468+fold(y,34),.83,Math.min(395-(y-480)*.026-x,1)]
+  if(!up&&x>402&&y>510)return [0,0,0,0]
+  if(x>366||x<281||r<b-2&&x<291)return
+  const top=357+(x-317)*.64
+  if(y<427)return [321+fold(x,19),416+fold(y,29),.98,Math.min(1, (y-top)*1.6)]
+  if(up&&y>=539)return
+  if(up&&x<285&&y>520)return
+  if(x<317&&r>b-4||x>=290&&x<=316){
+   if(!up&&y>=470)return [274+fold(x,15),y,.97]
+   return [321+fold(x,10),423+fold(y,24),.94]
+  }
+ })
+ // Ärmen ligger framför påsen i båda lägena.
+ const arm=up?'M211 491L284 536Q295 520 320 499L379 502C356 599 313 654 281 649Q241 643 211 553Z':'M321 422L352 419L365 358L441 377L419 567Q409 647 370 646C336 647 320 610 321 558Z'
+ clip(c,arm,()=>c.drawImage(im,0,0,512,1024))
+ return c
+}

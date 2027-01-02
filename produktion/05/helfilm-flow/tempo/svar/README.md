@@ -74,6 +74,8 @@ Versionen utgår från [Emma 1 och Kalle](../emma-1/README.md) med 2012 års sms
 
 ## Bygg om
 
+Vid export skapas även [ljusversionen med Emmas halsskugga](../../../../ljus/002-Balkongen.mp4). Använd den för nya utdrag. Det separata underlaget utan tillägg finns kvar för omklippning.
+
 Kör från mappen `tempo` med samma Python, Playwright och Chromium som i `bygg.sh`. Använd byggmappen från `emma-1/bygg.py` som första argument och den ursprungliga ljudmappen med `v5.wav`, `v5.json` och `Balkongen.wav` som andra. Skriv till en ny byggmapp. Filmens klippordning ligger i `Tempo.ffconcat`.
 
 ```sh

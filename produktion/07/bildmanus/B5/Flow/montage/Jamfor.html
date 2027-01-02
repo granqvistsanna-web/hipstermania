@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilorörelser / Kostymbyxorna</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 38px;background:#231b21;color:#fff4db;max-width:980px;font:16px/1.45 system-ui}h1{font:500 clamp(26px,4vw,42px)/1.05 Georgia;margin:8px 0 16px}header{font:600 12px system-ui;letter-spacing:2px;color:#dba780}button,a{color:inherit}button{background:#403139;border:1px solid #73565b;border-radius:20px;padding:8px 13px;font:inherit;cursor:pointer}button[aria-pressed=true],#play{background:#fae3b2;color:#33232a}nav,section,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:16px}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}video{display:block;width:100%;aspect-ratio:9/16;background:#382530;border-radius:6px;max-height:58vh;object-fit:contain}article{text-align:center}a{font-weight:550;text-underline-offset:4px}article a{display:block;margin:8px 0;font-size:15px}p,footer{color:#d8c8bc;font-size:14px}input{flex:1;accent-color:#edb579;min-width:80px}footer{margin-top:24px;gap:24px}#pos{font-variant-numeric:tabular-nums} @media(max-width:610px){body{padding:16px 10px}main{gap:5px}button{padding:6px 9px;font-size:14px}article a{font-size:13px}nav{gap:10px}header{font-size:10px}footer{gap:12px}}
+</style>
+<header>HIPSTERMANIA 004 / B5</header>
+<h1>Tre sätt att lyssna</h1>
+<nav><section><button id="emma">Emma</button><button id="ingrid">Ingrid</button></section>
+<section><button id="stage">I scenen</button><button id="blank">Greenscreen</button></section></nav>
+<main></main>
+<section><button id="play">Spela</button><input id="seek" aria-label="Bildruta" type="range" min="0" value="0" max="95"><span id="pos"></span><button id="half" aria-pressed="false">Halvfart</button></section>
+<p id="info"></p>
+<footer><a href="Sex-vilororelser.mp4">Alla sex i följd</a><a href="Kostymbyxorna-B5-Flow.mp4">Hela arbetskopian</a><a href="README.md">Tider och källor</a></footer>
+<script>
+const $=s=>document.querySelector(s), seek=$('#seek'), play=$('#play'), half=$('#half')
+const names={B:['Andetag','Lutning','Rätar på sig'],D:['Tyngd på höften','Skiftar stöd','Andetag']}
+let actor='B',green=false,slow=false,players=[],token=0,live=false
+function pause(){players.forEach(v=>v.pause());live=false;play.textContent='Spela'}
+function stamp(k){seek.value=k;$('#pos').textContent=(+seek.value+1)+' / '+(+seek.max+1)}
+function go(k){pause();stamp(k);players.forEach(v=>v.currentTime=Math.min(k/24,v.duration-1/48))}
+function load(){
+ pause();const seq=++token
+ for(const [id,value] of Object.entries({emma:actor==='B',ingrid:actor==='D',stage:!green,blank:green}))$('#'+id).setAttribute('aria-pressed',String(value))
+ $('main').replaceChildren();play.disabled=seek.disabled=true
+ players=names[actor].map((name,i)=>{
+  const id=actor+(i+1),path=(green?'greenscreen/':'idle/')+id+'.mp4',a=document.createElement('article')
+  a.innerHTML='<video playsinline muted preload="auto"></video><a href="'+path+'">'+id+' / '+name+'</a>'
+  $('main').appendChild(a);let v=a.firstChild;v.muted=true;v.src=path;v.onclick=()=>play.click();return v
+ })
+ $('#info').textContent=green?'Fyra sekunder i varje Flow-källa. B2 används från ruta 35 i filmen. Ansikten och rekvisita läggs på i kod.':'Utdragen visar de nya rörelserna med text och originalrigg. Kortare klipp stannar på sin slutbild. Klicka på ett namn för att öppna klippet.'
+ Promise.all(players.map(v=>new Promise(r=>v.onloadedmetadata=r))).then(()=>{if(seq!==token)return;seek.max=Math.round(Math.max(...players.map(v=>v.duration))*24)-1;stamp(0);play.disabled=seek.disabled=false})
+}
+$('#emma').onclick=()=>{actor='B';load()};$('#ingrid').onclick=()=>{actor='D';load()}
+$('#blank').onclick=()=>{green=true;load()};$('#stage').onclick=()=>{green=false;load()}
+half.onclick=()=>{slow=!slow;half.setAttribute('aria-pressed',String(slow));players.forEach(v=>v.playbackRate=slow?.5:1)}
+seek.oninput=()=>go(+seek.value)
+play.onclick=()=>{
+ if(live)return pause()
+ if(+seek.value>=+seek.max)go(0)
+ const seq=token;live=true;play.textContent='Pausa'
+ players.forEach(v=>{v.playbackRate=slow?.5:1;if(!v.ended)v.play().catch(e=>{if(e.name!=='AbortError')console.error(e)})})
+ function tick(){if(!live||seq!==token)return;stamp(Math.floor(24*Math.max(...players.map(v=>v.currentTime))));if(players.every(v=>v.ended))pause();else requestAnimationFrame(tick)}
+ tick()
+}
+load()
+</script></html>

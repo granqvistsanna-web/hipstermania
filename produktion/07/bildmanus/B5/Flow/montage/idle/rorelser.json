@@ -1,0 +1,38 @@
+[
+  {
+    "id": "B1",
+    "source": "B",
+    "inFrame": 95,
+    "outFrame": 201
+  },
+  {
+    "id": "B2",
+    "source": "B2",
+    "inFrame": 202,
+    "outFrame": 280
+  },
+  {
+    "id": "B3",
+    "source": "B3",
+    "inFrame": 2260,
+    "outFrame": 2386
+  },
+  {
+    "id": "D1",
+    "source": "D",
+    "inFrame": 933,
+    "outFrame": 1059
+  },
+  {
+    "id": "D2",
+    "source": "D2",
+    "inFrame": 1655,
+    "outFrame": 1781
+  },
+  {
+    "id": "D3",
+    "source": "D3",
+    "inFrame": 2068,
+    "outFrame": 2179
+  }
+]

@@ -98,3 +98,8 @@ assert int(a['sample_rate'])==48000 and a['duration_ts']==len(rows)*2000 and a['
 print(len(subs),'texter',len(rows),'rutor',v['duration'],a['duration'])
 for file in [mp4,srt]:
     shutil.copy2(file,prod/file.name)
+# Klipplistan gäller Tempo 14. Behåll källfilen för nya klipp och ljussätt leveransen en gång.
+if '--kontroll' not in sys.argv:
+    sys.path.insert(0,str(prod/'ljus'))
+    from skugga import render
+    print(render(2, split=False))

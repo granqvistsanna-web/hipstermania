@@ -28,9 +28,13 @@ srcs={}
 def photo(code):
     typ=code[0];index=int(code[1:])
     dst=cache/(code+'.jpg')
-    if not dst.exists() or dst.stat().st_mtime<videos[typ].stat().st_mtime:
-        if typ not in srcs:srcs[typ]=cv2.VideoCapture(str(videos[typ]))
-        f=srcs[typ]
+    src=videos[typ]
+    if not src.is_file() and typ=='A':
+        from arkivklipp import photo_source
+        src,index=photo_source(docs/'Hipstermania.html','001  /  Tempo 9',index,cache)
+    if not dst.exists() or dst.stat().st_mtime<src.stat().st_mtime:
+        if src not in srcs:srcs[src]=cv2.VideoCapture(str(src))
+        f=srcs[src]
         assert f.isOpened() and abs(f.get(cv2.CAP_PROP_FPS)-24)<.001,code
         f.set(cv2.CAP_PROP_POS_FRAMES,index)
         ok,fr=f.read()
@@ -107,7 +111,7 @@ def start(n,title,category,dark=False):
     line(M,54,R,54,border)
     line(M,794,R,794,border)
     small(M,815,'RECEPT FÖR KOMISK TAJMING',sub)
-    txt(R,816,'%02d   /   10'%n,'bold',10.3,accent,'r')
+    txt(R,816,'%02d   /   11'%n,'bold',10.3,accent,'r')
 def finish():c.showPage()
 def head(s,lead,sz=39):
     txt(M,106,s,'head',sz,fg,cap=B)
@@ -219,7 +223,7 @@ w=191;shot('T1407',M,186,w)
 x=M+w+23
 small(x,199,'002    /    ELVAN I REGNET')
 txt(x,227,'Polerade figurer.','title',21,ink)
-para(x,249,'Dämpa kornet på figurerna. Behåll fräknar, matta kanter och miljöns korn. Låt det varma ljuset möta blå skuggor. Se huden och håret på sidan 7.',R-x,'txt',12.4,16.4,ink,319)
+para(x,249,'Dämpa kornet på figurerna. Behåll fräknar, matta kanter och miljöns korn. Låt det varma ljuset möta blå skuggor. Jämför de tre rummen på sidan 10.',R-x,'txt',12.4,16.4,ink,319)
 txt(x,343,'En färg på alla ord.','title',18.5,ink,cap=R-x)
 para(x,365,'Välj högst två rader. I 002 ligger textens mitt vid x 501 och y 302. Börja med Helvetica Neue Bold i 65–77 px. Sätt alla ord och räknestreck i samma varmvita ton.',R-x,'txt',12.4,16.4,ink,436)
 rect(x,451,R-x,55,'#1B1020',8)
@@ -297,8 +301,20 @@ line(M,617,R,617,border)
 step(M,646,'01','Pröva rösten på en stillbild.','Välj en pose där händerna redan har landat. Om en burk måste byta hand som på sidan 7, animera själva överlämningen.',B,702,12.1)
 step(M,722,'02','Lås bilden och spela ansiktena.','Fäst riggarna i rätt höjd. Synka munnen med rösten. Ge lyssnaren en egen reaktion. Kontrollera i halvfart att glasögon, händer, ljus och kamera står stilla.',B,783,12.1)
 finish()
-# 10. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
-start(10,'Ditt scenblad','09   /   KOPIERA PER SCEN')
+# 10. Ljus och yta i de granskade klippen.
+start(10,'Samma figurer i tre rum','09   /   LJUS OCH PAPPERSKORN',True)
+head('Samma figurer i tre rum.','Följ Emmas tröja och Ingrids hår från kön till kafébordet. Vad kommer från pappret och vad kommer från ljuset?')
+height=B*1076/1624
+c.drawImage(str(docs/'Ljus-001-003.jpg'),M,H-179-height,B,height)
+for col,stamp in enumerate(['001   0:04 / 0:32,25','002   0:05 / 0:11','003   0:08 / 0:11']):
+    small(M+(col+.5)*B/3,549,stamp,sub,'c')
+line(M,570,R,570,border)
+step(M,600,'01','Hitta ljuskällan.','I kön faller en sval strimma från dörren. På balkongen syns köket mot den blå gården. På Publik lyser pendlarna över bordet.',B,654,12)
+step(M,667,'02','Titta på kinden och väggen.','Välj polished. Dämpa kornet på figurerna. Maska bort miljöns sista kornlager över hår, hud och kläder före beskärning. Spara fräknar och sömmar.',B,721,12)
+step(M,734,'03','Klipp från tvåbild till närbild och gest.','Emmas halsskugga följer käken automatiskt och slutar före kragen. När hon vilar i handen finns skuggan redan i bilden.',B,780,12)
+finish()
+# 11. Ett utskrivbart scenblad med redigerbara AcroForm-fält.
+start(11,'Ditt scenblad','10   /   KOPIERA PER SCEN')
 head('Ditt scenblad.','Gör en kopia per vändning. Fyll i den här sidan i en PDF-läsare eller skriv ut den. Börja med den exakta repliken och det vi ska upptäcka.')
 def field(name,label,x,top,w,h=32,lines=False,info=None):
     txt(x,top,label,'bold',11.6,ink,cap=w)
@@ -318,15 +334,15 @@ field('pa','På ordet    /    Vilken bild och vilket ljud träffar här?',M,439,
 field('efter','Efter    /    Vem reagerar? Vad behöver vi hinna fatta innan vi klipper?',M,497,B,40,True)
 field('foremal','Vem har föremålet först och sist?',M,568,col,29)
 field('aterkomst','Vad återkommer i slutbilden?',M+col+14,568,col,29)
-field('text','Hur bryter du texten? När får svaret komma?',M,627,B,41,True)
-line(M,697,R,697,border)
-small(M,720,'KONTROLLERA DEN FÄRDIGA SCENEN')
+field('text','Hur bryter du texten? När får svaret komma?',M,627,B,35,True)
+field('ljuskalla','Varifrån kommer ljuset?',M,695,col,27)
+field('korn','Vilka rutor visar kind och vägg?',M+col+14,695,col,27)
 for j,(key,label) in enumerate([('ljud','Alla ord hörs'),('bild','Bilden bär utan ljud'),('mobil','Läsbart på mobil')]):
     x=M+[0,154,351][j]
-    c.acroForm.checkbox(name=key,tooltip=label,x=x,y=H-761,size=15,
+    c.acroForm.checkbox(name=key,tooltip=label,x=x,y=H-771,size=15,
         checked=False,buttonStyle='check',textColor=color(teal),borderColor=color('#AB9779'),
         borderWidth=.85,borderStyle='solid',fillColor=color(linen),fieldFlags='')
-    txt(x+22,758,label,'med',12.2,ink,cap=R-(x+22))
+    txt(x+22,768,label,'med',12.2,ink,cap=R-(x+22))
 finish()
 c.save()
 for f in srcs.values():f.release()

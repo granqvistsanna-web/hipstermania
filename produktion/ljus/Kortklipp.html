@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kortklipp | Hipstermania</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefdb;background:#1f131d;font:16px/1.35 system-ui,sans-serif}
+main{width:min(920px,94%);margin:auto;min-height:100svh;display:grid;grid-template-columns: min(45vw,49vh) 1fr;align-items:center;gap:clamp(18px,4vw,55px);padding:3vh 0}
+video{width:100%;aspect-ratio:9/16;background:black;border-radius:12px;display:block}
+h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;line-height:1;margin:0 0 16px}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:0;text-align:left}section{min-width:0}nav{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;margin-bottom:15px}
+nav button{padding:7px 0;color:#c5abb4;border-bottom:2px solid transparent;font-weight:650}nav button[aria-pressed=true]{color:#ffcb78;border-color:currentColor}
+#list{max-height:54svh;overflow:auto}#list button{display:flex;gap:12px;align-items:center;width:100%;border-radius:8px;padding:6px 10px;font-weight:600}
+#list button:hover{background:#382332}#list button[aria-current=true]{background:#4b2937;color:#ffd18a}
+img{width:43px;height:53px;object-fit:cover;border-radius:4px}small,time{color:#d8bfc2;font-size:13px;font-weight:450;font-variant-numeric:tabular-nums}time{margin-left:auto}
+label{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px}input{accent-color:#ffc876}
+@media(max-width:680px){main{display:flex;flex-direction:column;padding:10px 0 24px;gap:14px}video{width:min(96%,31svh)}section{width:100%}h1{font-size:26px;margin:0}nav{margin:0 0 5px}#list{max-height:26svh}}
+#post{margin:12px 0 0;padding:12px;background:#39222e;border-radius:8px;font-size:15px}
+#caption{display:block;user-select:all;white-space:pre-wrap}
+#copy{padding:5px 0 0;color:#ffcb78;font-weight:650;font-size:14px}
+</style>
+<main><video controls playsinline preload="metadata"></video>
+<section><h1>Hipstermania</h1><nav aria-label="Avsnitt"><button>001 Kortklipp</button><button>001 Sju delar</button><button>002 Balkongen</button></nav>
+<div id="list"></div><label><input id="auto" type="checkbox" checked>Spela nästa klipp automatiskt</label>
+<div id="post" hidden><span id="caption"></span><button id="copy">Kopiera inläggstext</button></div></section></main>
+<script>
+const data=[{"title": "Niohundra", "path": "001-TikTok/001-01-Niohundra.mp4", "cover": "001-TikTok/Omslag/001-01.jpg", "duration": "0:16"}, {"title": "En ironisk lajk", "path": "001-TikTok/001-02-En-ironisk-lajk.mp4", "cover": "001-TikTok/Omslag/001-02.jpg", "duration": "0:44"}, {"title": "Socialliberal", "path": "001-TikTok/001-03-Socialliberal.mp4", "cover": "001-TikTok/Omslag/001-03.jpg", "duration": "0:27"}, {"title": "Känner och känner", "path": "001-TikTok/001-04-Kanner-och-kanner.mp4", "cover": "001-TikTok/Omslag/001-04.jpg", "duration": "0:20"}, {"title": "Knacka två gånger", "path": "001-TikTok/001-05-Knacka-tva-ganger.mp4", "cover": "001-TikTok/Omslag/001-05.jpg", "duration": "0:33"}, {"title": "Vinkla den", "path": "001-TikTok/001-06-Vinkla-den.mp4", "cover": "001-TikTok/Omslag/001-06.jpg", "duration": "0:33"}, {"title": "Varifrån kom ölen?", "path": "001-TikTok/001-07-Varifran-kom-olen.mp4", "cover": "001-TikTok/Omslag/001-07.jpg", "duration": "0:38"}, {"title": "Det vet ju inte han", "path": "002-TikTok/Kortklipp/002-06-Det-vet-ju-inte-han.mp4", "cover": "002-TikTok/Kortklipp/Omslag/002-06.jpg", "duration": "0:09"}, {"title": "Vill du gå?", "path": "002-TikTok/Kortklipp/002-07-Vill-du-ga.mp4", "cover": "002-TikTok/Kortklipp/Omslag/002-07.jpg", "duration": "0:07"}, {"title": "Absolut", "path": "002-TikTok/Kortklipp/002-08-Absolut.mp4", "cover": "002-TikTok/Kortklipp/Omslag/002-08.jpg", "duration": "0:09"}, {"title": "Om Johan frågar", "path": "002-TikTok/Kortklipp/09-13/002-09-Om-Johan-fragar.mp4", "cover": "002-TikTok/Kortklipp/09-13/Omslag/002-09.jpg", "duration": "0:05"}, {"title": "Han repar", "path": "002-TikTok/Kortklipp/09-13/002-10-Han-repar.mp4", "cover": "002-TikTok/Kortklipp/09-13/Omslag/002-10.jpg", "duration": "0:10"}, {"title": "En till dig", "path": "002-TikTok/Kortklipp/09-13/002-11-En-till-dig.mp4", "cover": "002-TikTok/Kortklipp/09-13/Omslag/002-11.jpg", "duration": "0:11"}, {"title": "På min lediga tid", "path": "002-TikTok/Kortklipp/09-13/002-12-Pa-min-lediga-tid.mp4", "cover": "002-TikTok/Kortklipp/09-13/Omslag/002-12.jpg", "duration": "0:11"}, {"title": "Tatueringen", "path": "002-TikTok/Kortklipp/09-13/002-13-Tatueringen.mp4", "cover": "002-TikTok/Kortklipp/09-13/Omslag/002-13.jpg", "duration": "0:08"}],video=document.querySelector('video'),tabs=[...document.querySelectorAll('nav button')],list=document.getElementById('list');
+const shorts=[
+  {
+    "title": "Tröjan",
+    "path": "001-TikTok/Kortklipp/001-08-Trojan.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-08.jpg",
+    "duration": "10,33 s",
+    "caption": "min kompis har stenkoll på min ekonomi"
+  },
+  {
+    "title": "En lajk",
+    "path": "001-TikTok/Kortklipp/001-09-En-lajk.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-09.jpg",
+    "duration": "5,5 s",
+    "caption": "jag kollar aldrig vilka som har lajkat"
+  },
+  {
+    "title": "Ta bort den",
+    "path": "001-TikTok/Kortklipp/001-10-Ta-bort-den.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-10.jpg",
+    "duration": "8,88 s",
+    "caption": "jag tänker absolut inte säga åt dig vad du ska göra"
+  },
+  {
+    "title": "Socialliberal",
+    "path": "001-TikTok/Kortklipp/001-11-Socialliberal.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-11.jpg",
+    "duration": "9,08 s",
+    "caption": "när ni har olika syn på blocköverskridande samarbete"
+  },
+  {
+    "title": "Basisten",
+    "path": "001-TikTok/Kortklipp/001-12-Basisten.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-12.jpg",
+    "duration": "9,17 s",
+    "caption": "vad räknas egentligen som att känna nån?"
+  },
+  {
+    "title": "Hårnålen",
+    "path": "001-TikTok/Kortklipp/001-13-Harnalen.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-13.jpg",
+    "duration": "7,08 s",
+    "caption": "allt i min tygpåse utom det du frågade efter"
+  },
+  {
+    "title": "På tre",
+    "path": "001-TikTok/Kortklipp/001-14-Pa-tre.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-14.jpg",
+    "duration": "10,75 s",
+    "caption": "när man stått i toakön så länge att man bildat en insatsstyrka"
+  },
+  {
+    "title": "I baren",
+    "path": "001-TikTok/Kortklipp/001-15-I-baren.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-15.jpg",
+    "duration": "9,67 s",
+    "caption": "vi hade behövt kolla ölmenyn först"
+  },
+  {
+    "title": "Vems är dom?",
+    "path": "001-TikTok/Kortklipp/001-16-Vems-ar-dom.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-16.jpg",
+    "duration": "6,67 s",
+    "caption": "en halv sekund att bestämma om man är medskyldig 🫶"
+  },
+  {
+    "title": "Sejdeln",
+    "path": "001-TikTok/Kortklipp/001-17-Sejdeln.mp4",
+    "cover": "001-TikTok/Kortklipp/Omslag/001-17.jpg",
+    "duration": "9,5 s",
+    "caption": "alla vägar på andra lång leder till samma ställe"
+  }
+];
+const post=document.getElementById('post'),caption=document.getElementById('caption'),copy=document.getElementById('copy');
+copy.onclick=async()=>{
+ const text=caption.textContent;
+ try{
+  await navigator.clipboard.writeText(text);
+  if(text===caption.textContent)copy.textContent='Kopierad';
+ }catch{
+  const range=document.createRange();range.selectNodeContents(caption);
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  copy.textContent=document.execCommand('copy')?'Kopierad':'Kopiera den markerade texten';
+ }
+};
+let clips,current;
+function play(i,start=true){
+ current=i;const clip=clips[i];
+ post.hidden=!clip.caption;caption.textContent=clip.caption||'';copy.textContent='Kopiera inläggstext';
+ video.poster=clip.cover;video.src=clip.path;video.setAttribute('aria-label',clip.title);
+ [...list.children].forEach((el,k)=>el.setAttribute('aria-current',String(i===k)));
+ const row=list.children[i];if(row.offsetTop+row.offsetHeight>list.offsetTop+list.scrollTop+list.clientHeight||row.offsetTop<list.offsetTop+list.scrollTop)list.scrollTop=row.offsetTop-list.offsetTop;
+ if(start)video.play().catch(()=>{});
+}
+function change(){
+ const tab=location.hash==='#002'?2:location.hash==='#001'?1:0;clips=[shorts,data.slice(0,7),data.slice(7)][tab];tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===tab)));
+ list.replaceChildren();clips.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML='<small>'+c.path.split('/').pop().slice(4,6)+'</small><img alt="" src="'+c.cover+'"><span>'+c.title+'</span><time>'+c.duration+'</time>';b.onclick=()=>play(i);list.append(b)});list.scrollTop=0;play(0,false)
+}
+tabs.forEach((b,i)=>b.onclick=()=>location.hash=['001-kort','001','002'][i]);window.onhashchange=change;
+video.onended=()=>{if(document.getElementById('auto').checked&&current+1<clips.length)play(current+1)};change();
+</script></html>

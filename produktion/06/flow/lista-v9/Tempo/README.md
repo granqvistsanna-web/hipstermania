@@ -1,5 +1,13 @@
 # Hipstermania 003 – Lista
 
+[**Aktuell film med Ingrids blick kvar på Emma**](003-Lista-D.mp4)  
+[Slutscenen med Ingrids ögon öppna](003-Lista-D-slut.mp4)  
+[Se omtagen](003-Lista-C-omtag.mp4)  
+[Undertexter till D](003-Lista-D.srt)  
+[Tagningar och byggkod](Omtag/README.md)
+
+## Tidigare tempoklippning
+
 [Hela filmen med text](003-Lista.mp4)  
 [Utan text](003-Lista-utan-text.mp4)  
 [Undertexter](003-Lista.srt)  
@@ -16,7 +24,7 @@ Huvudfilmen och utdragen använder [version B av Ingrid](Balkongen/README.md). H
 
 Emma och Ingrid andas i olika takt. Små bubblor stiger genom ölen, ljus passerar utanför fönstret och tre ansiktsreaktioner följer dialogen. [Versionen före geständringarna](Kvallslys/003-Lista.mp4) och [första tempoklippningen](Arkiv/Tempo-1702/003-Lista.mp4) finns kvar.
 
-[Planerade omtag](../../../Plan.md) gäller ”killtrummis”, ”killtrummisen” och ”krossa patriarkatet”. Vid 1:19,333 säger Emma ännu ”bryta ner” där texten visar ”krossa”.
+I den här äldre klippningen säger Emma ”bryta ner” vid 1:19,333. I [version C](003-Lista-C.mp4) säger hon ”krossa patriarkatet”. Båda klippningarna behåller [”killbasist” och ”killbasisten”](../../../Plan.md#6b--killbasisten).
 
 Filmen är 2:15,083 lång i 1080 × 1920, med 3 242 bildrutor vid 24 b/s. Sista repliken är ”Åh, en fråga! Äntligen.” Texten försvinner vid 2:14,583. Vi stannar på Emmas reaktion i fyra rutor till och klipper till svart vid 2:14,750. Åtta svarta bildrutor avslutar filmen.
 

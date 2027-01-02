@@ -1,0 +1,21 @@
+1
+00:00:04,125 --> 00:00:05,875
+Vi kan väl köpa
+ölen i baren?
+
+2
+00:00:05,875 --> 00:00:08,167
+Asså, jag är pank, Ingrid.
+
+3
+00:00:08,208 --> 00:00:11,083
+Du köpte en tröja för
+niohundra i torsdags.
+
+4
+00:00:11,083 --> 00:00:13,042
+Ja, som du har på dig.
+
+5
+00:00:13,083 --> 00:00:13,625
+Just det.

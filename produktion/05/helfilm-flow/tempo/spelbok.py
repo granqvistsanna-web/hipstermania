@@ -20,6 +20,11 @@ def b64(path):return base64.b64encode(path.read_bytes()).decode('ascii')
 def excerpt(tmp,kind,a,b,poster):
     src,label=sources[kind]
     src=tmp.parent/src if (tmp.parent/src).is_file() else prod/src
+    if not src.is_file():
+        from arkivklipp import archived
+        clip=archived(docs/'Hipstermania.html',label,a)
+        assert (clip['first'],clip['last'])==(a,b-1)
+        return clip
     tag=tmp/f'{kind}-{a}-{b}-{poster}'
     mp4=tag.with_suffix('.mp4')
     jpg=tag.with_suffix('.jpg')
@@ -56,13 +61,20 @@ def pack(d):
     tmp=d/'exempel'
     tmp.mkdir(exist_ok=True)
     media=[excerpt(tmp,*part) for part in clips]
+    # Hela filmerna är bildreferenser. De inbäddade klippen har äldre tidskoder.
+    for clip in media:
+        if clip['label'].startswith('001'):
+            clip['file']='../ljus/001-Toalettkon-v16.mp4'
+        else:
+            clip['file']='../ljus/002-Balkongen.mp4'
     return media
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(prefix='HM-recept-') as name:
         d=Path(os.environ.get('D') or name)
         media=pack(d)
         with (here/'spelbok.html').open(encoding='utf-8') as template:
-            payload=dict(media=media,hall=refs(d),p001=(docs/'001-prompt.txt').read_text(encoding='utf-8').strip(),
+            payload=dict(media=media,hall=refs(d),look=b64(docs/'Ljus-001-003.jpg'),
+                neck=b64(docs/'Emma-halsskugga.png'),p001=(docs/'001-prompt.txt').read_text(encoding='utf-8').strip(),
                 p002=(docs/'002-pauser.txt').read_text(encoding='utf-8').strip(),
                 mall=(docs/'grundprompt.txt').read_text(encoding='utf-8').strip())
             html=template.read()

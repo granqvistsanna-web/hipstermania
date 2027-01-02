@@ -1,0 +1,182 @@
+[
+  {
+    "namn": "svingeln",
+    "tagning": "Freesound - Tram Chime Gothenburg Warning Signal by robertigbg",
+    "upphov": "robertigbg",
+    "id": 486446,
+    "sida": "https://freesound.org/people/robertigbg/sounds/486446/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/svingeln.mp3",
+    "sha256": "dc071c53e7731498827869d9c82eb658456f67fcfa36a44b34d85acc04d01388",
+    "data": {
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "30.693125",
+      "bit_rate": "150100",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "mariaplatsen",
+    "tagning": "Freesound - Tram screeching 3 by jackinicku",
+    "upphov": "jackinicku",
+    "id": 831850,
+    "sida": "https://freesound.org/people/jackinicku/sounds/831850/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/mariaplatsen.mp3",
+    "sha256": "f84eea1b909d9b8f50d2ba11e0e2e696b6b8b5f75a6c2cee389b7b07c9c5132a",
+    "data": {
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "20.930884",
+      "bit_rate": "182238",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "hundpust",
+    "tagning": "Freesound - Dog Huffing by qubodup",
+    "upphov": "qubodup",
+    "id": 827670,
+    "sida": "https://freesound.org/people/qubodup/sounds/827670/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/hundpust.mp3",
+    "sha256": "f289e76cc02dea8fbeb0283de56b3529c39231e9c88901a3e3ea0d33d143cd75",
+    "data": {
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "0.530431",
+      "bit_rate": "216463",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "nos",
+    "tagning": "Freesound - Dog Huffing by mhtaylor67",
+    "upphov": "mhtaylor67",
+    "id": 126037,
+    "sida": "https://freesound.org/people/mhtaylor67/sounds/126037/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/nos.mp3",
+    "sha256": "dd95f46149b269014c447aad5c0d666b53a321cff5440e025ed223a6a4f8eb6b",
+    "data": {
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "5.341542",
+      "bit_rate": "192000",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "halsband",
+    "tagning": "Freesound - Dog Collar Jingling.mp3 by AKFeniks",
+    "upphov": "AKFeniks",
+    "id": 611827,
+    "sida": "https://freesound.org/people/AKFeniks/sounds/611827/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/halsband.mp3",
+    "sha256": "30f47b236b7ac5e7deece9e860afb73916869dfbd628d46c56863fd58543e6b1",
+    "data": {
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "35.918980",
+      "bit_rate": "193923",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "plasttak",
+    "tagning": "Freesound - Rain on plastic roof loop by tsunchoo",
+    "upphov": "tsunchoo",
+    "id": 711357,
+    "sida": "https://freesound.org/people/tsunchoo/sounds/711357/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/plasttak.mp3",
+    "sha256": "5a3e2b265f5dbf94871edf10a539bc397b258c251dcb684b16aebe82bea3b010",
+    "data": {
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "41.313719",
+      "bit_rate": "212774",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "regn",
+    "tagning": "Freesound - Rain on roof 0001.wav by frenkfurth",
+    "upphov": "frenkfurth",
+    "id": 650428,
+    "sida": "https://freesound.org/people/frenkfurth/sounds/650428/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/regn.mp3",
+    "sha256": "2b0aa09dfbfe3f2ee641ce75a286454e26b01ee77eaebbbfa62693ba8930c0b2",
+    "data": {
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "630.358625",
+      "bit_rate": "209887",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "vatgata",
+    "tagning": "Freesound - VEHBy Cars and busses passing on rain-soaked asphalt, intersection in Karlskrona, Sweden by vhio",
+    "upphov": "vhio",
+    "id": 806064,
+    "sida": "https://freesound.org/people/vhio/sounds/806064/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/vatgata.mp3",
+    "sha256": "ca0dca7605f3df5c0f9be8f87774dbe9a5f90f8f06e764fd100f26f28299692c",
+    "data": {
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "545.400104",
+      "bit_rate": "186095",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  {
+    "namn": "hjul",
+    "tagning": "Freesound - Tram00050160TramArriving.wav by RoxanneFelsner",
+    "upphov": "RoxanneFelsner",
+    "id": 837137,
+    "sida": "https://freesound.org/people/RoxanneFelsner/sounds/837137/",
+    "licens": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "fil": "kallor/hjul.mp3",
+    "sha256": "47f300dba85562f5e91d5d77b1c6ec3ee65581aabb0e8b993bbf431b008aebea",
+    "data": {
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "5.780000",
+      "bit_rate": "178116",
+      "side_data_list": [
+        {}
+      ]
+    }
+  }
+]

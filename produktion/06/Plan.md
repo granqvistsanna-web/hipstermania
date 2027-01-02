@@ -1,9 +1,30 @@
 # Hipstermania 003 – Lista
 
-[Se aktuell film](flow/lista-v9/Tempo/003-Lista.mp4)  
-[Öppna filmens utdrag och undertexter](flow/lista-v9/Tempo/README.md)
+[Se aktuell film](flow/lista-v9/Tempo/003-Lista-D.mp4)  
+[Slutscenen med Ingrids ögon öppna](flow/lista-v9/Tempo/003-Lista-D-slut.mp4)  
+[De fem omtagen](flow/lista-v9/Tempo/003-Lista-C-omtag.mp4)  
+[Tagningar, text och tider för C](flow/lista-v9/Tempo/Omtag/README.md)
 
-## Antons sms i slutscenen
+## Sista tvåbilden
+
+I D följer Ingrid Emma med blicken och håller ögonen öppna fram till svart. Emma blundar mot Ingrids axel. Ljud och tider är desamma som i C.
+
+## 6B – Killbasisten
+
+Behåll ”killbasist” och ”killbasisten” tills vidare. Rubriken, rösterna och [undertexterna i D](flow/lista-v9/Tempo/003-Lista-D.srt) ligger kvar. Inga omtag är planerade för de här replikerna.
+
+> EMMA  
+> Och han ba ”Jag skulle inte bry mig om du kallade mig killbasist.”
+>
+> INGRID  
+> Ja, men då gör vi det.  
+> Hur var killbasisten annars?
+
+Kontinuitetsfrågan om Antons instrument får vänta. Enligt den tidigare planen är Anton trummis och basisten i 001 och 002 en annan person.
+
+[Emmas omtag av ”krossa patriarkatet”](flow/lista-v9/Tempo/Omtag/Emma-1-112312.mp3) finns i C.
+
+## Antons sms i tidigare klippningar
 
 I [scen 6C](flow/lista-v9/Tempo/Manus.txt) får Emma två sms från Anton.
 
@@ -15,23 +36,7 @@ I [scen 6C](flow/lista-v9/Tempo/Manus.txt) får Emma två sms från Anton.
 
 Den exporterade huvudfilmen med Ingrid B visar ännu ”du, visst känner du alexandra på rio?”
 
-## Omtag längre fram för 003
-
-Anton är trummis. Basisten i 001 och 002 är en annan person. Behåll nuvarande röster, manus och undertexter tills de nya tagningarna finns. Tiderna gäller [den aktuella klippningen](flow/lista-v9/Tempo/003-Lista.mp4).
-
-**Emma, 01:25,000–01:29,458, text 40 och 41**
-
-> Och han ba ”Jag skulle inte bry mig om du kallade mig killtrummis.”
-
-Behåll Ingrids ”Ja, men då gör vi det.”
-
-**Ingrid, 01:31,417–01:33,917, text 43**
-
-> Hur var killtrummisen annars?
-
-Låt Ingrid säga det helt vardagligt, som om hon redan kallar honom så. När omtaget är klart byter vi också rubriken i 6B till ”Killtrummisen” och uppdaterar munrörelser, filmtext och SRT.
-
-Sedan tidigare finns [Emmas omtag av ”krossa patriarkatet”](flow/lista-v9/Tempo/Final-Polish/Ljudbyte/README.md) kvar att spela in.
+## Tidigare versioner
 
 [Klippning 10](review-v10/003-Lista.mp4) · [Emma 11 med Ingrids svar](review-v10/Emma-11.mp4) · [Flow-prompter](review-v10/Flow.md)
 

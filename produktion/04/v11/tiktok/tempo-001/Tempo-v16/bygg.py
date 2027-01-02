@@ -23,10 +23,8 @@ spec.loader.exec_module(t15)
 d, ff, probe, RATE = t15.d, t15.ff, t15.probe, t15.RATE
 v15 = t15.target
 target = v15.with_name('001-TikTok-Tempo-v16-polerad.mp4')
-A, B = 327, 430                          # nyckelbilder i Tempo 15 runt stycket
-# Stillheten före överlämningen bort, burkbilderna kortare i början, vägen in i skålen i dubbel fart
-# och klippet till Emma sex rutor tidigare.
-KEEP = [327, *range(344, 362), *range(364, 373), *range(379, 390), 390, *range(392, 415, 2), *range(415, 424)]
+sys.path.insert(0,str(target.parent/'ljus'))
+from tempo16 import A, B, KEEP, light
 # Samma antal rutor ur ljudet före varje ljud som ur bilden: knäpp vid 369 och 382, klingande vid 414.
 CUTS = [(328, 346), (376, 382), (392, 404), (423, 429)]
 EVENTS = [369, 382, 414, B]
@@ -133,3 +131,6 @@ if __name__ == '__main__':
         for suffix in ('.srt', '.mp4'):
             shutil.copyfile(d / ('joined16' + suffix), target.with_suffix(suffix))
         print(target)
+    source = target if '--publish' in sys.argv else d/'joined16.mp4'
+    folder = target.parent/'ljus' if '--publish' in sys.argv else d
+    print(light(source, folder/'001-Toalettkon-v16.mp4'))

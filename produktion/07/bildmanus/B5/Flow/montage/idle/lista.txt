@@ -1,0 +1,12 @@
+file 'B1.mp4'
+duration 4.416666667
+file 'B2.mp4'
+duration 3.250000000
+file 'B3.mp4'
+duration 5.250000000
+file 'D1.mp4'
+duration 5.250000000
+file 'D2.mp4'
+duration 5.250000000
+file 'D3.mp4'
+duration 4.625000000

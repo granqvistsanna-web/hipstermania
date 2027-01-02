@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista – TikTok-plan för 003</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#21161d;color:#fff4e4;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1160px,94%);margin:0 auto;padding:24px 0}
+header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.07}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.035em;margin:10px 0 15px}
+small,.meta{color:#f9bc78;font-size:13px;font-weight:650;letter-spacing:.03em}
+a{color:#ffcb86;text-underline-offset:4px}button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0}
+nav button,.actions a,.actions button{padding:9px 13px;border:1px solid #6d4e4d;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+button[aria-pressed=true],.actions button:first-child{background:#ffcb86;color:#2d1720;border-color:transparent}
+.layout{display:grid;grid-template-columns: min(32vw,39vh) minmax(255px,1fr) minmax(290px,32%);gap:clamp(18px,3vw,42px);align-items:start}
+video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#100b0e;display:block}
+article{padding:14px 0}
+#cap{font-size:20px;background:#3a252d;padding:16px;border-radius:10px;user-select:all;margin:12px 0}
+.actions{gap:7px;margin:12px 0 24px}
+#note{margin:5px 0 12px}
+#warning{border-left:3px solid #ffbb70;color:#ffc38e;padding-left:12px;margin:14px 0;font-size:14px}
+#list{max-height:73vh;overflow:auto;display:grid;gap:5px;padding-right:6px;align-content:start}
+#list button{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px;padding:7px 10px;text-align:left;border-radius:8px}
+#list button:hover{background:#39242d}
+#list button[aria-current=true]{background:#53303b;color:#ffcb86}
+img{width:46px;height:64px;object-fit:cover;border-radius:4px}
+time,#tc,footer{font-size:13px;color:#dac0bb;font-variant-numeric:tabular-nums}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid #54363e}footer a{margin-right:16px}
+@media(max-width:900px){.layout{grid-template-columns:min(38vw,43vh) 1fr}#list{grid-column:1/-1;grid-template-columns:1fr 1fr;max-height:none}}
+@media(max-width:620px){main{padding-top:12px}nav{gap:6px}nav button{padding:7px 9px}.layout{display:flex;flex-direction:column;gap:6px}video{width:min(56vw,40svh);align-self:center}article{width:100%}#list{width:100%;grid-template-columns:1fr}h2{font-size:24px}#cap{font-size:17px}.actions{margin-bottom:14px}}
+</style>
+<main>
+<header><div><small>HIPSTERMANIA / 003</small><h1>Lista</h1></div>
+<nav aria-label="Visa urval"><button>5 delar</button><button>10 kortklipp</button><button>Publiceringsförslag</button></nav></header>
+<div class="layout">
+<video controls playsinline preload="metadata"></video>
+<article>
+<div class="meta" id="when"></div><h2 id="name"></h2>
+<small>INLÄGGSTEXT</small><p id="cap"></p>
+<div class="actions"><button id="copy">Kopiera text</button><a id="cover">Öppna omslag</a><button id="next">Nästa klipp →</button></div>
+<small>KLIPPNING</small><p id="note"></p>
+<p id="tc"></p><p id="warning" hidden>Vid 01:19,333 säger Emma ”bryta ner” medan den inbrända texten visar ”krossa”. Använd den planerade omtagningen med ”krossa” före export av del 04. Om originalrösten behålls behöver både bildtext och SRT följa ”bryta ner”. Inget kortklipp berörs.</p>
+</article>
+<div id="list"></div></div>
+<footer><a href="../../06/flow/lista-v9/Tempo/High-five-bred/003-Lista.mp4">Helfilm</a><a href="Omslag.jpg">Omslagskarta</a><a href="Inlagg.txt">Alla captions</a><a href="Klipplista.csv">Klippdata</a>
+<p style="margin-top:12px">Visningskopior i 432 × 768. Tiderna är förslag i Stockholmstid för januari 2027. Inget är schemalagt här.</p></footer>
+</main>
+<script>
+const data=[{"id":"003-01","name":"Gästlistan","title":"på listan?","frame":380,"spans":[[0,587]],"caption":"jag är emot gästlistor tills nån skriver upp mig","note":"Öppna på Café Publik. Gå från jakten på gratisöl till Emmas principer. Stanna kvar på hennes blick efter ”När man inte står på dom.”","frames":587,"when":"9 jan 12:00","time":"00:00:00–00:24:11","len":"24,46","pic":"Omslag/003-01.jpg"},{"id":"003-02","name":"Alexandra","title":"varenda helg?","frame":830,"spans":[[587,1077]],"caption":"undrar om alexandra blir glad när hon ser vem som skriver","note":"Börja på ”Vart vill du näst helst gå?” Behåll namnet Anton och låt Emma få sista ordet om vems nummer Alexandra redan har.","frames":490,"when":"9 jan 17:00","time":"00:24:11–00:44:21","len":"20,42","pic":"Omslag/003-02.jpg"},{"id":"003-03","name":"Dejten","title":"ett tjejband?","frame":1356,"spans":[[1077,1714]],"caption":"det räckte med ett ord för att sabba dejten","note":"Ingrid har redan mobilen i handen. Ta med frågan om dejten, hela citatet och Ingrids motfråga. Sluta på ”Exakt vad jag sa!”","frames":637,"when":"9 jan 20:00","time":"00:44:21–01:11:10","len":"26,54","pic":"Omslag/003-03.jpg"},{"id":"003-04","name":"Killbasisten","title":"killbasist","frame":2160,"spans":[[1714,2194]],"caption":"han fick faktiskt välja sin egen titel","note":"Öppna med Emmas analys. Behåll pausen efter frågan om patriarkatet och låt Ingrid besluta vad Anton ska kallas.","frames":480,"when":"10 jan 10:00","time":"01:11:10–01:31:10","len":"20,00","pic":"Omslag/003-04.jpg"},{"id":"003-05","name":"En enda fråga","title":"portad?","frame":2579,"spans":[[2194,3234]],"caption":"hon gav honom världens enklaste följdfråga","note":"Från ”Hur var killbasisten annars?” till ”Äntligen.” Behåll sekunden efter ”fyra gånger”, high fiven, hela sms:et och de fyra sista reaktionsrutorna.","frames":1040,"when":"10 jan 14:00","time":"01:31:10–02:14:18","len":"43,33","pic":"Omslag/003-05.jpg"},{"id":"003-06","name":"Kvällens budget","title":"gratisöl?","frame":30,"spans":[[0,209]],"caption":"vi är öppna för allt som kostar noll kronor","note":"Låt frågan om vart de ska gå höras redan över gatan. Avsluta efter gratisölen, före Djungeltrumman.","frames":209,"when":"10 jan 17:00","time":"00:00:00–00:08:17","len":"8,71","pic":"Omslag/003-06.jpg"},{"id":"003-07","name":"Principer","title":"problematiskt","frame":445,"spans":[[352,587]],"caption":"mina principer beror lite på vem som står i dörren","note":"Börja med ”Känner vi nån där som kan fixa lista?” Behåll det korta nejet och låt Ingrid punktera argumentet.","frames":235,"when":"11 jan 17:00","time":"00:14:16–00:24:11","len":"9,79","pic":"Omslag/003-07.jpg"},{"id":"003-08","name":"Varje helg","title":"hon älskar det","frame":910,"spans":[[800,941]],"caption":"det säger alltid den som slipper fråga","note":"Ingrid vill inte be Alexandra igen. Klipp efter Emmas tvärsäkra ”Jodå, hon älskar det.”","frames":141,"when":"12 jan 10:00","time":"00:33:08–00:39:05","len":"5,88","pic":"Omslag/003-08.jpg"},{"id":"003-09","name":"Vems tur?","title":"varför jag?","frame":980,"spans":[[941,1077]],"caption":"skickade ett sms en gång och nu är det tydligen mitt jobb","note":"Ta båda frågorna om vem som ska messa. Låt ”Men hon har ju redan ditt nummer” stå oemotsagt.","frames":136,"when":"13 jan 12:00","time":"00:39:05–00:44:21","len":"5,67","pic":"Omslag/003-09.jpg"},{"id":"003-10","name":"Ett ord","title":"hur var dejten?","frame":1180,"spans":[[1087,1240],[1324,1410]],"caption":"allt gick jättebra tills han började prata om sitt band","note":"Gå från ”lite avtänd” direkt till ”Han ba”. Sluta på ordet ”tjejband” och låt tittaren dra slutsatsen.","frames":239,"when":"12 jan 14:00","time":"00:45:07–00:51:16 + 00:55:04–00:58:18","len":"9,96","pic":"Omslag/003-10.jpg"},{"id":"003-11","name":"Bara ett band","title":"ett killband?","frame":1650,"spans":[[1433,1677]],"caption":"varför låter det så konstigt åt andra hållet?","note":"Öppna på ”Vadå tjejband?” Låt Anton förklara via Emma. Ut direkt efter Ingrids ”Ett killband?”","frames":244,"when":"11 jan 20:00","time":"00:59:17–01:09:21","len":"10,17","pic":"Omslag/003-11.jpg"},{"id":"003-12","name":"Då gör vi det","title":"då gör vi det","frame":2090,"spans":[[2040,2254]],"caption":"det där kommer han få heta resten av livet","note":"Låt Anton själv föreslå ordet. Behåll pausen och klipp först när Ingrid använt det i nästa fråga.","frames":214,"when":"13 jan 17:00","time":"01:25:00–01:33:22","len":"8,92","pic":"Omslag/003-12.jpg"},{"id":"003-13","name":"Vi?","title":"är vi det?","frame":2524,"spans":[[2461,2667]],"caption":"älskar att jag säger jag och hon hör vi 🫶","note":"Börja på ”Jag är ju portad från Pustervik.” Ta med pekningen och båda frågorna, ända till ”Nej, det tror jag inte.”","frames":206,"when":"11 jan 12:00","time":"01:42:13–01:51:03","len":"8,58","pic":"Omslag/003-13.jpg"},{"id":"003-14","name":"Fyra gånger","title":"fyra gånger","frame":2828,"spans":[[2461,2512],[2732,2939]],"caption":"det går verkligen att få in sitt band i alla samtal","note":"Samma öppning som i ”Vi?” men gå direkt till ”Vad sa han då?” Behåll hela tystnaden efter hans svar och bådas kommentarer.","frames":258,"when":"12 jan 17:00","time":"01:42:13–01:44:16 + 01:53:20–02:02:11","len":"10,75","pic":"Omslag/003-14.jpg"},{"id":"003-15","name":"Sms:et","title":"han skrev","frame":3075,"spans":[[2254,2342],[3069,3234]],"caption":"han kom på en fråga till slut 🥲","note":"Klipp från ”inte en enda fråga om mig på hela kvällen” till låsskärmen. Visa sms:et i originaltempo och spara Ingrids ”Äntligen” till sist.","frames":253,"when":"13 jan 20:00","time":"01:33:22–01:37:14 + 02:07:21–02:14:18","len":"10,54","pic":"Omslag/003-15.jpg"}]
+const el=id=>document.getElementById(id),v=document.querySelector('video'),tabs=[...document.querySelectorAll('nav button')]
+let mode=0,group=[],current
+function choose(d,play=false){
+ current=d
+ try{history.replaceState(null,'','#'+d.id)}catch{}
+ v.src='Prov/'+d.id+'.mp4';v.poster=d.pic;v.setAttribute('aria-label',d.name)
+ el('when').textContent='FÖRSLAG  /  '+d.when+'  /  '+d.len+' s'
+ el('name').textContent=d.id.slice(-2)+'  '+d.name
+ el('cap').textContent=d.caption;el('copy').textContent='Kopiera text'
+ el('note').textContent=d.note;el('cover').href=d.pic
+ el('tc').textContent='Källa  '+d.time+'  /  24 bilder per sekund'
+ el('warning').hidden=d.id!=='003-04'
+ const i=group.indexOf(d)
+ Array.from(el('list').children).forEach((b,j)=>b.setAttribute('aria-current',j===i))
+ const row=el('list').children[i],box=el('list')
+ if(row.offsetTop-box.offsetTop<box.scrollTop||row.offsetTop-box.offsetTop+row.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=row.offsetTop-box.offsetTop
+ if(play)v.play().catch(()=>{})
+}
+function view(m,d){
+ mode=m
+ group=m===0?data.slice(0,5):m===1?data.slice(5):[...data].sort((a,b)=>a.when.localeCompare(b.when,'sv',{numeric:true}))
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
+ el('list').replaceChildren()
+ for(const x of group){
+  const b=document.createElement('button')
+  b.innerHTML='<img alt="" src="'+x.pic+'"><span>'+x.id.slice(-2)+'  '+x.name+'</span><time>'+(m===2?x.when:x.len+' s')+'</time>'
+  b.onclick=()=>choose(x,true);el('list').append(b)
+ }
+ choose(d||group[0])
+}
+tabs.forEach((b,j)=>b.onclick=()=>view(j))
+el('next').onclick=()=>choose(group[(group.indexOf(current)+1)%group.length],true)
+el('copy').onclick=async()=>{
+ const txt=current.caption
+ try{await navigator.clipboard.writeText(txt);el('copy').textContent='Kopierad'}
+ catch{const r=document.createRange(),s=window.getSelection();r.selectNodeContents(el('cap'));s.removeAllRanges();s.addRange(r);el('copy').textContent=document.execCommand('copy')?'Kopierad':'Kopiera markerad text'}
+}
+const initial=data.find(d=>d.id===location.hash.slice(1))||data[0]
+view(data.indexOf(initial)<5?0:1,initial)
+</script></html>

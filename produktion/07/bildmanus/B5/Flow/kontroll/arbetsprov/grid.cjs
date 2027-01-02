@@ -1,0 +1,4 @@
+const {createCanvas,loadImage}=require(process.env.HOME+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@napi-rs/canvas')
+for(let [n,x,y,w,h,z] of [['Emma',170,450,560,900,1],['Bloss',220,320,240,520,2],['Ingrid',220,320,240,520,2],['Emma',60,420,160,160,4],['Bloss',120,280,100,100,4],['Ingrid',340,280,110,110,4]]){
+loadImage('lager/'+n+'.png').then(im=>{const c=createCanvas(w*z,h*z).getContext('2d');c.fillStyle='#777';c.fillRect(0,0,w*z,h*z);c.drawImage(im,x*2,y*2,w*2,h*2,0,0,w*z,h*z);c.font='11px Arial';for(let i=0;i<w;i+=40/z){c.fillStyle='#fff4';c.fillRect(i*z,0,1,h*z);c.fillStyle='white';for(let k=0;k<h*z;k+=200)c.fillText(x+i,i*z,k+12)}for(let i=0;i<h;i+=40/z){c.fillStyle='#fff4';c.fillRect(0,i*z,w*z,1);c.fillStyle='white';c.fillText(y+i,0,i*z)}require('fs').writeFileSync('kontroll/'+n+z+'.png',c.canvas.toBuffer('image/png'))})
+}

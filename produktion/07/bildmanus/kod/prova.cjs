@@ -1,0 +1,31 @@
+const {chromium}=require(process.env.HOME+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ const p=await b.newPage({viewport:{width:1170,height:850}})
+ p.on('pageerror',err=>console.error(err))
+ await p.goto(require('url').pathToFileURL(process.cwd()+'/Kostymbyxorna.html').href)
+ await p.locator('#hero').evaluate(el=>el.decode())
+ const src=()=>p.evaluate(()=>document.querySelector('#hero').src.slice(-400))
+ let one=await src()
+ await p.click('#C')
+ assert.notEqual(one,await src())
+ await p.keyboard.press('ArrowRight')
+ assert.equal(await p.textContent('#count'),'02 / 16')
+ await p.click('#all')
+ await p.click('#grid button:nth-child(8)')
+ assert.equal(await p.textContent('#count'),'08 / 16')
+ await p.screenshot({path:'kod/prov/book.png'})
+ await p.click('#play');await p.waitForTimeout(300)
+ await p.click('#play')
+ await p.setViewportSize({width:375,height:790})
+ await p.screenshot({path:'kod/prov/mobile.png',fullPage:true})
+ for(let i=0;i<16;i++){
+ await p.evaluate(i=>go(i),i)
+ await p.locator('#hero').evaluate(el=>el.decode())
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
+ console.log('16 ok')
+ }finally{await b.close()}
+})()

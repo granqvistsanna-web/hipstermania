@@ -1,0 +1,182 @@
+[
+  {
+    "fil": "Effekter/01-Vat-asfalt.wav",
+    "beskrivning": "Däck på våt asfalt, Karlskrona",
+    "url": "https://freesound.org/people/vhio/sounds/806064/",
+    "upphov": "vhio",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 1.72,
+    "duration": 13.3,
+    "frames": 638400,
+    "peak": -3.5,
+    "rms": -23.72,
+    "fade_ms": [
+      210,
+      380
+    ],
+    "sha256": "150a79f44717f63f97ca3b47e30451ddb2a587ea03b7bec8a24b8fc7d4e4205d"
+  },
+  {
+    "fil": "Effekter/02-Halsband.wav",
+    "beskrivning": "Kort rassel i halsbandet",
+    "url": "https://freesound.org/people/AKFeniks/sounds/611827/",
+    "upphov": "AKFeniks",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 1.293,
+    "duration": 1.1,
+    "frames": 52800,
+    "peak": -3.5,
+    "rms": -33.98,
+    "fade_ms": [
+      23,
+      75
+    ],
+    "sha256": "13bf22cee9b02835701a30640bb5f8f3c5c24121d1675eb53d8c2510ae033e2f"
+  },
+  {
+    "fil": "Effekter/03-Hundpust.wav",
+    "beskrivning": "En kort hundpust",
+    "url": "https://freesound.org/people/qubodup/sounds/827670/",
+    "upphov": "qubodup",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 0,
+    "duration": 0.516,
+    "frames": 24768,
+    "peak": -3.5,
+    "rms": -23.19,
+    "fade_ms": [
+      5,
+      21
+    ],
+    "sha256": "2f7dfb1a5af296029bfe02bc24b49063e4d9a579a6c623a278396c183175befd"
+  },
+  {
+    "fil": "Effekter/04-Plasttak.wav",
+    "beskrivning": "Regn mot plasttak, lugnare matta",
+    "url": "https://freesound.org/people/tsunchoo/sounds/711357/",
+    "upphov": "tsunchoo",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 0.23,
+    "duration": 40.5,
+    "frames": 1944000,
+    "peak": -3.5,
+    "rms": -37.34,
+    "fade_ms": [
+      120,
+      190
+    ],
+    "sha256": "c3982956ad6fbf60c3a0a5189630f796a8ac1ed2c3d679b9628da759ddbf433f"
+  },
+  {
+    "fil": "Effekter/05-Droppar.wav",
+    "beskrivning": "Tunga droppar på tak, andra färgen",
+    "url": "https://freesound.org/people/frenkfurth/sounds/650428/",
+    "upphov": "frenkfurth",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 16.65,
+    "duration": 7.6,
+    "frames": 364800,
+    "peak": -3.5,
+    "rms": -34.18,
+    "fade_ms": [
+      130,
+      220
+    ],
+    "sha256": "ef358097fc8658bc8320f9980dcf17fe2daf48fceca7be33afbff3175dc76ab2"
+  },
+  {
+    "fil": "Effekter/06-Infart.wav",
+    "beskrivning": "Spårvagn rullar in, lågt hjulljud",
+    "url": "https://freesound.org/people/RoxanneFelsner/sounds/837137/",
+    "upphov": "RoxanneFelsner",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 0.049,
+    "duration": 5.63,
+    "frames": 270240,
+    "peak": -8.97,
+    "rms": -23.0,
+    "fade_ms": [
+      84,
+      255
+    ],
+    "sha256": "98f5ab35f2e627cd63229642d75d0354f77487c8c7df01ea2ef8be9c9ed7b38a"
+  },
+  {
+    "fil": "Effekter/07-Kurva.wav",
+    "beskrivning": "Kurvgnissel och hjul, Mariaplatsen",
+    "url": "https://freesound.org/people/jackinicku/sounds/831850/",
+    "upphov": "jackinicku",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 1.68,
+    "duration": 6.83,
+    "frames": 327840,
+    "peak": -3.5,
+    "rms": -23.84,
+    "fade_ms": [
+      75,
+      375
+    ],
+    "sha256": "1e36ab73aebde586152f383dae8ed2b5e27a2a39be5ee47afd41b9324fa364a0"
+  },
+  {
+    "fil": "Effekter/08-Inbromsning.wav",
+    "beskrivning": "Kortare gnissel följt av rälsljud, Mariaplatsen",
+    "url": "https://freesound.org/people/jackinicku/sounds/831850/",
+    "upphov": "jackinicku",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 10.19,
+    "duration": 7.87,
+    "frames": 377760,
+    "peak": -3.5,
+    "rms": -23.73,
+    "fade_ms": [
+      126,
+      370
+    ],
+    "sha256": "3a367858c0e3cbff268600e3c541dc4aa5587da60134643efe26e080949bdbc7"
+  },
+  {
+    "fil": "Effekter/09-Svingeln.wav",
+    "beskrivning": "Separat varningssignal vid Svingeln i Göteborg",
+    "url": "https://freesound.org/people/robertigbg/sounds/486446/",
+    "upphov": "robertigbg",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 8.55,
+    "duration": 0.852,
+    "frames": 40896,
+    "peak": -8.29,
+    "rms": -23.0,
+    "fade_ms": [
+      14,
+      43
+    ],
+    "sha256": "183ce4da4222a0ecf22c513b7843296e569db651a2dc829925cac80f00058c3d"
+  },
+  {
+    "fil": "Effekter/10-Hund-andning.wav",
+    "beskrivning": "Alternativ hund, kort flås och nosljud",
+    "url": "https://freesound.org/people/mhtaylor67/sounds/126037/",
+    "upphov": "mhtaylor67",
+    "license": "CC0 1.0",
+    "medium": "Freesound HQ MP3",
+    "start": 0.49,
+    "duration": 4.35,
+    "frames": 208800,
+    "peak": -3.5,
+    "rms": -36.08,
+    "fade_ms": [
+      40,
+      130
+    ],
+    "sha256": "059eb393a73e4f983c99b770d098336b446b7016d514fe935799ceb8250c6c69"
+  }
+]

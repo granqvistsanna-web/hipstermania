@@ -1,5 +1,7 @@
 # Hipstermania 001 · Toalettkön
 
+[**Helfilm med Emmas halsskugga**](../../../../ljus/001-Toalettkon-v16.mp4) · [Alla ljusversioner](../../../../ljus/README.md) · [Ljus och papperskorn i 001–003 · bildprov och kontroll före export](../../../../recept/Ljus.md)
+
 ## Tempo 21 · Samma hakskugga på Emma som på Ingrid
 
 [Hela filmen](../../../../001-TikTok-Tempo-v21-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v21-polerad.srt) · [Med halsskugga i resten av filmen](../../../../ljus/001-Toalettkon-v21.mp4) · [Receptet](../../../../recept/Ljus.md#samma-skugga-i-en-tvåbild)
@@ -61,7 +63,9 @@ Som Tempo 16, samma längd. **”Vi måste in nu.” har fortfarande tillfällig
 
 [Tempo-v17/bygg.py](Tempo-v17/bygg.py) bygger om Tempo 15 med tiderna i [Tempo-v17/repliker.json](Tempo-v17/repliker.json), lägger basgången i ljudet och gör sedan Tempo 16:s klipp på resultatet. Körs med `TEMPO17` satt till en arbetsmapp förberedd som för Tempo 14 och `Tempo-v17/bygg.py --publish`.
 
-## Tempo 16 · Snabbare burkar och skål
+## Tempo 16 – Snabbare burkar och skål
+
+[Ljusversion med halsskugga](../../../../ljus/001-Toalettkon-v16.mp4) och [svensk text](../../../../ljus/001-Toalettkon-v16.srt) skapas automatiskt vid publicering. [Samma bildval](../../../../ljus/tempo16.py) styr klippet och Emmas skugga.
 
 [Hela filmen](../../../../001-TikTok-Tempo-v16-polerad.mp4) · [Svensk text](../../../../001-TikTok-Tempo-v16-polerad.srt)
 
