@@ -1,6 +1,8 @@
 # Hipstermania 003 – Lista
 
-[Se aktuell film](flow/lista-v9/Tempo/003-Lista-D.mp4)  
+[Se aktuell film](flow/lista-v9/Tempo/003-Lista-E.mp4)  
+[Jämför Antons jacka i D och E](flow/lista-v9/Tempo/Omtag/Antons-jacka-D-E.jpg)  
+[Prompt för tempo och berättande](flow/lista-v9/Tempo/Omtag/Tempogranskning.txt)  
 [Slutscenen med Ingrids ögon öppna](flow/lista-v9/Tempo/003-Lista-D-slut.mp4)  
 [De fem omtagen](flow/lista-v9/Tempo/003-Lista-C-omtag.mp4)  
 [Tagningar, text och tider för C](flow/lista-v9/Tempo/Omtag/README.md)
@@ -11,7 +13,7 @@ I D följer Ingrid Emma med blicken och håller ögonen öppna fram till svart. 
 
 ## 6B – Killbasisten
 
-Behåll ”killbasist” och ”killbasisten” tills vidare. Rubriken, rösterna och [undertexterna i D](flow/lista-v9/Tempo/003-Lista-D.srt) ligger kvar. Inga omtag är planerade för de här replikerna.
+Behåll ”killbasist” och ”killbasisten” tills vidare. Rubriken, rösterna och [undertexterna i E](flow/lista-v9/Tempo/003-Lista-E.srt) ligger kvar. Inga omtag är planerade för de här replikerna.
 
 > EMMA  
 > Och han ba ”Jag skulle inte bry mig om du kallade mig killbasist.”

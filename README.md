@@ -10,10 +10,12 @@
 
 ## 003 – Lista
 
-[**Se hela 003 – Lista D**](produktion/06/flow/lista-v9/Tempo/003-Lista-D.mp4)  
+[**Se hela 003 – Lista E**](produktion/06/flow/lista-v9/Tempo/003-Lista-E.mp4)  
+[Jämför Antons jacka i D och E](produktion/06/flow/lista-v9/Tempo/Omtag/Antons-jacka-D-E.jpg)  
+[Prompt för tempo och berättande](produktion/06/flow/lista-v9/Tempo/Omtag/Tempogranskning.txt)  
 [Slutscenen med Ingrids ögon öppna](produktion/06/flow/lista-v9/Tempo/003-Lista-D-slut.mp4)  
 [Se de fem omtagen](produktion/06/flow/lista-v9/Tempo/003-Lista-C-omtag.mp4)  
-[Undertexter](produktion/06/flow/lista-v9/Tempo/003-Lista-D.srt)  
+[Undertexter](produktion/06/flow/lista-v9/Tempo/003-Lista-E.srt)  
 [Tagningar och byggkod](produktion/06/flow/lista-v9/Tempo/Omtag/README.md)
 
 ## 002 · Balkongen

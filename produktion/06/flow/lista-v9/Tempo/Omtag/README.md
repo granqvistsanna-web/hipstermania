@@ -1,4 +1,19 @@
-# 003 Lista D
+# 003 Lista E
+
+[Hela filmen](../003-Lista-E.mp4)  
+[Svenska undertexter](../003-Lista-E.srt)  
+[Antons jacka före och efter ändringen](Antons-jacka-D-E.jpg)  
+[Granska tempo och berättande](Tempogranskning.txt)
+
+I jämförelsen syns D till vänster och E till höger. De fyra utsnitten kommer från bildruta 1368, 1584, 2064 och 2880 i respektive MP4. [Filtret för jackan](../Anton/Kod/denim.py) dämpar de ljusa fibrerna i tyget före förstoring och jämnar ut sömmarna längs deras riktning. Handen och glaset läggs på efteråt. Ljud, texttider och slutscen är oförändrade.
+
+[Bygg E](jacka.py) från D i den här mappen.
+
+```sh
+python3 -B jacka.py ../003-Lista-E-kopia.mp4
+```
+
+## 003 Lista D
 
 [Hela filmen](../003-Lista-D.mp4)  
 [Slutet](../003-Lista-D-slut.mp4)  

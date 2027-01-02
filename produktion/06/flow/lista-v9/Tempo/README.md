@@ -1,9 +1,11 @@
 # Hipstermania 003 – Lista
 
-[**Aktuell film med Ingrids blick kvar på Emma**](003-Lista-D.mp4)  
+[**Aktuell film – Lista E**](003-Lista-E.mp4)  
+[Jämför Antons jacka i D och E](Omtag/Antons-jacka-D-E.jpg)  
+[Prompt för tempo och berättande](Omtag/Tempogranskning.txt)  
 [Slutscenen med Ingrids ögon öppna](003-Lista-D-slut.mp4)  
 [Se omtagen](003-Lista-C-omtag.mp4)  
-[Undertexter till D](003-Lista-D.srt)  
+[Undertexter till E](003-Lista-E.srt)  
 [Tagningar och byggkod](Omtag/README.md)
 
 ## Tidigare tempoklippning

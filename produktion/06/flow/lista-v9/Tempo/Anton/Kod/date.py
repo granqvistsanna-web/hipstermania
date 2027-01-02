@@ -34,7 +34,13 @@ def key(img):
   table=np.vstack(([0,0,0],img[inner==1]))
   img=img.copy();img[yy,xx]=table[ind[yy,xx]]
  return img,a
+# Aktiveras bara av omklippningen med dämpad denim.
+refine_denim=False
 def grade(img,a):
+ if refine_denim:
+  from denim import cloth
+  img=cloth(img,a)
+  raw=img
  img=figurton.polished(img)
  h,w=a.shape;yy,xx=np.mgrid[:h,:w].astype('f');xx/=w;yy/=h
  b,g,r=cv.split(img.astype('f'))
@@ -51,6 +57,9 @@ def grade(img,a):
  img+=warmth[...,None]*np.float32([6,-12,-12])
  tint=(.98-.14*yy+.05*np.exp(-((xx-.3)/.19)**2))[:,:,None]
  img=img*tint+np.float32([6,-2,1])
+ if refine_denim:
+  from denim import seams
+  img=seams(np.float32(img),raw,a)
  return pm(img,a)
 @lru_cache(None)
 def env():
