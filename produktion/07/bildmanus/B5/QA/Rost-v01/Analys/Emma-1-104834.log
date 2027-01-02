@@ -1,0 +1,143 @@
+load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-blas.so
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.062 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.066 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.042 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.040 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.019 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.076 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.074 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.062 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.029 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.039 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.018 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.028 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.051 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.057 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.073 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.024 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.033 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.063 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.073 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.074 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.009 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.052 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.041 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.029 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.019 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.017 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.017 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.076 sec (max single = 0.076 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M1 Pro)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 26800.60 MB
+load_backend: loaded MTL backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-metal.so
+load_backend: loaded CPU backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-cpu-apple_m1.so
+whisper_init_from_file_with_params_no_state: loading model from '/Users/sannagranqvist/.cache/whisper/ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 3
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:         MTL0 total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: device 0: BLAS (type: 3)
+whisper_backend_init_gpu: device 1: MTL0 (type: 1)
+whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)
+whisper_backend_init_gpu: using MTL0 backend
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M1 Pro
+ggml_metal_init: picking default device: Apple M1 Pro
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+whisper_backend_init: using BLAS backend
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   23.38 MB
+whisper_init_state: compute buffer (encode) =   39.56 MB
+whisper_init_state: compute buffer (cross)  =   79.93 MB
+whisper_init_state: compute buffer (decode) =   98.21 MB
+read_audio_data: reading audio data from 'Emma-1-104834-16k.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 5 / 10 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'Emma-1-104834-16k.wav' (2012474 samples, 125.8 sec), 5 threads, 1 processors, 5 beams + best of 5, lang = sv, task = transcribe, timestamps = 1 ...
+
+
+[00:00:00.000 --> 00:00:05.440]   Jo, innan jag glammar, får jag låna dina svarta kostumbyxer från Monkey morgon.
+[00:00:05.440 --> 00:00:08.960]   Träffa seminariet i gruppen.
+[00:00:08.960 --> 00:00:12.480]   Tänkte att jag kanske skulle ge mig lite uthymme för en månskund.
+[00:00:12.480 --> 00:00:17.680]   Alltså när du var på dig dem så vågar jag typ inte avlösa dig.
+[00:00:17.680 --> 00:00:24.320]   Ja, jag började med att hänga upp datorn.
+[00:00:24.320 --> 00:00:29.840]   Så vi satt där i tag och så salovisade du att du kan låna min laddare om du vill.
+[00:00:29.840 --> 00:00:37.200]   Jo, så jag bara, jag har bokat klubbrum, jag har gjort hela jävla powerpointen,
+[00:00:37.200 --> 00:00:40.720]   och jag skulle faktiskt väga talet och plats i samtalet nu.
+[00:00:40.720 --> 00:00:43.120]   Kan inte vi tur oss om mål, Teckna?
+[00:00:43.120 --> 00:00:46.000]   Alla tyckte ju bara att det var en jättebra idé.
+[00:00:46.000 --> 00:00:48.480]   I morgon ska det vara att visa en, Teckna.
+[00:00:48.480 --> 00:00:54.960]   Men Sino sa "säg bara vad jag ska göra så hjälper jag dig".
+[00:00:54.960 --> 00:01:02.960]   Ja, han tror att jag är någon form av projektledare, bara för att jag är tjej.
+[00:01:02.960 --> 00:01:06.720]   Du vet det där Instagram-kontot där tjejer berättar om övergap.
+[00:01:06.720 --> 00:01:15.280]   Igår kommenterade en kille ett inlägg och bara "Vad kan jag som kille göra, ta hjärnan emot konkreta tips?"
+[00:01:15.280 --> 00:01:19.120]   Ja, som att hon ska utbilda honom.
+[00:01:19.120 --> 00:01:24.640]   Kan vi inte han bara sätta sig hemma och handstaka sig själv ut där?
+[00:01:24.640 --> 00:01:26.080]   Ja, då.
+[00:01:29.760 --> 00:01:40.400]   Men jag tycker det är fint ändå att han växer om problematisera sin...
+[00:01:40.400 --> 00:01:44.240]   Ja, det låter faktiskt jävligt konstigt.
+[00:01:46.080 --> 00:01:50.080]   Ja, kanske inte så mycket.
+[00:01:53.600 --> 00:01:55.600]   Nej, inte idag.
+[00:01:57.680 --> 00:01:59.760]   Okej, det kan fungera.
+[00:02:01.360 --> 00:02:03.360]   Jag har ju inte byxorna på mig hem.
+output_txt: saving output to 'Emma-1-104834.txt'
+output_srt: saving output to 'Emma-1-104834.srt'
+output_json: saving output to 'Emma-1-104834.json'
+
+whisper_print_timings:     load time =   248.73 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =    48.90 ms
+whisper_print_timings:   sample time =   683.57 ms /  2168 runs (     0.32 ms per run)
+whisper_print_timings:   encode time =   799.43 ms /     5 runs (   159.89 ms per run)
+whisper_print_timings:   decode time =   205.50 ms /    33 runs (     6.23 ms per run)
+whisper_print_timings:   batchd time =  3376.21 ms /  2113 runs (     1.60 ms per run)
+whisper_print_timings:   prompt time =   124.68 ms /   818 runs (     0.15 ms per run)
+whisper_print_timings:    total time =  5755.15 ms
+ggml_metal_free: deallocating

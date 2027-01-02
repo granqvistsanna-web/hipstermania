@@ -1,0 +1,132 @@
+load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-blas.so
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.079 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.061 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.019 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.077 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.055 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.078 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.043 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.050 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.017 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.035 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.030 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.040 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.025 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.054 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.071 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.075 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.057 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.061 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.039 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.039 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.008 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.050 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.038 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.033 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.027 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.027 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.027 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.079 sec (max single = 0.079 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M1 Pro)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 26800.60 MB
+load_backend: loaded MTL backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-metal.so
+load_backend: loaded CPU backend from /opt/homebrew/Cellar/ggml/0.28.0/libexec/libggml-cpu-apple_m1.so
+whisper_init_from_file_with_params_no_state: loading model from '/Users/sannagranqvist/.cache/whisper/ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 3
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:         MTL0 total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: device 0: BLAS (type: 3)
+whisper_backend_init_gpu: device 1: MTL0 (type: 1)
+whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)
+whisper_backend_init_gpu: using MTL0 backend
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M1 Pro
+ggml_metal_init: picking default device: Apple M1 Pro
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+whisper_backend_init: using BLAS backend
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   23.38 MB
+whisper_init_state: compute buffer (encode) =   39.56 MB
+whisper_init_state: compute buffer (cross)  =   79.93 MB
+whisper_init_state: compute buffer (decode) =   98.21 MB
+read_audio_data: reading audio data from 'Ingrid-1-105103-16k.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 5 / 10 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'Ingrid-1-105103-16k.wav' (1239667 samples, 77.5 sec), 5 threads, 1 processors, 5 beams + best of 5, lang = sv, task = transcribe, timestamps = 1 ...
+
+
+[00:00:00.000 --> 00:00:08.000]   Ja, vad skulle du göra för att ha mina byxor?
+[00:00:08.000 --> 00:00:12.000]   Har du sagt illa män?
+[00:00:12.000 --> 00:00:16.000]   Mm, nej.
+[00:00:16.000 --> 00:00:22.000]   Vad sa de då där? Och vad sa killarna?
+[00:00:22.000 --> 00:00:31.000]   Ja, vad sa de gud grupparvete? Frågar han henne?
+[00:00:31.000 --> 00:00:36.000]   Det är faktiskt en kille på min sociologi kurs som gör det.
+[00:00:36.000 --> 00:00:42.000]   Han medicerar sådana två om i varje morgon för att få gått sin sexlust.
+[00:00:42.000 --> 00:00:48.000]   Han menar typ att penetrerande sex är det så övergrepp.
+[00:00:48.000 --> 00:00:52.000]   Mm. Ja.
+[00:00:52.000 --> 00:00:56.000]   Jag tycker det är skit konstigt.
+[00:00:56.000 --> 00:01:02.000]   Du vill ju att... du vill ju att han skulle sitta hem och tänka.
+[00:01:02.000 --> 00:01:07.000]   Okej, nu är jag håll och visa.
+[00:01:11.000 --> 00:01:17.000]   Men Emma, nej, stå på dig.
+output_txt: saving output to 'Ingrid-1-105103.txt'
+output_srt: saving output to 'Ingrid-1-105103.srt'
+output_json: saving output to 'Ingrid-1-105103.json'
+
+whisper_print_timings:     load time =   229.73 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =    27.84 ms
+whisper_print_timings:   sample time =   371.76 ms /  1042 runs (     0.36 ms per run)
+whisper_print_timings:   encode time =   565.41 ms /     3 runs (   188.47 ms per run)
+whisper_print_timings:   decode time =     7.28 ms /     1 runs (     7.28 ms per run)
+whisper_print_timings:   batchd time =  1679.42 ms /  1029 runs (     1.63 ms per run)
+whisper_print_timings:   prompt time =    41.90 ms /   189 runs (     0.22 ms per run)
+whisper_print_timings:    total time =  3047.92 ms
+ggml_metal_free: deallocating

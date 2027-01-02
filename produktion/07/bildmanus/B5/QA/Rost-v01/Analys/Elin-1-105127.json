@@ -1,0 +1,590 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/sannagranqvist/.cache/whisper/ggml-small.bin",
+		"language": "sv",
+		"translate": false
+	},
+	"result": {
+		"language": "sv"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,800"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4800
+			},
+			"text": " Emma, kan inte du ju antäckna idag också?",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50364,
+					"p": 0.523346,
+					"t_dtw": -1
+				},
+				{
+					"text": " Emma",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,440"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 440
+					},
+					"id": 17124,
+					"p": 0.975321,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:00,760",
+						"to": "00:00:00,760"
+					},
+					"offsets": {
+						"from": 760,
+						"to": 760
+					},
+					"id": 11,
+					"p": 0.855615,
+					"t_dtw": -1
+				},
+				{
+					"text": " kan",
+					"timestamps": {
+						"from": "00:00:00,790",
+						"to": "00:00:01,140"
+					},
+					"offsets": {
+						"from": 790,
+						"to": 1140
+					},
+					"id": 4608,
+					"p": 0.461129,
+					"t_dtw": -1
+				},
+				{
+					"text": " inte",
+					"timestamps": {
+						"from": "00:00:01,140",
+						"to": "00:00:01,650"
+					},
+					"offsets": {
+						"from": 1140,
+						"to": 1650
+					},
+					"id": 2830,
+					"p": 0.623219,
+					"t_dtw": -1
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:01,650",
+						"to": "00:00:01,890"
+					},
+					"offsets": {
+						"from": 1650,
+						"to": 1890
+					},
+					"id": 1581,
+					"p": 0.997111,
+					"t_dtw": -1
+				},
+				{
+					"text": " ju",
+					"timestamps": {
+						"from": "00:00:01,890",
+						"to": "00:00:02,100"
+					},
+					"offsets": {
+						"from": 1890,
+						"to": 2100
+					},
+					"id": 3649,
+					"p": 0.348554,
+					"t_dtw": -1
+				},
+				{
+					"text": " ant",
+					"timestamps": {
+						"from": "00:00:02,170",
+						"to": "00:00:02,470"
+					},
+					"offsets": {
+						"from": 2170,
+						"to": 2470
+					},
+					"id": 2511,
+					"p": 0.48525,
+					"t_dtw": -1
+				},
+				{
+					"text": "ä",
+					"timestamps": {
+						"from": "00:00:02,590",
+						"to": "00:00:02,670"
+					},
+					"offsets": {
+						"from": 2590,
+						"to": 2670
+					},
+					"id": 737,
+					"p": 0.956185,
+					"t_dtw": -1
+				},
+				{
+					"text": "ck",
+					"timestamps": {
+						"from": "00:00:02,670",
+						"to": "00:00:02,810"
+					},
+					"offsets": {
+						"from": 2670,
+						"to": 2810
+					},
+					"id": 547,
+					"p": 0.452249,
+					"t_dtw": -1
+				},
+				{
+					"text": "na",
+					"timestamps": {
+						"from": "00:00:02,910",
+						"to": "00:00:02,920"
+					},
+					"offsets": {
+						"from": 2910,
+						"to": 2920
+					},
+					"id": 629,
+					"p": 0.990157,
+					"t_dtw": -1
+				},
+				{
+					"text": " idag",
+					"timestamps": {
+						"from": "00:00:02,920",
+						"to": "00:00:03,680"
+					},
+					"offsets": {
+						"from": 2920,
+						"to": 3680
+					},
+					"id": 43334,
+					"p": 0.851361,
+					"t_dtw": -1
+				},
+				{
+					"text": " också",
+					"timestamps": {
+						"from": "00:00:03,680",
+						"to": "00:00:04,320"
+					},
+					"offsets": {
+						"from": 3680,
+						"to": 4320
+					},
+					"id": 13312,
+					"p": 0.978487,
+					"t_dtw": -1
+				},
+				{
+					"text": "?",
+					"timestamps": {
+						"from": "00:00:04,440",
+						"to": "00:00:04,800"
+					},
+					"offsets": {
+						"from": 4440,
+						"to": 4800
+					},
+					"id": 30,
+					"p": 0.950837,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_240]",
+					"timestamps": {
+						"from": "00:00:04,800",
+						"to": "00:00:04,800"
+					},
+					"offsets": {
+						"from": 4800,
+						"to": 4800
+					},
+					"id": 50604,
+					"p": 0.00528764,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,800",
+				"to": "00:00:10,100"
+			},
+			"offsets": {
+				"from": 4800,
+				"to": 10100
+			},
+			"text": " Fattar eller så antäcknar du idag, så antäcknar jag imorgon.",
+			"tokens": [
+				{
+					"text": " F",
+					"timestamps": {
+						"from": "00:00:04,820",
+						"to": "00:00:04,910"
+					},
+					"offsets": {
+						"from": 4820,
+						"to": 4910
+					},
+					"id": 479,
+					"p": 0.893518,
+					"t_dtw": -1
+				},
+				{
+					"text": "att",
+					"timestamps": {
+						"from": "00:00:04,910",
+						"to": "00:00:05,220"
+					},
+					"offsets": {
+						"from": 4910,
+						"to": 5220
+					},
+					"id": 1591,
+					"p": 0.917294,
+					"t_dtw": -1
+				},
+				{
+					"text": "ar",
+					"timestamps": {
+						"from": "00:00:05,470",
+						"to": "00:00:05,470"
+					},
+					"offsets": {
+						"from": 5470,
+						"to": 5470
+					},
+					"id": 289,
+					"p": 0.996953,
+					"t_dtw": -1
+				},
+				{
+					"text": " eller",
+					"timestamps": {
+						"from": "00:00:05,580",
+						"to": "00:00:05,950"
+					},
+					"offsets": {
+						"from": 5580,
+						"to": 5950
+					},
+					"id": 12519,
+					"p": 0.541625,
+					"t_dtw": -1
+				},
+				{
+					"text": " så",
+					"timestamps": {
+						"from": "00:00:06,110",
+						"to": "00:00:06,260"
+					},
+					"offsets": {
+						"from": 6110,
+						"to": 6260
+					},
+					"id": 4719,
+					"p": 0.629932,
+					"t_dtw": -1
+				},
+				{
+					"text": " ant",
+					"timestamps": {
+						"from": "00:00:06,260",
+						"to": "00:00:06,600"
+					},
+					"offsets": {
+						"from": 6260,
+						"to": 6600
+					},
+					"id": 2511,
+					"p": 0.925811,
+					"t_dtw": -1
+				},
+				{
+					"text": "ä",
+					"timestamps": {
+						"from": "00:00:06,600",
+						"to": "00:00:06,690"
+					},
+					"offsets": {
+						"from": 6600,
+						"to": 6690
+					},
+					"id": 737,
+					"p": 0.976837,
+					"t_dtw": -1
+				},
+				{
+					"text": "ck",
+					"timestamps": {
+						"from": "00:00:06,690",
+						"to": "00:00:06,900"
+					},
+					"offsets": {
+						"from": 6690,
+						"to": 6900
+					},
+					"id": 547,
+					"p": 0.744816,
+					"t_dtw": -1
+				},
+				{
+					"text": "nar",
+					"timestamps": {
+						"from": "00:00:06,970",
+						"to": "00:00:07,270"
+					},
+					"offsets": {
+						"from": 6970,
+						"to": 7270
+					},
+					"id": 20062,
+					"p": 0.939754,
+					"t_dtw": -1
+				},
+				{
+					"text": " du",
+					"timestamps": {
+						"from": "00:00:07,270",
+						"to": "00:00:07,480"
+					},
+					"offsets": {
+						"from": 7270,
+						"to": 7480
+					},
+					"id": 1581,
+					"p": 0.997527,
+					"t_dtw": -1
+				},
+				{
+					"text": " idag",
+					"timestamps": {
+						"from": "00:00:07,480",
+						"to": "00:00:07,630"
+					},
+					"offsets": {
+						"from": 7480,
+						"to": 7630
+					},
+					"id": 43334,
+					"p": 0.734705,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:07,630",
+						"to": "00:00:08,160"
+					},
+					"offsets": {
+						"from": 7630,
+						"to": 8160
+					},
+					"id": 11,
+					"p": 0.25787,
+					"t_dtw": -1
+				},
+				{
+					"text": " så",
+					"timestamps": {
+						"from": "00:00:08,160",
+						"to": "00:00:08,320"
+					},
+					"offsets": {
+						"from": 8160,
+						"to": 8320
+					},
+					"id": 4719,
+					"p": 0.896879,
+					"t_dtw": -1
+				},
+				{
+					"text": " ant",
+					"timestamps": {
+						"from": "00:00:08,320",
+						"to": "00:00:08,560"
+					},
+					"offsets": {
+						"from": 8320,
+						"to": 8560
+					},
+					"id": 2511,
+					"p": 0.937844,
+					"t_dtw": -1
+				},
+				{
+					"text": "ä",
+					"timestamps": {
+						"from": "00:00:08,560",
+						"to": "00:00:08,640"
+					},
+					"offsets": {
+						"from": 8560,
+						"to": 8640
+					},
+					"id": 737,
+					"p": 0.973801,
+					"t_dtw": -1
+				},
+				{
+					"text": "ck",
+					"timestamps": {
+						"from": "00:00:08,640",
+						"to": "00:00:08,800"
+					},
+					"offsets": {
+						"from": 8640,
+						"to": 8800
+					},
+					"id": 547,
+					"p": 0.983702,
+					"t_dtw": -1
+				},
+				{
+					"text": "nar",
+					"timestamps": {
+						"from": "00:00:08,800",
+						"to": "00:00:09,040"
+					},
+					"offsets": {
+						"from": 8800,
+						"to": 9040
+					},
+					"id": 20062,
+					"p": 0.897979,
+					"t_dtw": -1
+				},
+				{
+					"text": " jag",
+					"timestamps": {
+						"from": "00:00:09,230",
+						"to": "00:00:09,280"
+					},
+					"offsets": {
+						"from": 9230,
+						"to": 9280
+					},
+					"id": 6368,
+					"p": 0.993542,
+					"t_dtw": -1
+				},
+				{
+					"text": " im",
+					"timestamps": {
+						"from": "00:00:09,360",
+						"to": "00:00:09,440"
+					},
+					"offsets": {
+						"from": 9360,
+						"to": 9440
+					},
+					"id": 566,
+					"p": 0.587473,
+					"t_dtw": -1
+				},
+				{
+					"text": "org",
+					"timestamps": {
+						"from": "00:00:09,440",
+						"to": "00:00:09,680"
+					},
+					"offsets": {
+						"from": 9440,
+						"to": 9680
+					},
+					"id": 4646,
+					"p": 0.802401,
+					"t_dtw": -1
+				},
+				{
+					"text": "on",
+					"timestamps": {
+						"from": "00:00:09,700",
+						"to": "00:00:09,740"
+					},
+					"offsets": {
+						"from": 9700,
+						"to": 9740
+					},
+					"id": 266,
+					"p": 0.997725,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:09,950",
+						"to": "00:00:10,010"
+					},
+					"offsets": {
+						"from": 9950,
+						"to": 10010
+					},
+					"id": 13,
+					"p": 0.646576,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_505]",
+					"timestamps": {
+						"from": "00:00:10,100",
+						"to": "00:00:10,100"
+					},
+					"offsets": {
+						"from": 10100,
+						"to": 10100
+					},
+					"id": 50869,
+					"p": 0.00762459,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}
